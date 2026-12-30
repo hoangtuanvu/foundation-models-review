@@ -1,0 +1,51 @@
+name: Suggest a paper
+description: Propose a paper, model, dataset or benchmark that the review is missing.
+title: "Paper: "
+labels: ["paper suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! A maintainer checks the work against its source before adding it. Please search the Papers page first to see whether it is already listed.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the work
+      description: The arXiv abstract page if there is one, otherwise the DOI or the official page.
+      placeholder: https://arxiv.org/abs/2501.00001
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - LLM
+        - VLM
+        - ALM
+        - Speech
+        - Domains (health, law, finance, public sector)
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Section (optional)
+      description: The section it belongs to, if you know it.
+  - type: textarea
+    id: contribution
+    attributes:
+      label: What does it contribute?
+      description: One or two sentences in plain words. What is new, and its main result with the number if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it belong in the review? (optional)
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the Papers page and the work is not listed yet.
+          required: true

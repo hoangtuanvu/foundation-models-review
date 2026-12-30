@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Latent diffusion and flow generation of images and video",
+    "locale": "en",
+    "output": "build/vlm-gen.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Input"
+        },
+        "backend": {
+          "label": "Encoder, decoder or reward model"
+        },
+        "cloud": {
+          "label": "Generator"
+        },
+        "messagebus": {
+          "label": "Sampler"
+        },
+        "database": {
+          "label": "Training data"
+        },
+        "external": {
+          "label": "Output"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "prompt",
+      "type": "frontend",
+      "icon": "doc",
+      "label": "Prompt",
+      "sublabel": "text, or an image to edit",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "control",
+      "type": "frontend",
+      "icon": "edit",
+      "label": "Control inputs",
+      "sublabel": "edges, depth, pose, reference, camera",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "out",
+      "type": "external",
+      "icon": "eye",
+      "label": "Image or video",
+      "sublabel": "may carry a provenance watermark",
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "tenc",
+      "type": "backend",
+      "icon": "brain",
+      "label": "Text encoder",
+      "sublabel": "CLIP, T5 or a multimodal LLM",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "dit",
+      "type": "cloud",
+      "icon": "ai",
+      "label": "Diffusion transformer",
+      "sublabel": "DiT or MMDiT over latent patches",
+      "emphasis": true,
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "sampler",
+      "type": "messagebus",
+      "icon": "sync",
+      "label": "Sampler",
+      "sublabel": "starts from noise, guided steps",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "vaedec",
+      "type": "backend",
+      "icon": "download",
+      "label": "VAE decoder",
+      "sublabel": "latents to pixels or frames",
+      "row": 1,
+      "col": 3
+    },
+    {
+      "id": "data",
+      "type": "database",
+      "icon": "database",
+      "label": "Captioned images and video",
+      "sublabel": "often recaptioned by a VLM",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "vaeenc",
+      "type": "backend",
+      "icon": "upload",
+      "label": "VAE encoder",
+      "sublabel": "image or 3D video latents",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "reward",
+      "type": "backend",
+      "icon": "chart",
+      "label": "Reward model",
+      "sublabel": "human preference scores",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "id": "student",
+      "type": "cloud",
+      "icon": "star",
+      "label": "Few-step student",
+      "sublabel": "distilled: 1 to 4 steps",
+      "row": 2,
+      "col": 3
+    }
+  ],
+  "connections": [
+    {
+      "id": "g1",
+      "from": "prompt",
+      "to": "tenc",
+      "label": "embed",
+      "variant": "emphasis"
+    },
+    {
+      "id": "g2",
+      "from": "tenc",
+      "to": "dit",
+      "label": "text embeddings",
+      "variant": "emphasis"
+    },
+    {
+      "id": "g3",
+      "from": "control",
+      "to": "dit",
+      "label": "control features"
+    },
+    {
+      "id": "g4",
+      "from": "sampler",
+      "to": "dit",
+      "label": "noisy latent, step t",
+      "variant": "emphasis"
+    },
+    {
+      "id": "g5",
+      "from": "dit",
+      "to": "sampler",
+      "label": "noise or velocity",
+      "variant": "emphasis"
+    },
+    {
+      "id": "g6",
+      "from": "sampler",
+      "to": "vaedec",
+      "label": "clean latent",
+      "variant": "emphasis"
+    },
+    {
+      "id": "g7",
+      "from": "vaedec",
+      "to": "out",
+      "label": "pixels or frames",
+      "variant": "emphasis"
+    },
+    {
+      "id": "g8",
+      "from": "data",
+      "to": "vaeenc",
+      "label": "images, clips",
+      "variant": "dashed"
+    },
+    {
+      "id": "g9",
+      "from": "vaeenc",
+      "to": "dit",
+      "label": "noised latents",
+      "variant": "dashed"
+    },
+    {
+      "id": "g10",
+      "from": "reward",
+      "to": "dit",
+      "label": "preference tuning",
+      "variant": "dashed"
+    },
+    {
+      "id": "g11",
+      "from": "sampler",
+      "to": "student",
+      "label": "distill",
+      "variant": "dashed"
+    },
+    {
+      "id": "g12",
+      "from": "student",
+      "to": "vaedec",
+      "label": "latent in few steps",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "The common recipe",
+      "items": [
+        "A VAE compresses images or clips into latents. A transformer learns to remove noise from them (diffusion) or to follow a straight path from noise (flow matching), conditioned on the prompt.",
+        "At run time a sampler starts from noise and calls it step by step with classifier-free guidance; the VAE decodes the result."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Variants",
+      "items": [
+        "Video models use a 3D VAE and attend over space-time patches.",
+        "Autoregressive and masked generators predict image tokens instead of denoising."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Dashed paths",
+      "items": [
+        "Training only: noised latents from the data, preference tuning, and distillation into a few-step student."
+      ]
+    }
+  ]
+}

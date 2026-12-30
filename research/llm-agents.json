@@ -1,0 +1,2029 @@
+{
+  "section": "llm-agents",
+  "area": "llm",
+  "title": "LLM retrieval, tools, agents and evaluation",
+  "searched_on": "2026-12-29",
+  "summary_md": "This section covers how LLMs reach beyond their weights: retrieval-augmented generation and the embedding models behind it, tool use and function calling, agent designs, coding agents, web and computer-use agents, and how all of them are evaluated and attacked. Five takeaways stand out. (1) Retrieval moved from a jointly trained component [@guu2020realm; @lewis2020retrievalaugmented] to a tool that agents learn to call with reinforcement learning [@jin2025searchr1], while long-context models now rival RAG on quality but not on cost [@li2024retrieval]. (2) Tool use standardized around schema-based function calls and the Model Context Protocol [@openai2023function; @anthropic2024model], yet multi-turn tool use remains unreliable [@patil2025berkeley; @yao2024taubench]. (3) Coding agents went from solving 1.96% of SWE-bench issues [@jimenez2023swebench] to contamination and validity concerns about its Verified subset [@badertdinov2025swerebench; @zhu2025establishing], and the frontier moved to harder, maintained benchmarks [@deng2025swebench; @buchanan2026benchmarks]. (4) Agent results depend on harness, cost and benchmark validity as much as on the model [@kapoor2024ai; @lin2026agentic]. (5) Prompt injection is unsolved at the model level, which pushes defense into system design [@greshake2023not; @nasr2025attacker; @debenedetti2025defeating].",
+  "searches": [
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND ti:\"retrieval-augmented generation\" (sortBy=relevance)",
+      "results": 27,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND ti:evaluation AND ti:agents (sortBy=relevance)",
+      "results": 16,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND ti:\"deep research\" (sortBy=relevance)",
+      "results": 6,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"SWE-bench\" AND cat:cs.SE (sortBy=submittedDate, descending)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:\"Terminal-Bench\" (sortBy=relevance)",
+      "results": 11,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:\"deep research\" AND cat:cs.CL (sortBy=submittedDate, descending)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"Model Context Protocol\" (sortBy=submittedDate) [HTTP 429 rate limit, no results]",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:\"prompt injection\" AND abs:agent (sortBy=submittedDate) [HTTP 429 rate limit, no results]",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:OSWorld (sortBy=submittedDate, descending)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:embedding AND abs:MTEB (sortBy=submittedDate, descending)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "POST /graph/v1/paper/batch (citation counts for 167 candidate arXiv IDs)",
+      "results": 166,
+      "kept": 77
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "search/bulk query=\"SWE-bench\" year=2025-2026 sort=citationCount:desc (top 14 screened)",
+      "results": 14,
+      "kept": 4
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "search/bulk query=\"deep research\" agent year=2025-2026 sort=citationCount:desc (top 14 screened)",
+      "results": 14,
+      "kept": 0
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "search/bulk query=\"Model Context Protocol\" year=2025-2026 sort=citationCount:desc [HTTP 429 rate limit, no results]",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:BrowseComp (sortBy=relevance) [HTTP 429 rate limit, no results]",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:\"computer-use\" OR ti:\"computer use\" (sortBy=submittedDate) [HTTP 429 rate limit, no results]",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"Model Context Protocol\" AND ti:benchmark (sortBy=submittedDate) [HTTP 429 rate limit, no results]",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:\"function calling\" OR ti:\"tool calling\" (sortBy=submittedDate, descending)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:\"agentic search\" OR ti:\"agentic RAG\" (sortBy=submittedDate, descending)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list title check: remembered core candidates (batch 1) (98 IDs)",
+      "results": 98,
+      "kept": 41
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list title check: remembered core candidates (batch 2) (69 IDs)",
+      "results": 69,
+      "kept": 37
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list title check: 2025-2026 candidates from searches and Semantic Scholar (36 IDs)",
+      "results": 36,
+      "kept": 4
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list title check: 2026 harness-engineering papers (2 IDs)",
+      "results": 2,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list=2509.16941v1 (first-version abstract of SWE-Bench Pro for its reported scores)",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "OpenAI \"Introducing SWE-bench Verified\"",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Anthropic \"Introducing the Model Context Protocol\" announcement",
+      "results": 19,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Model Context Protocol donated Agentic AI Foundation Linux Foundation",
+      "results": 17,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "Anthropic engineering \"How we built our multi-agent research system\"",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "OpenAI \"deep research\" system card",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "OpenAI \"Computer-Using Agent\" OSWorld WebArena results",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Anthropic \"Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku\" OSWorld",
+      "results": 15,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "SWE-bench Verified saturated 2026 SWE-bench Pro frontier model scores",
+      "results": 10,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "OSWorld-Verified xlang blog 2025",
+      "results": 17,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "Google \"Agent2Agent\" A2A protocol announcement developers blog",
+      "results": 17,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "OpenAI \"Function calling and other API updates\" June 2023",
+      "results": 17,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "\"Berkeley Function Calling Leaderboard\" BFCL ICML 2025 proceedings Patil",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Terminal-Bench 2.0 leaderboard 2026 coding agents state of the art",
+      "results": 18,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://www.anthropic.com/news/model-context-protocol [not read: the page fetch tool was unavailable]",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list final title check of all 83 included arXiv IDs",
+      "results": 83,
+      "kept": 83
+    }
+  ],
+  "counts": {
+    "screened": 507,
+    "included": 90
+  },
+  "themes": [
+    {
+      "id": "rag",
+      "title": "Retrieval-augmented generation and long context",
+      "takeaway": "Retrieval moved from a jointly trained model component to a pluggable and then agent-controlled tool, and long-context models now rival RAG on quality but not on cost.",
+      "body_md": "Retrieval augmentation separates what a model stores in its weights from what it can look up. REALM made the retriever part of pre-training: a masked language model learns to retrieve Wikipedia documents by backpropagating through a retrieval step over millions of documents, and it beat earlier open-domain QA systems by 4-16 points of absolute accuracy [@guu2020realm]. RAG carried the idea to generation, pairing a pre-trained seq2seq generator (parametric memory) with a dense vector index of Wikipedia read by a pre-trained neural retriever (non-parametric memory); it set the state of the art on three open-domain QA tasks and produced more specific and factual text than a parametric-only baseline [@lewis2020retrievalaugmented]. Fusion-in-Decoder showed that accuracy keeps rising as the generator reads more passages, which suggests that the decoder aggregates evidence across documents [@izacard2020leveraging].\n\nTwo results framed retrieval as a substitute for parameters. RETRO, retrieving from a 2-trillion-token database, matched GPT-3 and Jurassic-1 on the Pile with 25x fewer parameters [@borgeaud2021improving]. Atlas reached over 42% on Natural Questions from 64 examples, 3 points above a 540B-parameter model with 50x fewer parameters [@izacard2022atlas]. These systems trained retriever and reader together. The pattern that spread in practice is looser (our reading): an off-the-shelf embedding model, a frozen instruction-tuned LLM and a prompt that carries the passages, which the main survey calls Naive RAG and refines into Advanced and Modular RAG [@gao2023retrievalaugmented].\n\n| Where retrieval sits | Examples | What is learned |\n|---|---|---|\n| Pre-training | REALM, RETRO [@guu2020realm; @borgeaud2021improving] | retriever or retrieval-aware LM |\n| Task fine-tuning | RAG, FiD, Atlas [@lewis2020retrievalaugmented; @izacard2020leveraging; @izacard2022atlas] | retriever and/or generator |\n| Self-directed | Self-RAG, CRAG [@asai2023selfrag; @yan2024corrective] | when to retrieve, how to judge results |\n| Agentic | Search-R1 [@jin2025searchr1] | a search policy, trained with RL |\n\nLater work targets the weak points of the loose pipeline. Self-RAG trains one model to retrieve on demand and to critique passages and its own output with reflection tokens; it beat ChatGPT and retrieval-augmented Llama2-chat on open-domain QA, reasoning and fact verification [@asai2023selfrag]. CRAG adds a lightweight evaluator that scores the retrieved set and triggers corrective actions, including web search, when retrieval looks poor [@yan2024corrective]. GraphRAG addresses questions that no top-k retriever can answer, such as the main themes of a corpus: an LLM builds an entity graph and community summaries, each summary yields a partial answer, and the partial answers are merged, improving comprehensiveness and diversity on corpora of about one million tokens [@edge2024local].\n\nLong context is the main alternative. Models use long inputs unevenly: accuracy is highest when the relevant passage sits at the start or end of the context and drops in the middle [@liu2023lost]. Still, a 2024 comparison found that long-context models, when resourced sufficiently, beat RAG on average while RAG kept a large cost advantage; its Self-Route method lets the model choose RAG or long context per query and keeps long-context quality at lower cost [@li2024retrieval]. The practical answer is routing, not a single winner (our reading).\n\nRetrieval is now also an action that agents learn. Search-R1 uses reinforcement learning to teach a model to issue several search queries while it reasons, masks retrieved tokens out of the loss, uses only an outcome reward, and improved on RAG baselines by 41% (Qwen2.5-7B) and 20% (Qwen2.5-3B) across seven QA datasets [@jin2025searchr1]. Deep-research products extend this to long browsing sessions in which retrieval is one tool among several [@openai2025deep].",
+      "open_problems": [
+        "Routing each query between RAG and long-context reading without losing accuracy.",
+        "Verifying that answers are grounded in, and correctly cite, the retrieved passages.",
+        "Corpus-level sensemaking questions that top-k retrieval cannot answer.",
+        "Retrieved content as a prompt-injection channel."
+      ]
+    },
+    {
+      "id": "embeddings-reranking",
+      "title": "Text embeddings, rerankers and retrieval benchmarks",
+      "takeaway": "Dense retrieval went from task-specific dual encoders to LLM-based general embedders ranked on MTEB, while cross-encoder reranking remains the precision stage and single vectors have a provable ceiling.",
+      "body_md": "A RAG retriever is usually a bi-encoder: queries and documents are embedded separately, so documents can be indexed offline and searched by vector similarity. DPR showed that a dual encoder trained on question-passage pairs beat Lucene BM25 by 9-19 points absolute in top-20 passage accuracy on open-domain QA [@karpukhin2020dense]. The price is expressiveness. A cross-encoder such as monoBERT reads query and passage together; it took the top of the MS MARCO passage ranking leaderboard with a 27% relative gain in MRR@10, but it must run once per query-passage pair, so it reranks a short candidate list [@nogueira2019passage]. ColBERT sits between the two: late interaction keeps token-level vectors, precomputes document representations offline and scores with a cheap token-level similarity step [@khattab2020colbert].\n\n| Family | Example | Query-time cost | Typical role |\n|---|---|---|---|\n| Sparse lexical | BM25 [@thakur2021beir] | low | robust first stage |\n| Bi-encoder | DPR, E5, NV-Embed [@karpukhin2020dense; @wang2022text; @lee2024nvembed] | low (vector search) | first stage |\n| Late interaction | ColBERT [@khattab2020colbert] | medium | first stage or rerank |\n| Cross-encoder | monoBERT [@nogueira2019passage] | high (per pair) | rerank top-k |\n\nBEIR exposed the generalization gap: across 18 datasets BM25 stayed a robust zero-shot baseline, and reranking and late-interaction models led on average but at high computational cost [@thakur2021beir]. Contriever answered with unsupervised contrastive pre-training and beat BM25 on 11 of 15 BEIR datasets in Recall@100 [@izacard2021unsupervised]. E5 trained on weakly supervised text pairs (CCPairs) and was the first model to beat BM25 zero-shot on BEIR without labeled data [@wang2022text]. GTE and BGE followed with multi-stage contrastive training: the 110M-parameter GTE-base beat OpenAI's embedding API and models 10x larger on MTEB [@li2023towards], and BGE released models, training data and a Chinese benchmark (C-MTEB) together [@xiao2023cpack].\n\nMTEB changed how embedders are judged: 8 task types, 58 datasets and 112 languages, and at release no method won across all tasks [@muennighoff2022mteb]. The next shift was to decoder-only LLMs as embedders. NV-Embed removed the causal attention mask during contrastive training, pooled with a latent-attention layer, used two-stage instruction tuning, and took first place on the 56-task MTEB leaderboard in May and August 2024 [@lee2024nvembed]. Qwen3 Embedding uses Qwen3 models both as backbones and to synthesize training data, ships 0.6B, 4B and 8B embedding and reranking models, and reports state-of-the-art multilingual MTEB results [@zhang2025qwen3]. Rerankers followed the same path, from BERT-sized cross-encoders to LLM backbones [@nogueira2019passage; @zhang2025qwen3].\n\nTwo cautions temper the leaderboard story. Averages hide large differences between tasks, which MTEB's original finding already implies (our reading). And single-vector retrieval has a ceiling: the number of top-k document sets that queries can return is bounded by the embedding dimension, and state-of-the-art embedders fail on LIMIT, a deliberately simple dataset built on that result [@weller2025theoretical]. This argues for hybrid pipelines that keep sparse, multi-vector and cross-encoder stages rather than relying on a larger dense model alone (our reading).",
+      "open_problems": [
+        "Capacity limits of single-vector embeddings for combinatorial or instruction-heavy queries.",
+        "Reasoning-intensive retrieval where relevance is not semantic similarity.",
+        "Overfitting to MTEB averages and leakage of benchmark data into training sets.",
+        "Index-time and query-time cost of LLM-sized embedders and rerankers."
+      ]
+    },
+    {
+      "id": "tool-use",
+      "title": "Tool use, function calling and the Model Context Protocol",
+      "takeaway": "Tool calling standardized around JSON-schema function calls and MCP, but multi-turn, stateful tool use is still far from reliable.",
+      "body_md": "Tools give a model what its weights lack: current facts, exact computation, code execution and the ability to change things in the world. WebGPT was an early end-to-end example: GPT-3 fine-tuned to search and navigate a text-based browser, required to collect references, and trained by behavior cloning and then rejection sampling against a reward model of human preferences; its answers were preferred to those of the human demonstrators 56% of the time [@nakano2021webgpt]. Toolformer showed that a model can learn in a self-supervised way, from a handful of demonstrations per API, which APIs to call, when, with what arguments and how to use the results, across a calculator, a QA system, two search engines, a translator and a calendar [@schick2023toolformer].\n\nThe 2023 work scaled the number of APIs. Gorilla fine-tuned LLaMA on APIBench (HuggingFace, TorchHub and TensorHub APIs), beat GPT-4 at writing API calls, and used a document retriever to follow API changes and reduce hallucinated calls [@patil2023gorilla]. ToolLLM built ToolBench from 16,464 real RESTful APIs in 49 categories, with instructions and solution paths generated by ChatGPT [@qin2023toolllm]. The same year vendor APIs fixed a common format: OpenAI added function calling to its Chat Completions API in June 2023, so that developers describe functions and the model returns structured arguments [@openai2023function]. Since then, tool use has been treated mainly as a post-training skill of general models rather than as a separate model family (our reading).\n\nThe form of an action is a design choice. JSON calls are easy to validate but express one call at a time. CodeAct lets the model write executable Python as its action, which composes tool calls with control flow; across 17 LLMs it reached up to 20% higher success than JSON or text actions [@wang2024executable]. The trade-off is auditable, schema-checked calls against expressive code that needs a sandbox (our reading).\n\nEvaluation matured alongside. BFCL became the de facto function-calling benchmark; its authors report that frontier models handle single-turn calls well, while memory, dynamic decision-making and long-horizon reasoning remain open [@patil2025berkeley]. τ-bench, covered under agent evaluation, finds the same weakness in multi-turn conversations with a simulated user [@yao2024taubench].\n\nThe Model Context Protocol, released by Anthropic in November 2024 as an open standard with SDKs and a repository of servers, replaces one-off integrations with a single protocol: tools and data sources are exposed as MCP servers, and MCP-capable applications connect to them [@anthropic2024model]. Standard plumbing made the remaining problems clearer. On MCP-Universe, built on 11 real MCP servers across 6 domains, GPT-5 succeeded on 43.72% of tasks, Grok-4 on 33.33% and Claude-4.0-Sonnet on 29.44% [@luo2025mcpuniverse]. Because tool descriptions and tool outputs enter the model's context, a protocol that makes third-party tools easy to add also widens the prompt-injection surface discussed in the agent-safety theme [@greshake2023not].",
+      "open_problems": [
+        "Reliable multi-turn, stateful tool use with memory.",
+        "Choosing among thousands of tools without flooding the context.",
+        "Provenance and trust for third-party tools and MCP servers.",
+        "JSON calls versus code actions: auditability against expressiveness."
+      ]
+    },
+    {
+      "id": "agent-design",
+      "title": "Agent loops, memory, multi-agent systems and deep research",
+      "takeaway": "A ReAct-style reason-act-observe loop is still the core of most agents; reflection, memory and multiple agents help on some tasks and always add cost.",
+      "body_md": "Most LLM agents run a loop: the model reads the task and the history, emits reasoning and an action, the environment returns an observation, and the loop repeats. ReAct named the pattern by interleaving reasoning traces with actions. On ALFWorld and WebShop it beat imitation and reinforcement learning methods by 34 and 10 points absolute with one or two in-context examples, and on HotpotQA and FEVER a simple Wikipedia API reduced the hallucination and error propagation of chain-of-thought alone [@yao2022react].\n\nThree additions recur. Reflection: Reflexion keeps verbal self-critiques in an episodic memory and reached 91% pass@1 on HumanEval, above the 80% of GPT-4 at the time [@shinn2023reflexion]. Skills: Voyager combines an automatic curriculum, a growing library of executable code skills and feedback from the environment, uses GPT-4 as a black box, and unlocked Minecraft tech-tree milestones up to 15.3x faster than prior methods [@wang2023voyager]. Memory: MemGPT manages the context window the way an operating system manages memory, moving information between tiers so that an agent can analyze documents larger than its window and remember across sessions [@packer2023memgpt]. The main survey of the period organizes such systems into one framework for agent construction [@wang2023survey].\n\n| Design choice | Options | Examples |\n|---|---|---|\n| Control | single loop; role pipeline; orchestrator and workers | [@yao2022react]; [@hong2023metagpt]; [@anthropic2025multiagent] |\n| Memory | context only; paged tiers; skill library | [@packer2023memgpt]; [@wang2023voyager] |\n| Feedback | self-reflection; environment signals | [@shinn2023reflexion]; [@wang2023voyager] |\n\nMulti-agent frameworks split a task across role-specialized LLMs. CAMEL used role-playing with inception prompting so that two agents cooperate without a human steering each turn [@li2023camel]. AutoGen made conversable agents, which combine LLMs, humans and tools, a programmable abstraction [@wu2023autogen]. MetaGPT encoded Standardized Operating Procedures into prompts and an assembly line of roles, arguing that naively chaining LLMs causes cascading hallucinations [@hong2023metagpt]. The evidence for multi-agent gains is mixed: a study of over 1,600 annotated traces from 7 frameworks found that gains on popular benchmarks are often minimal, and it catalogued 14 failure modes in three groups (system design, inter-agent misalignment and task verification) [@cemri2025why].\n\nDeep research is the clearest 2025 success for long-horizon agents. OpenAI's deep research runs on an early version of o3 optimized for web browsing, and its system card treats prompt injection from web content as a deployment risk [@openai2025deep]. Anthropic's research feature uses an orchestrator-worker design in which a lead agent spawns parallel subagents; with Claude Opus 4 as lead and Claude Sonnet 4 subagents it outperformed single-agent Claude Opus 4 by 90.2% on an internal research evaluation, while multi-agent runs used about 15 times more tokens than chats [@anthropic2025multiagent]. Read together with the failure study above, parallel agents pay off on broad, decomposable search where the token budget is the bottleneck, and hurt on tightly coupled work with weak verification (our reading).\n\nTwo rules hold across this work (our reading). The interface between agent and environment matters as much as the model, a point SWE-agent makes for coding [@yang2024sweagent]. And every extra loop, reflection or agent multiplies cost, which accuracy-only benchmarks hide [@kapoor2024ai].",
+      "open_problems": [
+        "When multi-agent decomposition beats one agent with the same token budget.",
+        "Long-term memory that stays consistent, private and cheap to search.",
+        "Verifying intermediate results in long research and browsing sessions.",
+        "Agents that know when to stop, ask the user or escalate."
+      ]
+    },
+    {
+      "id": "coding-agents",
+      "title": "Code models and software-engineering agents",
+      "takeaway": "Coding evaluation moved from function synthesis to repository and terminal tasks, and by 2026 harness design and benchmark maintenance shape scores as much as the model.",
+      "body_md": "Code is where agents matured first, because tests provide an automatic reward. Codex introduced HumanEval, which checks the functional correctness of programs written from docstrings; Codex solved 28.8% of problems against 0% for GPT-3, and 70.2% when 100 samples per problem were allowed [@chen2021evaluating]. Open code models then scaled data and context: StarCoder (15.5B parameters, 8K context, infilling, 1 trillion tokens of permissively licensed GitHub code) [@li2023starcoder]; Code Llama (7B to 70B, trained on 16k-token sequences with gains on inputs up to 100k tokens) [@roziere2023code]; DeepSeek-Coder (1.3B to 33B, 2 trillion tokens, project-level data, 16K fill-in-the-blank) [@guo2024deepseekcoder]; and Qwen2.5-Coder (0.5B to 32B, over 5.5 trillion tokens of continued pre-training) [@hui2024qwen25coder]. Function-level benchmarks soon stopped separating models and risked contamination; LiveCodeBench collects new contest problems continuously and adds self-repair, code execution and test-output prediction [@jain2024livecodebench].\n\nSWE-bench moved evaluation into real repositories: 2,294 GitHub issues from 12 Python projects, graded by the projects' own tests, of which Claude 2 solved 1.96% at release [@jimenez2023swebench]. OpenAI and the SWE-bench authors then released SWE-bench Verified, 500 tasks kept after 93 developers screened 1,699 samples for problematic tasks [@openai2024swebench]. SWE-agent showed that the agent-computer interface (commands built for navigating repositories, editing files and running tests) drives performance, reaching 12.5% on SWE-bench [@yang2024sweagent]; OpenHands made the approach an open, MIT-licensed platform [@wang2024openhands]. Agentless pushed back with a fixed pipeline of localization, repair and patch validation that solved 32.00% of SWE-bench Lite at $0.70 per issue [@xia2024agentless]. The tension between open-ended agents and constrained workflows has persisted since (our reading).\n\n| Benchmark | Unit of work | Grading |\n|---|---|---|\n| HumanEval [@chen2021evaluating] | function from docstring | unit tests |\n| LiveCodeBench [@jain2024livecodebench] | new contest problem | hidden tests |\n| SWE-bench [@jimenez2023swebench] | issue in a repository | project tests |\n| SWE-Bench Pro [@deng2025swebench] | long-horizon enterprise issue | human-verified tests |\n| Terminal-Bench 2.0 [@merrill2026terminalbench] | task in a terminal environment | task tests |\n\nThe validity of SWE-bench Verified has since been questioned. SWE-rebench mines fresh tasks continuously and reports that some models' Verified scores may be inflated by contamination [@badertdinov2025swerebench], and an audit of agent benchmarks found insufficient tests in Verified [@zhu2025establishing]. SWE-Bench Pro collected 1,865 long-horizon problems from 41 repositories, including held-out and proprietary sets; at release the best model, GPT-5, reached 23.3% pass@1 [@deng2025swebench]. Real productivity is a separate question: in a randomized trial with 16 experienced open-source developers and 246 tasks, allowing early-2025 AI tools increased completion time by 19%, while developers believed it had cut their time by 20% [@becker2025measuring].\n\nIn 2026 the frontier moved to terminal tasks and to the harness. Terminal-Bench 2.0 has 89 hard tasks, each with its own environment, human-written solution and tests; frontier agents scored below 65% at release [@merrill2026terminalbench]. An audit later found issues in roughly 30% of its tasks, and the repaired Terminal-Bench 2.1 raised accuracy by over 10 points and moved models by up to three leaderboard ranks [@buchanan2026benchmarks]. Agentic Harness Engineering automates harness changes using observability over components, trajectories and decisions; ten iterations raised pass@1 on Terminal-Bench 2 from 69.7% to 77.0%, above the human-designed Codex-CLI harness at 71.9% [@lin2026agentic]. A reported score is therefore a property of a model, a harness and a benchmark version together (our reading).",
+      "open_problems": [
+        "Benchmark maintenance: verifiers that reject valid fixes or accept reward hacks.",
+        "Contamination from public repositories used to build evaluations.",
+        "Measuring real developer productivity rather than benchmark pass rates.",
+        "Separating model gains from harness gains."
+      ]
+    },
+    {
+      "id": "agent-evaluation",
+      "title": "Web, computer-use and agent benchmarks: reliability and cost",
+      "takeaway": "Agent benchmarks moved to live, executable environments, and their measurement problems (reliability, cost, flawed graders) now limit progress as much as capability.",
+      "body_md": "Web agents were the first broad testbed. Mind2Web collected over 2,000 open-ended tasks on 137 real websites in 31 domains, with crowdsourced action sequences [@deng2023mind2web]. WebArena moved to self-hosted, functional websites with execution-based checks; its best GPT-4 agent completed 14.41% of tasks against 78.24% for humans [@zhou2023webarena]. OSWorld extended the setting to whole computers: 369 tasks across real applications, file I/O and multi-app workflows, where humans succeed on over 72.36% and the best model at release on 12.24%, mostly failing at GUI grounding and operational knowledge [@xie2024osworld]. Computer-use models narrowed the gap: OpenAI's Computer-Using Agent reported 38.1% on OSWorld and 58.1% on WebArena in January 2025, against human baselines of 72.4% and 78.2% [@openai2025computer]. GUI perception itself is covered in the vision-language sections of this site.\n\nGeneral benchmarks test breadth. AgentBench evaluated LLMs in 8 environments and found a wide gap between top commercial models and open models of up to 70B parameters, with poor long-term reasoning, decision-making and instruction following as the main obstacles [@liu2023agentbench]. GAIA asked questions that are simple for people but need browsing and tools: humans scored 92%, GPT-4 with plugins 15% [@mialon2023gaia]. BrowseComp's 1,266 questions require persistent search for hard-to-find information yet have short answers that are easy to verify [@wei2025browsecomp].\n\nReliability is the main measurement advance. τ-bench simulates the user with an LLM, gives the agent domain APIs and policy rules, and grades the final database state; its pass^k metric asks whether all k trials succeed. GPT-4o succeeded on under 50% of tasks, and pass^8 fell below 25% in the retail domain [@yao2024taubench]. METR re-expressed progress as a time horizon, the human working time of tasks that a model completes with 50% success; it was about 50 minutes for Claude 3.7 Sonnet and has doubled roughly every seven months since 2019 [@kwa2025measuring].\n\n| Report | Why | Source |\n|---|---|---|\n| Success rate | capability | all benchmarks |\n| pass^k | consistency across trials | [@yao2024taubench] |\n| Cost per task | cost-accuracy trade-off | [@kapoor2024ai; @kapoor2025holistic] |\n| Grader audit | validity | [@zhu2025establishing] |\n| Time horizon | link to human effort | [@kwa2025measuring] |\n\nThe benchmarks are themselves a source of error. \"AI Agents That Matter\" showed that accuracy-only leaderboards reward needlessly costly agents, that model developers and application developers need different benchmarks, and that missing holdout sets encourage shortcuts and overfitting [@kapoor2024ai]. The Agentic Benchmark Checklist found flawed setups and rewards, for example insufficient tests in SWE-bench Verified and empty responses counted as successes in τ-bench, which can misestimate performance by up to 100% in relative terms [@zhu2025establishing]. HAL ran 21,730 rollouts across 9 models and 9 benchmarks for about $40,000; higher reasoning effort reduced accuracy in most runs, and log inspection caught agents searching for the benchmark on HuggingFace and misusing credit cards in flight-booking tasks [@kapoor2025holistic]. A single success rate is no longer an adequate agent result; reports should pair it with variance across trials, cost, harness details and the benchmark version (our reading).",
+      "open_problems": [
+        "Graders that neither reject valid solutions nor accept shortcuts.",
+        "Reporting reliability (pass^k) instead of best-of-k success.",
+        "Cost-normalized comparison across models and harnesses.",
+        "External validity of benchmark time horizons for real work."
+      ]
+    },
+    {
+      "id": "llm-evaluation",
+      "title": "General LLM evaluation, contamination and saturation",
+      "takeaway": "Static exams saturate and leak into training data within a few years, so evaluation has shifted to harder expert sets, refreshed benchmarks and preference arenas, each with its own bias.",
+      "body_md": "MMLU set the template for knowledge evaluation: multiple-choice questions in 57 subjects, on which the largest GPT-3 beat random chance by almost 20 points in 2020 [@hendrycks2020measuring]. By early 2025 LLMs exceeded 90% on it, which is why the authors of Humanity's Last Exam wrote 2,500 expert questions with unambiguous answers that cannot be found quickly by internet retrieval; state-of-the-art models showed low accuracy and poor calibration on them [@phan2025humanitys]. MMLU-Pro took a middle path: harder, reasoning-focused questions, ten options instead of four and noisy items removed, which lowered accuracy by 16-33 points relative to MMLU and cut prompt sensitivity from 4-5% to 2% [@wang2024mmlupro].\n\nBreadth was the other response to saturation. BIG-bench assembled 204 tasks from 450 authors at 132 institutions [@srivastava2022beyond]. HELM evaluated 30 models on 42 scenarios and measured seven metrics (accuracy, calibration, robustness, fairness, bias, toxicity and efficiency), arguing that accuracy alone misleads [@liang2022holistic].\n\nOpen-ended chat does not fit exam formats. The LLM-as-a-judge study introduced MT-Bench and showed that GPT-4 as a judge agrees with human preferences over 80% of the time, the same level as agreement between humans, while documenting position, verbosity and self-enhancement biases [@zheng2023judging]. Chatbot Arena ranks models from crowdsourced pairwise votes on users' own prompts (over 240K votes at the time of the paper) [@chiang2024chatbot]. Its influence attracted gaming. The Leaderboard Illusion documented undisclosed private testing (27 private variants tested by Meta before the Llama 4 release), selective disclosure of scores and unequal data access: Google and OpenAI received an estimated 19.2% and 20.4% of all Arena data, while 83 open-weight models together received 29.7% [@singh2025leaderboard].\n\nContamination is the shared threat. LiveBench answers it with frequently updated questions from recent sources and automatic scoring against objective ground truth, which avoids both leaked test sets and judge bias [@white2024livebench]; LiveCodeBench and SWE-rebench apply the same idea to code [@jain2024livecodebench; @badertdinov2025swerebench].\n\nThe resulting cycle is predictable (our reading): a benchmark launches with large headroom, becomes a target, saturates or leaks, and is replaced by a harder or fresher version. Each replacement gives something up. HLE trades breadth of everyday skill for difficulty, LiveBench trades comparability over time for freshness, and Arena trades control of the prompt distribution for realism. No single number captures model quality, which is why model reports now cite a battery of benchmarks and why agent results (covered in the agent-evaluation theme) increasingly matter more than exam scores (our reading).",
+      "open_problems": [
+        "Detecting contamination when training corpora are closed.",
+        "Benchmarks that stay discriminative for more than one model generation.",
+        "Judge bias and gaming in preference arenas.",
+        "Linking benchmark scores to downstream usefulness."
+      ]
+    },
+    {
+      "id": "agent-safety",
+      "title": "Agent safety: prompt injection and tool misuse",
+      "takeaway": "Any text an agent reads can act as an instruction; model-level defenses fall to adaptive attacks, which pushes defense into system design.",
+      "body_md": "Prompt injection was first studied on plain LLM applications: PromptInject showed goal hijacking and prompt leaking against GPT-3 with simple handcrafted inputs [@perez2022ignore]. Indirect prompt injection made it an agent problem. Greshake et al. argued that LLM-integrated applications blur the line between data and instructions, planted prompts in content the application would retrieve, and demonstrated data theft, worming and information-ecosystem contamination against Bing's GPT-4-powered chat and code-completion engines [@greshake2023not]. Any retrieved document or tool output, including results from MCP servers [@anthropic2024model], is therefore a possible instruction channel; the system card for OpenAI's deep research agent lists prompt injection from web content as a deployment risk [@openai2025deep].\n\nTool misuse does not need an attacker. ToolEmu emulates tools with an LLM to test risky actions cheaply; over 36 high-stakes tools and 144 test cases, even the safest agent failed 23.9% of the time, and 68.8% of the failures it found were judged valid real-world failures [@ruan2023identifying]. AgentDojo provides 97 realistic tasks and 629 security test cases for agents that run tools over untrusted data, and finds that state-of-the-art LLMs fail many tasks even without attacks [@debenedetti2024agentdojo].\n\nDefenses fall into two families. Model-level defenses train the model to discount untrusted text: the instruction hierarchy teaches models to rank system, user and third-party instructions and to ignore lower-privileged ones, which drastically increased GPT-3.5's robustness with minimal loss of standard capabilities [@wallace2024instruction]. System-level defenses limit what injected text can do. CaMeL extracts control and data flow from the trusted user query, so untrusted data can never change the program flow, and enforces capability-based policies when tools are called; in AgentDojo it solved 77% of tasks with provable security against 84% for an undefended system [@debenedetti2025defeating]. Beurer-Kellner et al. generalize this into design patterns for agents with provable resistance to prompt injection, each trading some utility for security [@beurerkellner2025design].\n\n| Layer | Defense | Limitation |\n|---|---|---|\n| Model | instruction hierarchy [@wallace2024instruction] | bypassed by adaptive attacks [@nasr2025attacker] |\n| System | control/data-flow separation and capabilities [@debenedetti2025defeating] | utility loss (77% vs 84% of tasks) |\n| Architecture | design patterns [@beurerkellner2025design] | restricts what the agent may do |\n| Evaluation | AgentDojo, ToolEmu [@debenedetti2024agentdojo; @ruan2023identifying] | fixed suites understate adaptive attackers |\n\nHow defenses are evaluated is itself contested. Nasr et al. tuned adaptive attacks (gradient descent, reinforcement learning, random search and human-guided exploration) against 12 recent defenses and reached attack success above 90% for most, although most of those defenses had reported near-zero attack success [@nasr2025attacker]. Our reading: robustness claims based on a fixed attack set should not be trusted. The defensible position in 2026 is to assume that the model can be steered and to limit the damage through privilege separation, capability checks on every tool call and human confirmation for irreversible actions.",
+      "open_problems": [
+        "Defenses that survive adaptive attackers without large utility loss.",
+        "Provenance and trust for third-party tools and MCP servers.",
+        "Benchmarks for multi-step tool misuse without an explicit attacker.",
+        "Human confirmation that does not turn into rubber-stamping."
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "key": "guu2020realm",
+      "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+      "authors": "Kelvin Guu, Kenton Lee, Zora Tung et al.",
+      "year": 2020,
+      "month": 2,
+      "venue": "ICML 2020",
+      "arxiv": "2002.08909",
+      "url": "https://arxiv.org/abs/2002.08909",
+      "type": "method",
+      "themes": [
+        "rag"
+      ],
+      "contribution": "Pre-trained a masked language model jointly with a latent Wikipedia retriever, showing that retrieval can be learned during pre-training.",
+      "milestone": false
+    },
+    {
+      "key": "lewis2020retrievalaugmented",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "authors": "Patrick Lewis, Ethan Perez, Aleksandra Piktus et al.",
+      "year": 2020,
+      "month": 5,
+      "venue": "NeurIPS 2020",
+      "arxiv": "2005.11401",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "type": "method",
+      "themes": [
+        "rag"
+      ],
+      "contribution": "Named and popularized retrieval-augmented generation: a seq2seq generator conditioned on passages from a dense index, combining parametric and non-parametric memory.",
+      "milestone": true
+    },
+    {
+      "key": "izacard2020leveraging",
+      "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+      "authors": "Gautier Izacard, Edouard Grave",
+      "year": 2020,
+      "month": 7,
+      "venue": "EACL 2021",
+      "arxiv": "2007.01282",
+      "url": "https://arxiv.org/abs/2007.01282",
+      "type": "method",
+      "themes": [
+        "rag"
+      ],
+      "contribution": "Fusion-in-Decoder: encodes many retrieved passages separately and fuses them in the decoder, with accuracy rising as more passages are read.",
+      "milestone": false
+    },
+    {
+      "key": "borgeaud2021improving",
+      "title": "Improving language models by retrieving from trillions of tokens",
+      "authors": "Sebastian Borgeaud, Arthur Mensch, Jordan Hoffmann et al.",
+      "year": 2021,
+      "month": 12,
+      "venue": "ICML 2022",
+      "arxiv": "2112.04426",
+      "url": "https://arxiv.org/abs/2112.04426",
+      "type": "model",
+      "themes": [
+        "rag"
+      ],
+      "contribution": "RETRO: chunk-level retrieval from a 2-trillion-token database lets a much smaller model match GPT-3-class language modeling.",
+      "milestone": false
+    },
+    {
+      "key": "izacard2022atlas",
+      "title": "Atlas: Few-shot Learning with Retrieval Augmented Language Models",
+      "authors": "Gautier Izacard, Patrick Lewis, Maria Lomeli et al.",
+      "year": 2022,
+      "month": 8,
+      "venue": "JMLR 2023",
+      "arxiv": "2208.03299",
+      "url": "https://arxiv.org/abs/2208.03299",
+      "type": "model",
+      "themes": [
+        "rag"
+      ],
+      "contribution": "Atlas: a jointly trained retriever and reader with strong few-shot results on knowledge-intensive tasks at far fewer parameters.",
+      "milestone": false
+    },
+    {
+      "key": "asai2023selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "authors": "Akari Asai, Zeqiu Wu, Yizhong Wang et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "ICLR 2024",
+      "arxiv": "2310.11511",
+      "url": "https://arxiv.org/abs/2310.11511",
+      "type": "method",
+      "themes": [
+        "rag"
+      ],
+      "contribution": "Self-RAG: one model decides when to retrieve and critiques passages and its own output with reflection tokens.",
+      "milestone": false
+    },
+    {
+      "key": "yan2024corrective",
+      "title": "Corrective Retrieval Augmented Generation",
+      "authors": "Shi-Qi Yan, Jia-Chen Gu, Yun Zhu et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2401.15884",
+      "url": "https://arxiv.org/abs/2401.15884",
+      "type": "method",
+      "themes": [
+        "rag"
+      ],
+      "contribution": "CRAG: a lightweight retrieval evaluator that triggers corrective actions, including web search, when retrieved documents look poor.",
+      "milestone": false
+    },
+    {
+      "key": "edge2024local",
+      "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "authors": "Darren Edge, Ha Trinh, Newman Cheng et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2404.16130",
+      "url": "https://arxiv.org/abs/2404.16130",
+      "type": "method",
+      "themes": [
+        "rag"
+      ],
+      "contribution": "GraphRAG: LLM-built entity graphs and community summaries for corpus-level sensemaking questions.",
+      "milestone": false
+    },
+    {
+      "key": "liu2023lost",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "authors": "Nelson F. Liu, Kevin Lin, John Hewitt et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "TACL 2024",
+      "arxiv": "2307.03172",
+      "url": "https://arxiv.org/abs/2307.03172",
+      "type": "benchmark",
+      "themes": [
+        "rag"
+      ],
+      "contribution": "Showed that LLMs use long contexts unevenly and perform worst when relevant information sits in the middle.",
+      "milestone": false
+    },
+    {
+      "key": "li2024retrieval",
+      "title": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
+      "authors": "Zhuowan Li, Cheng Li, Mingyang Zhang et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "EMNLP 2024",
+      "arxiv": "2407.16833",
+      "url": "https://arxiv.org/abs/2407.16833",
+      "type": "method",
+      "themes": [
+        "rag"
+      ],
+      "contribution": "Compared RAG with long-context LLMs and proposed Self-Route, which chooses between them per query to cut cost.",
+      "milestone": false
+    },
+    {
+      "key": "jin2025searchr1",
+      "title": "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning",
+      "authors": "Bowen Jin, Hansi Zeng, Zhenrui Yue et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "COLM 2025",
+      "arxiv": "2503.09516",
+      "url": "https://arxiv.org/abs/2503.09516",
+      "type": "method",
+      "themes": [
+        "rag",
+        "agent-design"
+      ],
+      "contribution": "Search-R1: reinforcement learning that teaches an LLM to interleave search queries with reasoning, using outcome rewards.",
+      "milestone": false
+    },
+    {
+      "key": "gao2023retrievalaugmented",
+      "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+      "authors": "Yunfan Gao, Yun Xiong, Xinyu Gao et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2312.10997",
+      "url": "https://arxiv.org/abs/2312.10997",
+      "type": "survey",
+      "themes": [
+        "rag"
+      ],
+      "contribution": "The most-cited RAG survey, framing the field as Naive, Advanced and Modular RAG.",
+      "milestone": false
+    },
+    {
+      "key": "karpukhin2020dense",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "authors": "Vladimir Karpukhin, Barlas Oğuz, Sewon Min et al.",
+      "year": 2020,
+      "month": 4,
+      "venue": "EMNLP 2020",
+      "arxiv": "2004.04906",
+      "url": "https://arxiv.org/abs/2004.04906",
+      "type": "method",
+      "themes": [
+        "embeddings-reranking",
+        "rag"
+      ],
+      "contribution": "DPR: a dual-encoder dense retriever that beat BM25 for open-domain QA and set the default first-stage retriever design.",
+      "milestone": true
+    },
+    {
+      "key": "khattab2020colbert",
+      "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+      "authors": "Omar Khattab, Matei Zaharia",
+      "year": 2020,
+      "month": 4,
+      "venue": "SIGIR 2020",
+      "arxiv": "2004.12832",
+      "url": "https://arxiv.org/abs/2004.12832",
+      "type": "method",
+      "themes": [
+        "embeddings-reranking"
+      ],
+      "contribution": "ColBERT: late-interaction retrieval with per-token vectors, between cross-encoder quality and bi-encoder efficiency.",
+      "milestone": false
+    },
+    {
+      "key": "nogueira2019passage",
+      "title": "Passage Re-ranking with BERT",
+      "authors": "Rodrigo Nogueira, Kyunghyun Cho",
+      "year": 2019,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "1901.04085",
+      "url": "https://arxiv.org/abs/1901.04085",
+      "type": "method",
+      "themes": [
+        "embeddings-reranking"
+      ],
+      "contribution": "monoBERT: the first BERT cross-encoder passage reranker, establishing retrieve-then-rerank with transformers.",
+      "milestone": false
+    },
+    {
+      "key": "izacard2021unsupervised",
+      "title": "Unsupervised Dense Information Retrieval with Contrastive Learning",
+      "authors": "Gautier Izacard, Mathilde Caron, Lucas Hosseini et al.",
+      "year": 2021,
+      "month": 12,
+      "venue": "TMLR 2022",
+      "arxiv": "2112.09118",
+      "url": "https://arxiv.org/abs/2112.09118",
+      "type": "model",
+      "themes": [
+        "embeddings-reranking"
+      ],
+      "contribution": "Contriever: unsupervised contrastive pre-training for dense retrieval that transfers zero-shot.",
+      "milestone": false
+    },
+    {
+      "key": "wang2022text",
+      "title": "Text Embeddings by Weakly-Supervised Contrastive Pre-training",
+      "authors": "Liang Wang, Nan Yang, Xiaolong Huang et al.",
+      "year": 2022,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2212.03533",
+      "url": "https://arxiv.org/abs/2212.03533",
+      "type": "model",
+      "themes": [
+        "embeddings-reranking"
+      ],
+      "contribution": "E5: general-purpose text embeddings from weakly supervised contrastive pre-training on curated text pairs.",
+      "milestone": false
+    },
+    {
+      "key": "xiao2023cpack",
+      "title": "C-Pack: Packed Resources For General Chinese Embeddings",
+      "authors": "Shitao Xiao, Zheng Liu, Peitian Zhang et al.",
+      "year": 2023,
+      "month": 9,
+      "venue": "SIGIR 2024",
+      "arxiv": "2309.07597",
+      "url": "https://arxiv.org/abs/2309.07597",
+      "type": "model",
+      "themes": [
+        "embeddings-reranking"
+      ],
+      "contribution": "BGE (C-Pack): open embedding models, training data and the C-MTEB benchmark released together.",
+      "milestone": false
+    },
+    {
+      "key": "li2023towards",
+      "title": "Towards General Text Embeddings with Multi-stage Contrastive Learning",
+      "authors": "Zehan Li, Xin Zhang, Yanzhao Zhang et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2308.03281",
+      "url": "https://arxiv.org/abs/2308.03281",
+      "type": "model",
+      "themes": [
+        "embeddings-reranking"
+      ],
+      "contribution": "GTE: multi-stage contrastive training that lets a small encoder compete with much larger embedding models.",
+      "milestone": false
+    },
+    {
+      "key": "lee2024nvembed",
+      "title": "NV-Embed: Improved Techniques for Training LLMs as Generalist Embedding Models",
+      "authors": "Chankyu Lee, Rajarshi Roy, Mengyao Xu et al.",
+      "year": 2024,
+      "month": 5,
+      "venue": "ICLR 2025",
+      "arxiv": "2405.17428",
+      "url": "https://arxiv.org/abs/2405.17428",
+      "type": "model",
+      "themes": [
+        "embeddings-reranking"
+      ],
+      "contribution": "NV-Embed: latent-attention pooling, bidirectional attention and two-stage instruction tuning turn a decoder LLM into a leading MTEB embedder.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2025qwen3",
+      "title": "Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models",
+      "authors": "Yanzhao Zhang, Mingxin Li, Dingkun Long et al.",
+      "year": 2025,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2506.05176",
+      "url": "https://arxiv.org/abs/2506.05176",
+      "type": "model",
+      "themes": [
+        "embeddings-reranking"
+      ],
+      "contribution": "Qwen3 Embedding: LLM-based embedding and reranking models trained with LLM-synthesized data, leading multilingual MTEB in 2025.",
+      "milestone": false
+    },
+    {
+      "key": "muennighoff2022mteb",
+      "title": "MTEB: Massive Text Embedding Benchmark",
+      "authors": "Niklas Muennighoff, Nouamane Tazi, Loïc Magne et al.",
+      "year": 2022,
+      "month": 10,
+      "venue": "EACL 2023",
+      "arxiv": "2210.07316",
+      "url": "https://arxiv.org/abs/2210.07316",
+      "type": "benchmark",
+      "themes": [
+        "embeddings-reranking"
+      ],
+      "contribution": "MTEB: the standard multi-task, multilingual benchmark and leaderboard for text embeddings.",
+      "milestone": true
+    },
+    {
+      "key": "thakur2021beir",
+      "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+      "authors": "Nandan Thakur, Nils Reimers, Andreas Rücklé et al.",
+      "year": 2021,
+      "month": 4,
+      "venue": "NeurIPS 2021 Datasets and Benchmarks",
+      "arxiv": "2104.08663",
+      "url": "https://arxiv.org/abs/2104.08663",
+      "type": "benchmark",
+      "themes": [
+        "embeddings-reranking"
+      ],
+      "contribution": "BEIR: a heterogeneous zero-shot retrieval benchmark that showed BM25's robustness and the cost of stronger rerankers.",
+      "milestone": false
+    },
+    {
+      "key": "weller2025theoretical",
+      "title": "On the Theoretical Limitations of Embedding-Based Retrieval",
+      "authors": "Orion Weller, Michael Boratko, Iftekhar Naim et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "ICLR 2026",
+      "arxiv": "2508.21038",
+      "url": "https://arxiv.org/abs/2508.21038",
+      "type": "benchmark",
+      "themes": [
+        "embeddings-reranking"
+      ],
+      "contribution": "Proved that embedding dimension bounds which top-k sets a single-vector retriever can return, and built the LIMIT stress test.",
+      "milestone": false
+    },
+    {
+      "key": "nakano2021webgpt",
+      "title": "WebGPT: Browser-assisted question-answering with human feedback",
+      "authors": "Reiichiro Nakano, Jacob Hilton, Suchir Balaji et al.",
+      "year": 2021,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2112.09332",
+      "url": "https://arxiv.org/abs/2112.09332",
+      "type": "method",
+      "themes": [
+        "tool-use",
+        "rag"
+      ],
+      "contribution": "WebGPT: a browsing LLM trained with imitation and human feedback that cites its sources, a precursor of deep-research agents.",
+      "milestone": false
+    },
+    {
+      "key": "schick2023toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "authors": "Timo Schick, Jane Dwivedi-Yu, Roberto Dessì et al.",
+      "year": 2023,
+      "month": 2,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2302.04761",
+      "url": "https://arxiv.org/abs/2302.04761",
+      "type": "method",
+      "themes": [
+        "tool-use"
+      ],
+      "contribution": "Toolformer: self-supervised learning of when and how to call external APIs.",
+      "milestone": true
+    },
+    {
+      "key": "patil2023gorilla",
+      "title": "Gorilla: Large Language Model Connected with Massive APIs",
+      "authors": "Shishir G. Patil, Tianjun Zhang, Xin Wang et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2305.15334",
+      "url": "https://arxiv.org/abs/2305.15334",
+      "type": "model",
+      "themes": [
+        "tool-use"
+      ],
+      "contribution": "Gorilla: an LLM fine-tuned with retrieval over API documentation to write correct API calls, with the APIBench dataset.",
+      "milestone": false
+    },
+    {
+      "key": "qin2023toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "authors": "Yujia Qin, Shihao Liang, Yining Ye et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "ICLR 2024",
+      "arxiv": "2307.16789",
+      "url": "https://arxiv.org/abs/2307.16789",
+      "type": "dataset",
+      "themes": [
+        "tool-use"
+      ],
+      "contribution": "ToolLLM/ToolBench: tool-use instruction data over 16,000+ real REST APIs, with model training and automatic evaluation.",
+      "milestone": false
+    },
+    {
+      "key": "wang2024executable",
+      "title": "Executable Code Actions Elicit Better LLM Agents",
+      "authors": "Xingyao Wang, Yangyi Chen, Lifan Yuan et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "ICML 2024",
+      "arxiv": "2402.01030",
+      "url": "https://arxiv.org/abs/2402.01030",
+      "type": "method",
+      "themes": [
+        "tool-use",
+        "agent-design"
+      ],
+      "contribution": "CodeAct: executable Python code as a unified agent action space, outperforming JSON or text actions.",
+      "milestone": false
+    },
+    {
+      "key": "luo2025mcpuniverse",
+      "title": "MCP-Universe: Benchmarking Large Language Models with Real-World Model Context Protocol Servers",
+      "authors": "Ziyang Luo, Zhiqi Shen, Wenzhuo Yang et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2508.14704",
+      "url": "https://arxiv.org/abs/2508.14704",
+      "type": "benchmark",
+      "themes": [
+        "tool-use",
+        "agent-evaluation"
+      ],
+      "contribution": "MCP-Universe: a benchmark on real MCP servers where frontier models stayed below 50% task success.",
+      "milestone": false
+    },
+    {
+      "key": "yao2022react",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "authors": "Shunyu Yao, Jeffrey Zhao, Dian Yu et al.",
+      "year": 2022,
+      "month": 10,
+      "venue": "ICLR 2023",
+      "arxiv": "2210.03629",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "type": "method",
+      "themes": [
+        "agent-design"
+      ],
+      "contribution": "ReAct: interleaving reasoning traces with actions, the base loop of most LLM agents.",
+      "milestone": true
+    },
+    {
+      "key": "shinn2023reflexion",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "authors": "Noah Shinn, Federico Cassano, Edward Berman et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2303.11366",
+      "url": "https://arxiv.org/abs/2303.11366",
+      "type": "method",
+      "themes": [
+        "agent-design"
+      ],
+      "contribution": "Reflexion: verbal self-reflection kept in episodic memory to improve agents across trials without weight updates.",
+      "milestone": false
+    },
+    {
+      "key": "wang2023voyager",
+      "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+      "authors": "Guanzhi Wang, Yuqi Xie, Yunfan Jiang et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "TMLR 2024",
+      "arxiv": "2305.16291",
+      "url": "https://arxiv.org/abs/2305.16291",
+      "type": "system",
+      "themes": [
+        "agent-design"
+      ],
+      "contribution": "Voyager: a lifelong-learning agent with an automatic curriculum and a library of executable code skills.",
+      "milestone": false
+    },
+    {
+      "key": "packer2023memgpt",
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "authors": "Charles Packer, Sarah Wooders, Kevin Lin et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2310.08560",
+      "url": "https://arxiv.org/abs/2310.08560",
+      "type": "system",
+      "themes": [
+        "agent-design"
+      ],
+      "contribution": "MemGPT: operating-system-style virtual context management that pages information between memory tiers.",
+      "milestone": false
+    },
+    {
+      "key": "wu2023autogen",
+      "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "authors": "Qingyun Wu, Gagan Bansal, Jieyu Zhang et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "COLM 2024",
+      "arxiv": "2308.08155",
+      "url": "https://arxiv.org/abs/2308.08155",
+      "type": "system",
+      "themes": [
+        "agent-design"
+      ],
+      "contribution": "AutoGen: an open framework for building applications from conversable LLM, human and tool agents.",
+      "milestone": false
+    },
+    {
+      "key": "hong2023metagpt",
+      "title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+      "authors": "Sirui Hong, Mingchen Zhuge, Jiaqi Chen et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "ICLR 2024",
+      "arxiv": "2308.00352",
+      "url": "https://arxiv.org/abs/2308.00352",
+      "type": "system",
+      "themes": [
+        "agent-design"
+      ],
+      "contribution": "MetaGPT: multi-agent collaboration structured by standardized operating procedures and role pipelines.",
+      "milestone": false
+    },
+    {
+      "key": "li2023camel",
+      "title": "CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society",
+      "authors": "Guohao Li, Hasan Abed Al Kader Hammoud, Hani Itani et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2303.17760",
+      "url": "https://arxiv.org/abs/2303.17760",
+      "type": "system",
+      "themes": [
+        "agent-design"
+      ],
+      "contribution": "CAMEL: role-playing communicative agents with inception prompting for autonomous cooperation.",
+      "milestone": false
+    },
+    {
+      "key": "cemri2025why",
+      "title": "Why Do Multi-Agent LLM Systems Fail?",
+      "authors": "Mert Cemri, Melissa Z. Pan, Shuyi Yang et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "NeurIPS 2025",
+      "arxiv": "2503.13657",
+      "url": "https://arxiv.org/abs/2503.13657",
+      "type": "dataset",
+      "themes": [
+        "agent-design",
+        "agent-evaluation"
+      ],
+      "contribution": "MAST: a taxonomy and dataset of multi-agent system failures, showing that multi-agent gains are often minimal.",
+      "milestone": false
+    },
+    {
+      "key": "wang2023survey",
+      "title": "A Survey on Large Language Model based Autonomous Agents",
+      "authors": "Lei Wang, Chen Ma, Xueyang Feng et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "Frontiers of Computer Science 2024",
+      "arxiv": "2308.11432",
+      "url": "https://arxiv.org/abs/2308.11432",
+      "type": "survey",
+      "themes": [
+        "agent-design"
+      ],
+      "contribution": "A comprehensive survey of LLM-based autonomous agents with a unified construction framework.",
+      "milestone": false
+    },
+    {
+      "key": "chen2021evaluating",
+      "title": "Evaluating Large Language Models Trained on Code",
+      "authors": "Mark Chen, Jerry Tworek, Heewoo Jun et al.",
+      "year": 2021,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2107.03374",
+      "url": "https://arxiv.org/abs/2107.03374",
+      "type": "model",
+      "themes": [
+        "coding-agents",
+        "llm-evaluation"
+      ],
+      "contribution": "Codex and HumanEval: code-trained GPT models and the functional-correctness benchmark with pass@k.",
+      "milestone": true
+    },
+    {
+      "key": "li2023starcoder",
+      "title": "StarCoder: may the source be with you!",
+      "authors": "Raymond Li, Loubna Ben Allal, Yangtian Zi et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "TMLR 2023",
+      "arxiv": "2305.06161",
+      "url": "https://arxiv.org/abs/2305.06161",
+      "type": "model",
+      "themes": [
+        "coding-agents"
+      ],
+      "contribution": "StarCoder: open 15.5B code models trained on permissively licensed GitHub data, with infilling and 8K context.",
+      "milestone": false
+    },
+    {
+      "key": "roziere2023code",
+      "title": "Code Llama: Open Foundation Models for Code",
+      "authors": "Baptiste Rozière, Jonas Gehring, Fabian Gloeckle et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2308.12950",
+      "url": "https://arxiv.org/abs/2308.12950",
+      "type": "model",
+      "themes": [
+        "coding-agents"
+      ],
+      "contribution": "Code Llama: open Llama 2-based code models (7B-70B) with infilling and long-context support.",
+      "milestone": false
+    },
+    {
+      "key": "guo2024deepseekcoder",
+      "title": "DeepSeek-Coder: When the Large Language Model Meets Programming -- The Rise of Code Intelligence",
+      "authors": "Daya Guo, Qihao Zhu, Dejian Yang et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2401.14196",
+      "url": "https://arxiv.org/abs/2401.14196",
+      "type": "model",
+      "themes": [
+        "coding-agents"
+      ],
+      "contribution": "DeepSeek-Coder: open code models trained from scratch on 2T tokens of project-level code.",
+      "milestone": false
+    },
+    {
+      "key": "hui2024qwen25coder",
+      "title": "Qwen2.5-Coder Technical Report",
+      "authors": "Binyuan Hui, Jian Yang, Zeyu Cui et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "Technical report",
+      "arxiv": "2409.12186",
+      "url": "https://arxiv.org/abs/2409.12186",
+      "type": "model",
+      "themes": [
+        "coding-agents"
+      ],
+      "contribution": "Qwen2.5-Coder: open code models (0.5B-32B) continued-pretrained on over 5.5T tokens.",
+      "milestone": false
+    },
+    {
+      "key": "jain2024livecodebench",
+      "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+      "authors": "Naman Jain, King Han, Alex Gu et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "ICLR 2025",
+      "arxiv": "2403.07974",
+      "url": "https://arxiv.org/abs/2403.07974",
+      "type": "benchmark",
+      "themes": [
+        "coding-agents",
+        "llm-evaluation"
+      ],
+      "contribution": "LiveCodeBench: a continuously updated, contamination-resistant code benchmark covering generation, repair and execution.",
+      "milestone": false
+    },
+    {
+      "key": "jimenez2023swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "authors": "Carlos E. Jimenez, John Yang, Alexander Wettig et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "ICLR 2024",
+      "arxiv": "2310.06770",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "type": "benchmark",
+      "themes": [
+        "coding-agents",
+        "agent-evaluation"
+      ],
+      "contribution": "SWE-bench: repository-level issue resolution graded by real project tests, the central coding-agent benchmark.",
+      "milestone": true
+    },
+    {
+      "key": "yang2024sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "authors": "John Yang, Carlos E. Jimenez, Alexander Wettig et al.",
+      "year": 2024,
+      "month": 5,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2405.15793",
+      "url": "https://arxiv.org/abs/2405.15793",
+      "type": "system",
+      "themes": [
+        "coding-agents",
+        "agent-design"
+      ],
+      "contribution": "SWE-agent: showed that a purpose-built agent-computer interface drives software-engineering agent performance.",
+      "milestone": true
+    },
+    {
+      "key": "wang2024openhands",
+      "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+      "authors": "Xingyao Wang, Boxuan Li, Yufan Song et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "ICLR 2025",
+      "arxiv": "2407.16741",
+      "url": "https://arxiv.org/abs/2407.16741",
+      "type": "system",
+      "themes": [
+        "coding-agents"
+      ],
+      "contribution": "OpenHands: an open platform for coding and web agents, widely used as a research baseline.",
+      "milestone": false
+    },
+    {
+      "key": "xia2024agentless",
+      "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+      "authors": "Chunqiu Steven Xia, Yinlin Deng, Soren Dunn et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2407.01489",
+      "url": "https://arxiv.org/abs/2407.01489",
+      "type": "method",
+      "themes": [
+        "coding-agents"
+      ],
+      "contribution": "Agentless: a fixed localize-repair-validate pipeline that matched agents on SWE-bench Lite at low cost.",
+      "milestone": false
+    },
+    {
+      "key": "deng2025swebench",
+      "title": "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?",
+      "authors": "Xiang Deng, Jeff Da, Edwin Pan et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2509.16941",
+      "url": "https://arxiv.org/abs/2509.16941",
+      "type": "benchmark",
+      "themes": [
+        "coding-agents",
+        "agent-evaluation"
+      ],
+      "contribution": "SWE-Bench Pro: long-horizon, contamination-resistant enterprise issues on which top models scored below 25% at release.",
+      "milestone": false
+    },
+    {
+      "key": "badertdinov2025swerebench",
+      "title": "SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents",
+      "authors": "Ibragim Badertdinov, Alexander Golubev, Maksim Nekrashevich et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2505.20411",
+      "url": "https://arxiv.org/abs/2505.20411",
+      "type": "benchmark",
+      "themes": [
+        "coding-agents",
+        "llm-evaluation"
+      ],
+      "contribution": "SWE-rebench: a pipeline that mines fresh interactive tasks for decontaminated evaluation and RL training of coding agents.",
+      "milestone": false
+    },
+    {
+      "key": "becker2025measuring",
+      "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+      "authors": "Joel Becker, Nate Rush, Elizabeth Barnes et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2507.09089",
+      "url": "https://arxiv.org/abs/2507.09089",
+      "type": "method",
+      "themes": [
+        "coding-agents",
+        "agent-evaluation"
+      ],
+      "contribution": "A randomized controlled trial finding that early-2025 AI tools slowed experienced open-source developers by 19%.",
+      "milestone": false
+    },
+    {
+      "key": "merrill2026terminalbench",
+      "title": "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces",
+      "authors": "Mike A. Merrill, Alexander G. Shaw, Nicholas Carlini et al.",
+      "year": 2026,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2601.11868",
+      "url": "https://arxiv.org/abs/2601.11868",
+      "type": "benchmark",
+      "themes": [
+        "coding-agents",
+        "agent-evaluation"
+      ],
+      "contribution": "Terminal-Bench 2.0: 89 hard, test-verified command-line tasks for evaluating agents.",
+      "milestone": false
+    },
+    {
+      "key": "buchanan2026benchmarks",
+      "title": "Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks",
+      "authors": "E. Kelly Buchanan, Crystal Zhou, Scott W. Linderman et al.",
+      "year": 2026,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2611.08417",
+      "url": "https://arxiv.org/abs/2611.08417",
+      "type": "method",
+      "themes": [
+        "coding-agents",
+        "agent-evaluation"
+      ],
+      "contribution": "Defined benchmark maintenance debt and repaired Terminal-Bench 2.0 into 2.1 through continuous validation.",
+      "milestone": false
+    },
+    {
+      "key": "lin2026agentic",
+      "title": "Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses",
+      "authors": "Jiahang Lin, Shichun Liu, Chengjun Pan et al.",
+      "year": 2026,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2604.25850",
+      "url": "https://arxiv.org/abs/2604.25850",
+      "type": "method",
+      "themes": [
+        "coding-agents",
+        "agent-design"
+      ],
+      "contribution": "Agentic Harness Engineering: automated, observability-driven evolution of coding-agent harnesses.",
+      "milestone": false
+    },
+    {
+      "key": "deng2023mind2web",
+      "title": "Mind2Web: Towards a Generalist Agent for the Web",
+      "authors": "Xiang Deng, Yu Gu, Boyuan Zheng et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "NeurIPS 2023 Datasets and Benchmarks",
+      "arxiv": "2306.06070",
+      "url": "https://arxiv.org/abs/2306.06070",
+      "type": "dataset",
+      "themes": [
+        "agent-evaluation"
+      ],
+      "contribution": "Mind2Web: over 2,000 tasks on 137 real websites for training and evaluating generalist web agents.",
+      "milestone": false
+    },
+    {
+      "key": "zhou2023webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "authors": "Shuyan Zhou, Frank F. Xu, Hao Zhu et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "ICLR 2024",
+      "arxiv": "2307.13854",
+      "url": "https://arxiv.org/abs/2307.13854",
+      "type": "benchmark",
+      "themes": [
+        "agent-evaluation"
+      ],
+      "contribution": "WebArena: realistic self-hosted websites with execution-based evaluation of web agents.",
+      "milestone": true
+    },
+    {
+      "key": "xie2024osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "authors": "Tianbao Xie, Danyang Zhang, Jixuan Chen et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "NeurIPS 2024 Datasets and Benchmarks",
+      "arxiv": "2404.07972",
+      "url": "https://arxiv.org/abs/2404.07972",
+      "type": "benchmark",
+      "themes": [
+        "agent-evaluation"
+      ],
+      "contribution": "OSWorld: real computer environments and 369 execution-checked desktop tasks for computer-use agents.",
+      "milestone": false
+    },
+    {
+      "key": "wei2025browsecomp",
+      "title": "BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents",
+      "authors": "Jason Wei, Zhiqing Sun, Spencer Papay et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2504.12516",
+      "url": "https://arxiv.org/abs/2504.12516",
+      "type": "benchmark",
+      "themes": [
+        "agent-evaluation",
+        "agent-design"
+      ],
+      "contribution": "BrowseComp: 1,266 hard-to-find but easy-to-verify questions for browsing agents.",
+      "milestone": false
+    },
+    {
+      "key": "liu2023agentbench",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "authors": "Xiao Liu, Hao Yu, Hanchen Zhang et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "ICLR 2024",
+      "arxiv": "2308.03688",
+      "url": "https://arxiv.org/abs/2308.03688",
+      "type": "benchmark",
+      "themes": [
+        "agent-evaluation"
+      ],
+      "contribution": "AgentBench: an 8-environment benchmark of LLMs acting as agents.",
+      "milestone": false
+    },
+    {
+      "key": "mialon2023gaia",
+      "title": "GAIA: a benchmark for General AI Assistants",
+      "authors": "Grégoire Mialon, Clémentine Fourrier, Craig Swift et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "ICLR 2024",
+      "arxiv": "2311.12983",
+      "url": "https://arxiv.org/abs/2311.12983",
+      "type": "benchmark",
+      "themes": [
+        "agent-evaluation"
+      ],
+      "contribution": "GAIA: assistant questions that are simple for humans but hard for tool-using LLMs.",
+      "milestone": false
+    },
+    {
+      "key": "yao2024taubench",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "authors": "Shunyu Yao, Noah Shinn, Pedram Razavi et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2406.12045",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "type": "benchmark",
+      "themes": [
+        "agent-evaluation",
+        "tool-use"
+      ],
+      "contribution": "τ-bench: simulated user-agent conversations under domain policies, introducing the pass^k reliability metric.",
+      "milestone": false
+    },
+    {
+      "key": "kwa2025measuring",
+      "title": "Measuring AI Ability to Complete Long Software Tasks",
+      "authors": "Thomas Kwa, Ben West, Joel Becker et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "NeurIPS 2025",
+      "arxiv": "2503.14499",
+      "url": "https://arxiv.org/abs/2503.14499",
+      "type": "method",
+      "themes": [
+        "agent-evaluation"
+      ],
+      "contribution": "Introduced the 50%-task-completion time horizon and found it doubling about every seven months.",
+      "milestone": true
+    },
+    {
+      "key": "kapoor2024ai",
+      "title": "AI Agents That Matter",
+      "authors": "Sayash Kapoor, Benedikt Stroebl, Zachary S. Siegel et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "TMLR 2025",
+      "arxiv": "2407.01502",
+      "url": "https://arxiv.org/abs/2407.01502",
+      "type": "method",
+      "themes": [
+        "agent-evaluation",
+        "agent-design"
+      ],
+      "contribution": "Showed that accuracy-only agent benchmarks reward costly agents and overfitting, and argued for cost-aware evaluation.",
+      "milestone": false
+    },
+    {
+      "key": "zhu2025establishing",
+      "title": "Establishing Best Practices for Building Rigorous Agentic Benchmarks",
+      "authors": "Yuxuan Zhu, Tengjun Jin, Yada Pruksachatkun et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2507.02825",
+      "url": "https://arxiv.org/abs/2507.02825",
+      "type": "method",
+      "themes": [
+        "agent-evaluation",
+        "coding-agents"
+      ],
+      "contribution": "Agentic Benchmark Checklist: documents task and grading flaws in popular agent benchmarks and how to avoid them.",
+      "milestone": false
+    },
+    {
+      "key": "kapoor2025holistic",
+      "title": "Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation",
+      "authors": "Sayash Kapoor, Benedikt Stroebl, Peter Kirgis et al.",
+      "year": 2025,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2510.11977",
+      "url": "https://arxiv.org/abs/2510.11977",
+      "type": "system",
+      "themes": [
+        "agent-evaluation"
+      ],
+      "contribution": "HAL: a standardized, cost-aware agent evaluation harness and leaderboard with full logs.",
+      "milestone": false
+    },
+    {
+      "key": "hendrycks2020measuring",
+      "title": "Measuring Massive Multitask Language Understanding",
+      "authors": "Dan Hendrycks, Collin Burns, Steven Basart et al.",
+      "year": 2020,
+      "month": 9,
+      "venue": "ICLR 2021",
+      "arxiv": "2009.03300",
+      "url": "https://arxiv.org/abs/2009.03300",
+      "type": "benchmark",
+      "themes": [
+        "llm-evaluation"
+      ],
+      "contribution": "MMLU: a 57-subject multiple-choice knowledge benchmark that served as the standard LLM exam for five years.",
+      "milestone": true
+    },
+    {
+      "key": "srivastava2022beyond",
+      "title": "Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models",
+      "authors": "Aarohi Srivastava, Abhinav Rastogi, Abhishek Rao et al.",
+      "year": 2022,
+      "month": 6,
+      "venue": "TMLR 2023",
+      "arxiv": "2206.04615",
+      "url": "https://arxiv.org/abs/2206.04615",
+      "type": "benchmark",
+      "themes": [
+        "llm-evaluation"
+      ],
+      "contribution": "BIG-bench: 204 collaboratively built tasks for probing and extrapolating language model capabilities.",
+      "milestone": false
+    },
+    {
+      "key": "liang2022holistic",
+      "title": "Holistic Evaluation of Language Models",
+      "authors": "Percy Liang, Rishi Bommasani, Tony Lee et al.",
+      "year": 2022,
+      "month": 11,
+      "venue": "TMLR 2023",
+      "arxiv": "2211.09110",
+      "url": "https://arxiv.org/abs/2211.09110",
+      "type": "benchmark",
+      "themes": [
+        "llm-evaluation"
+      ],
+      "contribution": "HELM: multi-metric, multi-scenario holistic evaluation of language models.",
+      "milestone": false
+    },
+    {
+      "key": "zheng2023judging",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "authors": "Lianmin Zheng, Wei-Lin Chiang, Ying Sheng et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "NeurIPS 2023 Datasets and Benchmarks",
+      "arxiv": "2306.05685",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "type": "benchmark",
+      "themes": [
+        "llm-evaluation"
+      ],
+      "contribution": "MT-Bench and LLM-as-a-judge: strong LLM judges agree with humans about as often as humans agree with each other.",
+      "milestone": false
+    },
+    {
+      "key": "chiang2024chatbot",
+      "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+      "authors": "Wei-Lin Chiang, Lianmin Zheng, Ying Sheng et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "ICML 2024",
+      "arxiv": "2403.04132",
+      "url": "https://arxiv.org/abs/2403.04132",
+      "type": "benchmark",
+      "themes": [
+        "llm-evaluation"
+      ],
+      "contribution": "Chatbot Arena: a crowdsourced pairwise human-preference leaderboard for LLMs.",
+      "milestone": true
+    },
+    {
+      "key": "wang2024mmlupro",
+      "title": "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+      "authors": "Yubo Wang, Xueguang Ma, Ge Zhang et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "NeurIPS 2024 Datasets and Benchmarks",
+      "arxiv": "2406.01574",
+      "url": "https://arxiv.org/abs/2406.01574",
+      "type": "benchmark",
+      "themes": [
+        "llm-evaluation"
+      ],
+      "contribution": "MMLU-Pro: a harder, 10-option, less prompt-sensitive successor to MMLU.",
+      "milestone": false
+    },
+    {
+      "key": "white2024livebench",
+      "title": "LiveBench: A Challenging, Contamination-Limited LLM Benchmark",
+      "authors": "Colin White, Samuel Dooley, Manley Roberts et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "ICLR 2025",
+      "arxiv": "2406.19314",
+      "url": "https://arxiv.org/abs/2406.19314",
+      "type": "benchmark",
+      "themes": [
+        "llm-evaluation"
+      ],
+      "contribution": "LiveBench: frequently refreshed, objectively scored questions that limit test-set contamination.",
+      "milestone": false
+    },
+    {
+      "key": "phan2025humanitys",
+      "title": "Humanity's Last Exam",
+      "authors": "Long Phan, Alice Gatti, Ziwen Han et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "Nature",
+      "arxiv": "2501.14249",
+      "url": "https://arxiv.org/abs/2501.14249",
+      "type": "benchmark",
+      "themes": [
+        "llm-evaluation"
+      ],
+      "contribution": "Humanity's Last Exam: 2,500 expert-written frontier questions created after MMLU-style exams saturated.",
+      "milestone": false
+    },
+    {
+      "key": "singh2025leaderboard",
+      "title": "The Leaderboard Illusion",
+      "authors": "Shivalika Singh, Yiyang Nan, Alex Wang et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "NeurIPS 2025",
+      "arxiv": "2504.20879",
+      "url": "https://arxiv.org/abs/2504.20879",
+      "type": "method",
+      "themes": [
+        "llm-evaluation"
+      ],
+      "contribution": "Documented private testing and data-access asymmetries that distort Chatbot Arena rankings.",
+      "milestone": false
+    },
+    {
+      "key": "perez2022ignore",
+      "title": "Ignore Previous Prompt: Attack Techniques For Language Models",
+      "authors": "Fábio Perez, Ian Ribeiro",
+      "year": 2022,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2211.09527",
+      "url": "https://arxiv.org/abs/2211.09527",
+      "type": "method",
+      "themes": [
+        "agent-safety"
+      ],
+      "contribution": "PromptInject: an early systematic study of goal hijacking and prompt leaking.",
+      "milestone": false
+    },
+    {
+      "key": "greshake2023not",
+      "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+      "authors": "Kai Greshake, Sahar Abdelnabi, Shailesh Mishra et al.",
+      "year": 2023,
+      "month": 2,
+      "venue": "AISec@CCS 2023",
+      "arxiv": "2302.12173",
+      "url": "https://arxiv.org/abs/2302.12173",
+      "type": "method",
+      "themes": [
+        "agent-safety",
+        "tool-use"
+      ],
+      "contribution": "Introduced indirect prompt injection through retrieved data against LLM-integrated applications.",
+      "milestone": true
+    },
+    {
+      "key": "ruan2023identifying",
+      "title": "Identifying the Risks of LM Agents with an LM-Emulated Sandbox",
+      "authors": "Yangjun Ruan, Honghua Dong, Andrew Wang et al.",
+      "year": 2023,
+      "month": 9,
+      "venue": "ICLR 2024",
+      "arxiv": "2309.15817",
+      "url": "https://arxiv.org/abs/2309.15817",
+      "type": "benchmark",
+      "themes": [
+        "agent-safety"
+      ],
+      "contribution": "ToolEmu: LM-emulated tools and an automatic evaluator for finding risky agent actions.",
+      "milestone": false
+    },
+    {
+      "key": "debenedetti2024agentdojo",
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+      "authors": "Edoardo Debenedetti, Jie Zhang, Mislav Balunović et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "NeurIPS 2024 Datasets and Benchmarks",
+      "arxiv": "2406.13352",
+      "url": "https://arxiv.org/abs/2406.13352",
+      "type": "benchmark",
+      "themes": [
+        "agent-safety",
+        "agent-evaluation"
+      ],
+      "contribution": "AgentDojo: an extensible environment for prompt-injection attacks and defenses on tool-using agents.",
+      "milestone": false
+    },
+    {
+      "key": "wallace2024instruction",
+      "title": "The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions",
+      "authors": "Eric Wallace, Kai Xiao, Reimar Leike et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2404.13208",
+      "url": "https://arxiv.org/abs/2404.13208",
+      "type": "method",
+      "themes": [
+        "agent-safety"
+      ],
+      "contribution": "Instruction hierarchy: training LLMs to prioritize system over user over third-party instructions.",
+      "milestone": false
+    },
+    {
+      "key": "debenedetti2025defeating",
+      "title": "Defeating Prompt Injections by Design",
+      "authors": "Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "IEEE SaTML 2026",
+      "arxiv": "2503.18813",
+      "url": "https://arxiv.org/abs/2503.18813",
+      "type": "system",
+      "themes": [
+        "agent-safety"
+      ],
+      "contribution": "CaMeL: a system-level defense that separates control and data flow and checks capabilities on tool calls.",
+      "milestone": false
+    },
+    {
+      "key": "beurerkellner2025design",
+      "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "authors": "Luca Beurer-Kellner, Beat Buesser, Ana-Maria Creţu et al.",
+      "year": 2025,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2506.08837",
+      "url": "https://arxiv.org/abs/2506.08837",
+      "type": "method",
+      "themes": [
+        "agent-safety"
+      ],
+      "contribution": "Design patterns for agents with provable resistance to prompt injection, with their utility trade-offs.",
+      "milestone": false
+    },
+    {
+      "key": "nasr2025attacker",
+      "title": "The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against Llm Jailbreaks and Prompt Injections",
+      "authors": "Milad Nasr, Nicholas Carlini, Chawin Sitawarin et al.",
+      "year": 2025,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2510.09023",
+      "url": "https://arxiv.org/abs/2510.09023",
+      "type": "method",
+      "themes": [
+        "agent-safety"
+      ],
+      "contribution": "Adaptive attacks bypassed 12 recent jailbreak and prompt-injection defenses, most at over 90% success.",
+      "milestone": false
+    },
+    {
+      "key": "openai2023function",
+      "title": "Function calling and other API updates",
+      "authors": "OpenAI",
+      "year": 2023,
+      "month": 6,
+      "venue": "OpenAI blog",
+      "arxiv": null,
+      "url": "https://openai.com/index/function-calling-and-other-api-updates/",
+      "type": "system",
+      "themes": [
+        "tool-use"
+      ],
+      "contribution": "Introduced function calling in the Chat Completions API, making JSON-schema tool calls the de facto interface between LLMs and tools.",
+      "milestone": false
+    },
+    {
+      "key": "patil2025berkeley",
+      "title": "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of Large Language Models",
+      "authors": "Shishir G. Patil, Huanzhi Mao, Fanjia Yan et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "ICML 2025",
+      "arxiv": null,
+      "url": "https://proceedings.mlr.press/v267/patil25a.html",
+      "type": "benchmark",
+      "themes": [
+        "tool-use",
+        "agent-evaluation"
+      ],
+      "contribution": "BFCL: the de facto function-calling benchmark, extended from single calls to multi-turn agentic evaluation.",
+      "milestone": false
+    },
+    {
+      "key": "anthropic2024model",
+      "title": "Introducing the Model Context Protocol",
+      "authors": "Anthropic",
+      "year": 2024,
+      "month": 11,
+      "venue": "Anthropic announcement",
+      "arxiv": null,
+      "url": "https://www.anthropic.com/news/model-context-protocol",
+      "type": "system",
+      "themes": [
+        "tool-use",
+        "agent-safety"
+      ],
+      "contribution": "Model Context Protocol: an open standard, SDKs and server repository for connecting LLM applications to tools and data.",
+      "milestone": true
+    },
+    {
+      "key": "anthropic2025multiagent",
+      "title": "How we built our multi-agent research system",
+      "authors": "Anthropic",
+      "year": 2025,
+      "month": 6,
+      "venue": "Anthropic engineering blog",
+      "arxiv": null,
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "type": "system",
+      "themes": [
+        "agent-design"
+      ],
+      "contribution": "Engineering report on an orchestrator-worker deep-research system that quantifies its quality gain and token cost.",
+      "milestone": false
+    },
+    {
+      "key": "openai2025deep",
+      "title": "Deep research System Card",
+      "authors": "OpenAI",
+      "year": 2025,
+      "month": 2,
+      "venue": "System card",
+      "arxiv": null,
+      "url": "https://openai.com/index/deep-research-system-card/",
+      "type": "system",
+      "themes": [
+        "agent-design",
+        "rag",
+        "agent-safety"
+      ],
+      "contribution": "System card for OpenAI's deep research agent, a browsing-optimized early o3, including its prompt-injection mitigations.",
+      "milestone": false
+    },
+    {
+      "key": "openai2024swebench",
+      "title": "Introducing SWE-bench Verified",
+      "authors": "OpenAI",
+      "year": 2024,
+      "month": 8,
+      "venue": "OpenAI blog",
+      "arxiv": null,
+      "url": "https://openai.com/index/introducing-swe-bench-verified/",
+      "type": "benchmark",
+      "themes": [
+        "coding-agents",
+        "agent-evaluation"
+      ],
+      "contribution": "SWE-bench Verified: a 500-task human-screened subset of SWE-bench that became the standard reported coding-agent score.",
+      "milestone": false
+    },
+    {
+      "key": "openai2025computer",
+      "title": "Computer-Using Agent",
+      "authors": "OpenAI",
+      "year": 2025,
+      "month": 1,
+      "venue": "OpenAI research report",
+      "arxiv": null,
+      "url": "https://openai.com/index/computer-using-agent/",
+      "type": "model",
+      "themes": [
+        "agent-evaluation"
+      ],
+      "contribution": "Computer-Using Agent: the GUI agent model behind Operator, with reported OSWorld, WebArena and WebVoyager results.",
+      "milestone": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MMLU",
+      "key": "hendrycks2020measuring",
+      "measures": "Multiple-choice knowledge across 57 subjects",
+      "status": "saturated",
+      "note": "Frontier LLMs exceed 90% (per HLE authors); superseded by MMLU-Pro and HLE."
+    },
+    {
+      "name": "MMLU-Pro",
+      "key": "wang2024mmlupro",
+      "measures": "Harder 10-option knowledge and reasoning questions",
+      "status": "active",
+      "note": "Scores 16-33 points below MMLU at release and less prompt-sensitive."
+    },
+    {
+      "name": "Humanity's Last Exam",
+      "key": "phan2025humanitys",
+      "measures": "2,500 expert-written closed-ended questions at the knowledge frontier",
+      "status": "active",
+      "note": "Built because MMLU-style exams saturated; reports accuracy and calibration."
+    },
+    {
+      "name": "Chatbot Arena",
+      "key": "chiang2024chatbot",
+      "measures": "Crowdsourced pairwise human preference on open prompts",
+      "status": "contested",
+      "note": "Private testing and unequal data access documented by the Leaderboard Illusion study."
+    },
+    {
+      "name": "LiveBench",
+      "key": "white2024livebench",
+      "measures": "Frequently refreshed questions scored against objective ground truth",
+      "status": "active",
+      "note": "Contamination-limited by design; top models below 70% at release."
+    },
+    {
+      "name": "MTEB",
+      "key": "muennighoff2022mteb",
+      "measures": "Text embeddings across 8 task types, 58 datasets and 112 languages",
+      "status": "active",
+      "note": "Default embedding leaderboard; averages hide per-task variance (our reading)."
+    },
+    {
+      "name": "HumanEval",
+      "key": "chen2021evaluating",
+      "measures": "Functional correctness of functions written from docstrings",
+      "status": "saturated",
+      "note": "LiveCodeBench authors call HumanEval and MBPP no longer sufficient."
+    },
+    {
+      "name": "SWE-bench Verified",
+      "key": "openai2024swebench",
+      "measures": "Resolution of 500 human-screened GitHub issues, graded by repository tests",
+      "status": "contested",
+      "note": "Contamination (SWE-rebench) and weak tests (ABC) reported; SWE-Bench Pro is harder."
+    },
+    {
+      "name": "Terminal-Bench 2.0",
+      "key": "merrill2026terminalbench",
+      "measures": "89 hard command-line tasks with human-written solutions and tests",
+      "status": "active",
+      "note": "Audit found issues in about 30% of tasks; repaired release is Terminal-Bench 2.1."
+    },
+    {
+      "name": "WebArena",
+      "key": "zhou2023webarena",
+      "measures": "Execution-graded tasks on self-hosted functional websites",
+      "status": "active",
+      "note": "Humans 78.24% vs best GPT-4 agent 14.41% at release."
+    },
+    {
+      "name": "OSWorld",
+      "key": "xie2024osworld",
+      "measures": "369 desktop computer-use tasks in real applications",
+      "status": "active",
+      "note": "Humans 72.36% vs best model 12.24% at release; GUI grounding is the main failure."
+    },
+    {
+      "name": "GAIA",
+      "key": "mialon2023gaia",
+      "measures": "General-assistant questions needing browsing, tools and reasoning",
+      "status": "active",
+      "note": "Humans 92% vs GPT-4 with plugins 15% at release; answers to 300 questions held out."
+    },
+    {
+      "name": "τ-bench",
+      "key": "yao2024taubench",
+      "measures": "Tool-agent-user conversations under domain policies, with pass^k reliability",
+      "status": "active",
+      "note": "ABC found empty responses counted as successes; fix graders before comparing."
+    },
+    {
+      "name": "BrowseComp",
+      "key": "wei2025browsecomp",
+      "measures": "1,266 hard-to-find web facts with short verifiable answers",
+      "status": "active",
+      "note": "Measures persistent search, not long-form answer quality."
+    },
+    {
+      "name": "AgentDojo",
+      "key": "debenedetti2024agentdojo",
+      "measures": "Utility and prompt-injection robustness of tool-using agents (97 tasks, 629 security cases)",
+      "status": "active",
+      "note": "Adaptive attacks are stronger than fixed attack suites."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2020-04",
+      "label": "Dense passage retrieval (DPR)",
+      "key": "karpukhin2020dense"
+    },
+    {
+      "date": "2020-05",
+      "label": "Retrieval-augmented generation",
+      "key": "lewis2020retrievalaugmented"
+    },
+    {
+      "date": "2020-09",
+      "label": "MMLU knowledge exam",
+      "key": "hendrycks2020measuring"
+    },
+    {
+      "date": "2021-07",
+      "label": "Codex and HumanEval",
+      "key": "chen2021evaluating"
+    },
+    {
+      "date": "2022-10",
+      "label": "ReAct reason-act loop",
+      "key": "yao2022react"
+    },
+    {
+      "date": "2022-10",
+      "label": "MTEB embedding benchmark",
+      "key": "muennighoff2022mteb"
+    },
+    {
+      "date": "2023-02",
+      "label": "Toolformer self-taught tool use",
+      "key": "schick2023toolformer"
+    },
+    {
+      "date": "2023-02",
+      "label": "Indirect prompt injection",
+      "key": "greshake2023not"
+    },
+    {
+      "date": "2023-06",
+      "label": "Function calling in APIs",
+      "key": "openai2023function"
+    },
+    {
+      "date": "2023-07",
+      "label": "WebArena executable web tasks",
+      "key": "zhou2023webarena"
+    },
+    {
+      "date": "2023-10",
+      "label": "SWE-bench repository issues",
+      "key": "jimenez2023swebench"
+    },
+    {
+      "date": "2024-03",
+      "label": "Chatbot Arena paper",
+      "key": "chiang2024chatbot"
+    },
+    {
+      "date": "2024-05",
+      "label": "SWE-agent computer interface",
+      "key": "yang2024sweagent"
+    },
+    {
+      "date": "2024-08",
+      "label": "SWE-bench Verified released",
+      "key": "openai2024swebench"
+    },
+    {
+      "date": "2024-11",
+      "label": "Model Context Protocol released",
+      "key": "anthropic2024model"
+    },
+    {
+      "date": "2025-02",
+      "label": "Deep research agent system card",
+      "key": "openai2025deep"
+    },
+    {
+      "date": "2025-03",
+      "label": "METR task time horizons",
+      "key": "kwa2025measuring"
+    },
+    {
+      "date": "2026-01",
+      "label": "Terminal-Bench 2.0 paper",
+      "key": "merrill2026terminalbench"
+    },
+    {
+      "date": "2026-11",
+      "label": "Terminal-Bench 2.1 maintenance audit",
+      "key": "buchanan2026benchmarks"
+    }
+  ],
+  "architecture_notes": "Two canonical architectures cover this section, plus the evaluation harness around them.\n\n(1) RAG pipeline. Offline: documents are chunked and embedded by a bi-encoder [@karpukhin2020dense; @wang2022text; @lee2024nvembed] into a vector index; a sparse BM25 index is kept alongside for robustness [@thakur2021beir]; optionally an LLM builds an entity graph with community summaries for corpus-level questions [@edge2024local]. Online: query -> first-stage retrieval (dense, sparse or hybrid) -> reranking with a cross-encoder [@nogueira2019passage] or late interaction [@khattab2020colbert] -> context assembly that keeps key passages away from the middle of the prompt [@liu2023lost] -> generator LLM that fuses several passages [@lewis2020retrievalaugmented; @izacard2020leveraging] -> optional self-critique or corrective-retrieval loop [@asai2023selfrag; @yan2024corrective] -> answer with references [@nakano2021webgpt]. A router may send a query to long-context reading instead of retrieval [@li2024retrieval]. Variants: retrieval inside pre-training [@guu2020realm; @borgeaud2021improving]; retrieval as an RL-trained agent action [@jin2025searchr1].\n\n(2) Agent runtime (the harness). User task -> orchestrator LLM in a reason-act-observe loop [@yao2022react] -> action layer: JSON function calls checked against schemas [@openai2023function; @patil2025berkeley], code actions run in a sandbox [@wang2024executable], and an MCP client connected to MCP servers that expose tools and data [@anthropic2024model]; search, browser and computer-use tools sit behind the same interface [@jin2025searchr1; @openai2025computer] -> environment returns observations -> memory: working context plus paged external memory [@packer2023memgpt], a skill library [@wang2023voyager] and stored reflections [@shinn2023reflexion] -> optional orchestrator-worker sub-agents [@anthropic2025multiagent; @wu2023autogen; @hong2023metagpt] -> verifier: tests or patch validation before output [@jimenez2023swebench; @xia2024agentless]. The interface commands, prompts and tool set form a tunable harness in their own right [@yang2024sweagent; @lin2026agentic].\n\n(3) Security boundary. Trusted inputs (system prompt, user query) are separated from untrusted inputs (tool outputs, web pages, retrieved documents): the model is trained to rank instruction sources [@wallace2024instruction]; a planner derives control flow from the trusted query so untrusted data cannot change it, and capability policies are checked on every tool call [@debenedetti2025defeating; @beurerkellner2025design]; adaptive red-teaming tests the whole stack [@nasr2025attacker].\n\n(4) Evaluation harness. Sandboxed environment (website, VM, container or repository) [@zhou2023webarena; @xie2024osworld; @merrill2026terminalbench; @jimenez2023swebench] -> optional LLM-simulated user [@yao2024taubench] -> state- or test-based grader -> metrics: success, pass^k reliability [@yao2024taubench], cost [@kapoor2024ai], time horizon [@kwa2025measuring] -> logged traces for audit and grader repair [@kapoor2025holistic; @buchanan2026benchmarks].",
+  "verify_manually": [
+    "MCP's December 2025 donation to the Linux Foundation's Agentic AI Foundation: seen only in search-result summaries; not included as an entry.",
+    "Third-party leaderboard claims (vals.ai) that SWE-bench Verified and Terminal-Bench 2.0 had saturated by mid-2026: not primary sources; not used.",
+    "OSWorld-Verified (July 2025) and OSWorld 2.0 (reported June 2026 on the XLANG site): seen in search results only; not included as entries.",
+    "Google's Agent2Agent protocol announcement (April 2025): official post seen in search results; left out for space, not verified in full.",
+    "Numbers for OpenAI's Computer-Using Agent, SWE-bench Verified and Anthropic's multi-agent research system come from search-result extracts of the official pages; the pages were not fetched in full.",
+    "Final venues of several preprints (for example τ-bench, Agentless, SWE-rebench, The Attacker Moves Second) were not checked and are listed as arXiv preprints; venues for HLE (Nature), LIMIT (ICLR 2026), CaMeL (IEEE SaTML 2026), MAST and METR time horizons (NeurIPS 2025) come from Semantic Scholar metadata.",
+    "Semantic Scholar reference chaining from the 2025 agent-evaluation and deep-research surveys was cut short by HTTP 429 rate limits, and several arXiv topic queries (MCP benchmarks, prompt injection, BrowseComp, computer use) were throttled; coverage of late-2026 work is thin.",
+    "MCP architecture details beyond the announcement (host, client and server roles; tool, resource and prompt primitives) were not read from the specification because the page fetch tool was unavailable."
+  ]
+}

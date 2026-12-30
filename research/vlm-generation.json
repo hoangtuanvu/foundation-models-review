@@ -1,0 +1,1971 @@
+{
+  "section": "vlm-generation",
+  "area": "vlm",
+  "title": "Visual generation: image and video synthesis",
+  "searched_on": "2026-12-29",
+  "summary_md": "This section covers how images and videos are generated, from diffusion foundations to 2026 systems. Five takeaways. (1) Diffusion, score and flow-matching models are one family, and flow-matching transformers over compressed latents are the current default (our reading) [@lipman2022flow; @peebles2022scalable; @esser2024scaling]. (2) Text-to-image quality tracked the conditioning path: from T5 encoders to recaptioned training data to full vision-language encoders [@saharia2022photorealistic; @betker2023improving; @blackforestlabs2025flux2]. (3) Autoregressive generation became competitive by changing the order and the token [@tian2024visual; @li2024autoregressive], while video diffusion is turning autoregressive for real-time use [@huang2025self]. (4) Video moved from spacetime-patch transformers to joint audio-video models [@openai2024video; @googledeepmind2025veo; @hacohen2026ltx2]. (5) Distillation and reinforcement learning made models fast and better aligned, but benchmarks saturate quickly and memorization and provenance remain open [@yin2023onestep; @liu2025flowgrpo; @carlini2023extracting]. Unified understanding-and-generation models and world models are covered in the other two VLM sections.",
+  "searches": [
+    {
+      "source": "arXiv API",
+      "query": "id_list batch title check of 156 candidate arXiv IDs recalled from surveys, model reports and citation chains (2 calls); 154 titles matched, 2 entries carry newer arXiv titles",
+      "results": 156,
+      "kept": 79
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "paper/batch fields=title,citationCount,year,venue for the 156 candidate arXiv IDs (HTTP 429 on all 4 attempts with 60 s waits; Semantic Scholar dropped for the rest of the run)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND (abs:\"image generation\" OR abs:\"video generation\" OR abs:\"visual generation\") AND submittedDate:[202501010000 TO 202612312359] (sortBy=relevance, max_results=50)",
+      "results": 38,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"video generation\" OR abs:\"text-to-video\") AND (ti:\"technical report\" OR ti:\"foundation model\" OR ti:\"video generation model\") AND submittedDate:[202501010000 TO 202612312359] (sortBy=submittedDate, max_results=50)",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"text-to-image\" OR abs:\"image generation\") AND (ti:\"technical report\" OR ti:\"foundation model\") AND submittedDate:[202501010000 TO 202612312359] (sortBy=submittedDate, max_results=50)",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:\"image generation\" OR ti:\"video generation\" OR ti:\"text-to-image\" OR ti:\"text-to-video\" OR ti:diffusion) AND (abs:\"we release\" OR abs:\"open-source\" OR abs:\"technical report\") AND submittedDate:[202601010000 TO 202612312359] (sortBy=relevance, max_results=50)",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"autoregressive video\" AND (abs:\"real-time\" OR abs:streaming OR abs:\"long video\") AND submittedDate:[202501010000 TO 202612312359] (sortBy=relevance, max_results=40)",
+      "results": 40,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"audio-video\" OR abs:\"joint audio\" OR abs:\"audio and video\" OR abs:\"audio-visual generation\") AND (ti:report OR ti:model OR ti:foundation) AND submittedDate:[202501010000 TO 202612312359] (sortBy=relevance, max_results=40)",
+      "results": 40,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"image editing\" AND (abs:instruction OR abs:\"in-context\") AND (ti:report OR abs:\"open-source\" OR ti:benchmark) AND submittedDate:[202501010000 TO 202612312359] (sortBy=relevance, max_results=40)",
+      "results": 40,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:GRPO OR abs:\"online reinforcement learning\") AND (abs:\"flow matching\" OR abs:\"diffusion models\") AND (abs:\"text-to-image\" OR abs:\"video generation\") AND submittedDate:[202501010000 TO 202612312359] (sortBy=relevance, max_results=40)",
+      "results": 40,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"sparse attention\" OR abs:\"few-step\" OR abs:\"step distillation\") AND abs:\"video diffusion\" AND submittedDate:[202501010000 TO 202612312359] (sortBy=relevance, max_results=40)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"pixel space\" OR abs:\"pixel-space\" OR abs:\"without a VAE\" OR abs:\"representation autoencoder\") AND abs:diffusion AND abs:ImageNet AND submittedDate:[202501010000 TO 202612312359] (sortBy=relevance, max_results=40)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:benchmark AND (abs:\"text-to-image\" OR abs:\"image generation\") AND (abs:reasoning OR abs:\"world knowledge\") AND submittedDate:[202501010000 TO 202612312359] (sortBy=relevance, max_results=40)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:watermark OR abs:watermarking OR abs:provenance) AND (abs:\"AI-generated images\" OR abs:\"generated images\" OR abs:\"generated videos\") AND submittedDate:[202501010000 TO 202612312359] (sortBy=relevance, max_results=40)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "OpenAI GPT-4o native image generation system card addendum",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "OpenAI \"Video generation models as world simulators\" Sora technical report",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Google DeepMind Veo 3 tech report model card pdf",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "DALL-E 3 \"Improving Image Generation with Better Captions\" pdf cdn.openai.com",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Black Forest Labs FLUX.2 release announcement",
+      "results": 17,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Gemini 3 Pro Image \"Nano Banana Pro\" model card",
+      "results": 18,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "OpenAI Sora 2 system card",
+      "results": 16,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "new video generation model released 2026 Veo Kling Seedance Sora",
+      "results": 17,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "new image generation model released 2026 GPT Image Seedream Nano Banana",
+      "results": 18,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "C2PA technical specification Content Credentials official",
+      "results": 17,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "text-to-image arena leaderboard human preference Artificial Analysis LMArena 2026",
+      "results": 17,
+      "kept": 0
+    },
+    {
+      "source": "Web page",
+      "query": "Primary pages downloaded directly (the page fetch tool was unavailable): https://openai.com/index/gpt-4o-image-generation-system-card-addendum/ ; https://openai.com/index/video-generation-models-as-world-simulators/ ; https://storage.googleapis.com/deepmind-media/veo/Veo-3-Tech-Report.pdf ; https://bfl.ai/blog/flux-2 ; https://cdn.openai.com/papers/dall-e-3.pdf",
+      "results": 5,
+      "kept": 5
+    },
+    {
+      "source": "Citation chaining",
+      "query": "works cited in the Sora report that the synthesis needed (DALL-E 3 recaptioning, SDEdit)",
+      "results": 2,
+      "kept": 2
+    },
+    {
+      "source": "URL check",
+      "query": "HEAD/GET with the ingest user agent on 18 official URLs (system cards, model cards, specifications, launch posts, leaderboards); 17 answered below 400, one leaderboard returned 403",
+      "results": 18,
+      "kept": 6
+    },
+    {
+      "source": "arXiv API",
+      "query": "final id_list batch check of the 84 included arXiv IDs before writing (1 call)",
+      "results": 84,
+      "kept": 84
+    }
+  ],
+  "counts": {
+    "screened": 785,
+    "included": 90
+  },
+  "themes": [
+    {
+      "id": "diffusion-flow-foundations",
+      "title": "Diffusion and flow foundations: objectives, guidance and samplers",
+      "takeaway": "Diffusion, score-based and flow-matching models are one family of noise-to-data transports; the field settled on flow-matching objectives with classifier-free guidance, and 2025 work attacks the remaining cost, the number of sampling steps, through the objective itself.",
+      "body_md": "**Three formulations, one family.** DDPM trained on a weighted variational bound designed from a connection between diffusion models and denoising score matching, reaching FID 3.17 on unconditional CIFAR-10 [@ho2020denoising]. Score-based SDEs recast noising as a stochastic differential equation whose reverse depends only on the score, derived an equivalent ODE that samples the same distribution and allows exact likelihoods, and produced the first 1024x1024 images from a score-based model [@song2020score]. DDIM kept the DDPM training objective but sampled through non-Markovian processes, 10x to 50x faster in wall-clock time [@song2020denoising]. Flow matching trains continuous normalizing flows without simulation by regressing the vector fields of fixed conditional probability paths; the family includes diffusion paths, and optimal-transport paths train and sample faster [@lipman2022flow]. Rectified flow learns an ODE that follows straight paths between noise and data samples; applying the procedure recursively straightens the paths until even a single Euler step gives high-quality results [@liu2022flow]. In practice these are parameterizations of one transport problem; what differs is the path, the prediction target and the time weighting (our reading).\n\n**Design choices set quality.** EDM laid out a design space that separates the concrete choices in sampling, training and network preconditioning, and reached FID 1.79 on class-conditional CIFAR-10 with 35 network evaluations per image [@karras2022elucidating]. At text-to-image scale, Stable Diffusion 3 compared formulations directly and found rectified flow, with training timesteps biased toward perceptually relevant noise levels, better than established diffusion formulations [@esser2024scaling]; the FLUX models also build on flow matching [@blackforestlabs2025flux1; @blackforestlabs2025flux2].\n\n**Guidance.** Classifier guidance needed a separately trained classifier; classifier-free guidance (CFG) trains one network with and without the condition and combines the two estimates, trading diversity for fidelity [@ho2022classifierfree]. GLIDE found that raters preferred CFG to CLIP guidance for photorealism and caption similarity [@nichol2021glide], and CFG became the default control knob of text-conditioned generators (our reading). Combining two estimates costs two network passes per sampling step (our reading), one reason for the distillation methods in the efficiency theme.\n\n**Fewer steps.** Training-free solvers treat sampling as solving the diffusion ODE: DPM-Solver computes the linear part of the solution exactly and reaches FID 4.70 on CIFAR-10 with 10 function evaluations [@lu2022dpmsolver]. Consistency models map noise directly to data, giving one-step FIDs of 3.55 on CIFAR-10 and 6.20 on ImageNet 64x64, and can be distilled from a diffusion model or trained on their own [@song2023consistency]. MeanFlow models the average velocity over an interval instead of the instantaneous one and reaches FID 3.43 with one function evaluation on ImageNet 256x256, without pre-training or distillation [@geng2025mean].\n\n**What to predict.** JiT notes that today's denoisers predict noise or a noised quantity rather than the clean image, and argues that clean images lie on a low-dimensional manifold while noised quantities do not; predicting the clean image lets plain Transformers with 16- or 32-pixel patches generate directly in pixel space, with no tokenizer, no pre-training and no extra loss, in a regime where predicting noised quantities can fail catastrophically [@li2025back]. Together with representation-aligned latents (next theme), this reopens the question of whether an autoencoder is needed at all (our reading).\n\n| Formulation | Network learns | Sampling | Examples |\n|---|---|---|---|\n| DDPM, score SDE | noise or score | many SDE or ODE steps | [@ho2020denoising; @song2020score] |\n| Flow matching, rectified flow | velocity field | fewer ODE steps on straighter paths | [@lipman2022flow; @liu2022flow] |\n| Consistency, mean flow | a direct map, or average velocity | one or two steps | [@song2023consistency; @geng2025mean] |",
+      "open_problems": [
+        "Whether one-step models trained from scratch, such as MeanFlow, can match multi-step quality at text-to-image and video scale.",
+        "A principled replacement for classifier-free guidance, which needs two network passes per step (our reading).",
+        "Which prediction target, probability path and time weighting scale best is still settled empirically, model by model."
+      ]
+    },
+    {
+      "id": "latent-spaces-backbones",
+      "title": "Backbones, latent spaces and visual tokenizers",
+      "takeaway": "Generation moved into compressed latents and onto Transformers; since 2024 the open question is what the latent should encode, with semantic, representation-aligned latents and even tokenizer-free pixel Transformers challenging reconstruction-only autoencoders.",
+      "body_md": "**Why latents.** Pixel-space diffusion cost hundreds of GPU days per model; latent diffusion trained the denoiser in the latent space of a pretrained autoencoder, which kept detail while cutting compute, and added cross-attention so that text or bounding boxes could condition generation [@rombach2021highresolution]. That cost-driven choice became the template for later image and video systems (our reading). Token-based models need discrete latents instead. VQGAN learned a convolutional vocabulary of image parts and let a Transformer model their composition [@esser2020taming]; MAGVIT-v2 argued that the tokenizer is the real bottleneck, showing that a language model with its shared image-video tokenizer beat diffusion models on ImageNet and Kinetics [@yu2023language]; FSQ replaced learned codebooks with per-dimension rounding to a few fixed values, which avoids codebook collapse and the auxiliary losses that vector quantization needs [@mentzer2023finite]. NVIDIA's Cosmos platform includes video tokenizers alongside its world foundation models [@nvidia2025cosmos].\n\n**From U-Net to Transformer.** DiT replaced the U-Net with a Transformer over latent patches and showed FID falling steadily as Gflops rise, reaching 2.27 on ImageNet 256x256 [@peebles2022scalable]. Text-to-image versions inject text through cross-attention [@chen2023pixart] or, in MMDiT, use separate weights for text and image tokens with a bidirectional flow of information between them [@esser2024scaling]; Sana replaces vanilla attention with linear attention, which is more efficient at high resolution, and generates up to 4096x4096 [@xie2024sana]. Video extends patches to spacetime: Sora compresses video in time and space and feeds spacetime patches to a diffusion transformer, so one model covers many durations, resolutions and aspect ratios [@openai2024video].\n\n**How much to compress.** Higher compression shortens the token sequence, which matters because attention cost grows quadratically with length (our reading). DC-AE pushes spatial compression to 128x with residual autoencoding and reports 19.1x faster inference and 17.9x faster training than SD-VAE-f8 for UViT-H on ImageNet 512x512 [@chen2024deep]. In video, LTX-Video's VAE reaches 1:192 compression (32x32x8 pixels per token) and lets the decoder perform the final denoising step to restore detail [@hacohen2024ltxvideo]; Veo 3 encodes audio and video with separate autoencoders [@googledeepmind2025veo]. A latent optimized only for reconstruction is not necessarily easy to generate in, and that is the current fault line (our reading).\n\n**Semantic latents.** REPA adds a loss that aligns the denoiser's noisy hidden states with a pretrained visual encoder's features of the clean image and speeds up SiT training by over 17.5x [@yu2024representation]. Representation Autoencoders go further: pretrained representation encoders (DINO, SigLIP or MAE) paired with trained decoders replace the VAE, reaching ImageNet FID 1.51 without guidance and 1.13 with guidance [@zheng2025diffusion]. Industry made a related move: Black Forest Labs retrained FLUX.2's latent space from scratch for better learnability and quality, framing a learnability-quality-compression trilemma [@blackforestlabs2025flux2]. At the other extreme, JiT drops the tokenizer and generates pixels with large patches [@li2025back].\n\n**Disagreement.** Whether semantic encoders should replace reconstruction autoencoders is open. The strongest evidence for RAE is class-conditional ImageNet [@zheng2025diffusion], while production text-to-image systems still pair a VAE for appearance with a semantic encoder for meaning [@wu2025qwenimage]; fine detail such as small text may not survive a purely semantic latent (our reading).",
+      "open_problems": [
+        "Whether semantic latents (REPA, RAE) carry over from class-conditional ImageNet to text-rich, high-resolution text-to-image and video.",
+        "How far video autoencoders can compress before fine detail and motion degrade.",
+        "One tokenizer that serves understanding, diffusion and autoregressive generation equally well (our reading)."
+      ]
+    },
+    {
+      "id": "text-to-image-systems",
+      "title": "Text-to-image systems: text encoders, captions and scale",
+      "takeaway": "Text-to-image progress came less from the denoiser than from what conditions it: larger language encoders, recaptioned training data and joint text-image attention, ending in 2025-2026 with VLM-conditioned or natively multimodal generators that render text and edit images in one model.",
+      "body_md": "**2021-2022: three bets.** GLIDE trained a 3.5B text-conditional diffusion model with classifier-free guidance whose samples human raters preferred to DALL-E's, even when DALL-E used CLIP reranking [@nichol2021glide]. DALL-E 2 (unCLIP) used a prior to generate a CLIP image embedding from the caption and a diffusion decoder to render it, which improved diversity [@ramesh2022hierarchical]. Imagen's key finding was that a generic language model pretrained on text only (T5) encodes prompts well: scaling the language model improved fidelity and image-text alignment much more than scaling the diffusion model. Imagen reached COCO FID 7.27 without training on COCO and introduced DrawBench for side-by-side human comparison [@saharia2022photorealistic]. Parti took the autoregressive route [@yu2022scaling].\n\n**Open latent models and the data lesson.** Latent diffusion made the open Stable Diffusion line possible [@rombach2021highresolution]; SDXL tripled the U-Net, added a second text encoder, trained on multiple aspect ratios and added a refiner [@podell2023sdxl]. DALL-E 3 traced weak prompt following to noisy and inaccurate training captions: a bespoke captioner recaptioned the training set, blends of 65-95% synthetic captions were compared (the final model used 95% synthetic and 5% ground-truth captions), and GPT-4 'upsamples' short prompts into detailed ones [@betker2023improving]. Recaptioning spread to video [@openai2024video; @googledeepmind2025veo]. PixArt-alpha combined dense VLM pseudo-captions with a staged recipe and a cross-attention DiT, training in 10.8% of Stable Diffusion v1.5's time (675 versus 6,250 A100 GPU days) [@chen2023pixart].\n\n**Transformers and flows at scale.** Stable Diffusion 3 introduced MMDiT, with separate weights for text and image tokens and attention in both directions, trained with rectified flow; lower validation loss tracked better human ratings as models grew [@esser2024scaling]. FLUX.1 Kontext, a flow-matching model, unifies generation and editing in one architecture through simple sequence concatenation of text and image context [@blackforestlabs2025flux1]. Sana shows the efficient end: a 0.6B linear-attention DiT with a 32x autoencoder and a small decoder-only LLM as text encoder is about 20x smaller and over 100x faster in throughput than the 12B FLUX, and makes a 1024x1024 image in under a second on a 16 GB laptop GPU [@xie2024sana].\n\n**2025-2026: language models as the conditioner.** The text encoder grew into a full vision-language model. Qwen-Image couples Qwen2.5-VL with an MMDiT, uses a curriculum from no text to paragraph-level text to render English and Chinese, and feeds an input image to both the VLM (semantics) and the VAE (appearance) for editing [@wu2025qwenimage]; Qwen-Image-2.0 moves to Qwen3-VL and accepts 1K-token instructions for slides, posters and infographics [@zhao2026qwenimage]. FLUX.2 couples a 24B Mistral-3 VLM with a rectified flow transformer, takes up to 10 reference images and ships a 32B open-weight [dev] model [@blackforestlabs2025flux2]. OpenAI's 4o image generation takes this furthest (our reading): its system card says it is embedded natively in the omnimodal GPT-4o model, takes images as input and reliably renders text [@openai2025addendum]. Unified models that share one Transformer for understanding and generation, such as Transfusion, are covered in the image-understanding section [@zhou2024transfusion].\n\n**Reading the trend.** Each step moved capability into the conditioning path, from CLIP to T5 to LLMs and VLMs and from noisy alt-text to dense synthetic captions (our reading). Text rendering, multi-reference consistency and editing are now what model reports emphasise, more than FID (our reading) [@wu2025qwenimage; @blackforestlabs2025flux2]. The cost is opacity: the DALL-E 3 report says many of its improvements are not covered in the document [@betker2023improving], the Sora report states that model and implementation details are not included [@openai2024video], and the 4o addendum describes capabilities and mitigations but not the architecture [@openai2025addendum].",
+      "open_problems": [
+        "Closed frontier systems publish system cards, reports or blogs rather than training recipes, so their claims are hard to reproduce.",
+        "Reliable long text and typography in languages beyond English and Chinese.",
+        "How much of the gain from VLM conditioners comes from the encoder itself versus the synthetic captions it trains on (our reading)."
+      ]
+    },
+    {
+      "id": "autoregressive-masked",
+      "title": "Autoregressive and masked generation: tokens versus diffusion",
+      "takeaway": "Token-based generators closed much of the gap with diffusion by changing the order (masked, next-scale) and the token (better or continuous tokenizers); they win on reuse of language-model infrastructure and on unification, while diffusion still leads open high-resolution image and video quality.",
+      "body_md": "**Sequence models over image tokens.** Parti treated text-to-image as translation into ViT-VQGAN tokens and scaled an encoder-decoder Transformer to 20B parameters, reaching zero-shot COCO FID 7.23 and introducing PartiPrompts, a benchmark of over 1,600 English prompts [@yu2022scaling]. MaskGIT's authors found raster-order decoding neither optimal nor efficient; MaskGIT trains a bidirectional Transformer to predict randomly masked tokens, then generates all tokens at once and refines them iteratively, accelerating autoregressive decoding by up to 64x [@chang2022maskgit]. LlamaGen tested the opposite bet, that a vanilla Llama-style next-token model without visual inductive biases can reach state-of-the-art quality if scaled properly: with a 16x-downsampling tokenizer (rFID 0.94) its 3.1B model reached FID 2.18 on ImageNet 256x256, and LLM serving frameworks sped it up by 326-414% [@sun2024autoregressive].\n\n**Changing the order.** VAR redefines autoregression on images as coarse-to-fine next-scale prediction instead of raster-order next-token prediction. Over its autoregressive baseline it cut ImageNet 256x256 FID from 18.65 to 1.73 with about 20x faster inference, outperformed DiT, and followed power-law scaling [@tian2024visual]. Infinity carried next-scale prediction to text-to-image with bitwise tokens from an effectively infinite vocabulary, raising GenEval from SD3-Medium's 0.62 to 0.73 and producing a 1024x1024 image in 0.8 s [@han2024infinity].\n\n**Changing the token.** Discrete tokens are not a necessity for autoregression: MAR keeps tokens continuous and models each token's distribution with a diffusion procedure (a Diffusion Loss) instead of a categorical cross-entropy loss, in both standard and masked autoregressive variants [@li2024autoregressive]. NextStep-1 scales this to a 14B autoregressive model with a 157M flow-matching head and reports the best text-to-image results among autoregressive models, plus editing [@nextstepteam2025nextstep1]. Transfusion trains one Transformer with next-token loss on text and diffusion loss on images and scales better than discrete image tokens [@zhou2024transfusion]; this hybrid line feeds the unified models covered in the image-understanding section.\n\n**Where each wins.** Token models reuse language-model training and serving infrastructure [@sun2024autoregressive] and extend naturally to interleaved text and images (our reading). Diffusion and flow transformers still lead the open high-resolution systems in this review (our reading) [@esser2024scaling; @teamwan2025wan; @kong2024hunyuanvideo]. The boundary is blurring from both sides: MAR and NextStep-1 put a diffusion or flow head inside an autoregressive model, and MAGI-1 and Self Forcing make video diffusion autoregressive over chunks or frames [@sandai2025magi1; @huang2025self]. The 4o image generation system card we read describes the model only as embedded natively in GPT-4o, without architectural detail [@openai2025addendum]. Finally, the 'beats diffusion' results of LlamaGen and VAR rest on class-conditional ImageNet FID [@sun2024autoregressive; @tian2024visual], a metric whose limits are discussed in the evaluation theme [@jayasumana2023rethinking].",
+      "open_problems": [
+        "Matching diffusion quality at high resolution with open autoregressive text-to-image models.",
+        "Head-to-head comparisons of token and diffusion generators beyond class-conditional ImageNet FID.",
+        "Whether discrete or continuous image tokens serve unified understanding-and-generation models better."
+      ]
+    },
+    {
+      "id": "video-generation",
+      "title": "Video generation: from inflated image models to audio-visual and real-time systems",
+      "takeaway": "Video generation followed the image path, from latent diffusion with temporal layers to spacetime diffusion transformers trained on recaptioned data; the 2025-2026 frontier adds synchronized audio and causal, few-step generation for real-time and long video.",
+      "body_md": "**Inflating image models (2022-2023).** Video Diffusion Models extended the image architecture to video and trained jointly on images and videos, which reduced gradient variance and sped up optimization [@ho2022video]. Video LDM found a cheaper path: pre-train an image latent diffusion model, add a temporal dimension and fine-tune on encoded videos, turning Stable Diffusion into a text-to-video model at up to 1280x2048 [@blattmann2023align]. Stable Video Diffusion formalized a three-stage recipe (image pre-training, video pre-training, high-quality fine-tuning) and showed that curating the video pre-training set matters [@blattmann2023stable].\n\n**Spacetime transformers (2024-2025).** Sora's report described compressing video into a spatiotemporal latent, cutting it into spacetime patches and training a diffusion transformer jointly on videos and images of variable durations, resolutions and aspect ratios, generating up to a minute of video; it also listed failures such as glass shattering [@openai2024video]. Movie Gen reported a 30B Transformer with a 73K-token context producing 16 s at 16 fps, plus audio, editing and personalization models [@polyak2024movie]. Other large video models followed a similar blueprint (our reading): CogVideoX with a 3D VAE and expert adaptive LayerNorm for text-video fusion [@yang2024cogvideox], HunyuanVideo at over 13B parameters [@kong2024hunyuanvideo], and Wan, whose 14B model trained on billions of images and videos shows data and model scaling while its 1.3B model needs 8.19 GB of VRAM [@teamwan2025wan]. LTX-Video aimed at speed: with its 1:192 VAE it generates 5 s of 768x512 video in 2 s on an H100 [@hacohen2024ltxvideo].\n\n**Sound (2025-2026).** Veo 3 applies latent diffusion jointly to temporal audio latents and spatio-temporal video latents with a Transformer denoiser, trained on data captioned by several Gemini models [@googledeepmind2025veo]. LTX-2 is an open counterpart: an asymmetric dual-stream Transformer with a 14B video stream and a 5B audio stream joined by bidirectional cross-attention, with modality-aware guidance [@hacohen2026ltx2]. Joint generation puts speech, foley and lip motion in one sample instead of a later dubbing pass (our reading).\n\n**Causal, streaming and long video.** Bidirectional video DiTs denoise the whole clip at once, which blocks interaction and fixes the length. Diffusion Forcing trains with independent per-token noise levels so a causal model can roll out past its training horizon [@chen2024diffusion]. CausVid converts a bidirectional teacher into a causal student and distils 50 steps into 4 with DMD, streaming at 9.4 FPS on one GPU with a KV cache [@yin2024slow]. Self Forcing closes the train-test gap (exposure bias) by training on the model's own autoregressive rollouts with a video-level loss, reaching real-time generation with sub-second latency [@huang2025self]. MAGI-1 scales chunk-wise autoregression to 24B parameters, with noise that rises along the sequence and constant peak inference cost at any length [@sandai2025magi1]. FramePack compresses context frames by importance (time proximity, feature similarity or both) so that thousands of frames fit a fixed context, and adds drift-prevention methods [@zhang2025frame]. Interactive world models build on such generators and tokenizers; they are covered in the section on video, embodied and agentic models [@nvidia2025cosmos].\n\n**Open issues.** Physical plausibility remains the main failure (our reading): Sora's report lists physics failures [@openai2024video], and VBench-2.0 was built because benchmarks such as VBench mostly measure superficial faithfulness rather than adherence to physical laws, commonsense and anatomy [@zheng2025vbench]. A 2026 survey names error accumulation over time, motion-appearance coupling and limited supervision for temporal properties as special difficulties of aligning video models, and sorts post-training into supervised fine-tuning, self-training and distillation, preference- and reward-based, and inference-time methods [@li2026video].",
+      "open_problems": [
+        "Physical plausibility and object permanence.",
+        "Drift and error accumulation in minute-long autoregressive rollouts.",
+        "Attention and memory cost over spacetime tokens at high resolution and long duration (our reading).",
+        "Evaluating audio-video synchronization in joint models."
+      ]
+    },
+    {
+      "id": "control-editing",
+      "title": "Control, personalization and editing",
+      "takeaway": "Control moved from training-free tricks on a frozen model, to small trained adapters, to editing as a native task of the generator itself, trained on synthetic edit pairs and measured on real-instruction benchmarks.",
+      "body_md": "**Training-free editing on a frozen model.** SDEdit adds noise to a user's guide, such as hand-drawn colored strokes, and denoises it through a diffusion SDE prior to balance realism against faithfulness, with no task-specific training or inversion; in a human perception study it outperformed GAN-based methods by up to 98.09% on realism and 91.72% on overall satisfaction scores [@meng2021sdedit]. Prompt-to-Prompt observed that cross-attention layers control how the image's spatial layout relates to each prompt word, which allows edits through the text alone: replacing a word, adding a specification, or tuning how strongly a word shows [@hertz2022prompttoprompt]. Both are limited by what the base model's prior can express (our reading).\n\n**Personalization.** Textual Inversion learns a new word embedding from 3-5 images of a concept while the model stays frozen [@gal2022image]; DreamBooth fine-tunes the model on a few images to bind a unique identifier to a subject, with a class-specific prior-preservation loss that draws on what the model already knows about the subject's class [@ruiz2022dreambooth]. The trade-off is fidelity against cost: an embedding is cheap but captures less identity, while full fine-tuning captures more but must be repeated per subject (our reading). IP-Adapter instead adds image prompts to a pretrained model through a lightweight 22M-parameter adapter whose decoupled cross-attention keeps text and image features apart, comparable to or better than a fully fine-tuned image-prompt model [@ye2023ipadapter].\n\n**Spatial and camera control.** ControlNet keeps the production model locked and reuses its pretrained encoding layers as the backbone of a control branch for edges, depth, pose or segmentation, joined through zero-initialized convolutions so that no harmful noise affects the fine-tuning; it trains robustly on fewer than 50k or more than 1M examples [@zhang2023adding]. Video models take the same plug-in approach to camera motion: CameraCtrl trains a plug-and-play camera-pose module on top of a video diffusion model, leaving the base untouched, and finds that training videos with diverse camera distributions and appearance similar to the base model improve controllability [@he2024cameractrl], and Stable Video Diffusion adapts to camera motion with LoRA modules [@blattmann2023stable].\n\n**Instruction editing as a native task.** InstructPix2Pix generated its own training data, using GPT-3 and Stable Diffusion to produce instruction and before-and-after pairs, then trained a conditional diffusion model that edits in the forward pass, without per-example fine-tuning or inversion, in seconds [@brooks2022instructpix2pix]. By 2025 editing was folded into the base generator (our reading). FLUX.1 Kontext concatenates context-image tokens into the sequence, reports better preservation of objects and characters over multiple editing turns, and introduces the 1,026-pair KontextBench [@blackforestlabs2025flux1]. Qwen-Image encodes the source image twice, through the VLM for semantics and the VAE for appearance, to balance instruction-following against fidelity [@wu2025qwenimage]. Step1X-Edit uses a multimodal LLM to read the image and instruction and a diffusion decoder to render, and evaluates on GEdit-Bench, built from real user instructions [@liu2025step1xedit]. FLUX.2 accepts up to 10 reference images in one model [@blackforestlabs2025flux2]. Closed multimodal models such as GPT-4o set the bar that these open editors measure against [@liu2025step1xedit; @openai2025addendum].\n\n**Tension.** Adapters keep the base model frozen and composable across fine-tunes; native editing gives better consistency but ties control to one model family and to the synthetic edit data it was trained on (our reading).",
+      "open_problems": [
+        "Consistent identity and layout across many editing turns and reference images.",
+        "Editing benchmarks are mostly built by the teams whose models they rank (our reading).",
+        "Precise, physically consistent camera and object motion control in long videos."
+      ]
+    },
+    {
+      "id": "efficiency-alignment",
+      "title": "Fast sampling, compression and preference alignment",
+      "takeaway": "Distillation cut sampling from tens of steps to one to four, quantization and caching cut the cost of each step, and post-training moved from curated fine-tuning to DPO and online RL against learned rewards, with reward hacking as the shared risk.",
+      "body_md": "**Distilling the sampler.** Consistency models map noise directly to data and can be distilled from diffusion models [@song2023consistency]; Latent Consistency Models applied it to classifier-free-guided latent diffusion, distilling a 2-4-step 768x768 model in 32 A100 GPU hours [@luo2023latent]. Two other methods change the training target. Adversarial Diffusion Distillation combines score distillation from a teacher with an adversarial loss and reaches SDXL's quality in four steps, the first single-step real-time synthesis with a foundation model [@sauer2023adversarial]. Distribution Matching Distillation minimizes an approximate KL divergence whose gradient is the difference of two score functions, reaching FID 11.49 on zero-shot COCO-30k at 20 FPS [@yin2023onestep]. The same tools carry over to video, where CausVid uses DMD for a causal 4-step generator [@yin2024slow], while MeanFlow trains one-step models without a teacher [@geng2025mean]. Few-step students tend to lose diversity, and distillation must be redone for every base model (our reading).\n\n**Cheaper steps.** SVDQuant quantizes weights and activations to 4 bits by moving activation outliers into the weights and absorbing them in a high-precision low-rank branch; for the 12B FLUX.1 it cuts memory 3.5x and runs 3.0x faster than 4-bit weight-only quantization on a 16 GB laptop RTX 4090 [@li2024svdquant]. Caching skips work between adjacent denoising steps: TeaCache decides when to reuse outputs from timestep-modulated inputs and reports up to 4.41x speed-up on Open-Sora-Plan for a 0.07% VBench drop [@liu2024timestep]. Autoencoder compression [@chen2024deep] and linear attention [@xie2024sana] attack the same cost from the architecture side.\n\n**Learning from preferences.** Reward models came first: ImageReward was trained on 137k expert comparisons and introduced reward-feedback fine-tuning (ReFL) [@xu2023imagereward]; Pick-a-Pic collected real users' choices through a web app and trained the CLIP-based PickScore, which agreed with human model rankings better than other automatic metrics [@kirstain2023pickapic]. DDPO treated the denoising chain as a multi-step decision process and applied policy gradients to aesthetics, compressibility and VLM-judged alignment [@black2023training]. Diffusion-DPO adapted direct preference optimization to diffusion through the evidence lower bound; trained on Pick-a-Pic's 851K pairs, the SDXL base model beat SDXL with its refiner in human evaluation [@wallace2023diffusion].\n\n**Online RL for flows (2025).** Flow-matching samplers are deterministic, which leaves no exploration for policy gradients. Flow-GRPO converts the ODE into an SDE with the same marginals and trains on fewer denoising steps than it samples with; on SD3.5-M it raised GenEval accuracy from 63% to 95% and visual-text accuracy from 59% to 92%, with little reward hacking reported [@liu2025flowgrpo]. Preference- and reward-based post-training of video models is reviewed in [@li2026video].\n\n**Trade-offs.** Every reward is a proxy: a model tuned on GenEval or PickScore can game the scorer rather than improve, so benchmark gains after RL need human checks (our reading). The methods also interact: a model distilled to four steps leaves less room for guidance and for the stochastic exploration that RL needs (our reading).",
+      "open_problems": [
+        "Reward hacking and diversity loss under RL and distillation.",
+        "Distilling large video models to few steps without losing motion quality.",
+        "Stacking 4-bit quantization, caching and few-step students without compounding errors (our reading)."
+      ]
+    },
+    {
+      "id": "evaluation-safety",
+      "title": "Evaluation, memorization, provenance and safety",
+      "takeaway": "Automatic evaluation moved from distribution distances (FID) to detector- and VLM-checked compositional benchmarks and learned preference models, each of which saturates or is gamed within a few model generations; on safety, memorization is demonstrated, and watermarking and signed provenance are deployed but not yet robust.",
+      "body_md": "**Distribution metrics and their critics.** FID, introduced to capture the similarity of generated images to real ones better than the Inception Score [@heusel2017gans], still anchors class-conditional ImageNet results [@peebles2022scalable; @tian2024visual; @zheng2025diffusion]. Its problems for text-to-image work are documented: Inception features represent the content of modern text-to-image models poorly, the normality assumption is incorrect, results are inconsistent across sample sizes, and FID contradicted human raters; CMMD, a maximum mean discrepancy on CLIP embeddings, was proposed as an unbiased, sample-efficient replacement [@jayasumana2023rethinking]. CLIPScore, a reference-free image-text compatibility score from CLIP built for captioning [@hessel2021clipscore], measures alignment only coarsely, which motivated object-level checks (our reading).\n\n**Compositional and prompt-following benchmarks.** GenEval uses an object detector to verify counts, colours, positions and co-occurrence, and found models weakest on spatial relations and attribute binding [@ghosh2023geneval]. T2I-CompBench++ covers 8,000 compositional prompts on attribute binding, relationships, numeracy and complex compositions, with detection- and MLLM-based metrics [@huang2023t2icompbench]; DPG-Bench tests 1K dense prompts [@hu2024ella]. Human side-by-side ratings on fixed prompt sets such as DrawBench and PartiPrompts remain the reference (our reading) [@saharia2022photorealistic; @yu2022scaling]. These benchmarks can saturate once models are trained against them (our reading): Flow-GRPO took SD3.5-M from 63% to 95% on GenEval [@liu2025flowgrpo]. Editing has its own suites built from real instructions or editing tasks, such as GEdit-Bench and KontextBench [@liu2025step1xedit; @blackforestlabs2025flux1].\n\n**Video and preference models.** VBench splits video quality into 16 dimensions, from subject consistency to temporal flicker, with human annotations to validate each [@huang2023vbench]. VBench-2.0 argues those measure mostly superficial faithfulness and adds human fidelity, controllability, creativity, physics and commonsense, judged by VLMs, LLMs and anomaly detectors [@zheng2025vbench]. Learned preference models double as metrics and as RL rewards [@xu2023imagereward; @kirstain2023pickapic], which makes the same score both target and judge (our reading).\n\n**Memorization.** Diffusion models memorize: a generate-and-filter attack extracted over a thousand training images from state-of-the-art models, from photos of individuals to trademarked logos, and the authors judged diffusion models much less private than GANs [@carlini2023extracting]. The Veo 3 report describes deduplicating training data semantically across sources to reduce the risk of outputs overfitting [@googledeepmind2025veo].\n\n**Provenance.** Two layers coexist. Invisible watermarks: Tree-Ring plants a Fourier-space pattern in the initial noise and detects it by inverting the sampler, staying robust to crops, flips and rotations [@wen2023treering]; SynthID-Image, a learned watermark, has marked over ten billion images and video frames across Google services [@gowal2025synthidimage], and Veo applies SynthID to its outputs [@googledeepmind2025veo]. Signed metadata: the C2PA specification defines how Content Credentials are structured, generated and verified [@c2pa2026content]. Watermarks survive re-encoding better than metadata, which re-uploads often strip, but regeneration and editing can remove or forge them (our reading).\n\n**Concept removal and policy.** Erasing Concepts from Diffusion Models fine-tunes the weights with negative guidance as the teacher to remove a style or explicit content; the authors argue that, unlike inference-time methods, the removal cannot be circumvented even by users with the weights [@gandikota2023erasing]. Deployed systems describe layered mitigations in system cards and reports rather than model-level guarantees (our reading) [@openai2025addendum; @googledeepmind2025veo].",
+      "open_problems": [
+        "A trusted automatic quality metric for text-to-image and video that replaces FID.",
+        "Benchmarks saturate once models are trained against them.",
+        "Watermarks that survive regeneration and editing, and provenance metadata that survives re-upload (our reading).",
+        "Measuring and preventing memorization at web scale."
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "key": "ho2020denoising",
+      "title": "Denoising Diffusion Probabilistic Models",
+      "authors": "Jonathan Ho, Ajay Jain, Pieter Abbeel",
+      "year": 2020,
+      "month": 6,
+      "venue": "NeurIPS 2020",
+      "arxiv": "2006.11239",
+      "url": "https://arxiv.org/abs/2006.11239",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-foundations"
+      ],
+      "contribution": "Showed high-quality image synthesis with diffusion models trained on a weighted variational bound linked to denoising score matching, reaching FID 3.17 on unconditional CIFAR-10.",
+      "milestone": true
+    },
+    {
+      "key": "song2020score",
+      "title": "Score-Based Generative Modeling through Stochastic Differential Equations",
+      "authors": "Yang Song, Jascha Sohl-Dickstein, Diederik P. Kingma et al.",
+      "year": 2020,
+      "month": 11,
+      "venue": "ICLR 2021",
+      "arxiv": "2011.13456",
+      "url": "https://arxiv.org/abs/2011.13456",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-foundations"
+      ],
+      "contribution": "Framed score-based and diffusion models as SDEs whose reverse depends only on the score, with an equivalent ODE for exact likelihoods and the first 1024x1024 images from a score-based model.",
+      "milestone": true
+    },
+    {
+      "key": "song2020denoising",
+      "title": "Denoising Diffusion Implicit Models",
+      "authors": "Jiaming Song, Chenlin Meng, Stefano Ermon",
+      "year": 2020,
+      "month": 10,
+      "venue": "ICLR 2021",
+      "arxiv": "2010.02502",
+      "url": "https://arxiv.org/abs/2010.02502",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-foundations"
+      ],
+      "contribution": "DDIM kept the DDPM training objective but sampled through non-Markovian processes, producing samples 10x to 50x faster in wall-clock time.",
+      "milestone": false
+    },
+    {
+      "key": "ho2022classifierfree",
+      "title": "Classifier-Free Diffusion Guidance",
+      "authors": "Jonathan Ho, Tim Salimans",
+      "year": 2022,
+      "month": 7,
+      "venue": "NeurIPS 2021 Workshop on Deep Generative Models",
+      "arxiv": "2207.12598",
+      "url": "https://arxiv.org/abs/2207.12598",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-foundations"
+      ],
+      "contribution": "Classifier-free guidance: jointly trains conditional and unconditional diffusion models and combines their estimates to trade diversity for quality, with no separate classifier.",
+      "milestone": true
+    },
+    {
+      "key": "karras2022elucidating",
+      "title": "Elucidating the Design Space of Diffusion-Based Generative Models",
+      "authors": "Tero Karras, Miika Aittala, Timo Aila et al.",
+      "year": 2022,
+      "month": 6,
+      "venue": "NeurIPS 2022",
+      "arxiv": "2206.00364",
+      "url": "https://arxiv.org/abs/2206.00364",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-foundations"
+      ],
+      "contribution": "EDM: a design space that separates sampling, training and preconditioning choices, reaching FID 1.79 on class-conditional CIFAR-10 with 35 network evaluations per image.",
+      "milestone": false
+    },
+    {
+      "key": "lu2022dpmsolver",
+      "title": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+      "authors": "Cheng Lu, Yuhao Zhou, Fan Bao et al.",
+      "year": 2022,
+      "month": 6,
+      "venue": "NeurIPS 2022",
+      "arxiv": "2206.00927",
+      "url": "https://arxiv.org/abs/2206.00927",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-foundations",
+        "efficiency-alignment"
+      ],
+      "contribution": "DPM-Solver: a training-free high-order ODE solver that computes the linear part of the diffusion ODE exactly, reaching FID 4.70 on CIFAR-10 in 10 function evaluations.",
+      "milestone": false
+    },
+    {
+      "key": "lipman2022flow",
+      "title": "Flow Matching for Generative Modeling",
+      "authors": "Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu et al.",
+      "year": 2022,
+      "month": 10,
+      "venue": "ICLR 2023",
+      "arxiv": "2210.02747",
+      "url": "https://arxiv.org/abs/2210.02747",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-foundations"
+      ],
+      "contribution": "Flow matching: simulation-free training of continuous normalizing flows by regressing vector fields of conditional probability paths; optimal-transport paths train and sample faster than diffusion paths.",
+      "milestone": true
+    },
+    {
+      "key": "liu2022flow",
+      "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+      "authors": "Xingchao Liu, Chengyue Gong, Qiang Liu",
+      "year": 2022,
+      "month": 9,
+      "venue": "ICLR 2023",
+      "arxiv": "2209.03003",
+      "url": "https://arxiv.org/abs/2209.03003",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-foundations"
+      ],
+      "contribution": "Rectified flow: learns ODEs along straight paths between two distributions; recursive rectification straightens them until a single Euler step gives high-quality samples.",
+      "milestone": false
+    },
+    {
+      "key": "geng2025mean",
+      "title": "Mean Flows for One-step Generative Modeling",
+      "authors": "Zhengyang Geng, Mingyang Deng, Xingjian Bai et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2505.13447",
+      "url": "https://arxiv.org/abs/2505.13447",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-foundations",
+        "efficiency-alignment"
+      ],
+      "contribution": "MeanFlow: models average rather than instantaneous velocity, reaching FID 3.43 with one function evaluation on ImageNet 256x256, trained from scratch without pre-training or distillation.",
+      "milestone": false
+    },
+    {
+      "key": "li2025back",
+      "title": "Back to Basics: Let Denoising Generative Models Denoise",
+      "authors": "Tianhong Li, Kaiming He",
+      "year": 2025,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2511.13720",
+      "url": "https://arxiv.org/abs/2511.13720",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-foundations",
+        "latent-spaces-backbones"
+      ],
+      "contribution": "JiT: argues denoisers should predict clean images, which lie on a low-dimensional manifold, so plain large-patch pixel Transformers generate well with no tokenizer, pre-training or extra loss.",
+      "milestone": false
+    },
+    {
+      "key": "rombach2021highresolution",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+      "authors": "Robin Rombach, Andreas Blattmann, Dominik Lorenz et al.",
+      "year": 2021,
+      "month": 12,
+      "venue": "CVPR 2022",
+      "arxiv": "2112.10752",
+      "url": "https://arxiv.org/abs/2112.10752",
+      "type": "method",
+      "themes": [
+        "latent-spaces-backbones",
+        "text-to-image-systems"
+      ],
+      "contribution": "Latent diffusion: trains diffusion in the latent space of a pretrained autoencoder with cross-attention conditioning, cutting the compute of pixel-space models; the approach behind Stable Diffusion.",
+      "milestone": true
+    },
+    {
+      "key": "peebles2022scalable",
+      "title": "Scalable Diffusion Models with Transformers",
+      "authors": "William Peebles, Saining Xie",
+      "year": 2022,
+      "month": 12,
+      "venue": "ICCV 2023",
+      "arxiv": "2212.09748",
+      "url": "https://arxiv.org/abs/2212.09748",
+      "type": "method",
+      "themes": [
+        "latent-spaces-backbones"
+      ],
+      "contribution": "DiT: replaces the U-Net with a Transformer over latent patches and shows FID improving with Gflops, reaching 2.27 on class-conditional ImageNet 256x256.",
+      "milestone": true
+    },
+    {
+      "key": "esser2020taming",
+      "title": "Taming Transformers for High-Resolution Image Synthesis",
+      "authors": "Patrick Esser, Robin Rombach, Björn Ommer",
+      "year": 2020,
+      "month": 12,
+      "venue": "CVPR 2021",
+      "arxiv": "2012.09841",
+      "url": "https://arxiv.org/abs/2012.09841",
+      "type": "method",
+      "themes": [
+        "latent-spaces-backbones",
+        "autoregressive-masked"
+      ],
+      "contribution": "VQGAN: a convolutional model learns a vocabulary of image constituents and a Transformer models their composition, enabling high-resolution synthesis.",
+      "milestone": false
+    },
+    {
+      "key": "yu2023language",
+      "title": "Language Model Beats Diffusion -- Tokenizer is Key to Visual Generation",
+      "authors": "Lijun Yu, José Lezama, Nitesh B. Gundavarapu et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "ICLR 2024",
+      "arxiv": "2310.05737",
+      "url": "https://arxiv.org/abs/2310.05737",
+      "type": "method",
+      "themes": [
+        "latent-spaces-backbones",
+        "autoregressive-masked"
+      ],
+      "contribution": "MAGVIT-v2: a shared image-video tokenizer with which language models outperform diffusion models on ImageNet and Kinetics generation benchmarks.",
+      "milestone": false
+    },
+    {
+      "key": "mentzer2023finite",
+      "title": "Finite Scalar Quantization: VQ-VAE Made Simple",
+      "authors": "Fabian Mentzer, David Minnen, Eirikur Agustsson et al.",
+      "year": 2023,
+      "month": 9,
+      "venue": "ICLR 2024",
+      "arxiv": "2309.15505",
+      "url": "https://arxiv.org/abs/2309.15505",
+      "type": "method",
+      "themes": [
+        "latent-spaces-backbones"
+      ],
+      "contribution": "FSQ: replaces vector quantization with scalar quantization of a few latent dimensions, avoiding codebook collapse and the auxiliary machinery VQ needs.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024deep",
+      "title": "Deep Compression Autoencoder for Efficient High-Resolution Diffusion Models",
+      "authors": "Junyu Chen, Han Cai, Junsong Chen et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "ICLR 2025",
+      "arxiv": "2410.10733",
+      "url": "https://arxiv.org/abs/2410.10733",
+      "type": "method",
+      "themes": [
+        "latent-spaces-backbones",
+        "efficiency-alignment"
+      ],
+      "contribution": "DC-AE: autoencoders with spatial compression up to 128x; on ImageNet 512x512 they give UViT-H 19.1x faster inference and 17.9x faster training than SD-VAE-f8 with better FID.",
+      "milestone": false
+    },
+    {
+      "key": "yu2024representation",
+      "title": "Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think",
+      "authors": "Sihyun Yu, Sangkyung Kwak, Huiwon Jang et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "ICLR 2025",
+      "arxiv": "2410.06940",
+      "url": "https://arxiv.org/abs/2410.06940",
+      "type": "method",
+      "themes": [
+        "latent-spaces-backbones"
+      ],
+      "contribution": "REPA: aligns a diffusion transformer's noisy hidden states with features from a pretrained visual encoder, speeding up SiT training by over 17.5x and reaching FID 1.42.",
+      "milestone": false
+    },
+    {
+      "key": "zheng2025diffusion",
+      "title": "Diffusion Transformers with Representation Autoencoders",
+      "authors": "Boyang Zheng, Nanye Ma, Shengbang Tong et al.",
+      "year": 2025,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2510.11690",
+      "url": "https://arxiv.org/abs/2510.11690",
+      "type": "method",
+      "themes": [
+        "latent-spaces-backbones"
+      ],
+      "contribution": "Representation Autoencoders: pretrained encoders (DINO, SigLIP, MAE) with trained decoders replace the VAE, reaching ImageNet FID 1.51 without guidance and 1.13 with guidance.",
+      "milestone": false
+    },
+    {
+      "key": "nichol2021glide",
+      "title": "GLIDE: Towards Photorealistic Image Generation and Editing with Text-Guided Diffusion Models",
+      "authors": "Alex Nichol, Prafulla Dhariwal, Aditya Ramesh et al.",
+      "year": 2021,
+      "month": 12,
+      "venue": "ICML 2022",
+      "arxiv": "2112.10741",
+      "url": "https://arxiv.org/abs/2112.10741",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems",
+        "diffusion-flow-foundations"
+      ],
+      "contribution": "GLIDE: a 3.5B text-conditional diffusion model; raters preferred classifier-free guidance over CLIP guidance, and preferred its samples over DALL-E even with CLIP reranking.",
+      "milestone": false
+    },
+    {
+      "key": "ramesh2022hierarchical",
+      "title": "Hierarchical Text-Conditional Image Generation with CLIP Latents",
+      "authors": "Aditya Ramesh, Prafulla Dhariwal, Alex Nichol et al.",
+      "year": 2022,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2204.06125",
+      "url": "https://arxiv.org/abs/2204.06125",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems"
+      ],
+      "contribution": "DALL-E 2 (unCLIP): a prior generates a CLIP image embedding from the caption and a diffusion decoder renders it, improving diversity with little loss in photorealism.",
+      "milestone": false
+    },
+    {
+      "key": "saharia2022photorealistic",
+      "title": "Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding",
+      "authors": "Chitwan Saharia, William Chan, Saurabh Saxena et al.",
+      "year": 2022,
+      "month": 5,
+      "venue": "NeurIPS 2022",
+      "arxiv": "2205.11487",
+      "url": "https://arxiv.org/abs/2205.11487",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems",
+        "evaluation-safety"
+      ],
+      "contribution": "Imagen: scaling a text-only pretrained language model (T5) helps more than scaling the image model; COCO FID 7.27 without COCO training, and the DrawBench benchmark.",
+      "milestone": true
+    },
+    {
+      "key": "podell2023sdxl",
+      "title": "SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis",
+      "authors": "Dustin Podell, Zion English, Kyle Lacey et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "ICLR 2024",
+      "arxiv": "2307.01952",
+      "url": "https://arxiv.org/abs/2307.01952",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems"
+      ],
+      "contribution": "SDXL: a three times larger U-Net, a second text encoder, multi-aspect-ratio training and a refinement model for open latent text-to-image generation.",
+      "milestone": false
+    },
+    {
+      "key": "esser2024scaling",
+      "title": "Scaling Rectified Flow Transformers for High-Resolution Image Synthesis",
+      "authors": "Patrick Esser, Sumith Kulal, Andreas Blattmann et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "ICML 2024",
+      "arxiv": "2403.03206",
+      "url": "https://arxiv.org/abs/2403.03206",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems",
+        "diffusion-flow-foundations",
+        "latent-spaces-backbones"
+      ],
+      "contribution": "Stable Diffusion 3: rectified flow with timestep sampling biased toward perceptually relevant scales and the MMDiT architecture with separate text and image weights, with predictable scaling.",
+      "milestone": true
+    },
+    {
+      "key": "chen2023pixart",
+      "title": "PixArt-$α$: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis",
+      "authors": "Junsong Chen, Jincheng Yu, Chongjian Ge et al.",
+      "year": 2023,
+      "month": 9,
+      "venue": "ICLR 2024",
+      "arxiv": "2310.00426",
+      "url": "https://arxiv.org/abs/2310.00426",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems"
+      ],
+      "contribution": "PixArt-alpha: a cross-attention DiT trained in three stages on dense VLM pseudo-captions, in 10.8% of Stable Diffusion v1.5's training time (675 versus 6,250 A100 GPU days).",
+      "milestone": false
+    },
+    {
+      "key": "xie2024sana",
+      "title": "SANA: Efficient High-Resolution Image Synthesis with Linear Diffusion Transformers",
+      "authors": "Enze Xie, Junsong Chen, Junyu Chen et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "ICLR 2025",
+      "arxiv": "2410.10629",
+      "url": "https://arxiv.org/abs/2410.10629",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems",
+        "efficiency-alignment"
+      ],
+      "contribution": "Sana: a 0.6B linear-attention DiT with a 32x autoencoder and a small decoder-only LLM text encoder, 20x smaller and 100+ times faster in throughput than FLUX-12B.",
+      "milestone": false
+    },
+    {
+      "key": "blackforestlabs2025flux1",
+      "title": "FLUX.1 Kontext: Flow Matching for In-Context Image Generation and Editing in Latent Space",
+      "authors": "Black Forest Labs, Stephen Batifol, Andreas Blattmann et al.",
+      "year": 2025,
+      "month": 6,
+      "venue": "Technical report",
+      "arxiv": "2506.15742",
+      "url": "https://arxiv.org/abs/2506.15742",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems",
+        "control-editing",
+        "evaluation-safety"
+      ],
+      "contribution": "FLUX.1 Kontext: a flow-matching model unifying generation and editing through sequence concatenation, with better multi-turn consistency and the 1,026-pair KontextBench.",
+      "milestone": false
+    },
+    {
+      "key": "wu2025qwenimage",
+      "title": "Qwen-Image Technical Report",
+      "authors": "Chenfei Wu, Jiahao Li, Jingren Zhou et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "Technical report",
+      "arxiv": "2508.02324",
+      "url": "https://arxiv.org/abs/2508.02324",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems",
+        "control-editing"
+      ],
+      "contribution": "Qwen-Image: Qwen2.5-VL with an MMDiT, a text-rendering curriculum up to paragraph-level English and Chinese text, and dual VLM and VAE encoding of edit inputs.",
+      "milestone": false
+    },
+    {
+      "key": "zhao2026qwenimage",
+      "title": "Qwen-Image-2.0 Technical Report",
+      "authors": "Bing Zhao, Chenfei Wu, Deqing Li et al.",
+      "year": 2026,
+      "month": 5,
+      "venue": "Technical report",
+      "arxiv": "2605.10730",
+      "url": "https://arxiv.org/abs/2605.10730",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems"
+      ],
+      "contribution": "Qwen-Image-2.0: Qwen3-VL as condition encoder with an MMDiT for generation and editing in one model, with instructions of up to 1K tokens for slides, posters and infographics.",
+      "milestone": false
+    },
+    {
+      "key": "yu2022scaling",
+      "title": "Scaling Autoregressive Models for Content-Rich Text-to-Image Generation",
+      "authors": "Jiahui Yu, Yuanzhong Xu, Jing Yu Koh et al.",
+      "year": 2022,
+      "month": 6,
+      "venue": "TMLR 2022",
+      "arxiv": "2206.10789",
+      "url": "https://arxiv.org/abs/2206.10789",
+      "type": "model",
+      "themes": [
+        "autoregressive-masked",
+        "evaluation-safety"
+      ],
+      "contribution": "Parti: text-to-image as sequence-to-sequence modeling over ViT-VQGAN tokens, scaled to 20B parameters (zero-shot COCO FID 7.23), with the PartiPrompts benchmark.",
+      "milestone": false
+    },
+    {
+      "key": "chang2022maskgit",
+      "title": "MaskGIT: Masked Generative Image Transformer",
+      "authors": "Huiwen Chang, Han Zhang, Lu Jiang et al.",
+      "year": 2022,
+      "month": 2,
+      "venue": "CVPR 2022",
+      "arxiv": "2202.04200",
+      "url": "https://arxiv.org/abs/2202.04200",
+      "type": "method",
+      "themes": [
+        "autoregressive-masked"
+      ],
+      "contribution": "MaskGIT: a bidirectional Transformer predicts masked tokens and refines all tokens in parallel, accelerating autoregressive decoding by up to 64x.",
+      "milestone": false
+    },
+    {
+      "key": "sun2024autoregressive",
+      "title": "Autoregressive Model Beats Diffusion: Llama for Scalable Image Generation",
+      "authors": "Peize Sun, Yi Jiang, Shoufa Chen et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2406.06525",
+      "url": "https://arxiv.org/abs/2406.06525",
+      "type": "model",
+      "themes": [
+        "autoregressive-masked"
+      ],
+      "contribution": "LlamaGen: vanilla Llama-style next-token models reach FID 2.18 on ImageNet 256x256 at 3.1B parameters, and LLM serving frameworks speed them up by 326-414%.",
+      "milestone": false
+    },
+    {
+      "key": "tian2024visual",
+      "title": "Visual Autoregressive Modeling: Scalable Image Generation via Next-Scale Prediction",
+      "authors": "Keyu Tian, Yi Jiang, Zehuan Yuan et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2404.02905",
+      "url": "https://arxiv.org/abs/2404.02905",
+      "type": "method",
+      "themes": [
+        "autoregressive-masked"
+      ],
+      "contribution": "VAR: coarse-to-fine next-scale prediction cuts an autoregressive baseline's ImageNet 256x256 FID from 18.65 to 1.73 with about 20x faster inference, outperforming DiT, with power-law scaling.",
+      "milestone": true
+    },
+    {
+      "key": "li2024autoregressive",
+      "title": "Autoregressive Image Generation without Vector Quantization",
+      "authors": "Tianhong Li, Yonglong Tian, He Li et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2406.11838",
+      "url": "https://arxiv.org/abs/2406.11838",
+      "type": "method",
+      "themes": [
+        "autoregressive-masked"
+      ],
+      "contribution": "MAR: autoregressive generation over continuous tokens, modeling each token with a Diffusion Loss instead of categorical cross-entropy, removing vector quantization.",
+      "milestone": false
+    },
+    {
+      "key": "han2024infinity",
+      "title": "Infinity: Scaling Bitwise AutoRegressive Modeling for High-Resolution Image Synthesis",
+      "authors": "Jian Han, Jinlai Liu, Yi Jiang et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "CVPR 2025",
+      "arxiv": "2412.04431",
+      "url": "https://arxiv.org/abs/2412.04431",
+      "type": "model",
+      "themes": [
+        "autoregressive-masked"
+      ],
+      "contribution": "Infinity: bitwise next-scale autoregression with an infinite-vocabulary tokenizer; GenEval 0.73 versus SD3-Medium's 0.62, and a 1024x1024 image in 0.8 s.",
+      "milestone": false
+    },
+    {
+      "key": "nextstepteam2025nextstep1",
+      "title": "NextStep-1: Toward Autoregressive Image Generation with Continuous Tokens at Scale",
+      "authors": "NextStep Team, Chunrui Han, Guopeng Li et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "Technical report",
+      "arxiv": "2508.10711",
+      "url": "https://arxiv.org/abs/2508.10711",
+      "type": "model",
+      "themes": [
+        "autoregressive-masked"
+      ],
+      "contribution": "NextStep-1: a 14B autoregressive model with a 157M flow-matching head over continuous image tokens, state of the art among autoregressive text-to-image models, with editing.",
+      "milestone": false
+    },
+    {
+      "key": "ho2022video",
+      "title": "Video Diffusion Models",
+      "authors": "Jonathan Ho, Tim Salimans, Alexey Gritsenko et al.",
+      "year": 2022,
+      "month": 4,
+      "venue": "NeurIPS 2022",
+      "arxiv": "2204.03458",
+      "url": "https://arxiv.org/abs/2204.03458",
+      "type": "method",
+      "themes": [
+        "video-generation"
+      ],
+      "contribution": "Video Diffusion Models: extends the image diffusion architecture to video and trains jointly on images and videos, reducing gradient variance and speeding up optimization.",
+      "milestone": false
+    },
+    {
+      "key": "blattmann2023align",
+      "title": "Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models",
+      "authors": "Andreas Blattmann, Robin Rombach, Huan Ling et al.",
+      "year": 2023,
+      "month": 4,
+      "venue": "CVPR 2023",
+      "arxiv": "2304.08818",
+      "url": "https://arxiv.org/abs/2304.08818",
+      "type": "method",
+      "themes": [
+        "video-generation"
+      ],
+      "contribution": "Video LDM: adds a temporal dimension to a pretrained image latent diffusion model and fine-tunes on videos, turning Stable Diffusion into text-to-video at up to 1280x2048.",
+      "milestone": false
+    },
+    {
+      "key": "blattmann2023stable",
+      "title": "Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets",
+      "authors": "Andreas Blattmann, Tim Dockhorn, Sumith Kulal et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2311.15127",
+      "url": "https://arxiv.org/abs/2311.15127",
+      "type": "model",
+      "themes": [
+        "video-generation",
+        "control-editing"
+      ],
+      "contribution": "Stable Video Diffusion: three training stages (text-to-image pretraining, video pretraining, high-quality fine-tuning), showing that a well-curated video pretraining set is necessary.",
+      "milestone": false
+    },
+    {
+      "key": "polyak2024movie",
+      "title": "Movie Gen: A Cast of Media Foundation Models",
+      "authors": "Adam Polyak, Amit Zohar, Andrew Brown et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "Technical report",
+      "arxiv": "2410.13720",
+      "url": "https://arxiv.org/abs/2410.13720",
+      "type": "model",
+      "themes": [
+        "video-generation"
+      ],
+      "contribution": "Movie Gen: a cast of models led by a 30B Transformer with a 73K-token context (16 s at 16 fps), plus synchronized audio, instruction-based editing and personalized video.",
+      "milestone": false
+    },
+    {
+      "key": "yang2024cogvideox",
+      "title": "CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer",
+      "authors": "Zhuoyi Yang, Jiayan Teng, Wendi Zheng et al.",
+      "year": 2024,
+      "month": 8,
+      "venue": "ICLR 2025",
+      "arxiv": "2408.06072",
+      "url": "https://arxiv.org/abs/2408.06072",
+      "type": "model",
+      "themes": [
+        "video-generation"
+      ],
+      "contribution": "CogVideoX: text-to-video with a 3D VAE that compresses space and time and an expert Transformer with expert adaptive LayerNorm for text-video fusion.",
+      "milestone": false
+    },
+    {
+      "key": "kong2024hunyuanvideo",
+      "title": "HunyuanVideo: A Systematic Framework For Large Video Generative Models",
+      "authors": "Weijie Kong, Qi Tian, Zijian Zhang et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "Technical report",
+      "arxiv": "2412.03603",
+      "url": "https://arxiv.org/abs/2412.03603",
+      "type": "model",
+      "themes": [
+        "video-generation"
+      ],
+      "contribution": "HunyuanVideo: an open-source video foundation model with over 13B parameters, the largest open-source video generator at release.",
+      "milestone": false
+    },
+    {
+      "key": "teamwan2025wan",
+      "title": "Wan: Open and Advanced Large-Scale Video Generative Models",
+      "authors": "Team Wan, Ang Wang, Baole Ai et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "Technical report",
+      "arxiv": "2503.20314",
+      "url": "https://arxiv.org/abs/2503.20314",
+      "type": "model",
+      "themes": [
+        "video-generation"
+      ],
+      "contribution": "Wan: an open suite of video foundation models; the 14B model, trained on billions of images and videos, shows scaling with data and model size, and the 1.3B model needs 8.19 GB of VRAM.",
+      "milestone": true
+    },
+    {
+      "key": "hacohen2024ltxvideo",
+      "title": "LTX-Video: Realtime Video Latent Diffusion",
+      "authors": "Yoav HaCohen, Nisan Chiprut, Benny Brazowski et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "Technical report",
+      "arxiv": "2501.00103",
+      "url": "https://arxiv.org/abs/2501.00103",
+      "type": "model",
+      "themes": [
+        "video-generation",
+        "latent-spaces-backbones"
+      ],
+      "contribution": "LTX-Video: a 1:192-compression video VAE (32x32x8 pixels per token) whose decoder also performs the final denoising step, making 5 s of 768x512 video in 2 s on an H100.",
+      "milestone": false
+    },
+    {
+      "key": "sandai2025magi1",
+      "title": "MAGI-1: Autoregressive Video Generation at Scale",
+      "authors": "Sand. ai, Hansi Teng, Hongyu Jia et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "Technical report",
+      "arxiv": "2505.13211",
+      "url": "https://arxiv.org/abs/2505.13211",
+      "type": "model",
+      "themes": [
+        "video-generation",
+        "autoregressive-masked"
+      ],
+      "contribution": "MAGI-1: a 24B chunk-wise autoregressive video diffusion model with per-chunk noise rising over time, supporting streaming with constant peak inference cost at any length.",
+      "milestone": false
+    },
+    {
+      "key": "hacohen2026ltx2",
+      "title": "LTX-2: Efficient Joint Audio-Visual Foundation Model",
+      "authors": "Yoav HaCohen, Benny Brazowski, Nisan Chiprut et al.",
+      "year": 2026,
+      "month": 1,
+      "venue": "Technical report",
+      "arxiv": "2601.03233",
+      "url": "https://arxiv.org/abs/2601.03233",
+      "type": "model",
+      "themes": [
+        "video-generation"
+      ],
+      "contribution": "LTX-2: an open-source joint audio-video model with a 14B video stream and a 5B audio stream coupled by bidirectional cross-attention, with modality-aware classifier-free guidance.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024diffusion",
+      "title": "Diffusion Forcing: Next-token Prediction Meets Full-Sequence Diffusion",
+      "authors": "Boyuan Chen, Diego Marti Monso, Yilun Du et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2407.01392",
+      "url": "https://arxiv.org/abs/2407.01392",
+      "type": "method",
+      "themes": [
+        "video-generation"
+      ],
+      "contribution": "Diffusion Forcing: trains denoising with independent per-token noise levels so a causal model can roll out video beyond its training horizon.",
+      "milestone": false
+    },
+    {
+      "key": "yin2024slow",
+      "title": "From Slow Bidirectional to Fast Autoregressive Video Diffusion Models",
+      "authors": "Tianwei Yin, Qiang Zhang, Richard Zhang et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "CVPR 2025",
+      "arxiv": "2412.07772",
+      "url": "https://arxiv.org/abs/2412.07772",
+      "type": "method",
+      "themes": [
+        "video-generation",
+        "efficiency-alignment"
+      ],
+      "contribution": "CausVid: adapts a bidirectional video diffusion transformer into a causal 4-step generator distilled with DMD, streaming at 9.4 FPS on one GPU with KV caching.",
+      "milestone": false
+    },
+    {
+      "key": "huang2025self",
+      "title": "Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion",
+      "authors": "Xun Huang, Zhengqi Li, Guande He et al.",
+      "year": 2025,
+      "month": 6,
+      "venue": "NeurIPS 2025",
+      "arxiv": "2506.08009",
+      "url": "https://arxiv.org/abs/2506.08009",
+      "type": "method",
+      "themes": [
+        "video-generation"
+      ],
+      "contribution": "Self Forcing: trains autoregressive video diffusion on its own rollouts with KV caching and a video-level loss, addressing exposure bias and streaming in real time with sub-second latency.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2025frame",
+      "title": "Frame Context Packing and Drift Prevention in Next-Frame-Prediction Video Diffusion Models",
+      "authors": "Lvmin Zhang, Shengqu Cai, Muyang Li et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2504.12626",
+      "url": "https://arxiv.org/abs/2504.12626",
+      "type": "method",
+      "themes": [
+        "video-generation"
+      ],
+      "contribution": "FramePack: packs frame contexts by importance into a fixed context length for inference over thousands of frames, with drift-prevention methods against error accumulation.",
+      "milestone": false
+    },
+    {
+      "key": "li2026video",
+      "title": "Video Generation Models: A Survey of Post-Training and Alignment",
+      "authors": "Chaoyu Li, Xiaoyi Gu, Yogesh Kulkarni et al.",
+      "year": 2026,
+      "month": 9,
+      "venue": "TMLR 2026",
+      "arxiv": "2610.00812",
+      "url": "https://arxiv.org/abs/2610.00812",
+      "type": "survey",
+      "themes": [
+        "video-generation",
+        "efficiency-alignment"
+      ],
+      "contribution": "Survey of post-training and alignment for video generation models, organized into supervised fine-tuning, self-training and distillation, preference- and reward-based, and inference-time methods.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2023adding",
+      "title": "Adding Conditional Control to Text-to-Image Diffusion Models",
+      "authors": "Lvmin Zhang, Anyi Rao, Maneesh Agrawala",
+      "year": 2023,
+      "month": 2,
+      "venue": "ICCV 2023",
+      "arxiv": "2302.05543",
+      "url": "https://arxiv.org/abs/2302.05543",
+      "type": "method",
+      "themes": [
+        "control-editing"
+      ],
+      "contribution": "ControlNet: adds spatial controls such as edges, depth, pose and segmentation to a locked pretrained diffusion model by reusing its encoding layers, joined through zero convolutions.",
+      "milestone": true
+    },
+    {
+      "key": "ye2023ipadapter",
+      "title": "IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models",
+      "authors": "Hu Ye, Jun Zhang, Sibo Liu et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2308.06721",
+      "url": "https://arxiv.org/abs/2308.06721",
+      "type": "method",
+      "themes": [
+        "control-editing"
+      ],
+      "contribution": "IP-Adapter: a 22M-parameter adapter with decoupled cross-attention that adds image prompts to pretrained text-to-image models, comparable to or better than a fully fine-tuned image-prompt model.",
+      "milestone": false
+    },
+    {
+      "key": "ruiz2022dreambooth",
+      "title": "DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation",
+      "authors": "Nataniel Ruiz, Yuanzhen Li, Varun Jampani et al.",
+      "year": 2022,
+      "month": 8,
+      "venue": "CVPR 2023",
+      "arxiv": "2208.12242",
+      "url": "https://arxiv.org/abs/2208.12242",
+      "type": "method",
+      "themes": [
+        "control-editing"
+      ],
+      "contribution": "DreamBooth: fine-tunes a text-to-image model on a few images to bind a unique identifier to a subject, with a class-specific prior-preservation loss.",
+      "milestone": false
+    },
+    {
+      "key": "gal2022image",
+      "title": "An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion",
+      "authors": "Rinon Gal, Yuval Alaluf, Yuval Atzmon et al.",
+      "year": 2022,
+      "month": 8,
+      "venue": "ICLR 2023",
+      "arxiv": "2208.01618",
+      "url": "https://arxiv.org/abs/2208.01618",
+      "type": "method",
+      "themes": [
+        "control-editing"
+      ],
+      "contribution": "Textual Inversion: learns new word embeddings for a concept from 3-5 images in the embedding space of a frozen text-to-image model.",
+      "milestone": false
+    },
+    {
+      "key": "meng2021sdedit",
+      "title": "SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations",
+      "authors": "Chenlin Meng, Yutong He, Yang Song et al.",
+      "year": 2021,
+      "month": 8,
+      "venue": "ICLR 2022",
+      "arxiv": "2108.01073",
+      "url": "https://arxiv.org/abs/2108.01073",
+      "type": "method",
+      "themes": [
+        "control-editing"
+      ],
+      "contribution": "SDEdit: guided synthesis and editing by noising a user guide and denoising it through a diffusion SDE prior, with no task-specific training or inversion.",
+      "milestone": false
+    },
+    {
+      "key": "hertz2022prompttoprompt",
+      "title": "Prompt-to-Prompt Image Editing with Cross Attention Control",
+      "authors": "Amir Hertz, Ron Mokady, Jay Tenenbaum et al.",
+      "year": 2022,
+      "month": 8,
+      "venue": "ICLR 2023",
+      "arxiv": "2208.01626",
+      "url": "https://arxiv.org/abs/2208.01626",
+      "type": "method",
+      "themes": [
+        "control-editing"
+      ],
+      "contribution": "Prompt-to-Prompt: shows that cross-attention layers tie image layout to prompt words, enabling edits by changing the text prompt alone.",
+      "milestone": false
+    },
+    {
+      "key": "brooks2022instructpix2pix",
+      "title": "InstructPix2Pix: Learning to Follow Image Editing Instructions",
+      "authors": "Tim Brooks, Aleksander Holynski, Alexei A. Efros",
+      "year": 2022,
+      "month": 11,
+      "venue": "CVPR 2023",
+      "arxiv": "2211.09800",
+      "url": "https://arxiv.org/abs/2211.09800",
+      "type": "method",
+      "themes": [
+        "control-editing"
+      ],
+      "contribution": "InstructPix2Pix: an instruction-following editor trained on before-and-after examples generated with GPT-3 and Stable Diffusion, editing in seconds without per-example fine-tuning.",
+      "milestone": false
+    },
+    {
+      "key": "liu2025step1xedit",
+      "title": "Step1X-Edit: A Practical Framework for General Image Editing",
+      "authors": "Shiyu Liu, Yucheng Han, Peng Xing et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "Technical report",
+      "arxiv": "2504.17761",
+      "url": "https://arxiv.org/abs/2504.17761",
+      "type": "model",
+      "themes": [
+        "control-editing",
+        "evaluation-safety"
+      ],
+      "contribution": "Step1X-Edit: a released image editor that feeds image and instruction to a multimodal LLM and renders with a diffusion decoder, evaluated on GEdit-Bench of real user instructions.",
+      "milestone": false
+    },
+    {
+      "key": "he2024cameractrl",
+      "title": "CameraCtrl: Enabling Camera Control for Text-to-Video Generation",
+      "authors": "Hao He, Yinghao Xu, Yuwei Guo et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2404.02101",
+      "url": "https://arxiv.org/abs/2404.02101",
+      "type": "method",
+      "themes": [
+        "control-editing"
+      ],
+      "contribution": "CameraCtrl: a plug-and-play camera-pose module trained on top of a video diffusion model for precise camera control, leaving the base model untouched.",
+      "milestone": false
+    },
+    {
+      "key": "song2023consistency",
+      "title": "Consistency Models",
+      "authors": "Yang Song, Prafulla Dhariwal, Mark Chen et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "ICML 2023",
+      "arxiv": "2303.01469",
+      "url": "https://arxiv.org/abs/2303.01469",
+      "type": "method",
+      "themes": [
+        "efficiency-alignment",
+        "diffusion-flow-foundations"
+      ],
+      "contribution": "Consistency models: map noise directly to data for one-step generation, distilled or trained standalone, with one-step FID 3.55 on CIFAR-10 and 6.20 on ImageNet 64x64.",
+      "milestone": true
+    },
+    {
+      "key": "luo2023latent",
+      "title": "Latent Consistency Models: Synthesizing High-Resolution Images with Few-Step Inference",
+      "authors": "Simian Luo, Yiqin Tan, Longbo Huang et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2310.04378",
+      "url": "https://arxiv.org/abs/2310.04378",
+      "type": "method",
+      "themes": [
+        "efficiency-alignment"
+      ],
+      "contribution": "Latent Consistency Models: distil classifier-free-guided latent diffusion into 2-4-step samplers; a 768x768 model trains in 32 A100 GPU hours.",
+      "milestone": false
+    },
+    {
+      "key": "sauer2023adversarial",
+      "title": "Adversarial Diffusion Distillation",
+      "authors": "Axel Sauer, Dominik Lorenz, Andreas Blattmann et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "ECCV 2024",
+      "arxiv": "2311.17042",
+      "url": "https://arxiv.org/abs/2311.17042",
+      "type": "method",
+      "themes": [
+        "efficiency-alignment"
+      ],
+      "contribution": "Adversarial Diffusion Distillation: score distillation plus an adversarial loss matches SDXL in four steps and enables single-step, real-time synthesis with foundation models.",
+      "milestone": false
+    },
+    {
+      "key": "yin2023onestep",
+      "title": "One-step Diffusion with Distribution Matching Distillation",
+      "authors": "Tianwei Yin, Michaël Gharbi, Richard Zhang et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "CVPR 2024",
+      "arxiv": "2311.18828",
+      "url": "https://arxiv.org/abs/2311.18828",
+      "type": "method",
+      "themes": [
+        "efficiency-alignment"
+      ],
+      "contribution": "Distribution Matching Distillation: turns a diffusion model into a one-step generator by matching distributions with two score functions, reaching FID 11.49 on zero-shot COCO-30k at 20 FPS.",
+      "milestone": false
+    },
+    {
+      "key": "li2024svdquant",
+      "title": "SVDQuant: Absorbing Outliers by Low-Rank Components for 4-Bit Diffusion Models",
+      "authors": "Muyang Li, Yujun Lin, Zhekai Zhang et al.",
+      "year": 2024,
+      "month": 11,
+      "venue": "ICLR 2025",
+      "arxiv": "2411.05007",
+      "url": "https://arxiv.org/abs/2411.05007",
+      "type": "method",
+      "themes": [
+        "efficiency-alignment"
+      ],
+      "contribution": "SVDQuant: 4-bit weights and activations with outliers absorbed by a high-precision low-rank branch; on 12B FLUX.1, 3.5x less memory and 3.0x faster than W4A16 on a 16 GB laptop RTX 4090.",
+      "milestone": false
+    },
+    {
+      "key": "liu2024timestep",
+      "title": "Timestep Embedding Tells: It's Time to Cache for Video Diffusion Model",
+      "authors": "Feng Liu, Shiwei Zhang, Xiaofeng Wang et al.",
+      "year": 2024,
+      "month": 11,
+      "venue": "CVPR 2025",
+      "arxiv": "2411.19108",
+      "url": "https://arxiv.org/abs/2411.19108",
+      "type": "method",
+      "themes": [
+        "efficiency-alignment"
+      ],
+      "contribution": "TeaCache: training-free caching that estimates output changes from timestep-modulated inputs, up to 4.41x faster on Open-Sora-Plan with a 0.07% VBench drop.",
+      "milestone": false
+    },
+    {
+      "key": "black2023training",
+      "title": "Training Diffusion Models with Reinforcement Learning",
+      "authors": "Kevin Black, Michael Janner, Yilun Du et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "ICLR 2024",
+      "arxiv": "2305.13301",
+      "url": "https://arxiv.org/abs/2305.13301",
+      "type": "method",
+      "themes": [
+        "efficiency-alignment"
+      ],
+      "contribution": "DDPO: policy-gradient RL for diffusion models by posing denoising as a multi-step decision process, optimizing compressibility, aesthetic quality and VLM-judged prompt alignment.",
+      "milestone": false
+    },
+    {
+      "key": "wallace2023diffusion",
+      "title": "Diffusion Model Alignment Using Direct Preference Optimization",
+      "authors": "Bram Wallace, Meihua Dang, Rafael Rafailov et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "CVPR 2024",
+      "arxiv": "2311.12908",
+      "url": "https://arxiv.org/abs/2311.12908",
+      "type": "method",
+      "themes": [
+        "efficiency-alignment"
+      ],
+      "contribution": "Diffusion-DPO: direct preference optimization for diffusion via the evidence lower bound; tuning SDXL on 851K Pick-a-Pic pairs beat SDXL with its refiner in human evaluation.",
+      "milestone": false
+    },
+    {
+      "key": "xu2023imagereward",
+      "title": "ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation",
+      "authors": "Jiazheng Xu, Xiao Liu, Yuchen Wu et al.",
+      "year": 2023,
+      "month": 4,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2304.05977",
+      "url": "https://arxiv.org/abs/2304.05977",
+      "type": "method",
+      "themes": [
+        "efficiency-alignment",
+        "evaluation-safety"
+      ],
+      "contribution": "ImageReward: a text-to-image human-preference reward model trained on 137k expert comparisons, with Reward Feedback Learning (ReFL) to tune diffusion models against it.",
+      "milestone": false
+    },
+    {
+      "key": "kirstain2023pickapic",
+      "title": "Pick-a-Pic: An Open Dataset of User Preferences for Text-to-Image Generation",
+      "authors": "Yuval Kirstain, Adam Polyak, Uriel Singer et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2305.01569",
+      "url": "https://arxiv.org/abs/2305.01569",
+      "type": "dataset",
+      "themes": [
+        "efficiency-alignment",
+        "evaluation-safety"
+      ],
+      "contribution": "Pick-a-Pic: an open dataset of real users' preferences over generated images, and PickScore, a CLIP-based scorer that correlates with human model rankings better than other automatic metrics.",
+      "milestone": false
+    },
+    {
+      "key": "liu2025flowgrpo",
+      "title": "Flow-GRPO: Training Flow Matching Models via Online RL",
+      "authors": "Jie Liu, Gongye Liu, Jiajun Liang et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2505.05470",
+      "url": "https://arxiv.org/abs/2505.05470",
+      "type": "method",
+      "themes": [
+        "efficiency-alignment"
+      ],
+      "contribution": "Flow-GRPO: online policy-gradient RL for flow matching via ODE-to-SDE conversion; RL-tuned SD3.5-M raised GenEval accuracy from 63% to 95% with very little reward hacking.",
+      "milestone": false
+    },
+    {
+      "key": "heusel2017gans",
+      "title": "GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium",
+      "authors": "Martin Heusel, Hubert Ramsauer, Thomas Unterthiner et al.",
+      "year": 2017,
+      "month": 6,
+      "venue": "NeurIPS 2017",
+      "arxiv": "1706.08500",
+      "url": "https://arxiv.org/abs/1706.08500",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-safety"
+      ],
+      "contribution": "Introduced the Frechet Inception Distance (FID), which captures the similarity of generated images to real ones better than the Inception Score, alongside the TTUR rule for GAN training.",
+      "milestone": false
+    },
+    {
+      "key": "jayasumana2023rethinking",
+      "title": "Rethinking FID: Towards a Better Evaluation Metric for Image Generation",
+      "authors": "Sadeep Jayasumana, Srikumar Ramalingam, Andreas Veit et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "CVPR 2024",
+      "arxiv": "2401.09603",
+      "url": "https://arxiv.org/abs/2401.09603",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-safety"
+      ],
+      "contribution": "Showed FID's weaknesses for modern text-to-image models (Inception features, normality assumption, sample size) and proposed CMMD, an unbiased MMD on CLIP embeddings.",
+      "milestone": false
+    },
+    {
+      "key": "hessel2021clipscore",
+      "title": "CLIPScore: A Reference-free Evaluation Metric for Image Captioning",
+      "authors": "Jack Hessel, Ari Holtzman, Maxwell Forbes et al.",
+      "year": 2021,
+      "month": 4,
+      "venue": "EMNLP 2021",
+      "arxiv": "2104.08718",
+      "url": "https://arxiv.org/abs/2104.08718",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-safety"
+      ],
+      "contribution": "CLIPScore: reference-free evaluation of image-caption compatibility with CLIP, originally proposed for image captioning.",
+      "milestone": false
+    },
+    {
+      "key": "huang2023t2icompbench",
+      "title": "T2I-CompBench++: An Enhanced and Comprehensive Benchmark for Compositional Text-to-image Generation",
+      "authors": "Kaiyi Huang, Chengqi Duan, Kaiyue Sun et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "NeurIPS 2023 Datasets and Benchmarks",
+      "arxiv": "2307.06350",
+      "url": "https://arxiv.org/abs/2307.06350",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-safety"
+      ],
+      "contribution": "T2I-CompBench++: 8,000 compositional prompts across attribute binding, object relationships, numeracy and complex compositions, with detection- and MLLM-based metrics.",
+      "milestone": false
+    },
+    {
+      "key": "ghosh2023geneval",
+      "title": "GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment",
+      "authors": "Dhruba Ghosh, Hanna Hajishirzi, Ludwig Schmidt",
+      "year": 2023,
+      "month": 10,
+      "venue": "NeurIPS 2023 Datasets and Benchmarks",
+      "arxiv": "2310.11513",
+      "url": "https://arxiv.org/abs/2310.11513",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-safety"
+      ],
+      "contribution": "GenEval: object-detector checks of co-occurrence, position, count and color, finding models weakest on spatial relations and attribute binding.",
+      "milestone": false
+    },
+    {
+      "key": "hu2024ella",
+      "title": "ELLA: Equip Diffusion Models with LLM for Enhanced Semantic Alignment",
+      "authors": "Xiwei Hu, Rui Wang, Yixiao Fang et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2403.05135",
+      "url": "https://arxiv.org/abs/2403.05135",
+      "type": "method",
+      "themes": [
+        "evaluation-safety",
+        "text-to-image-systems"
+      ],
+      "contribution": "ELLA: equips diffusion models with an LLM through a Timestep-Aware Semantic Connector for dense prompts, and introduces DPG-Bench of 1K dense prompts.",
+      "milestone": false
+    },
+    {
+      "key": "huang2023vbench",
+      "title": "VBench: Comprehensive Benchmark Suite for Video Generative Models",
+      "authors": "Ziqi Huang, Yinan He, Jiashuo Yu et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "CVPR 2024",
+      "arxiv": "2311.17982",
+      "url": "https://arxiv.org/abs/2311.17982",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-safety"
+      ],
+      "contribution": "VBench: splits video generation quality into 16 hierarchical, disentangled dimensions with tailored prompts, validated against human preference annotations per dimension.",
+      "milestone": false
+    },
+    {
+      "key": "zheng2025vbench",
+      "title": "VBench-2.0: Advancing Video Generation Benchmark Suite for Intrinsic Faithfulness",
+      "authors": "Dian Zheng, Ziqi Huang, Hongbo Liu et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2503.21755",
+      "url": "https://arxiv.org/abs/2503.21755",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-safety",
+        "video-generation"
+      ],
+      "contribution": "VBench-2.0: evaluates intrinsic faithfulness (human fidelity, controllability, creativity, physics, commonsense) with VLMs, LLMs and anomaly detectors.",
+      "milestone": false
+    },
+    {
+      "key": "carlini2023extracting",
+      "title": "Extracting Training Data from Diffusion Models",
+      "authors": "Nicholas Carlini, Jamie Hayes, Milad Nasr et al.",
+      "year": 2023,
+      "month": 1,
+      "venue": "USENIX Security 2023",
+      "arxiv": "2301.13188",
+      "url": "https://arxiv.org/abs/2301.13188",
+      "type": "method",
+      "themes": [
+        "evaluation-safety"
+      ],
+      "contribution": "Extracted over a thousand training images from state-of-the-art diffusion models with a generate-and-filter attack, finding them much less private than GANs.",
+      "milestone": false
+    },
+    {
+      "key": "wen2023treering",
+      "title": "Tree-Ring Watermarks: Fingerprints for Diffusion Images that are Invisible and Robust",
+      "authors": "Yuxin Wen, John Kirchenbauer, Jonas Geiping et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2305.20030",
+      "url": "https://arxiv.org/abs/2305.20030",
+      "type": "method",
+      "themes": [
+        "evaluation-safety"
+      ],
+      "contribution": "Tree-Ring watermarking: embeds a Fourier-space pattern in the initial noise and detects it by inverting the diffusion process, robust to crops, flips and rotations.",
+      "milestone": false
+    },
+    {
+      "key": "gowal2025synthidimage",
+      "title": "SynthID-Image: Image watermarking at internet scale",
+      "authors": "Sven Gowal, Rudy Bunel, Florian Stimberg et al.",
+      "year": 2025,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2510.09263",
+      "url": "https://arxiv.org/abs/2510.09263",
+      "type": "system",
+      "themes": [
+        "evaluation-safety"
+      ],
+      "contribution": "SynthID-Image: a deep-learning system for invisibly watermarking AI-generated imagery, used on over ten billion images and video frames across Google services.",
+      "milestone": false
+    },
+    {
+      "key": "gandikota2023erasing",
+      "title": "Erasing Concepts from Diffusion Models",
+      "authors": "Rohit Gandikota, Joanna Materzynska, Jaden Fiotto-Kaufman et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "ICCV 2023",
+      "arxiv": "2303.07345",
+      "url": "https://arxiv.org/abs/2303.07345",
+      "type": "method",
+      "themes": [
+        "evaluation-safety"
+      ],
+      "contribution": "ESD: erases a visual concept from a diffusion model's weights by fine-tuning with negative guidance as the teacher, removing it permanently rather than filtering at inference.",
+      "milestone": false
+    },
+    {
+      "key": "betker2023improving",
+      "title": "Improving Image Generation with Better Captions",
+      "authors": "James Betker, Gabriel Goh, Li Jing et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "Technical report",
+      "arxiv": null,
+      "url": "https://cdn.openai.com/papers/dall-e-3.pdf",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems"
+      ],
+      "contribution": "DALL-E 3 report: recaptioning the training set with a bespoke captioner (95% synthetic captions in the final model) substantially improved prompt following; GPT-4 upsamples short prompts.",
+      "milestone": true
+    },
+    {
+      "key": "openai2025addendum",
+      "title": "Addendum to GPT-4o System Card: 4o image generation",
+      "authors": "OpenAI",
+      "year": 2025,
+      "month": 3,
+      "venue": "System card",
+      "arxiv": null,
+      "url": "https://openai.com/index/gpt-4o-image-generation-system-card-addendum/",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems",
+        "autoregressive-masked",
+        "evaluation-safety"
+      ],
+      "contribution": "System card addendum for 4o image generation: generation embedded natively in the omnimodal GPT-4o, taking image inputs and rendering text reliably, with the risks and mitigations assessed.",
+      "milestone": true
+    },
+    {
+      "key": "blackforestlabs2025flux2",
+      "title": "FLUX.2: Frontier Visual Intelligence",
+      "authors": "Black Forest Labs",
+      "year": 2025,
+      "month": 11,
+      "venue": "Blog post (Black Forest Labs)",
+      "arxiv": null,
+      "url": "https://bfl.ai/blog/flux-2",
+      "type": "model",
+      "themes": [
+        "text-to-image-systems",
+        "latent-spaces-backbones",
+        "control-editing"
+      ],
+      "contribution": "FLUX.2: couples a Mistral-3 24B VLM with a rectified flow transformer, takes up to 10 reference images, retrains its latent space and releases a 32B open-weight [dev] model.",
+      "milestone": false
+    },
+    {
+      "key": "openai2024video",
+      "title": "Video generation models as world simulators",
+      "authors": "OpenAI",
+      "year": 2024,
+      "month": 2,
+      "venue": "Technical report",
+      "arxiv": null,
+      "url": "https://openai.com/index/video-generation-models-as-world-simulators/",
+      "type": "model",
+      "themes": [
+        "video-generation",
+        "latent-spaces-backbones"
+      ],
+      "contribution": "Sora report: a diffusion transformer over spacetime patches of compressed video latents, trained on videos and images of variable duration, resolution and aspect ratio, generating up to a minute of video.",
+      "milestone": true
+    },
+    {
+      "key": "googledeepmind2025veo",
+      "title": "Veo 3 Tech Report",
+      "authors": "Google DeepMind",
+      "year": 2025,
+      "month": 5,
+      "venue": "Technical report",
+      "arxiv": null,
+      "url": "https://storage.googleapis.com/deepmind-media/veo/Veo-3-Tech-Report.pdf",
+      "type": "model",
+      "themes": [
+        "video-generation",
+        "evaluation-safety"
+      ],
+      "contribution": "Veo 3 report: latent diffusion applied jointly to audio and video latents with a Transformer denoiser, captions from several Gemini models, semantic deduplication and SynthID watermarking.",
+      "milestone": false
+    },
+    {
+      "key": "c2pa2026content",
+      "title": "Content Credentials: C2PA Technical Specification (version 2.3)",
+      "authors": "C2PA",
+      "year": 2026,
+      "month": 1,
+      "venue": "Technical specification",
+      "arxiv": null,
+      "url": "https://spec.c2pa.org/specifications/specifications/2.3/specs/C2PA_Specification",
+      "type": "system",
+      "themes": [
+        "evaluation-safety"
+      ],
+      "contribution": "The C2PA technical specification, which defines how Content Credentials, provenance records for digital media, are structured, generated and verified.",
+      "milestone": false
+    },
+    {
+      "key": "zhou2024transfusion",
+      "title": "Transfusion: Predict the Next Token and Diffuse Images with One Multi-Modal Model",
+      "authors": "Chunting Zhou, Lili Yu, Arun Babu et al.",
+      "year": 2024,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2408.11039",
+      "url": "https://arxiv.org/abs/2408.11039",
+      "type": "method",
+      "themes": [
+        "autoregressive-masked"
+      ],
+      "contribution": "Trains one Transformer with next-token loss on text and diffusion loss on images, scaling better than language models over discrete image tokens.",
+      "milestone": false
+    },
+    {
+      "key": "nvidia2025cosmos",
+      "title": "Cosmos World Foundation Model Platform for Physical AI",
+      "authors": "NVIDIA, Niket Agarwal, Arslan Ali et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "Technical report",
+      "arxiv": "2501.03575",
+      "url": "https://arxiv.org/abs/2501.03575",
+      "type": "system",
+      "themes": [
+        "latent-spaces-backbones",
+        "video-generation"
+      ],
+      "contribution": "NVIDIA platform of world foundation models with a video curation pipeline, post-training examples and video tokenizers.",
+      "milestone": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "FID",
+      "key": "heusel2017gans",
+      "measures": "Similarity of generated images to real ones in Inception feature space",
+      "status": "contested",
+      "note": "Still the ImageNet standard, but CMMD documents its normality assumption, sample-size dependence and disagreement with human raters (our reading of the status)."
+    },
+    {
+      "name": "CMMD",
+      "key": "jayasumana2023rethinking",
+      "measures": "Maximum mean discrepancy with a Gaussian RBF kernel on CLIP embeddings",
+      "status": "active",
+      "note": "Proposed as an unbiased, sample-efficient replacement for FID; less widely reported than FID so far (our reading)."
+    },
+    {
+      "name": "CLIPScore",
+      "key": "hessel2021clipscore",
+      "measures": "Reference-free image-text compatibility from CLIP embeddings",
+      "status": "contested",
+      "note": "Built for image captioning; too coarse to check counts, positions or attribute binding (our reading)."
+    },
+    {
+      "name": "DrawBench",
+      "key": "saharia2022photorealistic",
+      "measures": "Prompt set for side-by-side human comparison of text-to-image models",
+      "status": "active",
+      "note": "A prompt set, not a metric; also used in the DALL-E 3 report."
+    },
+    {
+      "name": "PartiPrompts (P2)",
+      "key": "yu2022scaling",
+      "measures": "Over 1,600 English prompts for holistic evaluation of text-to-image models",
+      "status": "active",
+      "note": "A prompt set; results depend on the raters or judges used with it (our reading)."
+    },
+    {
+      "name": "GenEval",
+      "key": "ghosh2023geneval",
+      "measures": "Object-detector checks of co-occurrence, position, count and color",
+      "status": "saturated",
+      "note": "Flow-GRPO raised SD3.5-M from 63% to 95%, leaving little headroom (our reading of the status)."
+    },
+    {
+      "name": "T2I-CompBench++",
+      "key": "huang2023t2icompbench",
+      "measures": "8,000 compositional prompts: attribute binding, relationships, numeracy and complex compositions",
+      "status": "active",
+      "note": "Detection- and MLLM-based metrics; the DALL-E 3 report used the original T2I-CompBench."
+    },
+    {
+      "name": "DPG-Bench",
+      "key": "hu2024ella",
+      "measures": "1K dense prompts testing long, detailed prompt following",
+      "status": "active",
+      "note": "Targets the dense-prompt regime that short-prompt suites miss (our reading)."
+    },
+    {
+      "name": "ImageReward",
+      "key": "xu2023imagereward",
+      "measures": "Learned human-preference score trained on 137k expert comparisons",
+      "status": "contested",
+      "note": "Also used as a training reward, so the same score can be both target and judge (our reading)."
+    },
+    {
+      "name": "PickScore",
+      "key": "kirstain2023pickapic",
+      "measures": "CLIP-based scorer of real users' preferences over generated images",
+      "status": "active",
+      "note": "Correlated with human model rankings better than other automatic metrics in its paper; its Pick-a-Pic pairs also train Diffusion-DPO."
+    },
+    {
+      "name": "VBench",
+      "key": "huang2023vbench",
+      "measures": "16 disentangled dimensions of video generation quality, validated with human preference annotations",
+      "status": "saturated",
+      "note": "VBench-2.0 reports that recent models do increasingly well on these superficial-faithfulness metrics (our reading of the status)."
+    },
+    {
+      "name": "VBench-2.0",
+      "key": "zheng2025vbench",
+      "measures": "Intrinsic faithfulness: human fidelity, controllability, creativity, physics and commonsense",
+      "status": "active",
+      "note": "Judged by VLMs, LLMs and anomaly detectors, with human annotations to check alignment."
+    },
+    {
+      "name": "GEdit-Bench",
+      "key": "liu2025step1xedit",
+      "measures": "Image editing quality on real-world user instructions",
+      "status": "active",
+      "note": "Introduced with Step1X-Edit by the team whose model it ranks (our reading)."
+    },
+    {
+      "name": "KontextBench",
+      "key": "blackforestlabs2025flux1",
+      "measures": "1,026 image-prompt pairs over local editing, global editing, character reference, style reference and text editing",
+      "status": "active",
+      "note": "Introduced with FLUX.1 Kontext by the team whose model it ranks (our reading)."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2020-06",
+      "label": "DDPM: modern denoising diffusion",
+      "key": "ho2020denoising"
+    },
+    {
+      "date": "2020-11",
+      "label": "Score SDEs unify diffusion models",
+      "key": "song2020score"
+    },
+    {
+      "date": "2021-12",
+      "label": "Latent diffusion behind Stable Diffusion",
+      "key": "rombach2021highresolution"
+    },
+    {
+      "date": "2022-05",
+      "label": "Imagen: language-model text encoders",
+      "key": "saharia2022photorealistic"
+    },
+    {
+      "date": "2022-07",
+      "label": "Classifier-free guidance",
+      "key": "ho2022classifierfree"
+    },
+    {
+      "date": "2022-10",
+      "label": "Flow matching",
+      "key": "lipman2022flow"
+    },
+    {
+      "date": "2022-12",
+      "label": "DiT: Transformer diffusion backbone",
+      "key": "peebles2022scalable"
+    },
+    {
+      "date": "2023-02",
+      "label": "ControlNet spatial control",
+      "key": "zhang2023adding"
+    },
+    {
+      "date": "2023-03",
+      "label": "Consistency models: one-step generation",
+      "key": "song2023consistency"
+    },
+    {
+      "date": "2023-10",
+      "label": "DALL-E 3: recaptioned training data",
+      "key": "betker2023improving"
+    },
+    {
+      "date": "2024-02",
+      "label": "Sora: spacetime-patch video DiT",
+      "key": "openai2024video"
+    },
+    {
+      "date": "2024-03",
+      "label": "SD3: rectified flow MMDiT",
+      "key": "esser2024scaling"
+    },
+    {
+      "date": "2024-04",
+      "label": "VAR: next-scale autoregression",
+      "key": "tian2024visual"
+    },
+    {
+      "date": "2024-10",
+      "label": "Movie Gen: 30B video model",
+      "key": "polyak2024movie"
+    },
+    {
+      "date": "2025-03",
+      "label": "Wan open video models",
+      "key": "teamwan2025wan"
+    },
+    {
+      "date": "2025-03",
+      "label": "GPT-4o native image generation",
+      "key": "openai2025addendum"
+    },
+    {
+      "date": "2025-05",
+      "label": "Veo 3: joint audio-video",
+      "key": "googledeepmind2025veo"
+    },
+    {
+      "date": "2025-06",
+      "label": "Self Forcing: real-time video",
+      "key": "huang2025self"
+    },
+    {
+      "date": "2026-01",
+      "label": "LTX-2 open audio-video model",
+      "key": "hacohen2026ltx2"
+    },
+    {
+      "date": "2026-05",
+      "label": "Qwen-Image-2.0 text-rich generation",
+      "key": "zhao2026qwenimage"
+    }
+  ],
+  "architecture_notes": "Canonical pipeline (latent flow-matching transformer), left to right. (1) Data: image and video corpora recaptioned at several levels of detail by captioners or VLMs, filtered and deduplicated [@betker2023improving; @googledeepmind2025veo]. (2) Condition encoder: CLIP or T5 text encoders [@ramesh2022hierarchical; @saharia2022photorealistic], a small decoder-only LLM [@xie2024sana], or a full VLM such as Qwen2.5-VL, Qwen3-VL or Mistral-3 24B [@wu2025qwenimage; @zhao2026qwenimage; @blackforestlabs2025flux2]. (3) Autoencoder: an 8x VAE such as SD-VAE-f8 [@rombach2021highresolution; @chen2024deep], 32x in Sana [@xie2024sana] and up to 128x with DC-AE [@chen2024deep]; 3D video VAEs [@yang2024cogvideox; @teamwan2025wan] up to 1:192 [@hacohen2024ltxvideo]; separate audio and video autoencoders [@googledeepmind2025veo]; representation autoencoders [@zheng2025diffusion]; or none, generating pixels directly [@li2025back]. Token generators use discrete tokenizers instead [@esser2020taming; @yu2023language; @mentzer2023finite; @nvidia2025cosmos]. (4) Patchify into image or spacetime patches [@peebles2022scalable; @openai2024video]. (5) Denoiser: a U-Net with cross-attention [@rombach2021highresolution], DiT [@peebles2022scalable], cross-attention DiT [@chen2023pixart], MMDiT [@esser2024scaling], linear-attention DiT [@xie2024sana], expert adaptive LayerNorm [@yang2024cogvideox], or a dual-stream audio-video Transformer [@hacohen2026ltx2]. (6) Objective: noise prediction [@ho2020denoising], flow matching or rectified flow with biased timestep sampling [@lipman2022flow; @esser2024scaling], clean-image prediction [@li2025back], optional representation alignment [@yu2024representation], and joint conditional and unconditional training for classifier-free guidance [@ho2022classifierfree]. (7) Sampler: DDIM, DPM-Solver or ODE steps with guidance [@song2020denoising; @lu2022dpmsolver]; few-step students [@song2023consistency; @luo2023latent; @sauer2023adversarial; @yin2023onestep]; 4-bit quantization and caching [@li2024svdquant; @liu2024timestep]. (8) Decoder back to pixels; LTX-Video's decoder also performs the last denoising step [@hacohen2024ltxvideo]. (9) Post-training: preference optimization and online RL [@wallace2023diffusion; @black2023training; @liu2025flowgrpo] against learned rewards [@xu2023imagereward; @kirstain2023pickapic]. (10) Control and personalization: ControlNet, IP-Adapter, DreamBooth, Textual Inversion, CameraCtrl and in-context concatenation [@zhang2023adding; @ye2023ipadapter; @ruiz2022dreambooth; @gal2022image; @he2024cameractrl; @blackforestlabs2025flux1]. (11) Safety and provenance: concept erasure, watermarks and Content Credentials [@gandikota2023erasing; @wen2023treering; @gowal2025synthidimage; @c2pa2026content]. Variants: autoregressive token generators [@yu2022scaling; @sun2024autoregressive], masked generation [@chang2022maskgit], next-scale prediction [@tian2024visual; @han2024infinity], continuous-token autoregression with a diffusion or flow head [@li2024autoregressive; @nextstepteam2025nextstep1], and causal chunk-wise video with a KV cache [@yin2024slow; @huang2025self; @sandai2025magi1].",
+  "verify_manually": [
+    "Semantic Scholar answered HTTP 429 to all four batch attempts, so no citation counts were collected and no venue was cross-checked there. Venues of published papers come from the arXiv journal_ref for four works (DMD, FID, CLIPScore, the 2026 video post-training survey) and from memory for the rest; works whose venue was not known are listed as arXiv preprints.",
+    "The page fetch tool was unavailable, so the five primary pages (GPT-4o image generation addendum, Sora report, Veo 3 Tech Report, FLUX.2 launch post, DALL-E 3 paper) were downloaded with curl and read as text, within the five-fetch budget.",
+    "GPT-4o image generation: only the HTML addendum was read. It says generation is embedded natively in GPT-4o but gives no architecture; any claim that it is autoregressive is unverified and was not made.",
+    "DALL-E 3 paper (Betker et al.): the PDF is undated; the month 2023-10 is from memory.",
+    "Veo 3 Tech Report: the PDF is undated; 2025-05 comes from the Veo 3 model card date (May 23, 2025) seen in a search result summary.",
+    "C2PA 2.3: the specification URL answered, but the 2026-01 date comes from a search result summary.",
+    "arXiv 2307.06350 now carries the extended T2I-CompBench++ version (8,000 prompts); the listed venue is that of the original NeurIPS 2023 Datasets and Benchmarks paper, and the extended version's venue was not checked.",
+    "2026 closed releases seen only in secondary search results and not included: GPT Image 2 and 2.5, Kling 3.0, Seedance 2.0 and 2.5, Veo 3.1 Lite, Nano Banana Pro (the Gemini 3 Pro Image model card answered but was not read), the Sora 2 system card (answered, not read), and FLUX 3 and 3.1 (seen only in the bfl.ai site navigation).",
+    "A report that the Sora product was discontinued on 2026-04-26 appeared only in a search result summary; it was not verified and is not used.",
+    "Commercial preference arenas (arena.ai returned HTTP 403; Artificial Analysis) were not cited, so no live leaderboard positions are given.",
+    "Benchmark status labels (active, saturated, contested) are our reading, not the benchmark authors' claims."
+  ]
+}

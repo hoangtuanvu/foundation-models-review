@@ -1,0 +1,1947 @@
+{
+  "section": "speech-dialogue",
+  "area": "speech",
+  "title": "Speech synthesis, spoken language models and spoken dialogue",
+  "searched_on": "2026-12-29",
+  "summary_md": "This section covers how machines speak and converse: neural text-to-speech (TTS) and vocoders, zero-shot TTS, spoken language models, speech-to-speech translation, end-to-end and full-duplex spoken dialogue, their evaluation, and spoofing detection and watermarking. Five takeaways. (1) TTS moved from mel-spectrogram pipelines with GAN vocoders [@shen2017natural; @kong2020hifigan] to language modeling over speech tokens, which turned a 3-second prompt into a voice clone [@wang2023neural; @du2024cosyvoice2]. (2) Flow matching gave non-autoregressive models comparable zero-shot quality with far fewer alignment components [@le2023voicebox; @chen2024f5tts]. (3) Speech-only language models learn language slowly [@cuervo2024scaling], so spoken dialogue and translation models start from text LLMs or emit text alongside speech [@nguyen2024spirit; @xu2025qwen25omni; @labiausse2025high]. (4) Full-duplex models now listen while speaking [@defossez2024moshi; @roy2026personaplex], yet voice agents keep only 30-45% of text-agent task success on grounded tasks [@ray2026tauvoice]. (5) Standard metrics such as WER, speaker similarity and context-free MOS are saturating [@sesame2025crossing], while deepfake detectors and watermarks remain brittle against new generators and adaptive attacks [@muller2022does; @wu2024codecfake; @ding2026learning].",
+  "searches": [
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"text-to-speech\" OR abs:\"speech synthesis\") AND (abs:\"zero-shot\" OR abs:\"voice cloning\") AND submittedDate:[202507010000 TO 202612312359] (249 matches in total; first 40 read)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"full-duplex\" OR abs:\"spoken dialogue\") AND submittedDate:[202510010000 TO 202612312359] (388 matches in total; first 40 read)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"spoken language model\" OR abs:\"speech language model\") AND submittedDate:[202507010000 TO 202612312359] (238 matches in total; first 40 read)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"speech-to-speech translation\" AND submittedDate:[202507010000 TO 202612312359] (53 matches in total; first 30 read)",
+      "results": 30,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"audio watermarking\" OR abs:\"speech watermarking\" OR abs:\"audio deepfake detection\" OR abs:\"spoofing detection\") AND submittedDate:[202507010000 TO 202612312359] (195 matches in total; first 40 read)",
+      "results": 40,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:benchmark AND (abs:\"spoken dialogue\" OR abs:\"voice assistant\" OR abs:\"speech-to-speech\" OR abs:\"full-duplex\") AND submittedDate:[202507010000 TO 202612312359] (230 matches in total; first 40 read)",
+      "results": 40,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"text-to-speech\" OR abs:TTS) AND (ti:evaluation OR ti:benchmark OR ti:MOS OR ti:arena) AND submittedDate:[202501010000 TO 202612312359] (132 matches in total; first 30 read)",
+      "results": 30,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND (abs:\"spoken language model\" OR abs:\"spoken dialogue\" OR abs:\"full-duplex\" OR abs:\"text-to-speech\" OR abs:\"speech generation\") AND submittedDate:[202501010000 TO 202612312359] (10 matches in total; first 10 read)",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"voice agent\" OR abs:\"cascaded\") AND abs:latency AND (abs:\"text-to-speech\" OR abs:\"speech recognition\") AND submittedDate:[202501010000 TO 202612312359] (40 matches in total; first 30 read)",
+      "results": 30,
+      "kept": 0
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "POST https://api.semanticscholar.org/graph/v1/paper/batch?fields=citationCount,externalIds,venue (citation counts for 403 arXiv candidates)",
+      "results": 401,
+      "kept": 85
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list title check, batch A (55 candidate IDs from surveys, Semantic Scholar references and prior knowledge)",
+      "results": 55,
+      "kept": 37
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list title check, batch B (75 candidate IDs from surveys, Semantic Scholar references and prior knowledge)",
+      "results": 75,
+      "kept": 45
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list title check, batch C (18 candidate IDs from surveys, Semantic Scholar references and prior knowledge)",
+      "results": 18,
+      "kept": 6
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list title check, batch extra (3 candidate IDs from surveys, Semantic Scholar references and prior knowledge)",
+      "results": 3,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list full-abstract read of 90 shortlisted IDs in 10 chunks",
+      "results": 90,
+      "kept": 89
+    },
+    {
+      "source": "Citation chaining",
+      "query": "Semantic Scholar references of arXiv 2504.08528 (On The Landscape of Spoken Language Models: A Comprehensive Survey)",
+      "results": 225,
+      "kept": 29
+    },
+    {
+      "source": "Citation chaining",
+      "query": "Semantic Scholar references of arXiv 2606.19453 (A Survey of Full-Duplex Spoken Dialogue Systems: Architectural Hierarchy, Interaction Ontology, and Decision State Machine)",
+      "results": 75,
+      "kept": 19
+    },
+    {
+      "source": "Citation chaining",
+      "query": "Semantic Scholar references of arXiv 2411.13577 (WavChat: A Survey of Spoken Dialogue Models)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "NVIDIA PersonaPlex full-duplex conversational speech model paper",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Sesame \"Conversational Speech Model\" CSM \"Crossing the uncanny valley of conversational voice\"",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "full-duplex speech-to-speech dialogue model 2026 arXiv",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "2026 simultaneous speech-to-speech translation model arXiv end-to-end voice preservation",
+      "results": 10,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "2026 zero-shot text-to-speech TTS model technical report arXiv state of the art Seed-TTS-eval",
+      "results": 10,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "2026 spoken dialogue model benchmark evaluation full-duplex voice assistant arXiv",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Parler-TTS GitHub reproduction \"Natural language guidance of high-fidelity text-to-speech with synthetic annotations\"",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "Sesame post \"Crossing the uncanny valley of conversational voice\" (https://www.sesame.com/journal/crossing-the-uncanny-valley-of-voice), read through a page indexer",
+      "results": 1,
+      "kept": 1
+    }
+  ],
+  "counts": {
+    "screened": 650,
+    "included": 90
+  },
+  "themes": [
+    {
+      "id": "neural-tts-foundations",
+      "title": "Neural TTS foundations: acoustic models and vocoders",
+      "takeaway": "From 2016 to 2023 neural TTS settled on a parallel acoustic model plus a fast vocoder, and those parts still form the last stage of today's LLM-based systems.",
+      "body_md": "Neural TTS started at the waveform. WaveNet generates raw audio autoregressively, one sample conditioned on all previous ones, and listeners rated its English and Mandarin TTS as more natural than the best parametric and concatenative systems [@vandenoord2016wavenet]. Sample-by-sample generation was too slow to deploy, so the field split synthesis into two stages joined by a mel spectrogram. Tacotron 2 maps characters to mel spectrograms with a recurrent sequence-to-sequence network and inverts them with a modified WaveNet; it reached a MOS of 4.53 against 4.58 for professional recordings [@shen2017natural].\n\nAttention-based autoregressive acoustic models had two weaknesses: sequential decoding and brittle text-speech alignment. The fix was explicit, monotonic alignment. FastSpeech 2 trains on ground-truth targets instead of a teacher's outputs and conditions on extracted duration, pitch and energy, which eases the one-to-many mapping from text to speech [@ren2020fastspeech]. Glow-TTS needs no external aligner: a normalizing flow combined with dynamic programming finds the most probable monotonic alignment, giving an order-of-magnitude synthesis speed-up over Tacotron 2 at comparable quality [@kim2020glowtts]. The same monotonic alignment search later anchored the first diffusion TTS decoder [@popov2021gradtts].\n\nVITS removed the two-stage split. It trains a conditional VAE with normalizing flows and adversarial losses end to end, adds a stochastic duration predictor so one text can be spoken with different rhythms, and reached a MOS comparable to ground truth on LJ Speech [@kim2021conditional]. YourTTS extended VITS to zero-shot multi-speaker and multilingual synthesis and showed that fine-tuning on less than one minute of speech gives state-of-the-art voice similarity [@casanova2021yourtts]. This speaker-embedding route to voice cloning is what prompt-based codec language models displaced from 2023 (our reading).\n\nVocoders moved from autoregressive to adversarial models. HiFi-GAN models the periodic patterns of speech with dedicated discriminators and generates 22.05 kHz audio 167.9 times faster than real time on one V100 GPU, close to human quality [@kong2020hifigan]. BigVGAN adds periodic activations and anti-aliased representations, scales a GAN vocoder to 112M parameters, and generalizes from clean LibriTTS training to unseen speakers, languages, recording conditions, singing and music [@lee2022bigvgan]. Vocos predicts Fourier spectral coefficients instead of samples, avoiding costly upsampling layers, and matches state-of-the-art quality at an order of magnitude more speed [@siuzdak2023vocos].\n\n| Vocoder | Output | Key idea | Speed claim in abstract |\n|---|---|---|---|\n| WaveNet | waveform samples | autoregressive, sample by sample | sequential |\n| HiFi-GAN | waveform | discriminators for periodic patterns | 167.9x real time (V100) |\n| BigVGAN | waveform | periodic activation, anti-aliasing, 112M params | not stated |\n| Vocos | Fourier coefficients | spectral output instead of upsampling | order of magnitude faster than time-domain vocoders |\n\nThese parts did not disappear. CosyVoice renders LLM-generated tokens with a conditional flow-matching model [@du2024cosyvoice], IndexTTS replaces its speech decoder with BigVGAN2 [@deng2025indextts], and flow-matching systems such as E2 TTS still generate mel spectrograms [@eskimez2024e2]. What changed is the front end: once training sets reached tens of thousands of hours, explicit durations and fixed speaker embeddings gave way to in-context prompting with a few seconds of reference audio [@wang2023neural].",
+      "open_problems": [
+        "Explicit duration models are robust but flatten prosody, while implicit alignment is natural but can skip or repeat words.",
+        "Vocoder quality and speed on noisy, highly expressive or out-of-domain speech at small streaming chunk sizes.",
+        "Whether single-stage end-to-end models such as VITS can scale to the million-hour regime that token-based systems use."
+      ]
+    },
+    {
+      "id": "codec-language-model-tts",
+      "title": "Zero-shot TTS as language modeling over speech tokens",
+      "takeaway": "Since VALL-E, zero-shot TTS is mostly next-token prediction over learned speech units prompted with a few seconds of audio, and the main design choice has moved from the network to the speech representation.",
+      "body_md": "AudioLM cast audio generation as language modeling over discrete tokens, pairing semantic tokens from a self-supervised model (long-term structure) with neural-codec tokens (acoustic detail) [@borsos2022audiolm]. TTS adopted the idea within months. VALL-E trains a neural codec language model on 60K hours of English, treats TTS as conditional language modeling, and clones an unseen voice from a 3-second recording while keeping the prompt's emotion and acoustic environment [@wang2023neural]. SPEAR-TTS splits synthesis into \"reading\" (text to semantic tokens) and \"speaking\" (semantic to acoustic tokens), so the speaking stage learns from audio alone; with 15 minutes of parallel data it reached competitive character error rates [@kharitonov2023speak]. VALL-E X added cross-lingual prompting with a language ID that controls accent [@zhang2023speak], and XTTS, built on Tortoise, covered 16 languages [@casanova2024xtts].\n\nAutoregressive token models give natural prosody and implicit duration, but they are less robust and offer no duration control [@wang2024maskgct]. Three answers appeared in 2024-2025.\n\n*Hybrid AR plus NAR.* CosyVoice derives supervised semantic tokens by inserting vector quantization into a multilingual ASR encoder, predicts them with an LLM and renders them with conditional flow matching; supervised tokens beat unsupervised ones on content consistency and speaker similarity [@du2024cosyvoice]. CosyVoice 2 adds finite-scalar quantization, a pre-trained LLM backbone and a chunk-aware causal flow-matching decoder for streaming [@du2024cosyvoice2]. CosyVoice 3 scales training data from ten thousand to one million hours and parameters from 0.5B to 1.5B, and adds a differentiable reward model for post-training [@du2025cosyvoice]. Seed-TTS reports speaker similarity and naturalness that match human speech, uses self-distillation and reinforcement learning, and shows that a diffusion-only variant can match its language-model variant [@anastassiou2024seedtts].\n\n*Fully non-autoregressive masking.* MaskGCT predicts SSL semantic tokens and then codec tokens by mask-and-predict, without text-speech alignment or phone durations, trained on 100K hours of in-the-wild speech [@wang2024maskgct].\n\n*One stream, LLM-native.* Llasa uses a single Transformer over a single-layer VQ codec; more train-time compute improves naturalness and prosody, and inference-time search with speech-understanding verifiers shifts outputs toward those verifiers' preferences [@ye2025llasa]. Spark-TTS's BiCodec splits speech into low-bitrate semantic tokens and fixed-length global speaker tokens, so a Qwen2.5 backbone can control gender, style, pitch and rate through chain-of-thought generation [@wang2025sparktts].\n\nControllability drove the industrial reports. IndexTTS adds a mixed character-pinyin input for Chinese polyphones [@deng2025indextts]; IndexTTS2 makes duration controllable in an autoregressive model by fixing the token count and separates emotion from speaker identity [@zhou2025indextts2].\n\n| System | Speech representation | Generator |\n|---|---|---|\n| VALL-E | neural codec tokens | codec language model |\n| CosyVoice 2 | supervised semantic tokens (FSQ) | LLM + chunk-aware flow matching |\n| MaskGCT | SSL semantic + codec tokens | masked, non-autoregressive |\n| Llasa | single-layer VQ tokens | one Llama-style Transformer |\n| VibeVoice | continuous latents | next-token diffusion |\n| Qwen3-TTS | 25 Hz single-codebook or 12.5 Hz multi-codebook | dual-track LM |\n\nThe 2025-2026 trend is away from discrete tokens and toward long context. VibeVoice uses next-token diffusion over a continuous tokenizer that compresses 80 times more than EnCodec and synthesizes up to 90 minutes with up to 4 speakers [@peng2025vibevoice]. VoxCPM argues that discrete tokens trade expressivity for stability and trains a tokenizer-free hierarchical model on 1.8 million hours [@zhou2025voxcpm]. Qwen3-TTS trains on over 5 million hours in 10 languages and uses a 12.5 Hz multi-codebook tokenizer to emit the first packet in 97 ms [@hu2026qwen3tts]. No controlled study compares these representations at equal data and compute, so it is unclear how much progress comes from representation and how much from the move from tens of thousands to millions of hours (our reading).",
+      "open_problems": [
+        "Which speech representation (SSL semantic, ASR-supervised, acoustic codec or continuous) is best at equal data and compute.",
+        "Robustness of autoregressive generation on hard text and long-form audio: skipped, repeated or hallucinated content.",
+        "Fine duration and prosody control in autoregressive models without losing naturalness.",
+        "Consent, provenance and licensing of million-hour in-the-wild training corpora (our reading)."
+      ]
+    },
+    {
+      "id": "diffusion-flow-tts",
+      "title": "Diffusion, flow matching and description-controlled TTS",
+      "takeaway": "Flow-matching models reached zero-shot quality comparable to codec language models while dropping duration models and aligners, and natural-language descriptions became a second control channel beside voice prompts.",
+      "body_md": "Grad-TTS brought score-based diffusion to TTS: a decoder turns encoder-predicted noise into mel spectrograms, aligned to text by monotonic alignment search, with an explicit quality-speed trade-off [@popov2021gradtts]. NaturalSpeech 2 moved diffusion into the continuous latent space of a residual-VQ codec and added speech prompting for in-context learning; trained on 44K hours of speech and singing, it argued that token language models suffer unstable prosody and word skipping or repeating [@shen2023naturalspeech]. NaturalSpeech 3 factorized speech into content, prosody, timbre and acoustic-detail subspaces with a factorized-VQ codec and generated each subspace with its own diffusion model, scaling to 1B parameters and 200K hours [@ju2024naturalspeech].\n\nFlow matching then replaced score matching as the main non-autoregressive objective. Voicebox trains a flow-matching model to infill speech from audio context and text on over 50K hours; against VALL-E it reported 1.9% vs 5.9% WER and 0.681 vs 0.580 audio similarity while being up to 20 times faster, and the same model performs cross-lingual zero-shot TTS, noise removal, content editing and style conversion [@le2023voicebox]. Matcha-TTS uses optimal-transport conditional flow matching to reach high quality in few ODE steps with a small memory footprint [@mehta2023matchatts]. E2 TTS removed the duration model, grapheme-to-phoneme conversion and alignment search: characters padded with filler tokens to the length of the speech condition a flow-matching mel generator trained on infilling [@eskimez2024e2]. F5-TTS made this recipe easier to train with a Diffusion Transformer, ConvNeXt text refinement and inference-time Sway Sampling; trained on a public 100K-hour multilingual set, it runs at an RTF of 0.15, and its released code and checkpoints made it a common open baseline [@chen2024f5tts].\n\nStyleTTS 2 combines style diffusion with adversarial training that uses a large self-supervised speech model (WavLM) as discriminator; listeners rated it above human recordings on LJSpeech and on par with them on VCTK [@li2023styletts].\n\nThe autoregressive versus non-autoregressive choice is now about systems more than quality (our reading). Flow models must fix the output length before sampling, which complicates streaming and long-form use, but they avoid the error accumulation of token-by-token decoding. Autoregressive models stream naturally and capture prosody, but need extra machinery for duration and stability [@zhou2025indextts2]. Production stacks therefore pair them: an autoregressive language model plans tokens and a flow-matching decoder renders acoustics, chunk by chunk when streaming [@du2024cosyvoice2; @anastassiou2024seedtts].\n\nDescription control adds a second channel. Lyth and King label 45K hours of found speech with automatic descriptions of speaker identity, style and recording conditions and train a speech language model conditioned on that text, which scales where human-written descriptions do not; the open Parler-TTS models reproduce this recipe [@lyth2024natural]. By 2025-2026, production systems combine voice prompts with instructions: Spark-TTS controls attributes through chain-of-thought tokens [@wang2025sparktts], IndexTTS2 steers emotion from text through a fine-tuned Qwen3 [@zhou2025indextts2], and Qwen3-TTS offers both 3-second cloning and description-based voice design [@hu2026qwen3tts].",
+      "open_problems": [
+        "Predicting total duration and streaming with low latency in non-autoregressive flow models.",
+        "Few-step or one-step sampling without loss of quality or speaker similarity.",
+        "Measuring whether descriptions and instructions are followed, and separating their effect from the voice prompt."
+      ]
+    },
+    {
+      "id": "tts-and-dialogue-evaluation",
+      "title": "Evaluating speech generation and spoken dialogue",
+      "takeaway": "WER, speaker similarity and context-free MOS have saturated, so evaluation is moving to context-aware listening tests, learned and LLM-based judges, and task-level full-duplex benchmarks, each with its own biases.",
+      "body_md": "TTS evaluation has three standard parts. Listening tests (MOS and comparative CMOS) are the reference, and every human-level or human-parity claim rests on them, from Tacotron 2's 4.53 versus 4.58 MOS [@shen2017natural] to VITS, StyleTTS 2 and CosyVoice 2 [@kim2021conditional; @li2023styletts; @du2024cosyvoice2]. Intelligibility is the WER or CER of an ASR transcript of the output, and cloning quality is the cosine similarity of speaker-verification embeddings of prompt and output; the Seed-TTS-eval test sets that accompany Seed-TTS [@anastassiou2024seedtts] became, in our reading, the common zero-shot protocol for both numbers. Learned predictors sit in between: UTMOS, an ensemble of fine-tuned SSL \"strong learners\" and simple \"weak learners\", scored highest on several metrics of the VoiceMOS Challenge 2022 [@saeki2022utmos], and Audiobox Aesthetics predicts four separate quality axes per item without a reference [@tjandra2025meta].\n\nThree problems are now clear. *Saturation:* Sesame reports that WER and speaker similarity are saturated at human level for modern models, and that listeners show no clear preference between generated and real speech without context but consistently prefer the real recording when they hear the previous 90 seconds of conversation [@sesame2025crossing]. *Judge coupling:* best-of-N selection with an ASR verifier looks better when the evaluating ASR comes from the same model family; rankings vary across Whisper, wav2vec 2.0 and HuBERT evaluators, and cross-family rank ensembles reduce the bias [@yu2026bestofn]. Because verifier-guided search is now a scaling lever for TTS [@ye2025llasa], WER from a single ASR judge can overstate gains (our reading). *Coverage:* EmergentTTS-Eval generates 1,645 hard cases in six categories (emotions, paralinguistics, foreign words, syntactic complexity, complex pronunciation, questions) and scores them with a large audio language model as judge, reporting high correlation with human preferences [@manku2025emergentttseval].\n\nSpoken dialogue needs different instruments. Half-duplex benchmarks score content. VoiceBench varies speaker, environment and content in real and synthetic spoken instructions [@chen2024voicebench]; URO-Bench spans understanding, reasoning and oral conversation in 20 test sets per track and finds that open spoken dialogue models lag their backbone LLMs on instruction following and suffer catastrophic forgetting [@yan2025urobench]. Full-duplex benchmarks score timing. Full-Duplex-Bench measures pause handling, backchanneling, turn-taking and interruption with automatic metrics [@lin2025fullduplexbench], and v1.5 adds overlap scenarios, finding a split between responsive and floor-holding strategies [@lin2025fullduplexbenchv15]. Talking Turns uses a judge trained on human-human conversation and finds that systems often miss when to speak, interrupt too aggressively and rarely backchannel [@arora2025talking]. τ-Voice joins task success and duplex audio: on 278 grounded tasks, voice agents reach 31-51% pass@1 in clean audio and 26-38% with noise and diverse accents, against 85% for a text reasoning model [@ray2026tauvoice].\n\nThe open disagreement is whether automatic judges can replace listeners. The evidence for MOS predictors and audio-LLM judges comes mostly from their authors' own correlation studies [@saeki2022utmos; @tjandra2025meta; @manku2025emergentttseval], and these judges rate isolated items, not speech in conversational context, which is where Sesame still finds a gap (our reading).",
+      "open_problems": [
+        "Cheap, reproducible context-aware listening tests for conversational speech.",
+        "Reporting WER and similarity with several ASR and speaker-verification judges to avoid verifier-evaluator coupling.",
+        "A shared definition of latency (first packet, response onset, end-to-end) for streaming TTS and dialogue.",
+        "Benchmarks for non-English, accented and code-switched speech in full-duplex settings."
+      ]
+    },
+    {
+      "id": "spoken-language-models",
+      "title": "Spoken language models: from textless to text-initialized",
+      "takeaway": "Speech-only language models learn acoustics well but language slowly, so the field converged on starting from text LLMs and interleaving text and speech tokens.",
+      "body_md": "GSLM defined generative spoken language modeling: learning a language from raw audio with no text or labels, using a discrete unit encoder (CPC, wav2vec 2.0 or HuBERT), a language model over the units and a unit-to-speech decoder, all unsupervised, plus automatic metrics validated with human ratings; the best number of units (50, 100 or 200) depended on the task and encoder [@lakhotia2021generative]. dGSLM extended this to two-channel conversation: a dual-tower transformer with cross-attention trained on 2000 hours of Fisher audio produces speech, laughter and turn-taking that is more naturalistic than a text-based cascade [@nguyen2022generative]. AudioLM's semantic-then-acoustic token hierarchy made continuations both coherent and speaker-preserving [@borsos2022audiolm].\n\nThe weak point is data efficiency. Cuervo and Marxer fit scaling models and estimate that the linguistic performance of speech-only models scales up to three orders of magnitude more slowly than that of text LLMs [@cuervo2024scaling]. The response was to import text knowledge. TWIST warm-starts a speech LM from a pretrained text LM and beats cold-start training in automatic and human evaluations [@hassid2023textually]. AudioPaLM fuses PaLM-2 with AudioLM-style tokens; text initialization improves speech tasks and the model transfers a voice across languages from a short spoken prompt [@rubenstein2023audiopalm]. SpeechGPT builds the SpeechInstruct cross-modal instruction set and trains in three stages, ending with chain-of-modality instruction tuning [@zhang2023speechgpt]. Spirit LM continues training a 7B text model on word-level interleaved text and speech units; its Expressive version adds pitch and style units to the phonetic ones [@nguyen2024spirit]. GLM-4-Voice scales interleaving with synthetic speech-text data made from text corpora, a 12.5 Hz, 175 bps single-codebook tokenizer derived from an ASR encoder, and continued pretraining up to 1 trillion tokens [@zeng2024glm4voice].\n\nA 2025 survey separates \"pure\" speech LMs over tokenized speech from models that join speech encoders to text LMs, often with both spoken and written input or output [@arora2025landscape]; current spoken dialogue models are built almost entirely on the second kind [@ji2024wavchat].\n\nTwo tensions remain (our reading). First, the tokenizer decides what the model can do: self-supervised units of the GSLM kind are learned without text, while ASR-derived tokens [@zeng2024glm4voice; @du2024cosyvoice] align with text and may discard paralinguistic detail. Second, text initialization brings knowledge but pulls models toward text-like behaviour: URO-Bench finds paralinguistic and audio understanding still weak in spoken dialogue models [@yan2025urobench], and Spirit LM needed separate expressive units to keep prosody [@nguyen2024spirit]. Pure textless modeling remains attractive for unwritten languages and for paralinguistics, but no textless model has yet closed the language gap that the scaling study predicts.",
+      "open_problems": [
+        "Closing the data-efficiency gap of speech-only modeling, especially for unwritten and low-resource languages.",
+        "Evaluations of spoken language ability that go beyond likelihood probes and text-style question answering.",
+        "Keeping the text LLM's knowledge and reasoning after speech adaptation.",
+        "Tokenizers that carry content, speaker and prosody without trading one away."
+      ]
+    },
+    {
+      "id": "speech-to-speech-translation",
+      "title": "Speech-to-speech translation: from direct models to simultaneous, voice-preserving interpretation",
+      "takeaway": "Direct S2ST moved from spectrogram regression to discrete units and two-pass text-then-unit decoding, and in 2025-2026 to decoder-only simultaneous models that translate in the speaker's own voice a few seconds behind.",
+      "body_md": "Translatotron showed that an attention-based sequence-to-sequence network can map source speech spectrograms directly to target speech without intermediate text; on two Spanish-English sets it slightly underperformed a cascade of speech-to-text translation and TTS [@jia2019direct]. Translatotron 2 joined a speech encoder, a linguistic decoder and an acoustic synthesizer through one attention module, gaining up to +15.5 BLEU over the original and approaching cascades; its voice-preservation method needs no speaker segmentation and was designed to limit misuse for spoofing [@jia2021translatotron]. Translatotron 3 learned without paired data, from monolingual speech-text data with masked autoencoding, unsupervised embedding mapping and back-translation, and beat a cascade baseline by 18.14 BLEU on a synthesized conversational set [@nachmani2023translatotron].\n\nDiscrete units changed the target. S2UT predicts self-supervised discrete units of the target speech, improves 6.7 BLEU over a direct model that predicts spectrograms on Fisher Spanish-English, and works without any text transcripts, which matters for unwritten languages [@lee2021direct]. UnitY decodes text first and units second; the two-pass design gains 2.5-4.2 ASR-BLEU over single-pass unit translation with 2.83x faster decoding [@inaguma2022unity]. SeamlessM4T scaled this to one model for speech-to-speech, speech-to-text, text-to-speech and text-to-text translation plus ASR in up to 100 languages, with w2v-BERT 2.0 trained on 1 million hours of speech; it improved FLEURS speech-to-text translation by 20% BLEU over the previous state of the art and beat strong cascades into English by 2.6 ASR-BLEU in speech-to-speech [@seamlesscommunication2023seamlessm4t]. Seamless added SeamlessExpressive, which keeps vocal style, speech rate and pauses, and SeamlessStreaming, which translates simultaneously with Efficient Monotonic Multihead Attention [@seamlesscommunication2023seamless].\n\nFrom 2025 the frontier is simultaneous, voice-preserving interpretation with decoder-only models. Hibiki uses a multistream language model that reads source speech and writes target text and audio in sync; per-word delays derived from an off-the-shelf translation model's perplexity create aligned synthetic training data, and it reports state-of-the-art French-English quality, speaker fidelity and naturalness with real-time on-device inference [@labiausse2025high]. Seed LiveInterpret 2.0 is a duplex product system with voice cloning; human interpreters judged it above 70% correct in complex scenarios, and it cut the average latency of cloned speech from nearly 10 seconds to about 3 [@cheng2025seed]. Hibiki-Zero drops word-level alignment: it trains on sentence-aligned data at high latency, then lowers latency with GRPO reinforcement learning, and adapts to a new input language with under 1000 hours of speech [@labiausse2026simultaneous].\n\nThe trade-offs are stable (our reading). Cascades still win on modularity and on reusing the best text translation models; direct models win on latency, prosody and voice. ASR-BLEU, the usual S2ST metric, mixes translation errors with synthesis and recognition errors, so it under-measures exactly the expressive qualities that direct models add. Voice preservation is dual-use: Translatotron 2 restricted it by design [@jia2021translatotron], and Seamless shipped an inaudible localized watermark alongside its expressive models [@seamlesscommunication2023seamless].",
+      "open_problems": [
+        "Latency-quality metrics for simultaneous S2ST that reflect what listeners experience, not only ASR-BLEU and lag.",
+        "Transferring emphasis, emotion and non-verbal sounds, not only voice timbre.",
+        "Low-resource and unwritten languages without parallel speech.",
+        "Consent and misuse safeguards for voice-preserving translation."
+      ]
+    },
+    {
+      "id": "spoken-dialogue-full-duplex",
+      "title": "End-to-end spoken dialogue and full-duplex models",
+      "takeaway": "Voice agents moved from ASR-LLM-TTS cascades to LLM-centered speech-in, speech-out models and then to full-duplex models that listen while speaking; no design yet combines the cascade's intelligence with the duplex model's timing.",
+      "body_md": "A cascaded voice agent chains voice activity detection, ASR, a text LLM and TTS. The Moshi authors name its three costs: several seconds of latency, the loss of emotion and non-speech sounds when text is the interface, and turn segmentation that ignores overlaps, interruptions and interjections [@defossez2024moshi]. GPT-4o showed the alternative at product scale: one network trained end to end over text, vision and audio that responds to audio in as little as 232 ms, 320 ms on average [@openai2024gpt4o]. The WavChat survey sorts open systems into cascaded and end-to-end paradigms [@ji2024wavchat]. Three design families now coexist.\n\n*LLM plus streaming speech decoder (half-duplex).* LLaMA-Omni attaches a speech encoder and adaptor to Llama-3.1-8B-Instruct and a streaming speech decoder that emits speech alongside the text answer, with 226 ms response latency and under 3 days of training on 4 GPUs [@fang2024llamaomni]. LLaMA-Omni 2 (0.5B-14B, on Qwen2.5) uses an autoregressive streaming decoder and, from only 200K multi-turn dialogues, beats GLM-4-Voice, which was trained on millions of hours of speech [@fang2025llamaomni2; @zeng2024glm4voice]. Mini-Omni uses text-instructed speech generation with batch-parallel decoding so a model can talk while it thinks (\"Any Model Can Talk\") [@xie2024miniomni], and Freeze-Omni keeps the LLM frozen to avoid forgetting, training on ASR and TTS pairs plus 60,000 multi-round Q&A [@wang2024freezeomni]. Qwen2.5-Omni's Thinker-Talker design separates a text-generating LLM (Thinker) from a dual-track Talker that reads the Thinker's hidden states to produce audio tokens, decoded by a sliding-window DiT [@xu2025qwen25omni]. Qwen3-Omni moves to mixture-of-experts and replaces the diffusion decoder with a causal ConvNet over multi-codebook codes, for a theoretical 234 ms first-packet latency [@xu2025qwen3omni]; Qwen3.5-Omni scales to hundreds of billions of parameters and adds ARIA, which aligns text and speech units to stabilize streaming prosody [@qwenteam2026qwen35omni]. Step-Audio 2 adds retrieval and tool calls such as web search [@wu2025stepaudio].\n\n*Native full-duplex.* Moshi models its own speech and the user's as parallel token streams, removing explicit turns, and predicts time-aligned text as an \"Inner Monologue\" before the audio tokens; latency is 160 ms in theory and 200 ms in practice [@defossez2024moshi]. SyncLLM inserts time information so Llama3-8b runs in sync with the clock, training on 212k hours of synthetic and 2k hours of real dialogue [@veluri2024beyond]. OmniFlatten flattens text and speech streams into one sequence for an unchanged GPT backbone through staged post-training [@zhang2024omniflatten]. PersonaPlex adds hybrid system prompts, a text role plus a voice sample, learned from synthetic conversations [@roy2026personaplex]. Sesame's CSM, a generator conditioned on conversation history, pairs a 1B-8B backbone over interleaved text and audio with a small decoder for the remaining codebooks; its authors argue the next step is fully duplex models because CSM cannot model the structure of a conversation [@sesame2025crossing].\n\n*Duplex cascades.* DuplexCascade keeps a text LLM but replaces VAD turns with chunk-wise micro-turns and special control tokens, reporting the best full-duplex turn-taking among open systems on Full-Duplex-Bench and VoiceBench [@yang2026duplexcascade].\n\n| System | Design | Reported latency |\n|---|---|---|\n| GPT-4o | end-to-end omni model | 232 ms minimum, 320 ms average [@openai2024gpt4o] |\n| Moshi | native full-duplex | 160 ms theoretical, 200 ms practical [@defossez2024moshi] |\n| LLaMA-Omni | LLM + streaming speech decoder | 226 ms [@fang2024llamaomni] |\n| Qwen3-Omni | Thinker-Talker MoE | 234 ms theoretical first packet [@xu2025qwen3omni] |\n\nThe central trade-off is intelligence versus timing. VAD-free end-to-end models support full duplex but struggle to keep conversational intelligence [@yang2026duplexcascade], and voice agents keep only 30-45% of text-agent capability on grounded tasks [@ray2026tauvoice]. The latencies above are not comparable: some are theoretical, some measured, some first-packet (our reading).",
+      "open_problems": [
+        "Keeping text-LLM reasoning, knowledge and tool use inside full-duplex models.",
+        "Turn-taking, backchannel and interruption policies that adapt to the user, language and culture.",
+        "Common latency definitions measured under real network and device conditions.",
+        "Stability over long sessions, and persona or voice control that resists misuse."
+      ]
+    },
+    {
+      "id": "spoofing-deepfakes-watermarking",
+      "title": "Safety: spoofing and deepfake detection, and audio watermarking",
+      "takeaway": "Passive deepfake detectors generalize poorly beyond their training attacks and proactive watermarks fall to adaptive attacks, so neither alone secures zero-shot voice cloning.",
+      "body_md": "The ASVspoof challenges define passive detection. ASVspoof 2019 was the first edition to cover speech synthesis, voice conversion and replay in one challenge, split into logical-access and physical-access scenarios, and introduced the tandem detection cost function, which scores a countermeasure together with a fixed speaker verifier [@wang2019asvspoof]. ASVspoof 2021 added a deepfake speech task and, for the first time, gave participants no matched training or development data, with channel and compression variability [@yamagishi2021asvspoof]. ASVspoof 5 moved to crowdsourced data from many more speakers in diverse conditions, with attacks tested against surrogate detectors, the first adversarial attacks in the series, and metrics for spoofing-robust speaker verification [@wang2024asvspoof].\n\nCountermeasures moved from hand-crafted features to graph attention and self-supervised front ends. AASIST models spectral and temporal artefacts jointly with a heterogeneous stacking graph attention layer and improves on the previous state of the art by 20% relative; its lightweight variant has 85K parameters [@jung2021aasist]. A fine-tuned wav2vec 2.0 front end with data augmentation gave the lowest reported equal error rates on the ASVspoof 2021 logical-access and deepfake sets, almost 90% relative better than its baseline [@tak2022automatic].\n\nGeneralization is the central weakness. Müller et al. re-implemented detectors under one protocol and released 37.9 hours of found recordings of celebrities and politicians, 17.2 of them deepfakes; detectors degraded by up to one thousand percent on this data, suggesting the community had tuned its solutions to the ASVspoof benchmark [@muller2022does]. CodecFake showed that detectors trained on common datasets fail on speech from codec-based generators [@wu2024codecfake], the same family that powers zero-shot TTS since VALL-E [@wang2023neural].\n\nWatermarking is the proactive complement. WavMark hides up to 32 bits in one second of audio, with an average bit error rate of 0.48% across ten common attacks [@chen2023wavmark]. AudioSeal trains a generator and a detector jointly with a localization loss for sample-level detection and a perceptual loss based on auditory masking, and its single-pass detector is up to two orders of magnitude faster than earlier models [@sanroman2024proactive]. Seamless shipped a localized watermark with its expressive translation models [@seamlesscommunication2023seamless]. Adaptive attacks break current schemes, though: an attack that steers decoded message probabilities back into the range that defenses expect keeps detection below 10% for watermark replacement and creation and at 0% for removal [@ding2026learning].\n\nThe two defences fail in different ways (our reading). Passive detectors are only as good as the attacks they were trained on, and each new generator family resets the problem. Watermarks only cover providers that choose to embed them, open-weight TTS can run without one, and adaptive attacks defeat current embedders. Neither has been evaluated in interactive full-duplex conversations, where synthetic and real speech can alternate within one call.",
+      "open_problems": [
+        "Detectors that generalize to unseen generator families, including flow-matching and full-duplex models.",
+        "Watermarks that survive adaptive removal, overwriting and codec resynthesis.",
+        "Localizing partial fakes in long-form and conversational audio.",
+        "Evaluation under real channels such as telephony and heavy compression."
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "key": "vandenoord2016wavenet",
+      "title": "WaveNet: A Generative Model for Raw Audio",
+      "authors": "Aaron van den Oord, Sander Dieleman, Heiga Zen et al.",
+      "year": 2016,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "1609.03499",
+      "url": "https://arxiv.org/abs/1609.03499",
+      "type": "model",
+      "themes": [
+        "neural-tts-foundations"
+      ],
+      "contribution": "Autoregressive generative model of raw waveforms that set a new naturalness bar for TTS and became the first neural vocoder.",
+      "milestone": true
+    },
+    {
+      "key": "shen2017natural",
+      "title": "Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions",
+      "authors": "Jonathan Shen, Ruoming Pang, Ron J. Weiss et al.",
+      "year": 2017,
+      "month": 12,
+      "venue": "ICASSP 2018",
+      "arxiv": "1712.05884",
+      "url": "https://arxiv.org/abs/1712.05884",
+      "type": "model",
+      "themes": [
+        "neural-tts-foundations",
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "Tacotron 2: attention-based sequence-to-sequence mel-spectrogram prediction plus a WaveNet vocoder, establishing the mel interface and near-human MOS.",
+      "milestone": true
+    },
+    {
+      "key": "ren2020fastspeech",
+      "title": "FastSpeech 2: Fast and High-Quality End-to-End Text to Speech",
+      "authors": "Yi Ren, Chenxu Hu, Xu Tan et al.",
+      "year": 2020,
+      "month": 6,
+      "venue": "ICLR 2021",
+      "arxiv": "2006.04558",
+      "url": "https://arxiv.org/abs/2006.04558",
+      "type": "method",
+      "themes": [
+        "neural-tts-foundations"
+      ],
+      "contribution": "FastSpeech 2: non-autoregressive TTS trained on ground-truth targets with explicit duration, pitch and energy conditioning.",
+      "milestone": false
+    },
+    {
+      "key": "kim2020glowtts",
+      "title": "Glow-TTS: A Generative Flow for Text-to-Speech via Monotonic Alignment Search",
+      "authors": "Jaehyeon Kim, Sungwon Kim, Jungil Kong et al.",
+      "year": 2020,
+      "month": 5,
+      "venue": "NeurIPS 2020",
+      "arxiv": "2005.11129",
+      "url": "https://arxiv.org/abs/2005.11129",
+      "type": "method",
+      "themes": [
+        "neural-tts-foundations"
+      ],
+      "contribution": "Glow-TTS: flow-based parallel TTS that finds a monotonic text-speech alignment itself, removing the external aligner.",
+      "milestone": false
+    },
+    {
+      "key": "kim2021conditional",
+      "title": "Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech",
+      "authors": "Jaehyeon Kim, Jungil Kong, Juhee Son",
+      "year": 2021,
+      "month": 6,
+      "venue": "ICML 2021",
+      "arxiv": "2106.06103",
+      "url": "https://arxiv.org/abs/2106.06103",
+      "type": "model",
+      "themes": [
+        "neural-tts-foundations",
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "VITS: single-stage end-to-end TTS with a conditional VAE, normalizing flows, adversarial training and a stochastic duration predictor.",
+      "milestone": true
+    },
+    {
+      "key": "casanova2021yourtts",
+      "title": "YourTTS: Towards Zero-Shot Multi-Speaker TTS and Zero-Shot Voice Conversion for everyone",
+      "authors": "Edresson Casanova, Julian Weber, Christopher Shulby et al.",
+      "year": 2021,
+      "month": 12,
+      "venue": "ICML 2022",
+      "arxiv": "2112.02418",
+      "url": "https://arxiv.org/abs/2112.02418",
+      "type": "model",
+      "themes": [
+        "neural-tts-foundations"
+      ],
+      "contribution": "YourTTS: VITS-based zero-shot multi-speaker, multilingual TTS and voice conversion using speaker embeddings.",
+      "milestone": false
+    },
+    {
+      "key": "kong2020hifigan",
+      "title": "HiFi-GAN: Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis",
+      "authors": "Jungil Kong, Jaehyeon Kim, Jaekyoung Bae",
+      "year": 2020,
+      "month": 10,
+      "venue": "NeurIPS 2020",
+      "arxiv": "2010.05646",
+      "url": "https://arxiv.org/abs/2010.05646",
+      "type": "model",
+      "themes": [
+        "neural-tts-foundations"
+      ],
+      "contribution": "HiFi-GAN: GAN vocoder with discriminators for periodic patterns, fast and near-human in quality; the default vocoder for years.",
+      "milestone": true
+    },
+    {
+      "key": "lee2022bigvgan",
+      "title": "BigVGAN: A Universal Neural Vocoder with Large-Scale Training",
+      "authors": "Sang-gil Lee, Wei Ping, Boris Ginsburg et al.",
+      "year": 2022,
+      "month": 6,
+      "venue": "ICLR 2023",
+      "arxiv": "2206.04658",
+      "url": "https://arxiv.org/abs/2206.04658",
+      "type": "model",
+      "themes": [
+        "neural-tts-foundations"
+      ],
+      "contribution": "BigVGAN: universal GAN vocoder with periodic activations and anti-aliasing, scaled to 112M parameters and robust out of domain.",
+      "milestone": false
+    },
+    {
+      "key": "siuzdak2023vocos",
+      "title": "Vocos: Closing the gap between time-domain and Fourier-based neural vocoders for high-quality audio synthesis",
+      "authors": "Hubert Siuzdak",
+      "year": 2023,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2306.00814",
+      "url": "https://arxiv.org/abs/2306.00814",
+      "type": "model",
+      "themes": [
+        "neural-tts-foundations"
+      ],
+      "contribution": "Vocos: vocoder that predicts Fourier spectral coefficients, matching GAN quality an order of magnitude faster.",
+      "milestone": false
+    },
+    {
+      "key": "borsos2022audiolm",
+      "title": "AudioLM: a Language Modeling Approach to Audio Generation",
+      "authors": "Zalán Borsos, Raphaël Marinier, Damien Vincent et al.",
+      "year": 2022,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2209.03143",
+      "url": "https://arxiv.org/abs/2209.03143",
+      "type": "method",
+      "themes": [
+        "codec-language-model-tts",
+        "spoken-language-models"
+      ],
+      "contribution": "AudioLM: audio generation as language modeling over semantic (SSL) and acoustic (codec) tokens; the template for codec-LM TTS and textless speech LMs (dependency; the audio section covers it).",
+      "milestone": false
+    },
+    {
+      "key": "wang2023neural",
+      "title": "Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers",
+      "authors": "Chengyi Wang, Sanyuan Chen, Yu Wu et al.",
+      "year": 2023,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2301.02111",
+      "url": "https://arxiv.org/abs/2301.02111",
+      "type": "model",
+      "themes": [
+        "neural-tts-foundations",
+        "codec-language-model-tts",
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "VALL-E: neural codec language model trained on 60K hours that clones a voice from a 3-second prompt by in-context learning.",
+      "milestone": true
+    },
+    {
+      "key": "zhang2023speak",
+      "title": "Speak Foreign Languages with Your Own Voice: Cross-Lingual Neural Codec Language Modeling",
+      "authors": "Ziqiang Zhang, Long Zhou, Chengyi Wang et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2303.03926",
+      "url": "https://arxiv.org/abs/2303.03926",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts"
+      ],
+      "contribution": "VALL-E X: cross-lingual codec language model for zero-shot cross-lingual TTS and speech-to-speech translation with accent control.",
+      "milestone": false
+    },
+    {
+      "key": "kharitonov2023speak",
+      "title": "Speak, Read and Prompt: High-Fidelity Text-to-Speech with Minimal Supervision",
+      "authors": "Eugene Kharitonov, Damien Vincent, Zalán Borsos et al.",
+      "year": 2023,
+      "month": 2,
+      "venue": "TACL 2023",
+      "arxiv": "2302.03540",
+      "url": "https://arxiv.org/abs/2302.03540",
+      "type": "method",
+      "themes": [
+        "codec-language-model-tts"
+      ],
+      "contribution": "SPEAR-TTS: TTS as text-to-semantic reading plus semantic-to-acoustic speaking, trainable with 15 minutes of parallel data.",
+      "milestone": false
+    },
+    {
+      "key": "casanova2024xtts",
+      "title": "XTTS: a Massively Multilingual Zero-Shot Text-to-Speech Model",
+      "authors": "Edresson Casanova, Kelly Davis, Eren Gölge et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "Interspeech 2024",
+      "arxiv": "2406.04904",
+      "url": "https://arxiv.org/abs/2406.04904",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts"
+      ],
+      "contribution": "XTTS: open multilingual zero-shot TTS covering 16 languages, built on Tortoise.",
+      "milestone": false
+    },
+    {
+      "key": "anastassiou2024seedtts",
+      "title": "Seed-TTS: A Family of High-Quality Versatile Speech Generation Models",
+      "authors": "Philip Anastassiou, Jiawei Chen, Jitong Chen et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "Technical report",
+      "arxiv": "2406.02430",
+      "url": "https://arxiv.org/abs/2406.02430",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts",
+        "diffusion-flow-tts",
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "Seed-TTS: large autoregressive TTS family whose speaker similarity and naturalness match human speech in objective and subjective tests, with self-distillation, RL and a fully diffusion-based DiT variant.",
+      "milestone": true
+    },
+    {
+      "key": "du2024cosyvoice",
+      "title": "CosyVoice: A Scalable Multilingual Zero-shot Text-to-speech Synthesizer based on Supervised Semantic Tokens",
+      "authors": "Zhihao Du, Qian Chen, Shiliang Zhang et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "Technical report",
+      "arxiv": "2407.05407",
+      "url": "https://arxiv.org/abs/2407.05407",
+      "type": "model",
+      "themes": [
+        "neural-tts-foundations",
+        "codec-language-model-tts",
+        "spoken-language-models"
+      ],
+      "contribution": "CosyVoice: ASR-supervised semantic speech tokens, an LLM for text-to-token generation and flow matching for token-to-speech.",
+      "milestone": false
+    },
+    {
+      "key": "du2024cosyvoice2",
+      "title": "CosyVoice 2: Scalable Streaming Speech Synthesis with Large Language Models",
+      "authors": "Zhihao Du, Yuxuan Wang, Qian Chen et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "Technical report",
+      "arxiv": "2412.10117",
+      "url": "https://arxiv.org/abs/2412.10117",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts",
+        "diffusion-flow-tts",
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "CosyVoice 2: FSQ tokens, a pre-trained LLM backbone and chunk-aware causal flow matching for low-latency streaming TTS.",
+      "milestone": false
+    },
+    {
+      "key": "du2025cosyvoice",
+      "title": "CosyVoice 3: Towards In-the-wild Speech Generation via Scaling-up and Post-training",
+      "authors": "Zhihao Du, Changfeng Gao, Yuxuan Wang et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "Technical report",
+      "arxiv": "2505.17589",
+      "url": "https://arxiv.org/abs/2505.17589",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts"
+      ],
+      "contribution": "CosyVoice 3: in-the-wild multilingual TTS scaled to one million hours and 1.5B parameters, with a differentiable reward model for post-training.",
+      "milestone": false
+    },
+    {
+      "key": "wang2024maskgct",
+      "title": "MaskGCT: Zero-Shot Text-to-Speech with Masked Generative Codec Transformer",
+      "authors": "Yuancheng Wang, Haoyue Zhan, Liwei Liu et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "ICLR 2025",
+      "arxiv": "2409.00750",
+      "url": "https://arxiv.org/abs/2409.00750",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts"
+      ],
+      "contribution": "MaskGCT: fully non-autoregressive masked generative codec transformer (text to semantic to acoustic tokens) without alignments or durations.",
+      "milestone": false
+    },
+    {
+      "key": "ye2025llasa",
+      "title": "Llasa: Scaling Train-Time and Inference-Time Compute for Llama-based Speech Synthesis",
+      "authors": "Zhen Ye, Xinfa Zhu, Chi-Min Chan et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2502.04128",
+      "url": "https://arxiv.org/abs/2502.04128",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts",
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "Llasa: single-Transformer, single-codebook TTS aligned with Llama; studies train-time scaling and verifier-guided inference-time search.",
+      "milestone": false
+    },
+    {
+      "key": "wang2025sparktts",
+      "title": "Spark-TTS: An Efficient LLM-Based Text-to-Speech Model with Single-Stream Decoupled Speech Tokens",
+      "authors": "Xinsheng Wang, Mingqi Jiang, Ziyang Ma et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2503.01710",
+      "url": "https://arxiv.org/abs/2503.01710",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts",
+        "diffusion-flow-tts"
+      ],
+      "contribution": "Spark-TTS: BiCodec semantic plus global speaker tokens with a Qwen2.5 LLM for attribute-controllable TTS, and the 100K-hour VoxBox dataset.",
+      "milestone": false
+    },
+    {
+      "key": "deng2025indextts",
+      "title": "IndexTTS: An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System",
+      "authors": "Wei Deng, Siyi Zhou, Jingchen Shu et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "Technical report",
+      "arxiv": "2502.05512",
+      "url": "https://arxiv.org/abs/2502.05512",
+      "type": "model",
+      "themes": [
+        "neural-tts-foundations",
+        "codec-language-model-tts"
+      ],
+      "contribution": "IndexTTS: industrial XTTS/Tortoise-based zero-shot TTS with mixed character-pinyin input and a BigVGAN2 decoder.",
+      "milestone": false
+    },
+    {
+      "key": "zhou2025indextts2",
+      "title": "IndexTTS2: A Breakthrough in Emotionally Expressive and Duration-Controlled Auto-Regressive Zero-Shot Text-to-Speech",
+      "authors": "Siyi Zhou, Yiquan Zhou, Yi He et al.",
+      "year": 2025,
+      "month": 6,
+      "venue": "Technical report",
+      "arxiv": "2506.21619",
+      "url": "https://arxiv.org/abs/2506.21619",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts",
+        "diffusion-flow-tts"
+      ],
+      "contribution": "IndexTTS2: autoregressive zero-shot TTS with explicit duration control and disentangled emotion and speaker.",
+      "milestone": false
+    },
+    {
+      "key": "peng2025vibevoice",
+      "title": "VibeVoice Technical Report",
+      "authors": "Zhiliang Peng, Jianwei Yu, Wenhui Wang et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "Technical report",
+      "arxiv": "2508.19205",
+      "url": "https://arxiv.org/abs/2508.19205",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts"
+      ],
+      "contribution": "VibeVoice: next-token diffusion over a continuous speech tokenizer for up to 90-minute, 4-speaker conversational audio.",
+      "milestone": false
+    },
+    {
+      "key": "zhou2025voxcpm",
+      "title": "VoxCPM: Tokenizer-Free TTS for Context-Aware Speech Generation and True-to-Life Voice Cloning",
+      "authors": "Yixuan Zhou, Guoyang Zeng, Xin Liu et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "Technical report",
+      "arxiv": "2509.24650",
+      "url": "https://arxiv.org/abs/2509.24650",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts"
+      ],
+      "contribution": "VoxCPM: tokenizer-free hierarchical semantic-acoustic TTS with a local diffusion decoder, trained on 1.8 million hours.",
+      "milestone": false
+    },
+    {
+      "key": "hu2026qwen3tts",
+      "title": "Qwen3-TTS Technical Report",
+      "authors": "Hangrui Hu, Xinfa Zhu, Ting He et al.",
+      "year": 2026,
+      "month": 1,
+      "venue": "Technical report",
+      "arxiv": "2601.15621",
+      "url": "https://arxiv.org/abs/2601.15621",
+      "type": "model",
+      "themes": [
+        "codec-language-model-tts",
+        "diffusion-flow-tts"
+      ],
+      "contribution": "Qwen3-TTS: multilingual streaming TTS with 3-second cloning, description-based voice design and a 12.5 Hz tokenizer for a 97 ms first packet.",
+      "milestone": false
+    },
+    {
+      "key": "popov2021gradtts",
+      "title": "Grad-TTS: A Diffusion Probabilistic Model for Text-to-Speech",
+      "authors": "Vadim Popov, Ivan Vovk, Vladimir Gogoryan et al.",
+      "year": 2021,
+      "month": 5,
+      "venue": "ICML 2021",
+      "arxiv": "2105.06337",
+      "url": "https://arxiv.org/abs/2105.06337",
+      "type": "method",
+      "themes": [
+        "neural-tts-foundations",
+        "diffusion-flow-tts"
+      ],
+      "contribution": "Grad-TTS: score-based diffusion decoder for mel spectrograms with monotonic alignment and a tunable quality-speed trade-off.",
+      "milestone": false
+    },
+    {
+      "key": "shen2023naturalspeech",
+      "title": "NaturalSpeech 2: Latent Diffusion Models are Natural and Zero-Shot Speech and Singing Synthesizers",
+      "authors": "Kai Shen, Zeqian Ju, Xu Tan et al.",
+      "year": 2023,
+      "month": 4,
+      "venue": "ICLR 2024",
+      "arxiv": "2304.09116",
+      "url": "https://arxiv.org/abs/2304.09116",
+      "type": "model",
+      "themes": [
+        "diffusion-flow-tts"
+      ],
+      "contribution": "NaturalSpeech 2: latent diffusion over residual-VQ codec latents with speech prompting for zero-shot speech and singing.",
+      "milestone": false
+    },
+    {
+      "key": "ju2024naturalspeech",
+      "title": "NaturalSpeech 3: Zero-Shot Speech Synthesis with Factorized Codec and Diffusion Models",
+      "authors": "Zeqian Ju, Yuancheng Wang, Kai Shen et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "ICML 2024",
+      "arxiv": "2403.03100",
+      "url": "https://arxiv.org/abs/2403.03100",
+      "type": "model",
+      "themes": [
+        "diffusion-flow-tts"
+      ],
+      "contribution": "NaturalSpeech 3: factorized codec (content, prosody, timbre, acoustic detail) with factorized diffusion for zero-shot TTS.",
+      "milestone": false
+    },
+    {
+      "key": "le2023voicebox",
+      "title": "Voicebox: Text-Guided Multilingual Universal Speech Generation at Scale",
+      "authors": "Matthew Le, Apoorv Vyas, Bowen Shi et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2306.15687",
+      "url": "https://arxiv.org/abs/2306.15687",
+      "type": "model",
+      "themes": [
+        "diffusion-flow-tts"
+      ],
+      "contribution": "Voicebox: flow-matching speech infilling model for zero-shot TTS, editing and denoising, faster and more intelligible than VALL-E.",
+      "milestone": true
+    },
+    {
+      "key": "mehta2023matchatts",
+      "title": "Matcha-TTS: A fast TTS architecture with conditional flow matching",
+      "authors": "Shivam Mehta, Ruibo Tu, Jonas Beskow et al.",
+      "year": 2023,
+      "month": 9,
+      "venue": "ICASSP 2024",
+      "arxiv": "2309.03199",
+      "url": "https://arxiv.org/abs/2309.03199",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-tts"
+      ],
+      "contribution": "Matcha-TTS: optimal-transport conditional flow matching acoustic model that is fast and small with few ODE steps.",
+      "milestone": false
+    },
+    {
+      "key": "eskimez2024e2",
+      "title": "E2 TTS: Embarrassingly Easy Fully Non-Autoregressive Zero-Shot TTS",
+      "authors": "Sefik Emre Eskimez, Xiaofei Wang, Manthan Thakker et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "SLT 2024",
+      "arxiv": "2406.18009",
+      "url": "https://arxiv.org/abs/2406.18009",
+      "type": "method",
+      "themes": [
+        "neural-tts-foundations",
+        "diffusion-flow-tts"
+      ],
+      "contribution": "E2 TTS: flow-matching mel generator on filler-padded characters, removing duration models, G2P and alignment search.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024f5tts",
+      "title": "F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching",
+      "authors": "Yushen Chen, Zhikang Niu, Ziyang Ma et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2410.06885",
+      "url": "https://arxiv.org/abs/2410.06885",
+      "type": "model",
+      "themes": [
+        "diffusion-flow-tts"
+      ],
+      "contribution": "F5-TTS: Diffusion Transformer flow-matching TTS with ConvNeXt text refinement and Sway Sampling; a widely used open baseline.",
+      "milestone": true
+    },
+    {
+      "key": "li2023styletts",
+      "title": "StyleTTS 2: Towards Human-Level Text-to-Speech through Style Diffusion and Adversarial Training with Large Speech Language Models",
+      "authors": "Yinghao Aaron Li, Cong Han, Vinay S. Raghavan et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2306.07691",
+      "url": "https://arxiv.org/abs/2306.07691",
+      "type": "model",
+      "themes": [
+        "diffusion-flow-tts",
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "StyleTTS 2: style diffusion with adversarial training against a WavLM discriminator, reaching human-level ratings on LJSpeech and VCTK.",
+      "milestone": false
+    },
+    {
+      "key": "lyth2024natural",
+      "title": "Natural language guidance of high-fidelity text-to-speech with synthetic annotations",
+      "authors": "Dan Lyth, Simon King",
+      "year": 2024,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2402.01912",
+      "url": "https://arxiv.org/abs/2402.01912",
+      "type": "method",
+      "themes": [
+        "diffusion-flow-tts"
+      ],
+      "contribution": "Scalable synthetic natural-language annotation of speaker, style and channel for description-controlled TTS; reproduced openly as Parler-TTS.",
+      "milestone": false
+    },
+    {
+      "key": "saeki2022utmos",
+      "title": "UTMOS: UTokyo-SaruLab System for VoiceMOS Challenge 2022",
+      "authors": "Takaaki Saeki, Detai Xin, Wataru Nakata et al.",
+      "year": 2022,
+      "month": 4,
+      "venue": "Interspeech 2022",
+      "arxiv": "2204.02152",
+      "url": "https://arxiv.org/abs/2204.02152",
+      "type": "method",
+      "themes": [
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "UTMOS: ensemble MOS predictor over SSL features that scored highest on several metrics in both tracks of the VoiceMOS Challenge 2022; widely reused as an automatic naturalness score (our reading).",
+      "milestone": false
+    },
+    {
+      "key": "tjandra2025meta",
+      "title": "Meta Audiobox Aesthetics: Unified Automatic Quality Assessment for Speech, Music, and Sound",
+      "authors": "Andros Tjandra, Yi-Chiao Wu, Baishan Guo et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2502.05139",
+      "url": "https://arxiv.org/abs/2502.05139",
+      "type": "benchmark",
+      "themes": [
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "Audiobox Aesthetics: no-reference, per-item audio quality predictors along four axes defined by new annotation guidelines, released with code and data.",
+      "milestone": false
+    },
+    {
+      "key": "manku2025emergentttseval",
+      "title": "EmergentTTS-Eval: Evaluating TTS Models on Complex Prosodic, Expressiveness, and Linguistic Challenges Using Model-as-a-Judge",
+      "authors": "Ruskin Raj Manku, Yuzhi Tang, Xingjian Shi et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2505.23009",
+      "url": "https://arxiv.org/abs/2505.23009",
+      "type": "benchmark",
+      "themes": [
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "EmergentTTS-Eval: 1,645 LLM-generated hard TTS cases in six categories, scored by a large audio language model judge.",
+      "milestone": false
+    },
+    {
+      "key": "yu2026bestofn",
+      "title": "Best-of-$N$ TTS Evaluation is Confounded by ASR Family Alignment",
+      "authors": "Taehyung Yu, Seongjae Kang",
+      "year": 2026,
+      "month": 7,
+      "venue": "ICML 2026 Workshop on Machine Learning for Audio",
+      "arxiv": "2607.08256",
+      "url": "https://arxiv.org/abs/2607.08256",
+      "type": "method",
+      "themes": [
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "Shows that best-of-N TTS gains depend on matching ASR families between verifier and evaluator, and proposes cross-family rank ensembles.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024voicebench",
+      "title": "VoiceBench: Benchmarking LLM-Based Voice Assistants",
+      "authors": "Yiming Chen, Xianghu Yue, Chen Zhang et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2410.17196",
+      "url": "https://arxiv.org/abs/2410.17196",
+      "type": "benchmark",
+      "themes": [
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "VoiceBench: first multi-faceted benchmark of LLM voice assistants under speaker, environment and content variation.",
+      "milestone": false
+    },
+    {
+      "key": "lin2025fullduplexbench",
+      "title": "Full-Duplex-Bench: A Benchmark to Evaluate Full-duplex Spoken Dialogue Models on Turn-taking Capabilities",
+      "authors": "Guan-Ting Lin, Jiachen Lian, Tingle Li et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "ASRU 2025",
+      "arxiv": "2503.04721",
+      "url": "https://arxiv.org/abs/2503.04721",
+      "type": "benchmark",
+      "themes": [
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "Full-Duplex-Bench: automatic benchmark of pause handling, backchanneling, turn-taking and interruption in full-duplex dialogue models.",
+      "milestone": false
+    },
+    {
+      "key": "lin2025fullduplexbenchv15",
+      "title": "Full-Duplex-Bench v1.5: Evaluating Overlap Handling for Full-Duplex Speech Models",
+      "authors": "Guan-Ting Lin, Shih-Yun Shan Kuan, Qirui Wang et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "ICASSP 2026",
+      "arxiv": "2507.23159",
+      "url": "https://arxiv.org/abs/2507.23159",
+      "type": "benchmark",
+      "themes": [
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "Full-Duplex-Bench v1.5: automated benchmark of behaviour during overlapping speech (interruption, backchannel, side talk, background speech).",
+      "milestone": false
+    },
+    {
+      "key": "yan2025urobench",
+      "title": "URO-Bench: Towards Comprehensive Evaluation for End-to-End Spoken Dialogue Models",
+      "authors": "Ruiqi Yan, Xiquan Li, Wenxi Chen et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2502.17810",
+      "url": "https://arxiv.org/abs/2502.17810",
+      "type": "benchmark",
+      "themes": [
+        "tts-and-dialogue-evaluation",
+        "spoken-language-models"
+      ],
+      "contribution": "URO-Bench: speech-to-speech benchmark of understanding, reasoning and oral conversation, multilingual and multi-round.",
+      "milestone": false
+    },
+    {
+      "key": "arora2025talking",
+      "title": "Talking Turns: Benchmarking Audio Foundation Models on Turn-Taking Dynamics",
+      "authors": "Siddhant Arora, Zhiyun Lu, Chung-Cheng Chiu et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "ICLR 2025",
+      "arxiv": "2503.01174",
+      "url": "https://arxiv.org/abs/2503.01174",
+      "type": "benchmark",
+      "themes": [
+        "tts-and-dialogue-evaluation"
+      ],
+      "contribution": "Talking Turns: turn-taking evaluation protocol with a judge model trained on human-human conversation.",
+      "milestone": false
+    },
+    {
+      "key": "ray2026tauvoice",
+      "title": "$τ$-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains",
+      "authors": "Soham Ray, Keshav Dhandhania, Victor Barres et al.",
+      "year": 2026,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2603.13686",
+      "url": "https://arxiv.org/abs/2603.13686",
+      "type": "benchmark",
+      "themes": [
+        "tts-and-dialogue-evaluation",
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "τ-Voice: extends τ²-bench to full-duplex voice agents on 278 grounded tasks with realistic audio and a voice user simulator.",
+      "milestone": false
+    },
+    {
+      "key": "lakhotia2021generative",
+      "title": "Generative Spoken Language Modeling from Raw Audio",
+      "authors": "Kushal Lakhotia, Evgeny Kharitonov, Wei-Ning Hsu et al.",
+      "year": 2021,
+      "month": 2,
+      "venue": "TACL 2021",
+      "arxiv": "2102.01192",
+      "url": "https://arxiv.org/abs/2102.01192",
+      "type": "method",
+      "themes": [
+        "spoken-language-models"
+      ],
+      "contribution": "GSLM: defines textless generative spoken language modeling with discrete units, a unit language model and unit-to-speech decoding, plus metrics.",
+      "milestone": true
+    },
+    {
+      "key": "nguyen2022generative",
+      "title": "Generative Spoken Dialogue Language Modeling",
+      "authors": "Tu Anh Nguyen, Eugene Kharitonov, Jade Copet et al.",
+      "year": 2022,
+      "month": 3,
+      "venue": "TACL 2023",
+      "arxiv": "2203.16502",
+      "url": "https://arxiv.org/abs/2203.16502",
+      "type": "model",
+      "themes": [
+        "spoken-language-models"
+      ],
+      "contribution": "dGSLM: textless two-channel dialogue model that generates speech, laughter and turn-taking from 2000 hours of Fisher conversations.",
+      "milestone": false
+    },
+    {
+      "key": "hassid2023textually",
+      "title": "Textually Pretrained Speech Language Models",
+      "authors": "Michael Hassid, Tal Remez, Tu Anh Nguyen et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2305.13009",
+      "url": "https://arxiv.org/abs/2305.13009",
+      "type": "method",
+      "themes": [
+        "spoken-language-models"
+      ],
+      "contribution": "TWIST: warm-starting speech LMs from text LMs beats cold start; adds spoken StoryCloze benchmarks.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2023speechgpt",
+      "title": "SpeechGPT: Empowering Large Language Models with Intrinsic Cross-Modal Conversational Abilities",
+      "authors": "Dong Zhang, Shimin Li, Xin Zhang et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "Findings of EMNLP 2023",
+      "arxiv": "2305.11000",
+      "url": "https://arxiv.org/abs/2305.11000",
+      "type": "model",
+      "themes": [
+        "spoken-language-models"
+      ],
+      "contribution": "SpeechGPT: LLM over discrete speech units with SpeechInstruct data and chain-of-modality tuning for cross-modal conversation.",
+      "milestone": false
+    },
+    {
+      "key": "rubenstein2023audiopalm",
+      "title": "AudioPaLM: A Large Language Model That Can Speak and Listen",
+      "authors": "Paul K. Rubenstein, Chulayuth Asawaroengchai, Duc Dung Nguyen et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "Technical report",
+      "arxiv": "2306.12925",
+      "url": "https://arxiv.org/abs/2306.12925",
+      "type": "model",
+      "themes": [
+        "spoken-language-models"
+      ],
+      "contribution": "AudioPaLM: merges PaLM-2 and AudioLM tokens in one model for ASR, speech translation and cross-lingual voice transfer.",
+      "milestone": false
+    },
+    {
+      "key": "nguyen2024spirit",
+      "title": "Spirit LM: Interleaved Spoken and Written Language Model",
+      "authors": "Tu Anh Nguyen, Benjamin Muller, Bokai Yu et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "TACL 2025",
+      "arxiv": "2402.05755",
+      "url": "https://arxiv.org/abs/2402.05755",
+      "type": "model",
+      "themes": [
+        "spoken-language-models"
+      ],
+      "contribution": "Spirit LM: 7B text LM continued on word-level interleaved text and speech units, with an expressive pitch-and-style variant.",
+      "milestone": false
+    },
+    {
+      "key": "cuervo2024scaling",
+      "title": "Scaling Properties of Speech Language Models",
+      "authors": "Santiago Cuervo, Ricard Marxer",
+      "year": 2024,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2404.00685",
+      "url": "https://arxiv.org/abs/2404.00685",
+      "type": "method",
+      "themes": [
+        "spoken-language-models"
+      ],
+      "contribution": "Scaling study showing speech-only LMs gain linguistic ability up to three orders of magnitude more slowly than text LMs.",
+      "milestone": false
+    },
+    {
+      "key": "arora2025landscape",
+      "title": "On The Landscape of Spoken Language Models: A Comprehensive Survey",
+      "authors": "Siddhant Arora, Kai-Wei Chang, Chung-Ming Chien et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "TMLR",
+      "arxiv": "2504.08528",
+      "url": "https://arxiv.org/abs/2504.08528",
+      "type": "survey",
+      "themes": [
+        "spoken-language-models"
+      ],
+      "contribution": "Unifying survey of spoken language models by architecture, training and evaluation choices.",
+      "milestone": false
+    },
+    {
+      "key": "ji2024wavchat",
+      "title": "WavChat: A Survey of Spoken Dialogue Models",
+      "authors": "Shengpeng Ji, Yifu Chen, Minghui Fang et al.",
+      "year": 2024,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2411.13577",
+      "url": "https://arxiv.org/abs/2411.13577",
+      "type": "survey",
+      "themes": [
+        "spoken-language-models",
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "WavChat: survey of spoken dialogue models (cascaded vs end-to-end, streaming, duplex) with datasets, metrics and benchmarks.",
+      "milestone": false
+    },
+    {
+      "key": "jia2019direct",
+      "title": "Direct speech-to-speech translation with a sequence-to-sequence model",
+      "authors": "Ye Jia, Ron J. Weiss, Fadi Biadsy et al.",
+      "year": 2019,
+      "month": 4,
+      "venue": "Interspeech 2019",
+      "arxiv": "1904.06037",
+      "url": "https://arxiv.org/abs/1904.06037",
+      "type": "model",
+      "themes": [
+        "speech-to-speech-translation"
+      ],
+      "contribution": "Translatotron: first direct speech-to-speech translation model without intermediate text.",
+      "milestone": false
+    },
+    {
+      "key": "jia2021translatotron",
+      "title": "Translatotron 2: High-quality direct speech-to-speech translation with voice preservation",
+      "authors": "Ye Jia, Michelle Tadmor Ramanovich, Tal Remez et al.",
+      "year": 2021,
+      "month": 7,
+      "venue": "ICML 2022",
+      "arxiv": "2107.08661",
+      "url": "https://arxiv.org/abs/2107.08661",
+      "type": "model",
+      "themes": [
+        "speech-to-speech-translation"
+      ],
+      "contribution": "Translatotron 2: encoder, linguistic decoder and synthesizer joined by one attention; large BLEU gains and misuse-aware voice preservation.",
+      "milestone": false
+    },
+    {
+      "key": "nachmani2023translatotron",
+      "title": "Translatotron 3: Speech to Speech Translation with Monolingual Data",
+      "authors": "Eliya Nachmani, Alon Levkovitch, Yifan Ding et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "ICASSP 2024",
+      "arxiv": "2305.17547",
+      "url": "https://arxiv.org/abs/2305.17547",
+      "type": "model",
+      "themes": [
+        "speech-to-speech-translation"
+      ],
+      "contribution": "Translatotron 3: unsupervised direct S2ST from monolingual data via masked autoencoding, embedding mapping and back-translation.",
+      "milestone": false
+    },
+    {
+      "key": "lee2021direct",
+      "title": "Direct speech-to-speech translation with discrete units",
+      "authors": "Ann Lee, Peng-Jen Chen, Changhan Wang et al.",
+      "year": 2021,
+      "month": 7,
+      "venue": "ACL 2022",
+      "arxiv": "2107.05604",
+      "url": "https://arxiv.org/abs/2107.05604",
+      "type": "method",
+      "themes": [
+        "speech-to-speech-translation"
+      ],
+      "contribution": "S2UT: direct S2ST that predicts self-supervised discrete units of the target speech, usable without text.",
+      "milestone": false
+    },
+    {
+      "key": "inaguma2022unity",
+      "title": "UnitY: Two-pass Direct Speech-to-speech Translation with Discrete Units",
+      "authors": "Hirofumi Inaguma, Sravya Popuri, Ilia Kulikov et al.",
+      "year": 2022,
+      "month": 12,
+      "venue": "ACL 2023",
+      "arxiv": "2212.08055",
+      "url": "https://arxiv.org/abs/2212.08055",
+      "type": "model",
+      "themes": [
+        "speech-to-speech-translation"
+      ],
+      "contribution": "UnitY: two-pass direct S2ST that decodes text and then discrete units; the framework behind SeamlessM4T.",
+      "milestone": false
+    },
+    {
+      "key": "seamlesscommunication2023seamlessm4t",
+      "title": "SeamlessM4T: Massively Multilingual & Multimodal Machine Translation",
+      "authors": "Seamless Communication, Loïc Barrault, Yu-An Chung et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "Technical report",
+      "arxiv": "2308.11596",
+      "url": "https://arxiv.org/abs/2308.11596",
+      "type": "model",
+      "themes": [
+        "speech-to-speech-translation"
+      ],
+      "contribution": "SeamlessM4T: one multitask model for speech and text translation and ASR in up to 100 languages.",
+      "milestone": true
+    },
+    {
+      "key": "seamlesscommunication2023seamless",
+      "title": "Seamless: Multilingual Expressive and Streaming Speech Translation",
+      "authors": "Seamless Communication, Loïc Barrault, Yu-An Chung et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "Technical report",
+      "arxiv": "2312.05187",
+      "url": "https://arxiv.org/abs/2312.05187",
+      "type": "model",
+      "themes": [
+        "speech-to-speech-translation",
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "Seamless: SeamlessM4T v2, SeamlessExpressive (prosody and vocal style) and SeamlessStreaming (simultaneous), with watermarking.",
+      "milestone": false
+    },
+    {
+      "key": "labiausse2025high",
+      "title": "High-Fidelity Simultaneous Speech-To-Speech Translation",
+      "authors": "Tom Labiausse, Laurent Mazaré, Edouard Grave et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2502.03382",
+      "url": "https://arxiv.org/abs/2502.03382",
+      "type": "model",
+      "themes": [
+        "speech-to-speech-translation"
+      ],
+      "contribution": "Hibiki: decoder-only multistream model for simultaneous speech-to-speech translation with voice transfer.",
+      "milestone": false
+    },
+    {
+      "key": "cheng2025seed",
+      "title": "Seed LiveInterpret 2.0: End-to-end Simultaneous Speech-to-speech Translation with Your Voice",
+      "authors": "Shanbo Cheng, Yu Bao, Zhichao Huang et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "Technical report",
+      "arxiv": "2507.17527",
+      "url": "https://arxiv.org/abs/2507.17527",
+      "type": "system",
+      "themes": [
+        "speech-to-speech-translation"
+      ],
+      "contribution": "Seed LiveInterpret 2.0: product-grade duplex simultaneous interpretation with voice cloning at about 3 s latency.",
+      "milestone": false
+    },
+    {
+      "key": "labiausse2026simultaneous",
+      "title": "Simultaneous Speech-to-Speech Translation Without Aligned Data",
+      "authors": "Tom Labiausse, Romain Fabre, Yannick Estève et al.",
+      "year": 2026,
+      "month": 2,
+      "venue": "ICML 2026",
+      "arxiv": "2602.11072",
+      "url": "https://arxiv.org/abs/2602.11072",
+      "type": "model",
+      "themes": [
+        "speech-to-speech-translation"
+      ],
+      "contribution": "Hibiki-Zero: simultaneous S2ST without word-level alignments, with latency optimized by GRPO reinforcement learning.",
+      "milestone": false
+    },
+    {
+      "key": "defossez2024moshi",
+      "title": "Moshi: a speech-text foundation model for real-time dialogue",
+      "authors": "Alexandre Défossez, Laurent Mazaré, Manu Orsini et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "Technical report",
+      "arxiv": "2410.00037",
+      "url": "https://arxiv.org/abs/2410.00037",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "Moshi: first real-time full-duplex spoken LLM, with parallel user and system audio streams and inner-monologue text tokens.",
+      "milestone": true
+    },
+    {
+      "key": "xie2024miniomni",
+      "title": "Mini-Omni: Language Models Can Hear, Talk While Thinking in Streaming",
+      "authors": "Zhifei Xie, Changqiao Wu",
+      "year": 2024,
+      "month": 8,
+      "venue": "Technical report",
+      "arxiv": "2408.16725",
+      "url": "https://arxiv.org/abs/2408.16725",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "Mini-Omni: open end-to-end streaming speech chat with text-instructed, batch-parallel speech generation.",
+      "milestone": false
+    },
+    {
+      "key": "fang2024llamaomni",
+      "title": "LLaMA-Omni: Seamless Speech Interaction with Large Language Models",
+      "authors": "Qingkai Fang, Shoutao Guo, Yan Zhou et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "ICLR 2025",
+      "arxiv": "2409.06666",
+      "url": "https://arxiv.org/abs/2409.06666",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "LLaMA-Omni: speech encoder and adaptor, Llama-3.1-8B and a streaming speech decoder with 226 ms latency, cheap to train.",
+      "milestone": false
+    },
+    {
+      "key": "fang2025llamaomni2",
+      "title": "LLaMA-Omni2: LLM-based Real-time Spoken Chatbot with Autoregressive Streaming Speech Synthesis",
+      "authors": "Qingkai Fang, Yan Zhou, Shoutao Guo et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2505.02625",
+      "url": "https://arxiv.org/abs/2505.02625",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "LLaMA-Omni 2: 0.5B-14B spoken chatbots with an autoregressive streaming speech decoder trained on 200K dialogues.",
+      "milestone": false
+    },
+    {
+      "key": "zeng2024glm4voice",
+      "title": "GLM-4-Voice: Towards Intelligent and Human-Like End-to-End Spoken Chatbot",
+      "authors": "Aohan Zeng, Zhengxiao Du, Mingdao Liu et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "Technical report",
+      "arxiv": "2412.02612",
+      "url": "https://arxiv.org/abs/2412.02612",
+      "type": "model",
+      "themes": [
+        "spoken-language-models",
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "GLM-4-Voice: 12.5 Hz ASR-derived speech tokenizer and 1-trillion-token interleaved speech-text pretraining for an end-to-end spoken chatbot.",
+      "milestone": false
+    },
+    {
+      "key": "wang2024freezeomni",
+      "title": "Freeze-Omni: A Smart and Low Latency Speech-to-speech Dialogue Model with Frozen LLM",
+      "authors": "Xiong Wang, Yangze Li, Chaoyou Fu et al.",
+      "year": 2024,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2411.00774",
+      "url": "https://arxiv.org/abs/2411.00774",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "Freeze-Omni: speech input and output attached to a frozen text LLM to avoid forgetting, with duplex behaviour from multi-task training.",
+      "milestone": false
+    },
+    {
+      "key": "veluri2024beyond",
+      "title": "Beyond Turn-Based Interfaces: Synchronous LLMs as Full-Duplex Dialogue Agents",
+      "authors": "Bandhav Veluri, Benjamin N Peloquin, Bokai Yu et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "EMNLP 2024",
+      "arxiv": "2409.15594",
+      "url": "https://arxiv.org/abs/2409.15594",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "SyncLLM: time-synchronous LLM for full-duplex dialogue trained largely on synthetic spoken dialogue.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2024omniflatten",
+      "title": "OmniFlatten: An End-to-end GPT Model for Seamless Voice Conversation",
+      "authors": "Qinglin Zhang, Luyao Cheng, Chong Deng et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2410.17799",
+      "url": "https://arxiv.org/abs/2410.17799",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "OmniFlatten: flattens speech and text streams so an unchanged GPT backbone can hold full-duplex conversations.",
+      "milestone": false
+    },
+    {
+      "key": "xu2025qwen25omni",
+      "title": "Qwen2.5-Omni Technical Report",
+      "authors": "Jin Xu, Zhifang Guo, Jinzheng He et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "Technical report",
+      "arxiv": "2503.20215",
+      "url": "https://arxiv.org/abs/2503.20215",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "Qwen2.5-Omni: Thinker-Talker omni model that streams text and speech, with TMRoPE and sliding-window DiT decoding.",
+      "milestone": true
+    },
+    {
+      "key": "xu2025qwen3omni",
+      "title": "Qwen3-Omni Technical Report",
+      "authors": "Jin Xu, Zhifang Guo, Hangrui Hu et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "Technical report",
+      "arxiv": "2509.17765",
+      "url": "https://arxiv.org/abs/2509.17765",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "Qwen3-Omni: Thinker-Talker MoE omni model with multi-codebook causal speech decoding and a 234 ms theoretical first packet.",
+      "milestone": false
+    },
+    {
+      "key": "qwenteam2026qwen35omni",
+      "title": "Qwen3.5-Omni Technical Report",
+      "authors": "Qwen Team",
+      "year": 2026,
+      "month": 4,
+      "venue": "Technical report",
+      "arxiv": "2604.15804",
+      "url": "https://arxiv.org/abs/2604.15804",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "Qwen3.5-Omni: hybrid-attention MoE Thinker-Talker scaled to hundreds of billions of parameters; ARIA aligns text and speech units for stable streaming speech.",
+      "milestone": false
+    },
+    {
+      "key": "wu2025stepaudio",
+      "title": "Step-Audio 2 Technical Report",
+      "authors": "Boyong Wu, Chao Yan, Chen Hu et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "Technical report",
+      "arxiv": "2507.16632",
+      "url": "https://arxiv.org/abs/2507.16632",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "Step-Audio 2: end-to-end audio LLM for speech conversation with paralinguistic awareness, RL-based reasoning, retrieval and tool calls.",
+      "milestone": false
+    },
+    {
+      "key": "openai2024gpt4o",
+      "title": "GPT-4o System Card",
+      "authors": "OpenAI, Aaron Hurst et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "Technical report",
+      "arxiv": "2410.21276",
+      "url": "https://arxiv.org/abs/2410.21276",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "GPT-4o System Card: end-to-end omni model that answers audio in as little as 232 ms (320 ms on average), with safety evaluation focused on speech-to-speech.",
+      "milestone": true
+    },
+    {
+      "key": "sesame2025crossing",
+      "title": "Crossing the uncanny valley of conversational voice",
+      "authors": "Brendan Iribe, Ankit Kumar et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "Technical report (blog post)",
+      "arxiv": null,
+      "url": "https://www.sesame.com/journal/crossing-the-uncanny-valley-of-voice",
+      "type": "model",
+      "themes": [
+        "tts-and-dialogue-evaluation",
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "Sesame CSM: conversational speech generator conditioned on dialogue history (backbone over interleaved text and audio plus a small codebook decoder) with a context-aware evaluation suite.",
+      "milestone": false
+    },
+    {
+      "key": "roy2026personaplex",
+      "title": "PersonaPlex: Voice and Role Control for Full Duplex Conversational Speech Models",
+      "authors": "Rajarshi Roy, Jonathan Raiman, Sang-gil Lee et al.",
+      "year": 2026,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2602.06053",
+      "url": "https://arxiv.org/abs/2602.06053",
+      "type": "model",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "PersonaPlex: full-duplex speech model with hybrid text-role and voice-sample prompts, and a multi-role customer-service extension of Full-Duplex-Bench.",
+      "milestone": false
+    },
+    {
+      "key": "yang2026duplexcascade",
+      "title": "DuplexCascade: Full-Duplex Speech-to-Speech Dialogue with VAD-Free Cascaded ASR-LLM-TTS Pipeline and Micro-Turn Optimization",
+      "authors": "Jianing Yang, Yusuke Fujita, Yui Sudo",
+      "year": 2026,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2603.09180",
+      "url": "https://arxiv.org/abs/2603.09180",
+      "type": "system",
+      "themes": [
+        "spoken-dialogue-full-duplex"
+      ],
+      "contribution": "DuplexCascade: VAD-free cascaded ASR-LLM-TTS pipeline with chunk-wise micro-turns and control tokens for full-duplex dialogue.",
+      "milestone": false
+    },
+    {
+      "key": "wang2019asvspoof",
+      "title": "ASVspoof 2019: A large-scale public database of synthesized, converted and replayed speech",
+      "authors": "Xin Wang, Junichi Yamagishi, Massimiliano Todisco et al.",
+      "year": 2019,
+      "month": 11,
+      "venue": "Computer Speech & Language 2020",
+      "arxiv": "1911.01601",
+      "url": "https://arxiv.org/abs/1911.01601",
+      "type": "dataset",
+      "themes": [
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "ASVspoof 2019: logical-access (TTS and voice conversion) and physical-access (replay) spoofing database with the t-DCF metric; the standard anti-spoofing training set.",
+      "milestone": true
+    },
+    {
+      "key": "yamagishi2021asvspoof",
+      "title": "ASVspoof 2021: accelerating progress in spoofed and deepfake speech detection",
+      "authors": "Junichi Yamagishi, Xin Wang, Massimiliano Todisco et al.",
+      "year": 2021,
+      "month": 9,
+      "venue": "ASVspoof 2021 Workshop",
+      "arxiv": "2109.00537",
+      "url": "https://arxiv.org/abs/2109.00537",
+      "type": "benchmark",
+      "themes": [
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "ASVspoof 2021: adds a deepfake track and channel and compression variability, with no matched training data.",
+      "milestone": false
+    },
+    {
+      "key": "wang2024asvspoof",
+      "title": "ASVspoof 5: Crowdsourced Speech Data, Deepfakes, and Adversarial Attacks at Scale",
+      "authors": "Xin Wang, Hector Delgado, Hemlata Tak et al.",
+      "year": 2024,
+      "month": 8,
+      "venue": "ASVspoof 5 Workshop 2024",
+      "arxiv": "2408.08739",
+      "url": "https://arxiv.org/abs/2408.08739",
+      "type": "benchmark",
+      "themes": [
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "ASVspoof 5: crowdsourced data, surrogate-tested and adversarial attacks, and spoofing-robust speaker verification metrics.",
+      "milestone": false
+    },
+    {
+      "key": "jung2021aasist",
+      "title": "AASIST: Audio Anti-Spoofing using Integrated Spectro-Temporal Graph Attention Networks",
+      "authors": "Jee-weon Jung, Hee-Soo Heo, Hemlata Tak et al.",
+      "year": 2021,
+      "month": 10,
+      "venue": "ICASSP 2022",
+      "arxiv": "2110.01200",
+      "url": "https://arxiv.org/abs/2110.01200",
+      "type": "model",
+      "themes": [
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "AASIST: spectro-temporal graph attention anti-spoofing model; a standard countermeasure baseline.",
+      "milestone": false
+    },
+    {
+      "key": "muller2022does",
+      "title": "Does Audio Deepfake Detection Generalize?",
+      "authors": "Nicolas M. Müller, Pavel Czempin, Franziska Dieckmann et al.",
+      "year": 2022,
+      "month": 3,
+      "venue": "Interspeech 2022",
+      "arxiv": "2203.16263",
+      "url": "https://arxiv.org/abs/2203.16263",
+      "type": "dataset",
+      "themes": [
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "In-the-Wild deepfake dataset and uniform re-evaluation showing detectors fail to generalize beyond ASVspoof.",
+      "milestone": false
+    },
+    {
+      "key": "tak2022automatic",
+      "title": "Automatic speaker verification spoofing and deepfake detection using wav2vec 2.0 and data augmentation",
+      "authors": "Hemlata Tak, Massimiliano Todisco, Xin Wang et al.",
+      "year": 2022,
+      "month": 2,
+      "venue": "Odyssey 2022",
+      "arxiv": "2202.12233",
+      "url": "https://arxiv.org/abs/2202.12233",
+      "type": "method",
+      "themes": [
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "Fine-tuned wav2vec 2.0 front end with data augmentation for spoofing and deepfake detection; a strong self-supervised baseline.",
+      "milestone": false
+    },
+    {
+      "key": "sanroman2024proactive",
+      "title": "Proactive Detection of Voice Cloning with Localized Watermarking",
+      "authors": "Robin San Roman, Pierre Fernandez, Alexandre Défossez et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "ICML 2024",
+      "arxiv": "2401.17264",
+      "url": "https://arxiv.org/abs/2401.17264",
+      "type": "method",
+      "themes": [
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "AudioSeal: localized, sample-level audio watermarking with a fast single-pass detector.",
+      "milestone": false
+    },
+    {
+      "key": "chen2023wavmark",
+      "title": "WavMark: Watermarking for Audio Generation",
+      "authors": "Guangyu Chen, Yu Wu, Shujie Liu et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2308.12770",
+      "url": "https://arxiv.org/abs/2308.12770",
+      "type": "method",
+      "themes": [
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "WavMark: neural audio watermarking that embeds up to 32 bits per second and resists common attacks.",
+      "milestone": false
+    },
+    {
+      "key": "wu2024codecfake",
+      "title": "CodecFake: Enhancing Anti-Spoofing Models Against Deepfake Audios from Codec-Based Speech Synthesis Systems",
+      "authors": "Haibin Wu, Yuan Tseng, Hung-yi Lee",
+      "year": 2024,
+      "month": 6,
+      "venue": "Interspeech 2024",
+      "arxiv": "2406.07237",
+      "url": "https://arxiv.org/abs/2406.07237",
+      "type": "dataset",
+      "themes": [
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "CodecFake: first codec-based deepfake dataset, showing standard detectors miss codec-generated speech.",
+      "milestone": false
+    },
+    {
+      "key": "ding2026learning",
+      "title": "Learning to Evade: Adaptive Attacks on Audio Watermarking",
+      "authors": "Weikang Ding, Hanqing Guo, Rui Duan et al.",
+      "year": 2026,
+      "month": 6,
+      "venue": "Interspeech 2026",
+      "arxiv": "2606.22310",
+      "url": "https://arxiv.org/abs/2606.22310",
+      "type": "method",
+      "themes": [
+        "spoofing-deepfakes-watermarking"
+      ],
+      "contribution": "AWM: adaptive attack that evades audio-watermark defenses for removal, replacement and creation.",
+      "milestone": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Listening tests (MOS, CMOS)",
+      "key": "shen2017natural",
+      "measures": "Human ratings of naturalness or similarity, on an absolute scale (MOS) or against a reference recording (CMOS)",
+      "status": "contested",
+      "note": "Still the basis of every human-parity claim (Tacotron 2 reported 4.53 against 4.58 for recordings), but without conversational context listeners no longer separate top systems from real speech, while with 90 seconds of context they still prefer the recordings (Sesame CSM post)."
+    },
+    {
+      "name": "Seed-TTS-eval",
+      "key": "anastassiou2024seedtts",
+      "measures": "Zero-shot TTS intelligibility (WER or CER of an ASR transcript) and speaker similarity (cosine of speaker-verification embeddings) on held-out prompts",
+      "status": "saturated",
+      "note": "Seed-TTS reports parity with human speech on these measures, Sesame calls WER and SIM saturated, and best-of-N work shows WER gains move with the ASR family used to score them."
+    },
+    {
+      "name": "UTMOS",
+      "key": "saeki2022utmos",
+      "measures": "Predicted naturalness MOS from SSL features, without a reference",
+      "status": "active",
+      "note": "Scored highest on several metrics in both VoiceMOS Challenge 2022 tracks; it learned from older Blizzard and Voice Conversion Challenge systems, so its ranking of near-human systems needs care (our reading)."
+    },
+    {
+      "name": "Audiobox Aesthetics",
+      "key": "tjandra2025meta",
+      "measures": "No-reference, per-item quality scores on four axes defined by new annotation guidelines",
+      "status": "active",
+      "note": "Comparable or better than existing predictors against human MOS; meant for data filtering, pseudo-labeling and scoring generative audio models."
+    },
+    {
+      "name": "EmergentTTS-Eval",
+      "key": "manku2025emergentttseval",
+      "measures": "1,645 hard TTS cases in six categories (emotions, paralinguistics, foreign words, syntactic complexity, complex pronunciation, questions), judged by a large audio language model",
+      "status": "active",
+      "note": "The authors report high correlation of the judge with human preferences; LLM-generated cases make it easy to extend."
+    },
+    {
+      "name": "VoiceBench",
+      "key": "chen2024voicebench",
+      "measures": "LLM voice assistants on real and synthetic spoken instructions with speaker, environment and content variation",
+      "status": "active",
+      "note": "Scores what the assistant answers turn by turn, not its timing or overlap behaviour (our reading)."
+    },
+    {
+      "name": "URO-Bench",
+      "key": "yan2025urobench",
+      "measures": "Speech-to-speech understanding, reasoning and oral conversation, multilingual and multi-round, in basic and pro tracks of 20 test sets each",
+      "status": "active",
+      "note": "Open spoken dialogue models do well on daily QA but trail their backbone LLMs on instruction following, and stay weak on paralinguistics."
+    },
+    {
+      "name": "Full-Duplex-Bench (v1, v1.5)",
+      "key": "lin2025fullduplexbench",
+      "measures": "Pause handling, backchanneling, turn-taking and interruption (v1); behaviour during overlap: user interruption, user backchannel, talking to others, background speech (v1.5)",
+      "status": "active",
+      "note": "Automatic metrics; v1.5 found two strategies among five systems, responsive versus floor-holding. A multi-turn v2 was seen only in search results."
+    },
+    {
+      "name": "Talking Turns",
+      "key": "arora2025talking",
+      "measures": "Turn-taking events judged by a supervised model trained on human-human conversation, plus Switchboard-based prediction tests",
+      "status": "active",
+      "note": "Found systems that miss when to speak up, interrupt too aggressively and rarely backchannel."
+    },
+    {
+      "name": "τ-Voice",
+      "key": "ray2026tauvoice",
+      "measures": "Task completion (pass@1) of full-duplex voice agents on 278 grounded, policy-bound tasks with a simulated voice user, accents and noise",
+      "status": "active",
+      "note": "Voice agents reach 31-51% in clean audio and 26-38% in realistic audio, against 85% for GPT-5 (reasoning) in text."
+    },
+    {
+      "name": "FLEURS speech translation (BLEU, ASR-BLEU)",
+      "key": "seamlesscommunication2023seamlessm4t",
+      "measures": "Speech-to-text translation BLEU and speech-to-speech ASR-BLEU (BLEU of an ASR transcript of the output speech) across many languages",
+      "status": "active",
+      "note": "ASR-BLEU mixes translation and synthesis errors with the scoring ASR system's own errors, and says nothing about voice or latency (our reading)."
+    },
+    {
+      "name": "ASVspoof (2019, 2021, 5)",
+      "key": "wang2024asvspoof",
+      "measures": "Spoofing and deepfake detection and spoofing-robust speaker verification under TTS, voice conversion, replay, channel and adversarial attacks",
+      "status": "active",
+      "note": "Each edition adds harder conditions; ASVspoof 5 adds crowdsourced data, surrogate-tested attacks, adversarial attacks and new SASV metrics."
+    },
+    {
+      "name": "In-the-Wild",
+      "key": "muller2022does",
+      "measures": "Detection of real-world deepfakes: 37.9 hours of celebrity and politician recordings, 17.2 hours of them fake",
+      "status": "active",
+      "note": "Detectors from related work degrade by up to a thousand percent here, which suggests tailoring to ASVspoof."
+    },
+    {
+      "name": "CodecFake",
+      "key": "wu2024codecfake",
+      "measures": "Detection of speech re-synthesized by neural audio codecs",
+      "status": "active",
+      "note": "Countermeasures trained on common datasets miss codec-based speech; training on CodecFake lets them counter it, per the authors."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2016-09",
+      "label": "WaveNet models raw audio",
+      "key": "vandenoord2016wavenet"
+    },
+    {
+      "date": "2017-12",
+      "label": "Tacotron 2: mel plus vocoder",
+      "key": "shen2017natural"
+    },
+    {
+      "date": "2019-04",
+      "label": "Translatotron: direct speech translation",
+      "key": "jia2019direct"
+    },
+    {
+      "date": "2019-11",
+      "label": "ASVspoof 2019 anti-spoofing database",
+      "key": "wang2019asvspoof"
+    },
+    {
+      "date": "2020-10",
+      "label": "HiFi-GAN fast GAN vocoder",
+      "key": "kong2020hifigan"
+    },
+    {
+      "date": "2021-02",
+      "label": "GSLM: textless spoken language modeling",
+      "key": "lakhotia2021generative"
+    },
+    {
+      "date": "2021-06",
+      "label": "VITS end-to-end TTS",
+      "key": "kim2021conditional"
+    },
+    {
+      "date": "2022-03",
+      "label": "dGSLM two-channel spoken dialogue",
+      "key": "nguyen2022generative"
+    },
+    {
+      "date": "2023-01",
+      "label": "VALL-E codec language model TTS",
+      "key": "wang2023neural"
+    },
+    {
+      "date": "2023-06",
+      "label": "Voicebox flow-matching speech infilling",
+      "key": "le2023voicebox"
+    },
+    {
+      "date": "2023-08",
+      "label": "SeamlessM4T multilingual speech translation",
+      "key": "seamlesscommunication2023seamlessm4t"
+    },
+    {
+      "date": "2024-01",
+      "label": "AudioSeal localized audio watermarking",
+      "key": "sanroman2024proactive"
+    },
+    {
+      "date": "2024-06",
+      "label": "Seed-TTS matches human ratings",
+      "key": "anastassiou2024seedtts"
+    },
+    {
+      "date": "2024-09",
+      "label": "Moshi real-time full-duplex dialogue",
+      "key": "defossez2024moshi"
+    },
+    {
+      "date": "2024-10",
+      "label": "F5-TTS open flow-matching TTS",
+      "key": "chen2024f5tts"
+    },
+    {
+      "date": "2024-10",
+      "label": "GPT-4o system card",
+      "key": "openai2024gpt4o"
+    },
+    {
+      "date": "2025-03",
+      "label": "Qwen2.5-Omni Thinker-Talker",
+      "key": "xu2025qwen25omni"
+    },
+    {
+      "date": "2025-03",
+      "label": "Full-Duplex-Bench turn-taking benchmark",
+      "key": "lin2025fullduplexbench"
+    },
+    {
+      "date": "2026-01",
+      "label": "PersonaPlex role and voice prompts",
+      "key": "roy2026personaplex"
+    },
+    {
+      "date": "2026-03",
+      "label": "τ-Voice grounded voice-agent benchmark",
+      "key": "ray2026tauvoice"
+    }
+  ],
+  "architecture_notes": "Three canonical pipelines. (1) Zero-shot TTS. Text (characters or BPE) and a few-second reference clip enter a speech tokenizer that turns audio into units: neural-codec tokens [@wang2023neural], ASR-supervised semantic tokens [@du2024cosyvoice; @zeng2024glm4voice], SSL semantic plus codec tokens [@borsos2022audiolm; @wang2024maskgct], single-stream semantic plus global speaker tokens [@wang2025sparktts], or continuous latents [@peng2025vibevoice; @zhou2025voxcpm]. A decoder-only Transformer, often initialized from a text LLM [@du2024cosyvoice2; @ye2025llasa], predicts the next speech units from the text and the prompt units. A token-to-acoustics stage renders them, usually conditional flow matching or a DiT producing mel features [@du2024cosyvoice; @eskimez2024e2; @chen2024f5tts], and a GAN or Fourier-domain vocoder produces the waveform [@kong2020hifigan; @lee2022bigvgan; @siuzdak2023vocos]. Variants: fully non-autoregressive flow models with no LM stage [@le2023voicebox; @chen2024f5tts]; chunk-aware streaming decoders [@du2024cosyvoice2]; a dual-track LM with a 12.5 Hz multi-codebook tokenizer for a 97 ms first packet [@hu2026qwen3tts]; control inputs from text descriptions or instructions [@lyth2024natural; @zhou2025indextts2]. (2) Spoken dialogue. Cascade: VAD -> ASR -> text LLM -> TTS, with explicit turn segmentation [@defossez2024moshi]. Thinker-Talker: speech encoder and adaptor -> LLM (Thinker) that emits text; a Talker reads the Thinker's hidden states and emits codec tokens that a streaming DiT or causal ConvNet decodes [@xu2025qwen25omni; @xu2025qwen3omni; @fang2024llamaomni]. Native full-duplex: user and agent audio as parallel codec-token streams in one Transformer, with time-aligned text tokens (inner monologue) ahead of audio tokens, plus text-role and voice-sample system prompts [@defossez2024moshi; @roy2026personaplex]; a CSM-style split between a backbone that models the first codebook over interleaved text and audio and a small decoder for the remaining codebooks [@sesame2025crossing]. Duplex cascade: streaming ASR -> text LLM with control tokens over chunk-wise micro-turns -> streaming TTS [@yang2026duplexcascade]. Speech-to-speech translation follows the same patterns: two-pass text-then-units decoding [@inaguma2022unity] or a multistream decoder that reads source audio and writes target text and audio [@labiausse2025high]. (3) Safety layer: a watermark embedder after the generator with a matching detector [@chen2023wavmark; @sanroman2024proactive], and a passive countermeasure with a self-supervised front end and a graph-attention back end [@tak2022automatic; @jung2021aasist].",
+  "verify_manually": [
+    "Full-Duplex-Bench v2 (multi-turn; shown in search results as an ACL 2026 short paper, aclanthology 2026.acl-short.4): not verified and not included.",
+    "2025-2026 works seen only in search snippets, IDs not checked against the arXiv API, not included: MTR-DuplexBench (2511.10262), DuplexWorld (2608.10716), AmphionLive (2612.13684), X-Translator (2607.17544), SimulS2ST-Omni (2607.19810), VoxCPM2 (2606.06928), Luna-TTS (2608.11593).",
+    "Venues not confirmed by an arXiv comment or journal reference (taken from prior knowledge): GSLM (TACL 2021), SPEAR-TTS (TACL 2023), dGSLM (TACL 2023), Spirit LM (TACL 2025), MaskGCT (ICLR 2025), NaturalSpeech 2 (ICLR 2024), NaturalSpeech 3 (ICML 2024), Grad-TTS (ICML 2021), SpeechGPT (Findings of EMNLP 2023); AASIST (ICASSP 2022) and Tak et al. (Odyssey 2022) carry only \"submitted\" comments.",
+    "Landscape survey of spoken language models (2504.08528): the arXiv comment says TMLR but gives no year.",
+    "Works listed as \"arXiv preprint\" or \"Technical report\" may have later venues that were not checked, e.g. VALL-E, Vocos, F5-TTS, Llasa, Spark-TTS (submitted to ACL 2025), Hibiki, WavMark, DuplexCascade (submitted to Interspeech 2026).",
+    "Seed-TTS-eval: the test sets themselves (release, composition) were not checked against their public repository; calling them the common zero-shot protocol is our reading.",
+    "Sesame CSM has no paper: its date (2025-02-27), authors (Brendan Iribe, Ankit Kumar and the Sesame team), model sizes, ~1M hours of training audio and CMOS results come from the official blog post only.",
+    "TTS Arena-style public human-preference leaderboards were left out: no primary paper was found within the search budget.",
+    "Semantic Scholar returned no references for the WavChat survey (2411.13577), so it was not chained.",
+    "GPT-4o System Card: arXiv lists \":\" as the second author; the authors field here reads \"OpenAI, Aaron Hurst et al.\"."
+  ]
+}

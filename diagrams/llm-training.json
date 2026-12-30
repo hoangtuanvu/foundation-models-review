@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From raw text to a reasoning model",
+    "locale": "en",
+    "output": "build/llm-training.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "database": {
+          "label": "Data"
+        },
+        "backend": {
+          "label": "Training stage"
+        },
+        "security": {
+          "label": "Gate or failure"
+        },
+        "external": {
+          "label": "Deployment"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "data",
+      "label": "Data"
+    },
+    {
+      "id": "train",
+      "label": "Training"
+    },
+    {
+      "id": "ship",
+      "label": "Evaluate and ship"
+    },
+    {
+      "id": "ex",
+      "label": "Regressions",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "corpus",
+    "pretrain",
+    "midtrain",
+    "sft",
+    "pref",
+    "rl",
+    "evals",
+    "compress",
+    "serve"
+  ],
+  "nodes": [
+    {
+      "id": "corpus",
+      "lane": "data",
+      "type": "database",
+      "label": "Curated corpus",
+      "sublabel": "dedup, filter, mix"
+    },
+    {
+      "id": "prefdata",
+      "lane": "data",
+      "type": "database",
+      "label": "Feedback data",
+      "sublabel": "human, AI or verifier labels"
+    },
+    {
+      "id": "pretrain",
+      "lane": "train",
+      "type": "backend",
+      "label": "Pre-training",
+      "sublabel": "next-token prediction"
+    },
+    {
+      "id": "midtrain",
+      "lane": "train",
+      "type": "backend",
+      "label": "Mid-training",
+      "sublabel": "long context, curated data"
+    },
+    {
+      "id": "sft",
+      "lane": "train",
+      "type": "backend",
+      "label": "Instruction tuning",
+      "sublabel": "supervised fine-tuning"
+    },
+    {
+      "id": "pref",
+      "lane": "train",
+      "type": "backend",
+      "label": "Preference tuning",
+      "sublabel": "RLHF or DPO"
+    },
+    {
+      "id": "rl",
+      "lane": "train",
+      "type": "backend",
+      "label": "RL with verifiers",
+      "sublabel": "math, code, tool rewards"
+    },
+    {
+      "id": "evals",
+      "lane": "ship",
+      "type": "security",
+      "label": "Evaluation gate",
+      "sublabel": "benchmarks, safety, arena"
+    },
+    {
+      "id": "compress",
+      "lane": "ship",
+      "type": "backend",
+      "label": "Compress",
+      "sublabel": "distill, prune, quantize"
+    },
+    {
+      "id": "serve",
+      "lane": "ship",
+      "type": "external",
+      "label": "Serve",
+      "sublabel": "batched, cached, speculative"
+    },
+    {
+      "id": "regress",
+      "lane": "ex",
+      "type": "security",
+      "label": "Regression found",
+      "sublabel": "capability or safety drop"
+    }
+  ],
+  "edges": [
+    {
+      "id": "w1",
+      "from": "corpus",
+      "to": "pretrain",
+      "label": "trillions of tokens",
+      "variant": "emphasis"
+    },
+    {
+      "id": "w2",
+      "from": "pretrain",
+      "to": "midtrain",
+      "label": "base model",
+      "variant": "emphasis"
+    },
+    {
+      "id": "w3",
+      "from": "midtrain",
+      "to": "sft",
+      "label": "longer context",
+      "variant": "emphasis"
+    },
+    {
+      "id": "w4",
+      "from": "sft",
+      "to": "pref",
+      "label": "instruction model",
+      "variant": "emphasis"
+    },
+    {
+      "id": "w5",
+      "from": "pref",
+      "to": "rl",
+      "label": "aligned model",
+      "variant": "emphasis"
+    },
+    {
+      "id": "w6",
+      "from": "rl",
+      "to": "evals",
+      "label": "candidate",
+      "variant": "emphasis"
+    },
+    {
+      "id": "w7",
+      "from": "evals",
+      "to": "compress",
+      "label": "passes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "w8",
+      "from": "compress",
+      "to": "serve",
+      "label": "deploy",
+      "variant": "emphasis"
+    },
+    {
+      "id": "w9",
+      "from": "evals",
+      "to": "regress",
+      "label": "fails",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "w10",
+      "from": "regress",
+      "to": "corpus",
+      "label": "fix data or recipe",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "w11",
+      "from": "prefdata",
+      "to": "pref",
+      "label": "pairs and rewards",
+      "variant": "dashed"
+    }
+  ]
+}

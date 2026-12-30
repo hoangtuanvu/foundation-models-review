@@ -1,0 +1,1953 @@
+{
+  "section": "llm-systems",
+  "area": "llm",
+  "title": "LLM systems: efficient adaptation, inference and serving",
+  "searched_on": "2026-12-29",
+  "summary_md": "This section covers how LLMs are adapted and served at lower cost: attention kernels, KV-cache management, serving and scheduling systems, speculative decoding, quantization, parameter-efficient fine-tuning, compression into small models, and the benchmarks that measure cost and energy. Five takeaways stand out. (1) Decoding is limited by memory bandwidth, so the largest gains come from moving fewer bytes: IO-aware kernels [@dao2022flashattention], smaller KV caches [@ainslie2023gqa; @deepseekai2024deepseekv2] and 4-bit weights [@frantar2022gptq; @lin2023awq]. (2) The KV cache became a managed resource: paged [@kwon2023efficient], shared across requests [@zheng2023sglang] and tiered beyond GPU memory [@liu2025lmcache]. (3) Serving moved from request-level to iteration-level batching [@yu2022orca] and then to separate prefill and decode pools [@zhong2024distserve], whose benefit depends on traffic and model size [@mitra2025beyond]. (4) Lossless speculative decoding is now standard, led by feature-level draft heads [@li2025eagle3]. (5) Block-scaled FP4 formats are moving low precision into training and model release [@nvidia2025pretraining; @openai2025gptoss120b].",
+  "searches": [
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND (ti:inference OR ti:serving) AND (ti:\"language model\" OR ti:\"language models\" OR ti:LLM OR ti:LLMs)",
+      "results": 30,
+      "kept": 4
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "bulk search \"flashattention | (\"attention\" + \"IO-aware\")\" sort=citationCount:desc",
+      "results": 499,
+      "kept": 7
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"speculative decoding\" AND submittedDate:[202501010000 TO 202612292359]",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"KV cache\" AND (abs:eviction OR abs:compression) AND submittedDate:[202501010000 TO 202612292359]",
+      "results": 50,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:NVFP4 OR abs:MXFP4) AND submittedDate:[202501010000 TO 202612292359]",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "NVIDIA Dynamo disaggregated inference serving framework GitHub",
+      "results": 16,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "TensorRT-LLM text-generation-inference llama.cpp repository (allowed_domains: github.com)",
+      "results": 10,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "InferenceMAX SemiAnalysis open source inference benchmark",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Orca: A Distributed Serving System for Transformer-Based Generative Models OSDI 2022 (allowed_domains: usenix.org)",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "DeepSeek-V3.2 DeepSeek Sparse Attention technical report arXiv",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "FlashAttention-4 Blackwell attention kernel paper 2026",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "MLPerf Inference v6.0 results 2026 new benchmarks",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"MLPerf Inference\"",
+      "results": 7,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:energy AND abs:\"LLM inference\" AND submittedDate:[202501010000 TO 202612292359]",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"expert parallelism\" AND abs:inference AND submittedDate:[202501010000 TO 202612292359]",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "llm-d Kubernetes-native distributed LLM inference disaggregated serving launch 2025",
+      "results": 14,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "Disaggregated inference 18 months later prefill decode disaggregation adoption",
+      "results": 10,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "LoRA Without Regret Thinking Machines LoRA versus full fine-tuning",
+      "results": 10,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "huggingface text-generation-inference TGI repository (allowed_domains: github.com, huggingface.co)",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://thinkingmachines.ai/blog/lora/",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://developer.nvidia.com/blog/introducing-nvidia-dynamo-a-low-latency-distributed-inference-framework-for-scaling-reasoning-ai-models",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:disaggregated AND abs:prefill AND abs:decode AND submittedDate:[202501010000 TO 202612292359]",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:FlashAttention",
+      "results": 36,
+      "kept": 4
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:LoRA AND submittedDate:[202501010000 TO 202612292359]",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"sparse attention\" AND abs:\"long-context\" AND abs:inference AND submittedDate:[202501010000 TO 202612292359]",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:\"speculative decoding\" OR ti:\"speculative sampling\") AND submittedDate:[202601010000 TO 202612292359]",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:pruning AND (abs:\"language model\" OR abs:LLM OR abs:LLMs) AND submittedDate:[202501010000 TO 202612292359]",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "Web page",
+      "query": "https://arxiv.org/html/2508.10925",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://newsletter.semianalysis.com/p/inferencemax-open-source-inference",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://api.github.com/search/repositories?q=repo:huggingface/text-generation-inference+repo:NVIDIA/TensorRT-LLM+repo:ggml-org/llama.cpp",
+      "results": 3,
+      "kept": 3
+    },
+    {
+      "source": "Web page",
+      "query": "https://www.globenewswire.com/news-release/2026/04/01/3266801/0/en/mlcommons-releases-new-mlperf-inference-v6-0-benchmark-results.html",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list batch verification of 131 candidate IDs in chunks of 16 (export.arxiv.org/api/query?id_list=<ids>&max_results=100)",
+      "results": 131,
+      "kept": 80
+    },
+    {
+      "source": "Citation chaining",
+      "query": "Seed list built from the surveys found (arXiv 2404.14294, 2401.07851, 2403.14608, 2607.08057, 2612.27335, 2504.19720, 2506.21901) and the primary works they build on, as known to the reviewer; Semantic Scholar reference expansion was unavailable (HTTP 429)",
+      "results": 128,
+      "kept": 78
+    }
+  ],
+  "counts": {
+    "screened": 403,
+    "included": 90
+  },
+  "themes": [
+    {
+      "id": "attention-kernels",
+      "title": "Attention kernels and cheaper attention",
+      "takeaway": "Exact attention got fast by cutting memory traffic for each GPU generation, while cheaper attention now comes from fewer or compressed KV heads and from sparsity learned during training.",
+      "body_md": "Autoregressive inference has two phases with different limits. Prefill processes the whole prompt and is compute-bound; each decode step reads the weights and the KV cache to emit one token and is bound by memory bandwidth [@shazeer2019fast; @patel2023splitwise]. Zhou et al. trace inefficient inference to three causes, model size, quadratic attention and autoregressive decoding, and sort fixes into data-, model- and system-level work [@zhou2024survey]. Attention work follows from the prefill-decode split.\n\n**IO-aware exact attention.** FlashAttention tiles attention so that the full score matrix is never written to GPU high-bandwidth memory, giving exact results with memory linear in sequence length and, for example, a 3x training speedup on GPT-2 at 1K tokens [@dao2022flashattention; @dao2023flashattention2]. Later versions answer new hardware more than new math. FlashAttention-2 repartitions work because the first version reached only 25-40% of peak FLOPs/s, and runs about 2x faster [@dao2023flashattention2]. FlashAttention-3 uses Hopper's asynchronous Tensor Cores and TMA with warp specialization and FP8, reaching up to 740 TFLOPs/s in FP16 (75% utilization) on H100 [@shah2024flashattention3]. FlashAttention-4 targets Blackwell, where tensor-core throughput doubled but shared-memory bandwidth and exponential units did not keep pace; it adds software-emulated exponentials, conditional softmax rescaling and tensor memory, and reaches up to 1613 TFLOPs/s (71% utilization) on B200 [@zadouri2026flashattention4]. (our reading) Each GPU generation moves the bottleneck to a different non-matmul unit, so attention kernels need re-engineering every generation. Serving adds a second problem: batches mix sequence lengths and paged KV layouts. FlashInfer handles this with a block-sparse KV format, JIT-compiled attention templates and load-balanced scheduling, cuts inter-token latency 29-69% against compiler backends, and is integrated into SGLang and vLLM [@ye2025flashinfer].\n\n**Fewer or smaller keys and values.** Decode cost grows with the KV bytes read per token. Multi-query attention shares one key/value head across all query heads [@shazeer2019fast]. Grouped-query attention uses an intermediate number of KV heads, can be uptrained from a multi-head checkpoint with 5% of the original pretraining compute, and gets quality close to multi-head attention at near multi-query speed [@ainslie2023gqa]. Multi-head latent attention (MLA) compresses keys and values into a latent vector; DeepSeek-V2 reports a 93.3% smaller KV cache and 5.76x higher maximum generation throughput than DeepSeek 67B [@deepseekai2024deepseekv2]. These are pretraining decisions (see llm-foundations), but they pay off at inference, which is why serving engines carry model-specific KV layouts.\n\n**Sparse and linear attention as efficiency tools.** For long prompts the quadratic term dominates: an 8B model needs about 30 minutes to prefill 1M tokens on one A100. MInference assigns each head one of three sparse patterns offline and builds sparse indices at run time, cutting prefill latency up to 10x [@jiang2024minference]. Training-free sparsity risks accuracy, so the 2025 trend is sparsity learned in training. Native Sparse Attention combines coarse token compression with fine token selection in hardware-aligned kernels, is trained end to end, matches or exceeds full attention, and speeds up decoding, forward and backward passes at 64k tokens [@yuan2025native]. DeepSeek-V3.2 introduced DeepSeek Sparse Attention, a learned top-k KV selector on top of MLA, through continued training [@deepseekai2025deepseekv32]. Hybrid linear attention goes further: Kimi Linear interleaves linear-attention (KDA) layers with MLA and reports up to 75% less KV cache and up to 6x decoding throughput at 1M context [@kimiteam2025kimi].\n\n| Approach | What it reduces | When it is applied |\n|---|---|---|\n| FlashAttention family | memory traffic | kernel, any model |\n| MQA / GQA / MLA | KV bytes per token | pretraining or uptraining |\n| Training-free sparse prefill | prefill FLOPs | inference only |\n| Trained sparse or hybrid linear | prefill and decode cost | pretraining or continued training |\n\n(our reading) Inference-only methods are cheap to adopt but risk accuracy on tasks that need exact retrieval; trained methods keep accuracy but are fixed before deployment, so serving teams inherit them rather than choose them.",
+      "open_problems": [
+        "Kernel portability: each GPU generation so far has needed a new FlashAttention version, and DSLs and compilers have not removed this cost.",
+        "Evidence that trained sparse attention keeps exact-retrieval accuracy at million-token contexts beyond the tasks its authors report.",
+        "One kernel library that handles MLA, sparse indices, and paged and quantized KV layouts without per-model code."
+      ]
+    },
+    {
+      "id": "kv-cache",
+      "title": "KV-cache management, reuse and compression",
+      "takeaway": "The KV cache is now paged like virtual memory and stored across GPU, CPU and storage tiers; compressing it scores well on benchmarks but can quietly break instruction following.",
+      "body_md": "During decoding each request keeps keys and values for all past tokens, and this cache, more than the weights, often limits batch size and context length. The work answers three questions: how to allocate the cache, how to reuse it and how to shrink it.\n\n**Allocation.** vLLM showed that contiguous per-request allocation wastes memory through fragmentation and duplication. Its PagedAttention stores the cache in fixed-size blocks, inspired by operating-system paging, and raised throughput 2-4x over FasterTransformer and Orca at the same latency [@kwon2023efficient]. Paging became the default, with one dissent: vAttention keeps the cache contiguous in virtual memory and pages only physical memory through CUDA virtual-memory APIs, so unmodified attention kernels work, and reports up to 1.23x higher throughput than PagedAttention-based kernels [@prabhu2024vattention]. (our reading) The disagreement is about where indirection belongs, in the attention kernel or in the memory system.\n\n**Reuse.** Requests often share prefixes: system prompts, few-shot examples, chat history and agent loops. SGLang's RadixAttention indexes cached prefixes in a radix tree for automatic reuse across requests and, with other runtime optimizations, reaches up to 6.4x higher throughput [@zheng2023sglang]. Reuse pushes caches out of GPU memory. Mooncake builds a cluster-wide KV store from CPU DRAM and SSD [@qin2024mooncake], and LMCache moves KV caches out of vLLM and SGLang into CPU, storage and network tiers, shares them across engines and queries, and reports up to 15x throughput gains on multi-round QA and document workloads [@liu2025lmcache]. A 2026 survey organizes this line of work along scheduling (temporal), placement and migration (spatial), and representation and retention (structural) dimensions [@jiang2026towards].\n\n**Compression by eviction.** Attention concentrates on few tokens, and eviction exploits this. H2O keeps recent tokens plus heavy hitters; with 20% heavy hitters it raises throughput up to 29x over DeepSpeed Zero-Inference and Hugging Face Accelerate [@zhang2023h2o]. StreamingLLM found that keeping the first tokens as attention sinks plus a sliding window gives stable generation over 4 million tokens [@xiao2023efficient]. SnapKV picks important positions per head from an observation window at the end of the prompt, giving 3.6x faster generation and 8.2x better memory efficiency at 16K tokens [@li2024snapkv]. These methods decide what to keep from the current query. KVzip instead scores KV pairs by how well the model can reconstruct the context, so one compressed cache serves many later queries; it cuts cache size 3-4x, while query-aware methods degrade even at a 90% budget in multi-query use [@kim2025kvzip].\n\n**Compression by quantization.** KIVI quantizes keys per channel and values per token to 2 bits without tuning, using 2.6x less peak memory and reaching 2.35-3.47x throughput [@liu2024kivi].\n\n**Do the results transfer?** SCBench evaluates methods across the cache lifecycle with shared-context, multi-turn requests and finds that methods with sub-O(n) memory suffer in multi-turn use [@li2024scbench]. Chen et al. test StreamingLLM, SnapKV, H2O and two other methods under multi-instruction prompts: some instructions degrade much faster than others until they are ignored, and compression can increase system-prompt leakage [@chen2025pitfalls]. (our reading) Single-query long-context scores therefore overstate how safe eviction is for production chat and agent workloads, where prefix reuse is often the safer first lever.",
+      "open_problems": [
+        "Eviction and compression that preserve multi-instruction, multi-turn and agent behavior, with guarantees rather than benchmark averages.",
+        "Cost models for recomputing versus fetching cached prefixes from CPU, SSD or remote nodes under real traffic.",
+        "A single cache manager that combines paging, prefix reuse, eviction and quantization for MLA, sparse and hybrid-attention models."
+      ]
+    },
+    {
+      "id": "serving-systems",
+      "title": "Serving systems: batching, scheduling and disaggregation",
+      "takeaway": "Serving moved from static batches to iteration-level scheduling, chunked prefill and separate prefill and decode pools; disaggregation and expert parallelism now shape large deployments, but their benefit depends on workload, model and hardware.",
+      "body_md": "**Iteration-level batching.** Early servers batched whole requests, so short answers waited for long ones. Orca schedules at the granularity of one model iteration, adding and removing requests between steps and batching only the operations that allow it; it reported 36.9x the throughput of FasterTransformer at the same latency [@yu2022orca]. Paired with paged KV memory this became the continuous batching of vLLM [@kwon2023efficient], SGLang, TensorRT-LLM and Text Generation Inference [@zheng2023sglang; @nvidia2023tensorrtllm; @huggingface2022text].\n\n**Prefill-decode interference.** Long prefills inserted into a decode batch stall token generation. Sarathi-Serve splits prefills into chunks and builds stall-free batches that never pause ongoing decodes, raising serving capacity 2.6x for Mistral-7B on one A100 and up to 5.6x for Falcon-180B with pipeline parallelism, compared with vLLM [@agrawal2024taming]. Disaggregation removes the interference instead. DistServe runs prefill and decoding on different GPUs and tunes resources and parallelism per phase for time-to-first-token (TTFT) and time-per-output-token (TPOT) targets, serving 7.4x more requests or meeting 12.6x tighter SLOs [@zhong2024distserve]. Splitwise reached the same split from the hardware side: token generation underuses compute and can run on cheaper, lower-power machines, giving 1.4x throughput at 20% lower cost [@patel2023splitwise]. Mooncake built the split around a cluster-wide KV store and early rejection under overload, letting Kimi handle 75% more requests [@qin2024mooncake].\n\n**From papers to frameworks.** NVIDIA Dynamo (March 2025) packages disaggregated serving with a planner for GPU allocation, a KV-aware router, a distributed KV cache manager and the NIXL transfer library over TensorRT-LLM, vLLM, SGLang or PyTorch backends, and reports up to 30x more requests served for DeepSeek-R1 on GB200 NVL72 [@elmeleegy2025introducing]. The field also consolidated: the TGI repository was archived in 2026 [@huggingface2022text]. The evidence on disaggregation is mixed. A study of hundreds of thousands of design points finds it most effective for prefill-heavy traffic and larger models and stresses dynamic rate matching and elastic scaling [@mitra2025beyond]. A 2026 model of future accelerators finds no robust goodput-per-kW advantage in splitting decode again into attention and FFN pools, and concludes that prefill provisioning, decode memory bandwidth and links matter more than the split itself [@hadidi2026should].\n\n**MoE serving.** Sparse mixture-of-experts models move the bottleneck to expert placement and all-to-all communication. DeepSeek-V3 (671B total, 37B active parameters) pairs MLA with DeepSeekMoE and an auxiliary-loss-free load-balancing strategy [@deepseekai2024deepseekv3]. MegaScale-Infer disaggregates attention and expert FFN modules inside each layer, shuttles micro-batches between them in a ping-pong pipeline, and reports up to 1.90x higher per-GPU throughput [@zhu2025megascaleinfer]. Balanced routing is an assumption, not a guarantee: trained MoE models still route unevenly, and Least-Loaded Expert Parallelism reports up to 5x speedup and 4x lower peak memory than standard expert parallelism by moving work off overloaded devices [@nguyen2026leastloaded].\n\n**Many fine-tuned variants.** S-LoRA serves thousands of LoRA adapters over one base model with unified paging and custom kernels for heterogeneous batches, with up to 4x the throughput of vLLM with naive LoRA support [@sheng2023slora].\n\n| Design | Removes | Costs |\n|---|---|---|\n| Continuous batching | idle slots between requests | scheduler complexity |\n| Chunked prefill | decode stalls in a shared pool | more prefill passes |\n| Prefill/decode disaggregation | phase interference | KV transfer, pool sizing |\n| Attention/FFN split (MoE) | idle expert GPUs | more communication |\n\n(our reading) The objective shifted from raw throughput to goodput under latency SLOs [@zhong2024distserve], and the best design now depends on traffic mix, model shape and interconnect rather than on one fixed recipe.",
+      "open_problems": [
+        "Online sizing and rate matching of prefill and decode pools as traffic shifts, without over-provisioning.",
+        "Scheduling for agent and reasoning workloads with long, branching outputs and heavy prefix reuse.",
+        "Load balancing for imbalanced MoE routing at inference time without adding latency.",
+        "Comparable public evidence on when disaggregation pays, beyond vendor-reported peak gains."
+      ]
+    },
+    {
+      "id": "speculative-decoding",
+      "title": "Speculative and multi-token decoding",
+      "takeaway": "Draft-then-verify decoding spends idle compute to cut sequential steps without changing the output distribution; drafters moved from separate small models to heads trained on the target model features, and gains shrink as batch size grows.",
+      "body_md": "A decode step is memory-bound, so a GPU can check several proposed tokens in about the time it takes to produce one. Speculative decoding uses this. Leviathan et al. and Chen et al. independently showed that a cheap draft model can propose tokens that the target model verifies in one parallel pass, with a modified rejection-sampling rule that preserves the target's output distribution; they reported 2-3x on T5-XXL and 2-2.5x on Chinchilla 70B [@leviathan2022fast; @chen2023accelerating]. The gain depends on how often drafts are accepted and on how cheap drafting is relative to verification.\n\n**Verifying many candidates at once.** SpecInfer arranges candidates from small speculative models into a token tree and verifies the whole tree in parallel, reporting 1.5-2.8x for distributed serving [@miao2023specinfer]. Medusa drops the separate draft model and adds extra decoding heads to the target, verifying candidate continuations together: over 2.2x when the heads are trained on a frozen backbone and 2.3-3.6x when trained jointly with it [@cai2024medusa]. Lookahead decoding needs neither a draft model nor a data store; it trades extra per-step FLOPs for fewer decoding steps and reports up to 1.8x on MT-Bench [@fu2024break].\n\n**Feature-level drafters.** The EAGLE line made drafting both cheap and accurate. EAGLE autoregresses on the target's second-to-top-layer features, adding the next token to resolve uncertainty, and reports 2.7-3.5x latency speedup on LLaMA2-Chat 70B with the output distribution unchanged [@li2024eagle]. EAGLE-2 shapes the draft tree by context and is 20-40% faster than EAGLE-1 [@li2024eagle2]. EAGLE-3 replaces feature prediction with direct token prediction, fuses features from several layers and trains with a procedure called training-time test, so the drafter keeps improving with more training data; it reports up to 6.5x speedup and a 1.38x throughput gain at batch size 64 in SGLang [@li2025eagle3]. That last figure is the caveat that matters for serving: at high batch the GPU is no longer idle during decode, so the gain shrinks (our reading).\n\n**Training the target to look ahead.** Multi-token prediction trains a model with several output heads; Gloeckle et al. report 12% and 17% more problems solved on HumanEval and MBPP for a 13B model and up to 3x faster inference [@gloeckle2024better]. DeepSeek-V3 adopted a multi-token prediction objective [@deepseekai2024deepseekv3], which blurs the line between a pretraining choice and an inference optimization.\n\n**Parallel drafting (2026).** Speculative decoding still alternates drafting and verification. Speculative speculative decoding prepares drafts for the likely verification outcomes while verification runs, and reports 30% gains over optimized speculative-decoding baselines and up to 5x over autoregressive decoding [@kumar2026speculative].\n\nReported speedups are hard to compare because they depend on hardware, batch size, sampling temperature and task. The survey by Xia et al. compares leading methods in one test environment (Spec-Bench) for this reason [@xia2024unlocking]. (our reading) For production the useful number is net throughput and cost at the batch sizes and SLOs a system actually runs, not batch-1 latency speedup.",
+      "open_problems": [
+        "Keeping speculative gains at the large batch sizes and long contexts of production serving.",
+        "Drafters that stay accurate under distribution shift, fine-tuned targets, and multilingual or tool-use traffic.",
+        "Standard reporting of speedup together with batch size, temperature and hardware so that results can be compared."
+      ]
+    },
+    {
+      "id": "quantization",
+      "title": "Quantization and low-precision formats",
+      "takeaway": "Quantization moved from 8-bit inference tricks to 4-bit weights, then to rotations that make activations and KV caches quantizable, and now to hardware block-scaled FP4 formats used in training and in released checkpoints.",
+      "body_md": "Quantization reduces the bytes moved per token, which is why it helps memory-bound decoding most.\n\n**Outliers set the agenda.** LLM.int8() found emergent large-magnitude features in a few hidden dimensions; it keeps those in 16-bit and runs the rest in Int8, halving inference memory for a 175B model without degradation [@dettmers2022llmint8]. SmoothQuant moves the difficulty from activations to weights with a mathematically equivalent per-channel scaling, enabling W8A8 with up to 1.56x speedup and 2x memory reduction [@xiao2022smoothquant].\n\n**Weight-only 4-bit and below.** GPTQ uses approximate second-order information to quantize a 175B model to 3-4 bits in about four GPU hours with negligible accuracy loss [@frantar2022gptq]. AWQ observes that protecting about 1% of salient weights, identified from activation statistics, greatly reduces error, and its TinyChat runtime runs over 3x faster than FP16 [@lin2023awq]. Below 4 bits, vector and codebook methods lead: QuIP# combines randomized-Hadamard incoherence processing with E8-lattice codebooks and fine-tuning [@tseng2024quip], and AQLM uses learned additive multi-codebook quantization, the first scheme Pareto-optimal in accuracy versus size below 3 bits per parameter [@egiazarian2024extreme]. (our reading) These methods mainly save memory; decoding codebooks costs compute, so they suit memory-limited, small-batch settings.\n\n**Rotations for 4-bit activations and KV.** Quantizing activations and the KV cache to 4 bits needs outlier removal. QuaRot rotates hidden states in a way that leaves the model output unchanged, so all weights, activations and the KV cache run in 4 bits; 4-bit LLaMA2-70B loses at most 0.47 WikiText-2 perplexity and keeps 99% of zero-shot accuracy [@ashkboos2024quarot]. KV-specific schemes such as KIVI are covered under the KV-cache theme [@liu2024kivi].\n\n**Hardware formats.** FP8 standardized two encodings, E4M3 and E5M2 [@micikevicius2022fp8]. Microscaling (MX) formats attach a shared scale to each small block of elements stored in narrow floating-point or integer types [@rouhani2023microscaling]. NVIDIA trained a 12B model on 10T tokens in its NVFP4 format, using random Hadamard transforms, two-dimensional scaling, stochastic rounding and a few high-precision layers, and matched an FP8 baseline in loss and downstream accuracy [@nvidia2025pretraining]. The FP4 variants are not interchangeable for post-training quantization: NVFP4's small groups neutralize classic outlier mitigation, and MXFP4's power-of-two scales add error. MR-GPTQ adapts GPTQ with block-wise Hadamard rotations and reports 2.2x end-to-end speedup over FP16 on B200 [@egiazarian2025bridging].\n\n**Quantization-aware training goes mainstream.** BitNet b1.58 trains ternary weights from scratch and matches FP16 models of the same size and data in perplexity and end-task performance [@ma2024era]. OpenAI post-trained gpt-oss with its MoE weights in MXFP4 at 4.25 bits per parameter, so the 120B model fits on one 80 GB GPU [@openai2025gptoss120b]. (our reading) When the released checkpoint is already low precision, the question changes from how much accuracy post-training quantization loses to whether serving at higher precision is worth its cost.\n\n| Regime | Representative work | Main constraint |\n|---|---|---|\n| W8A8 (INT8 or FP8) | SmoothQuant, FP8 formats | activation outliers |\n| 4-bit weights, 16-bit activations | GPTQ, AWQ | dequantization cost at large batch |\n| 3 bits or fewer | QuIP#, AQLM | codebook decoding compute |\n| 4-bit weights, activations, KV | QuaRot | rotation overhead, accuracy |\n| FP4 block formats | NVFP4, MXFP4 | scale granularity, hardware support |\n\n(our reading) Much of the evidence uses perplexity and short zero-shot tasks, which can hide losses on long generations and multi-step reasoning, so accuracy claims for aggressive formats need task-level checks.",
+      "open_problems": [
+        "Accuracy of 4-bit and FP4 models on long reasoning and agent tasks, where perplexity and short benchmarks may miss errors.",
+        "Choosing between NVFP4 and MXFP4 and their scale handling in post-training quantization without per-model tuning.",
+        "Fast kernels for 4-bit activations and sub-4-bit codebook formats at large batch sizes.",
+        "How release-time quantization-aware training changes the value of post-training quantization methods."
+      ]
+    },
+    {
+      "id": "peft",
+      "title": "Parameter-efficient fine-tuning",
+      "takeaway": "Low-rank adapters won because they add no inference latency, work on 4-bit base weights and can be served by the thousand; whether LoRA matches full fine-tuning depends on how much new information the task carries.",
+      "body_md": "Parameter-efficient fine-tuning (PEFT) freezes most pretrained weights and trains a small set of new or selected parameters, which cuts optimizer memory and lets one base model serve many tasks [@han2024parameter].\n\n**Early families.** Adapters insert small bottleneck layers into each transformer block and came within 0.4% of full fine-tuning on GLUE while adding 3.6% parameters per task [@houlsby2019parameter]. Prefix-tuning learns continuous vectors prepended at every layer and matched fine-tuning in the full-data setting with 0.1% of the parameters [@li2021prefix]; prompt tuning learns soft prompts at the input only and closes the gap to full tuning once models exceed billions of parameters [@lester2021power]. (our reading) Adapters add inference latency and prompts consume context, which limited both in production serving.\n\n**LoRA and its variants.** LoRA freezes the weights and learns a low-rank update for selected matrices. Compared with fine-tuning GPT-3 175B with Adam, it cuts trainable parameters 10,000x and GPU memory 3x, and the update can be merged into the weights so inference cost is unchanged [@hu2021lora]. QLoRA backpropagates through a frozen 4-bit base model, adding the NF4 data type, double quantization and paged optimizers, and fine-tunes a 65B model on a single 48 GB GPU [@dettmers2023qlora]. DoRA splits each weight into magnitude and direction and applies LoRA to the direction, improving on LoRA without extra inference cost [@liu2024dora]. The survey by Han et al. catalogues many further variants in rank allocation, initialization and hybrid designs [@han2024parameter].\n\n**Does LoRA match full fine-tuning?** The evidence conflicts, and the conflict is informative. Biderman et al. find that for code and math, in both continued pretraining (20B tokens) and instruction tuning, LoRA substantially underperforms full fine-tuning but forgets less of the base model's abilities; full fine-tuning learns weight perturbations of 10-100x higher rank than typical LoRA settings [@biderman2024lora]. Schulman et al. at Thinking Machines (September 2025) find that LoRA matches full fine-tuning on small-to-medium supervised datasets and in reinforcement learning even at very low rank, provided it is applied to all layers, especially MLP and MoE layers, with a learning rate about 10x the full fine-tuning rate; it underperforms when the dataset exceeds its capacity and is less tolerant of large batches [@schulman2025lora].\n\n| Setting | Reported outcome | Source |\n|---|---|---|\n| Continued pretraining, code and math | LoRA well below full fine-tuning, less forgetting | [@biderman2024lora] |\n| Small-to-medium SFT, all layers | LoRA matches full fine-tuning | [@schulman2025lora] |\n| Reinforcement learning | LoRA matches even at very low rank | [@schulman2025lora] |\n| Attention-only LoRA | underperforms MLP or all-layer LoRA | [@schulman2025lora] |\n\n(our reading) Both results fit a capacity view: LoRA suffices when the task adds few bits of information, as in RL rewards or narrow supervised tuning, and falls short when it must absorb a new domain.\n\n**Serving consequences.** Because adapters are small, one GPU can host many of them. S-LoRA serves thousands of adapters over a shared base model with up to 4x the throughput of vLLM with naive LoRA support [@sheng2023slora]. Per-customer or per-task adaptation thus becomes an inference-systems problem of adapter paging and batched heterogeneous matrix multiplies rather than one of hosting many full models.",
+      "open_problems": [
+        "Predicting in advance whether LoRA will match full fine-tuning for a given task and data size.",
+        "Serving many adapters with low latency when they differ in rank, target modules or quantized base.",
+        "How LoRA-style fine-tuning interacts with FP4-quantized base weights."
+      ]
+    },
+    {
+      "id": "compression-small-models",
+      "title": "Pruning, distillation and small on-device models",
+      "takeaway": "One-shot pruning showed that large models tolerate 50% unstructured sparsity, but deployed speedups came from structured prune-and-distill pipelines and from small models designed for their target hardware.",
+      "body_md": "**One-shot pruning.** SparseGPT prunes OPT-175B and BLOOM-176B to 50-60% unstructured sparsity in one shot, without retraining, in under 4.5 hours, with a negligible increase in perplexity [@frantar2023sparsegpt]. Wanda shows that even the reconstruction step is optional: pruning the weights with the smallest product of magnitude and input-activation norm, per output, beats magnitude pruning and is competitive with methods that update weights [@sun2023simple]. (our reading) Unstructured sparsity saves memory but yields wall-clock speedups only with matching kernel and hardware support, so practice moved to structured methods that simply make the model smaller.\n\n**Structured pruning plus distillation.** The Minitron recipe combines depth, width, attention and MLP pruning with distillation-based retraining on under 3% of the original data. Deriving 8B and 4B models from Nemotron-4 15B needed up to 40x fewer training tokens per model and gave up to 16% higher MMLU than training from scratch [@muralidharan2024compact]. Puzzle searches per-layer architectures under a hardware budget using blockwise local distillation; its Llama-3.1-Nemotron-51B keeps 98.4% of the 70B parent's benchmark accuracy at 2.17x throughput on one H100, after training on at most 45B tokens [@bercovich2024puzzle]. Nemotron Nano 2 combines a hybrid Mamba-Transformer backbone, FP8 pretraining and Minitron compression of a 12B model into 9B so that 128k-token inference fits on one A10G (22 GiB), and reports up to 6x higher throughput than Qwen3-8B with 8k input and 16k output tokens [@nvidia2025nvidia].\n\n**Distillation objectives.** Token-level distillation with forward KL makes small generative students overestimate low-probability regions of the teacher. MiniLLM uses reverse KL with on-policy optimization and reports more precise responses, lower exposure bias and better calibration from 120M to 13B parameters [@gu2023minillm]. (our reading) On-policy distillation reappears in reasoning-model pipelines, which links compression to post-training (covered under llm-posttraining).\n\n**Small models by design.** At sub-billion scale, architecture matters as much as parameter count: MobileLLM's deep-and-thin layout with embedding sharing and grouped-query attention beats earlier 125M and 350M models by 2.7% and 4.3% accuracy [@liu2024mobilellm]. For local deployment, llama.cpp provides a dependency-free C/C++ engine for a wide range of hardware together with its own quantized model format, GGUF [@gerganov2023llamacpp]. AWQ's TinyChat runtime showed 4-bit models on mobile GPUs, up to Llama-2 70B [@lin2023awq].\n\n**Choosing a route.** A December 2026 survey frames the choice between compressing a model offline and accelerating it at run time through request-level latency and memory, across nine method families from quantization and pruning to KV-cache optimization and speculative decoding, and shows how batch size, context length and modality shift the dominant bottleneck [@huang2026model]. (our reading) For a fixed accuracy target the order that has worked in practice is structured prune-and-distill for size, then quantization for bytes, then runtime methods for latency.",
+      "open_problems": [
+        "Turning unstructured sparsity into wall-clock speedups on current GPUs.",
+        "Compression that preserves long-context and reasoning ability, not only short-benchmark accuracy.",
+        "Comparable measurement of on-device latency and energy across phones, laptops and edge GPUs."
+      ]
+    },
+    {
+      "id": "measurement",
+      "title": "Measurement: benchmarks, energy and cost",
+      "takeaway": "Inference is now measured as throughput against interactivity, cost per token and energy per request on continuously updated, multi-vendor benchmarks, but energy figures still differ widely depending on what is counted.",
+      "body_md": "**Standard benchmarks.** MLPerf Inference set rules for comparing inference systems whose power use spans three orders of magnitude; its first round drew more than 600 reproducible measurements from 14 organizations [@reddi2019mlperf]. Its model set follows the field: version 6.0 (April 2026) added an open-weight GPT-OSS 120B test, a vision-language model and text-to-video generation [@mlcommons2026mlcommons]. Because MLPerf runs in periodic rounds, InferenceMAX (October 2025) re-runs SGLang, vLLM and TensorRT-LLM nightly on NVIDIA and AMD systems and reports throughput per GPU against per-user speed, cost per million tokens and tokens per provisioned megawatt [@chen2025inferencemax]. (our reading) The unit of comparison has become a Pareto curve of throughput against interactivity, the same frontier that disaggregation and speculative decoding move.\n\n**Metrics and workloads.** Summary latency metrics such as TTFT and TPOT can misstate what users see; Etalon adds a fluidity index for streamed output [@agrawal2024etalon]. Results also depend on the request mix: BurstGPT released 10.31 million traces from Azure OpenAI GPT services over 213 days, with burstiness and conversation patterns that synthetic loads lack [@wang2024burstgpt]. Accuracy checks belong in efficiency evaluation too. RULER shows that only half of 17 models claiming 32K-token contexts perform satisfactorily at 32K [@hsieh2024ruler], SCBench tests KV-cache methods on shared-context multi-turn requests [@li2024scbench], and Spec-Bench compares speculative decoding methods in one environment [@xia2024unlocking].\n\n**Energy.** The ML.ENERGY Benchmark measures 40 model architectures across 6 tasks and shows that automated configuration changes can save more than 40% energy without changing what the model computes [@chung2025mlenergy]. Watt Counts (2026) publishes over 5,000 experiments on 50 LLMs and 10 NVIDIA GPUs, finds that the most energy-efficient GPU differs by model and scenario, and reports up to 70% savings in server scenarios with negligible effect on user experience [@fadelargerich2026watt]. At fleet scale, Google counts accelerator, host, idle-capacity and data-center overhead for Gemini serving and reports 0.24 Wh for the median text prompt, lower than many public estimates; it attributes a 33x drop in energy and a 44x drop in carbon per median prompt over one year to software efficiency work and clean-energy procurement [@elsworth2025measuring].\n\n| Benchmark | Main unit | Cadence and scope |\n|---|---|---|\n| MLPerf Inference | throughput under latency rules | periodic audited rounds |\n| InferenceMAX | tokens/s per GPU vs tokens/s per user, cost per million tokens | nightly, open source |\n| ML.ENERGY, Watt Counts | energy per request | open, per model and GPU |\n| Google full-stack method | Wh per median prompt | one production fleet |\n\n(our reading) These energy figures are not directly comparable: they differ in boundary (accelerator only or full stack), workload (median production prompt or fixed benchmark) and hardware, which explains much of the spread between public estimates. Reasoning models add a further variable, because energy per request now depends heavily on how many tokens the model chooses to generate.",
+      "open_problems": [
+        "Energy and cost per completed task for reasoning and agent workloads, where output length varies widely.",
+        "Agreed boundaries for energy accounting: accelerator only versus full stack, idle capacity and cooling.",
+        "Benchmarks that pair efficiency settings (quantization, KV compression, speculation) with accuracy checks on long, multi-turn tasks."
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "key": "dao2022flashattention",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "authors": "Tri Dao, Daniel Y. Fu, Stefano Ermon et al.",
+      "year": 2022,
+      "month": 5,
+      "venue": "NeurIPS 2022",
+      "arxiv": "2205.14135",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "type": "method",
+      "themes": [
+        "attention-kernels"
+      ],
+      "contribution": "Introduced IO-aware exact attention that tiles the computation in on-chip SRAM so the attention matrix is never written to HBM, making exact attention faster and linear in memory.",
+      "milestone": true
+    },
+    {
+      "key": "dao2023flashattention2",
+      "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+      "authors": "Tri Dao",
+      "year": 2023,
+      "month": 7,
+      "venue": "ICLR 2024",
+      "arxiv": "2307.08691",
+      "url": "https://arxiv.org/abs/2307.08691",
+      "type": "method",
+      "themes": [
+        "attention-kernels"
+      ],
+      "contribution": "Reworked FlashAttention parallelism and work partitioning to raise GPU utilization, giving about 2x the speed of the first version.",
+      "milestone": false
+    },
+    {
+      "key": "shah2024flashattention3",
+      "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+      "authors": "Jay Shah, Ganesh Bikshandi, Ying Zhang et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2407.08608",
+      "url": "https://arxiv.org/abs/2407.08608",
+      "type": "method",
+      "themes": [
+        "attention-kernels"
+      ],
+      "contribution": "Adapted FlashAttention to Hopper GPUs with warp specialization, asynchronous Tensor Core/TMA overlap and FP8, reaching up to 740 TFLOPs/s in FP16 on H100.",
+      "milestone": false
+    },
+    {
+      "key": "zadouri2026flashattention4",
+      "title": "FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling",
+      "authors": "Ted Zadouri, Markus Hoehnerbach, Jay Shah et al.",
+      "year": 2026,
+      "month": 3,
+      "venue": "MLSys 2026",
+      "arxiv": "2603.05451",
+      "url": "https://arxiv.org/abs/2603.05451",
+      "type": "method",
+      "themes": [
+        "attention-kernels"
+      ],
+      "contribution": "Co-designed attention for Blackwell GPUs (software-emulated exponentials, conditional softmax rescaling, tensor memory), reaching up to 1613 TFLOPs/s on B200 with a Python-embedded CuTe-DSL implementation.",
+      "milestone": false
+    },
+    {
+      "key": "ye2025flashinfer",
+      "title": "FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving",
+      "authors": "Zihao Ye, Lequn Chen, Ruihang Lai et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "MLSys 2025",
+      "arxiv": "2501.01005",
+      "url": "https://arxiv.org/abs/2501.01005",
+      "type": "system",
+      "themes": [
+        "attention-kernels",
+        "serving-systems"
+      ],
+      "contribution": "Attention engine for serving that handles heterogeneous and paged KV layouts with block-sparse formats, JIT-compiled templates and load-balanced scheduling; integrated into SGLang and vLLM.",
+      "milestone": false
+    },
+    {
+      "key": "shazeer2019fast",
+      "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+      "authors": "Noam Shazeer",
+      "year": 2019,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "1911.02150",
+      "url": "https://arxiv.org/abs/1911.02150",
+      "type": "method",
+      "themes": [
+        "attention-kernels",
+        "kv-cache"
+      ],
+      "contribution": "Proposed multi-query attention, sharing one key/value head across all query heads to cut the memory bandwidth of incremental decoding.",
+      "milestone": false
+    },
+    {
+      "key": "ainslie2023gqa",
+      "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+      "authors": "Joshua Ainslie, James Lee-Thorp, Michiel de Jong et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "EMNLP 2023",
+      "arxiv": "2305.13245",
+      "url": "https://arxiv.org/abs/2305.13245",
+      "type": "method",
+      "themes": [
+        "attention-kernels",
+        "kv-cache"
+      ],
+      "contribution": "Introduced grouped-query attention and a recipe to uptrain multi-head checkpoints, giving near multi-head quality at near multi-query decoding speed.",
+      "milestone": false
+    },
+    {
+      "key": "deepseekai2024deepseekv2",
+      "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+      "authors": "DeepSeek-AI, Aixin Liu, Bei Feng et al.",
+      "year": 2024,
+      "month": 5,
+      "venue": "Technical report",
+      "arxiv": "2405.04434",
+      "url": "https://arxiv.org/abs/2405.04434",
+      "type": "model",
+      "themes": [
+        "attention-kernels",
+        "kv-cache"
+      ],
+      "contribution": "Introduced Multi-head Latent Attention (MLA), which compresses keys and values into a latent vector and cut the KV cache by 93.3% relative to DeepSeek 67B.",
+      "milestone": true
+    },
+    {
+      "key": "jiang2024minference",
+      "title": "MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention",
+      "authors": "Huiqiang Jiang, Yucheng Li, Chengruidong Zhang et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2407.02490",
+      "url": "https://arxiv.org/abs/2407.02490",
+      "type": "method",
+      "themes": [
+        "attention-kernels"
+      ],
+      "contribution": "Training-free dynamic sparse attention for long-context prefill using per-head A-shape, vertical-slash and block-sparse patterns, up to 10x faster prefill at 1M tokens.",
+      "milestone": false
+    },
+    {
+      "key": "yuan2025native",
+      "title": "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention",
+      "authors": "Jingyang Yuan, Huazuo Gao, Damai Dai et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "ACL 2025",
+      "arxiv": "2502.11089",
+      "url": "https://arxiv.org/abs/2502.11089",
+      "type": "method",
+      "themes": [
+        "attention-kernels"
+      ],
+      "contribution": "Natively trainable, hardware-aligned sparse attention combining coarse token compression and fine token selection; matches full attention while speeding up 64k-token decoding and training.",
+      "milestone": false
+    },
+    {
+      "key": "deepseekai2025deepseekv32",
+      "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models",
+      "authors": "DeepSeek-AI, Aixin Liu, Aoxue Mei et al.",
+      "year": 2025,
+      "month": 12,
+      "venue": "Technical report",
+      "arxiv": "2512.02556",
+      "url": "https://arxiv.org/abs/2512.02556",
+      "type": "model",
+      "themes": [
+        "attention-kernels"
+      ],
+      "contribution": "Introduced DeepSeek Sparse Attention, a learned top-k KV selector on top of MLA added by continued training, to cut long-context cost in a frontier open model.",
+      "milestone": false
+    },
+    {
+      "key": "kimiteam2025kimi",
+      "title": "Kimi Linear: An Expressive, Efficient Attention Architecture",
+      "authors": "Kimi Team, Yu Zhang, Zongyu Lin et al.",
+      "year": 2025,
+      "month": 10,
+      "venue": "Technical report",
+      "arxiv": "2510.26692",
+      "url": "https://arxiv.org/abs/2510.26692",
+      "type": "model",
+      "themes": [
+        "attention-kernels",
+        "kv-cache"
+      ],
+      "contribution": "Hybrid of Kimi Delta Attention (a linear attention) and MLA layers that outperforms full MLA while cutting KV cache by up to 75% and raising 1M-context decoding throughput up to 6x.",
+      "milestone": false
+    },
+    {
+      "key": "kwon2023efficient",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "authors": "Woosuk Kwon, Zhuohan Li, Siyuan Zhuang et al.",
+      "year": 2023,
+      "month": 9,
+      "venue": "SOSP 2023",
+      "arxiv": "2309.06180",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "type": "system",
+      "themes": [
+        "kv-cache",
+        "serving-systems"
+      ],
+      "contribution": "Introduced PagedAttention and the vLLM engine, storing the KV cache in non-contiguous blocks as in OS paging to nearly eliminate memory waste and raise throughput 2-4x.",
+      "milestone": true
+    },
+    {
+      "key": "zheng2023sglang",
+      "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+      "authors": "Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2312.07104",
+      "url": "https://arxiv.org/abs/2312.07104",
+      "type": "system",
+      "themes": [
+        "kv-cache",
+        "serving-systems"
+      ],
+      "contribution": "Introduced RadixAttention for automatic KV-cache prefix reuse across requests, plus compressed finite-state machines for structured output, in the SGLang runtime.",
+      "milestone": true
+    },
+    {
+      "key": "prabhu2024vattention",
+      "title": "vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention",
+      "authors": "Ramya Prabhu, Ajay Nayak, Jayashree Mohan et al.",
+      "year": 2024,
+      "month": 5,
+      "venue": "ASPLOS 2025",
+      "arxiv": "2405.04437",
+      "url": "https://arxiv.org/abs/2405.04437",
+      "type": "system",
+      "themes": [
+        "kv-cache"
+      ],
+      "contribution": "Kept the KV cache contiguous in virtual memory and paged only physical memory via CUDA virtual-memory APIs, so unmodified attention kernels can be used; a counterpoint to PagedAttention.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2023h2o",
+      "title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+      "authors": "Zhenyu Zhang, Ying Sheng, Tianyi Zhou et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2306.14048",
+      "url": "https://arxiv.org/abs/2306.14048",
+      "type": "method",
+      "themes": [
+        "kv-cache"
+      ],
+      "contribution": "KV-cache eviction that keeps recent tokens plus heavy-hitter tokens with high accumulated attention, enabling large throughput gains with a small cache.",
+      "milestone": false
+    },
+    {
+      "key": "xiao2023efficient",
+      "title": "Efficient Streaming Language Models with Attention Sinks",
+      "authors": "Guangxuan Xiao, Yuandong Tian, Beidi Chen et al.",
+      "year": 2023,
+      "month": 9,
+      "venue": "ICLR 2024",
+      "arxiv": "2309.17453",
+      "url": "https://arxiv.org/abs/2309.17453",
+      "type": "method",
+      "themes": [
+        "kv-cache"
+      ],
+      "contribution": "Identified attention sinks and showed that keeping the initial tokens plus a sliding window allows stable streaming generation over millions of tokens.",
+      "milestone": false
+    },
+    {
+      "key": "li2024snapkv",
+      "title": "SnapKV: LLM Knows What You are Looking for Before Generation",
+      "authors": "Yuhong Li, Yingbing Huang, Bowen Yang et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2404.14469",
+      "url": "https://arxiv.org/abs/2404.14469",
+      "type": "method",
+      "themes": [
+        "kv-cache"
+      ],
+      "contribution": "Prompt-time KV compression that selects important positions per attention head using an observation window at the end of the prompt.",
+      "milestone": false
+    },
+    {
+      "key": "liu2024kivi",
+      "title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+      "authors": "Zirui Liu, Jiayi Yuan, Hongye Jin et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "ICML 2024",
+      "arxiv": "2402.02750",
+      "url": "https://arxiv.org/abs/2402.02750",
+      "type": "method",
+      "themes": [
+        "kv-cache",
+        "quantization"
+      ],
+      "contribution": "Tuning-free asymmetric 2-bit KV-cache quantization (keys per channel, values per token) that cuts peak memory 2.6x.",
+      "milestone": false
+    },
+    {
+      "key": "kim2025kvzip",
+      "title": "KVzip: Query-Agnostic KV Cache Compression with Context Reconstruction",
+      "authors": "Jang-Hyun Kim, Jinuk Kim, Sangwoo Kwon et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "NeurIPS 2025",
+      "arxiv": "2505.23416",
+      "url": "https://arxiv.org/abs/2505.23416",
+      "type": "method",
+      "themes": [
+        "kv-cache"
+      ],
+      "contribution": "Query-agnostic KV eviction that scores KV pairs by context reconstruction, so one compressed cache can serve many later queries.",
+      "milestone": false
+    },
+    {
+      "key": "chen2025pitfalls",
+      "title": "The Pitfalls of KV Cache Compression",
+      "authors": "Alex Chen, Renato Geh, Aditya Grover et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "ACL 2026",
+      "arxiv": "2510.00231",
+      "url": "https://arxiv.org/abs/2510.00231",
+      "type": "benchmark",
+      "themes": [
+        "kv-cache"
+      ],
+      "contribution": "Showed that KV-cache compression can make models ignore some instructions in multi-instruction prompts and increase system-prompt leakage, despite good benchmark scores.",
+      "milestone": false
+    },
+    {
+      "key": "liu2025lmcache",
+      "title": "LMCache: An Efficient KV Cache Layer for Enterprise-Scale LLM Inference",
+      "authors": "Yuhan Liu, Yihua Cheng, Jiayi Yao et al.",
+      "year": 2025,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2510.09665",
+      "url": "https://arxiv.org/abs/2510.09665",
+      "type": "system",
+      "themes": [
+        "kv-cache",
+        "serving-systems"
+      ],
+      "contribution": "Open-source KV cache layer that offloads, stores and shares KV caches across vLLM and SGLang engines and GPU, CPU, storage and network tiers, for prefix reuse and P/D disaggregation.",
+      "milestone": false
+    },
+    {
+      "key": "jiang2026towards",
+      "title": "Towards Efficient Large Language Model Serving: A Survey on System-Aware KV Cache Optimization",
+      "authors": "Jiantong Jiang, Peiyu Yang, Rui Zhang et al.",
+      "year": 2026,
+      "month": 7,
+      "venue": "Findings of ACL 2026",
+      "arxiv": "2607.08057",
+      "url": "https://arxiv.org/abs/2607.08057",
+      "type": "survey",
+      "themes": [
+        "kv-cache"
+      ],
+      "contribution": "Survey of system-aware KV-cache infrastructure for serving, organized by temporal (scheduling), spatial (placement and migration) and structural (representation and retention) behavior.",
+      "milestone": false
+    },
+    {
+      "key": "yu2022orca",
+      "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+      "authors": "Gyeong-In Yu, Joo Seong Jeong, Geon-Woo Kim et al.",
+      "year": 2022,
+      "month": 7,
+      "venue": "OSDI 2022",
+      "arxiv": null,
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "type": "system",
+      "themes": [
+        "serving-systems"
+      ],
+      "contribution": "Introduced iteration-level scheduling with selective batching, the basis of continuous batching in LLM serving.",
+      "milestone": true
+    },
+    {
+      "key": "agrawal2024taming",
+      "title": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
+      "authors": "Amey Agrawal, Nitin Kedia, Ashish Panwar et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "OSDI 2024",
+      "arxiv": "2403.02310",
+      "url": "https://arxiv.org/abs/2403.02310",
+      "type": "system",
+      "themes": [
+        "serving-systems"
+      ],
+      "contribution": "Introduced chunked prefills with stall-free scheduling to remove prefill-decode interference in a shared pool and raise serving capacity under latency SLOs.",
+      "milestone": true
+    },
+    {
+      "key": "zhong2024distserve",
+      "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+      "authors": "Yinmin Zhong, Shengyu Liu, Junda Chen et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "OSDI 2024",
+      "arxiv": "2401.09670",
+      "url": "https://arxiv.org/abs/2401.09670",
+      "type": "system",
+      "themes": [
+        "serving-systems"
+      ],
+      "contribution": "Disaggregated prefill and decoding onto separate GPUs with per-phase resource and parallelism choices, optimizing goodput under TTFT and TPOT SLOs.",
+      "milestone": true
+    },
+    {
+      "key": "patel2023splitwise",
+      "title": "Splitwise: Efficient generative LLM inference using phase splitting",
+      "authors": "Pratyush Patel, Esha Choukse, Chaojie Zhang et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "ISCA 2024",
+      "arxiv": "2311.18677",
+      "url": "https://arxiv.org/abs/2311.18677",
+      "type": "system",
+      "themes": [
+        "serving-systems"
+      ],
+      "contribution": "Characterized compute-bound prompt and memory-bound generation phases and split them across machines, including cheaper hardware for generation.",
+      "milestone": false
+    },
+    {
+      "key": "qin2024mooncake",
+      "title": "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving",
+      "authors": "Ruoyu Qin, Zheming Li, Weiran He et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "FAST 2025",
+      "arxiv": "2407.00079",
+      "url": "https://arxiv.org/abs/2407.00079",
+      "type": "system",
+      "themes": [
+        "serving-systems",
+        "kv-cache"
+      ],
+      "contribution": "KVCache-centric disaggregated serving architecture behind Kimi, with a cluster-wide KV store on CPU DRAM and SSD and prediction-based early rejection under overload.",
+      "milestone": false
+    },
+    {
+      "key": "sheng2023slora",
+      "title": "S-LoRA: Serving Thousands of Concurrent LoRA Adapters",
+      "authors": "Ying Sheng, Shiyi Cao, Dacheng Li et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "MLSys 2024",
+      "arxiv": "2311.03285",
+      "url": "https://arxiv.org/abs/2311.03285",
+      "type": "system",
+      "themes": [
+        "serving-systems",
+        "peft"
+      ],
+      "contribution": "Served thousands of LoRA adapters over one base model with unified paging and custom kernels for heterogeneous batched adapter computation.",
+      "milestone": false
+    },
+    {
+      "key": "nvidia2023tensorrtllm",
+      "title": "TensorRT-LLM",
+      "authors": "NVIDIA",
+      "year": 2023,
+      "month": 10,
+      "venue": "Open-source software (GitHub)",
+      "arxiv": null,
+      "url": "https://github.com/NVIDIA/TensorRT-LLM",
+      "type": "system",
+      "themes": [
+        "serving-systems"
+      ],
+      "contribution": "NVIDIA open-source library for building optimized LLM inference engines on NVIDIA GPUs, with custom attention and GEMM kernels, quantization, speculative decoding and disaggregated serving support.",
+      "milestone": false
+    },
+    {
+      "key": "huggingface2022text",
+      "title": "Text Generation Inference",
+      "authors": "Hugging Face",
+      "year": 2023,
+      "month": 2,
+      "venue": "Open-source software (GitHub)",
+      "arxiv": null,
+      "url": "https://github.com/huggingface/text-generation-inference",
+      "type": "system",
+      "themes": [
+        "serving-systems"
+      ],
+      "contribution": "Hugging Face Rust/Python serving toolkit with continuous batching, tensor parallelism and token streaming; archived in 2026 with users pointed to vLLM, SGLang and local engines.",
+      "milestone": false
+    },
+    {
+      "key": "elmeleegy2025introducing",
+      "title": "Introducing NVIDIA Dynamo, A Low-Latency Distributed Inference Framework for Scaling Reasoning AI Models",
+      "authors": "Amr Elmeleegy, Harry Kim, David Zier et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "NVIDIA Technical Blog",
+      "arxiv": null,
+      "url": "https://developer.nvidia.com/blog/introducing-nvidia-dynamo-a-low-latency-distributed-inference-framework-for-scaling-reasoning-ai-models",
+      "type": "system",
+      "themes": [
+        "serving-systems"
+      ],
+      "contribution": "Announced NVIDIA Dynamo, an open-source framework for disaggregated, KV-aware distributed serving (planner, smart router, KV cache manager, NIXL) over TensorRT-LLM, vLLM and SGLang.",
+      "milestone": false
+    },
+    {
+      "key": "mitra2025beyond",
+      "title": "Beyond the Buzz: A Pragmatic Take on Inference Disaggregation",
+      "authors": "Tiyasa Mitra, Ritika Borkar, Nidhi Bhatia et al.",
+      "year": 2025,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2506.05508",
+      "url": "https://arxiv.org/abs/2506.05508",
+      "type": "method",
+      "themes": [
+        "serving-systems"
+      ],
+      "contribution": "Systematic study of disaggregated inference over hundreds of thousands of design points, finding it most effective for prefill-heavy traffic and larger models.",
+      "milestone": false
+    },
+    {
+      "key": "hadidi2026should",
+      "title": "Should You Split Decode? Disaggregation Across Future Models and Accelerators",
+      "authors": "Ramyad Hadidi",
+      "year": 2026,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2611.08299",
+      "url": "https://arxiv.org/abs/2611.08299",
+      "type": "method",
+      "themes": [
+        "serving-systems"
+      ],
+      "contribution": "Calibrated model comparing prefill/decode and attention/FFN disaggregation across future models and accelerators, finding no robust attention/FFN advantage in goodput per kW.",
+      "milestone": false
+    },
+    {
+      "key": "deepseekai2024deepseekv3",
+      "title": "DeepSeek-V3 Technical Report",
+      "authors": "DeepSeek-AI, Aixin Liu, Bei Feng et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "Technical report",
+      "arxiv": "2412.19437",
+      "url": "https://arxiv.org/abs/2412.19437",
+      "type": "model",
+      "themes": [
+        "serving-systems",
+        "speculative-decoding",
+        "quantization"
+      ],
+      "contribution": "671B-parameter MoE (37B active) combining MLA, auxiliary-loss-free load balancing and a multi-token prediction objective; a reference design for efficient MoE inference.",
+      "milestone": false
+    },
+    {
+      "key": "zhu2025megascaleinfer",
+      "title": "MegaScale-Infer: Serving Mixture-of-Experts at Scale with Disaggregated Expert Parallelism",
+      "authors": "Ruidong Zhu, Ziheng Jiang, Chao Jin et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2504.02263",
+      "url": "https://arxiv.org/abs/2504.02263",
+      "type": "system",
+      "themes": [
+        "serving-systems"
+      ],
+      "contribution": "Disaggregates attention and expert FFN modules for MoE serving with ping-pong pipeline parallelism and an M2N communication library.",
+      "milestone": false
+    },
+    {
+      "key": "nguyen2026leastloaded",
+      "title": "Least-Loaded Expert Parallelism: Load Balancing An Imbalanced Mixture-of-Experts",
+      "authors": "Xuan-Phi Nguyen, Shrey Pandit, Austin Xu et al.",
+      "year": 2026,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2601.17111",
+      "url": "https://arxiv.org/abs/2601.17111",
+      "type": "method",
+      "themes": [
+        "serving-systems"
+      ],
+      "contribution": "Expert-parallel algorithm that moves work off overloaded devices when MoE routing is imbalanced, improving speed and peak memory over standard expert parallelism.",
+      "milestone": false
+    },
+    {
+      "key": "zhou2024survey",
+      "title": "A Survey on Efficient Inference for Large Language Models",
+      "authors": "Zixuan Zhou, Xuefei Ning, Ke Hong et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2404.14294",
+      "url": "https://arxiv.org/abs/2404.14294",
+      "type": "survey",
+      "themes": [
+        "serving-systems",
+        "quantization",
+        "compression-small-models"
+      ],
+      "contribution": "Survey of efficient LLM inference with a data-level, model-level and system-level taxonomy and comparative experiments.",
+      "milestone": false
+    },
+    {
+      "key": "huang2026model",
+      "title": "Model Compression and Inference Acceleration for Large Language Models: A Survey",
+      "authors": "Weizhong Huang, Yuexiao Ma, Xiawu Zheng et al.",
+      "year": 2026,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2612.27335",
+      "url": "https://arxiv.org/abs/2612.27335",
+      "type": "survey",
+      "themes": [
+        "quantization",
+        "compression-small-models"
+      ],
+      "contribution": "Survey linking model compression and inference acceleration through a request-level latency and memory framework across nine method families.",
+      "milestone": false
+    },
+    {
+      "key": "leviathan2022fast",
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "authors": "Yaniv Leviathan, Matan Kalman, Yossi Matias",
+      "year": 2022,
+      "month": 11,
+      "venue": "ICML 2023",
+      "arxiv": "2211.17192",
+      "url": "https://arxiv.org/abs/2211.17192",
+      "type": "method",
+      "themes": [
+        "speculative-decoding"
+      ],
+      "contribution": "Introduced speculative decoding: tokens drafted by a small model are verified in parallel by the target with an exact sampling rule.",
+      "milestone": true
+    },
+    {
+      "key": "chen2023accelerating",
+      "title": "Accelerating Large Language Model Decoding with Speculative Sampling",
+      "authors": "Charlie Chen, Sebastian Borgeaud, Geoffrey Irving et al.",
+      "year": 2023,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2302.01318",
+      "url": "https://arxiv.org/abs/2302.01318",
+      "type": "method",
+      "themes": [
+        "speculative-decoding"
+      ],
+      "contribution": "Independently introduced speculative sampling with a modified rejection scheme that preserves the target distribution, 2-2.5x faster decoding for Chinchilla 70B.",
+      "milestone": false
+    },
+    {
+      "key": "miao2023specinfer",
+      "title": "SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification",
+      "authors": "Xupeng Miao, Gabriele Oliaro, Zhihao Zhang et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "ASPLOS 2024",
+      "arxiv": "2305.09781",
+      "url": "https://arxiv.org/abs/2305.09781",
+      "type": "system",
+      "themes": [
+        "speculative-decoding"
+      ],
+      "contribution": "Tree-based speculative inference that verifies a token tree of candidates from small speculative models in one parallel pass.",
+      "milestone": false
+    },
+    {
+      "key": "cai2024medusa",
+      "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+      "authors": "Tianle Cai, Yuhong Li, Zhengyang Geng et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "ICML 2024",
+      "arxiv": "2401.10774",
+      "url": "https://arxiv.org/abs/2401.10774",
+      "type": "method",
+      "themes": [
+        "speculative-decoding"
+      ],
+      "contribution": "Added extra decoding heads to the target model and verified several candidate continuations per step, removing the separate draft model.",
+      "milestone": false
+    },
+    {
+      "key": "li2024eagle",
+      "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+      "authors": "Yuhui Li, Fangyun Wei, Chao Zhang et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "ICML 2024",
+      "arxiv": "2401.15077",
+      "url": "https://arxiv.org/abs/2401.15077",
+      "type": "method",
+      "themes": [
+        "speculative-decoding"
+      ],
+      "contribution": "Feature-level drafting: a light head autoregresses on the target model second-to-top-layer features, plus the next token, to draft accurately and cheaply.",
+      "milestone": true
+    },
+    {
+      "key": "li2024eagle2",
+      "title": "EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees",
+      "authors": "Yuhui Li, Fangyun Wei, Chao Zhang et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "EMNLP 2024",
+      "arxiv": "2406.16858",
+      "url": "https://arxiv.org/abs/2406.16858",
+      "type": "method",
+      "themes": [
+        "speculative-decoding"
+      ],
+      "contribution": "Context-aware dynamic draft trees for EAGLE, 20-40% faster than EAGLE-1.",
+      "milestone": false
+    },
+    {
+      "key": "li2025eagle3",
+      "title": "EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test",
+      "authors": "Yuhui Li, Fangyun Wei, Chao Zhang et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "NeurIPS 2025",
+      "arxiv": "2503.01840",
+      "url": "https://arxiv.org/abs/2503.01840",
+      "type": "method",
+      "themes": [
+        "speculative-decoding"
+      ],
+      "contribution": "Direct token prediction with multi-layer feature fusion and training-time test, letting the drafter improve with more training data; up to 6.5x speedup.",
+      "milestone": false
+    },
+    {
+      "key": "fu2024break",
+      "title": "Break the Sequential Dependency of LLM Inference Using Lookahead Decoding",
+      "authors": "Yichao Fu, Peter Bailis, Ion Stoica et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "ICML 2024",
+      "arxiv": "2402.02057",
+      "url": "https://arxiv.org/abs/2402.02057",
+      "type": "method",
+      "themes": [
+        "speculative-decoding"
+      ],
+      "contribution": "Exact parallel decoding without a draft model or data store that trades extra per-step FLOPs for fewer decoding steps.",
+      "milestone": false
+    },
+    {
+      "key": "gloeckle2024better",
+      "title": "Better & Faster Large Language Models via Multi-token Prediction",
+      "authors": "Fabian Gloeckle, Badr Youbi Idrissi, Baptiste Rozière et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "ICML 2024",
+      "arxiv": "2404.19737",
+      "url": "https://arxiv.org/abs/2404.19737",
+      "type": "method",
+      "themes": [
+        "speculative-decoding"
+      ],
+      "contribution": "Trained models to predict several future tokens with multiple heads, improving code benchmarks and allowing up to 3x faster inference.",
+      "milestone": false
+    },
+    {
+      "key": "xia2024unlocking",
+      "title": "Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding",
+      "authors": "Heming Xia, Zhe Yang, Qingxiu Dong et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "Findings of ACL 2024",
+      "arxiv": "2401.07851",
+      "url": "https://arxiv.org/abs/2401.07851",
+      "type": "survey",
+      "themes": [
+        "speculative-decoding",
+        "measurement"
+      ],
+      "contribution": "Survey of speculative decoding with a comparative evaluation of leading methods in one test environment (Spec-Bench).",
+      "milestone": false
+    },
+    {
+      "key": "kumar2026speculative",
+      "title": "Speculative Speculative Decoding",
+      "authors": "Tanishq Kumar, Tri Dao, Avner May",
+      "year": 2026,
+      "month": 3,
+      "venue": "ICLR 2026",
+      "arxiv": "2603.03251",
+      "url": "https://arxiv.org/abs/2603.03251",
+      "type": "method",
+      "themes": [
+        "speculative-decoding"
+      ],
+      "contribution": "Parallelizes drafting with verification by preparing speculations for likely verification outcomes; 30% faster than optimized speculative decoding baselines.",
+      "milestone": false
+    },
+    {
+      "key": "dettmers2022llmint8",
+      "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+      "authors": "Tim Dettmers, Mike Lewis, Younes Belkada et al.",
+      "year": 2022,
+      "month": 8,
+      "venue": "NeurIPS 2022",
+      "arxiv": "2208.07339",
+      "url": "https://arxiv.org/abs/2208.07339",
+      "type": "method",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "Found emergent outlier features and introduced mixed-precision Int8 inference that halves memory for 175B-parameter models without accuracy loss.",
+      "milestone": true
+    },
+    {
+      "key": "frantar2022gptq",
+      "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+      "authors": "Elias Frantar, Saleh Ashkboos, Torsten Hoefler et al.",
+      "year": 2022,
+      "month": 10,
+      "venue": "ICLR 2023",
+      "arxiv": "2210.17323",
+      "url": "https://arxiv.org/abs/2210.17323",
+      "type": "method",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "One-shot post-training weight quantization using approximate second-order information, reaching 3-4 bits for 175B models in about four GPU hours.",
+      "milestone": true
+    },
+    {
+      "key": "lin2023awq",
+      "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "authors": "Ji Lin, Jiaming Tang, Haotian Tang et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "MLSys 2024",
+      "arxiv": "2306.00978",
+      "url": "https://arxiv.org/abs/2306.00978",
+      "type": "method",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "Activation-aware weight quantization that protects salient channels chosen by activation statistics, with the TinyChat runtime for 4-bit on-device inference.",
+      "milestone": true
+    },
+    {
+      "key": "xiao2022smoothquant",
+      "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+      "authors": "Guangxuan Xiao, Ji Lin, Mickael Seznec et al.",
+      "year": 2022,
+      "month": 11,
+      "venue": "ICML 2023",
+      "arxiv": "2211.10438",
+      "url": "https://arxiv.org/abs/2211.10438",
+      "type": "method",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "Migrates activation outliers into weights with a mathematically equivalent per-channel scaling to enable W8A8 quantization.",
+      "milestone": false
+    },
+    {
+      "key": "tseng2024quip",
+      "title": "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks",
+      "authors": "Albert Tseng, Jerry Chee, Qingyao Sun et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "ICML 2024",
+      "arxiv": "2402.04396",
+      "url": "https://arxiv.org/abs/2402.04396",
+      "type": "method",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "Weight-only PTQ with randomized Hadamard incoherence processing, E8-lattice codebooks and fine-tuning for extreme (4 bits or fewer) compression.",
+      "milestone": false
+    },
+    {
+      "key": "egiazarian2024extreme",
+      "title": "Extreme Compression of Large Language Models via Additive Quantization",
+      "authors": "Vage Egiazarian, Andrei Panferov, Denis Kuznedelev et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "ICML 2024",
+      "arxiv": "2401.06118",
+      "url": "https://arxiv.org/abs/2401.06118",
+      "type": "method",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "AQLM: learned additive multi-codebook quantization, the first scheme Pareto-optimal in accuracy versus size below 3 bits per parameter.",
+      "milestone": false
+    },
+    {
+      "key": "ashkboos2024quarot",
+      "title": "QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs",
+      "authors": "Saleh Ashkboos, Amirkeivan Mohtashami, Maximilian L. Croci et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2404.00456",
+      "url": "https://arxiv.org/abs/2404.00456",
+      "type": "method",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "Rotations that remove outliers without changing model outputs, enabling end-to-end 4-bit weights, activations and KV cache.",
+      "milestone": false
+    },
+    {
+      "key": "micikevicius2022fp8",
+      "title": "FP8 Formats for Deep Learning",
+      "authors": "Paulius Micikevicius, Dusan Stosic, Neil Burgess et al.",
+      "year": 2022,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2209.05433",
+      "url": "https://arxiv.org/abs/2209.05433",
+      "type": "method",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "Proposed the E4M3 and E5M2 FP8 interchange encodings now used in training and inference hardware.",
+      "milestone": false
+    },
+    {
+      "key": "rouhani2023microscaling",
+      "title": "Microscaling Data Formats for Deep Learning",
+      "authors": "Bita Darvish Rouhani, Ritchie Zhao, Ankit More et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2310.10537",
+      "url": "https://arxiv.org/abs/2310.10537",
+      "type": "method",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "Evaluated Microscaling (MX) formats that pair a per-block shared scale with narrow floating-point or integer elements as drop-in replacements for FP32.",
+      "milestone": false
+    },
+    {
+      "key": "nvidia2025pretraining",
+      "title": "Pretraining Large Language Models with NVFP4",
+      "authors": "NVIDIA, Felix Abecassis, Anjulie Agrusa et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2509.25149",
+      "url": "https://arxiv.org/abs/2509.25149",
+      "type": "method",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "Stable NVFP4 pretraining recipe (Random Hadamard transforms, 2D scaling, stochastic rounding, selective high-precision layers) validated on a 12B model over 10T tokens.",
+      "milestone": false
+    },
+    {
+      "key": "openai2025gptoss120b",
+      "title": "gpt-oss-120b & gpt-oss-20b Model Card",
+      "authors": "OpenAI, Sandhini Agarwal, Lama Ahmad et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "Model card",
+      "arxiv": "2508.10925",
+      "url": "https://arxiv.org/abs/2508.10925",
+      "type": "model",
+      "themes": [
+        "quantization",
+        "serving-systems"
+      ],
+      "contribution": "Open-weight reasoning models released with MoE weights post-trained in MXFP4 (4.25 bits per parameter), letting the 120B model fit on one 80 GB GPU.",
+      "milestone": false
+    },
+    {
+      "key": "ma2024era",
+      "title": "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits",
+      "authors": "Shuming Ma, Hongyu Wang, Lingxiao Ma et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2402.17764",
+      "url": "https://arxiv.org/abs/2402.17764",
+      "type": "model",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "BitNet b1.58: ternary-weight LLMs trained from scratch that match FP16 baselines of the same size and training data.",
+      "milestone": false
+    },
+    {
+      "key": "egiazarian2025bridging",
+      "title": "Bridging the Gap Between Promise and Performance for Microscaling FP4 Quantization",
+      "authors": "Vage Egiazarian, Roberto L. Castro, Denis Kuznedelev et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2509.23202",
+      "url": "https://arxiv.org/abs/2509.23202",
+      "type": "method",
+      "themes": [
+        "quantization"
+      ],
+      "contribution": "First comprehensive study of MXFP4 and NVFP4 post-training quantization, introducing MR-GPTQ, a block-rotated GPTQ variant with fast kernels.",
+      "milestone": false
+    },
+    {
+      "key": "houlsby2019parameter",
+      "title": "Parameter-Efficient Transfer Learning for NLP",
+      "authors": "Neil Houlsby, Andrei Giurgiu, Stanislaw Jastrzebski et al.",
+      "year": 2019,
+      "month": 2,
+      "venue": "ICML 2019",
+      "arxiv": "1902.00751",
+      "url": "https://arxiv.org/abs/1902.00751",
+      "type": "method",
+      "themes": [
+        "peft"
+      ],
+      "contribution": "Introduced bottleneck adapter layers for parameter-efficient transfer, within 0.4% of full fine-tuning on GLUE with 3.6% extra parameters per task.",
+      "milestone": false
+    },
+    {
+      "key": "li2021prefix",
+      "title": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+      "authors": "Xiang Lisa Li, Percy Liang",
+      "year": 2021,
+      "month": 1,
+      "venue": "ACL 2021",
+      "arxiv": "2101.00190",
+      "url": "https://arxiv.org/abs/2101.00190",
+      "type": "method",
+      "themes": [
+        "peft"
+      ],
+      "contribution": "Learned continuous prefix vectors for every layer of a frozen LM, matching fine-tuning with 0.1% of the parameters.",
+      "milestone": false
+    },
+    {
+      "key": "lester2021power",
+      "title": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+      "authors": "Brian Lester, Rami Al-Rfou, Noah Constant",
+      "year": 2021,
+      "month": 4,
+      "venue": "EMNLP 2021",
+      "arxiv": "2104.08691",
+      "url": "https://arxiv.org/abs/2104.08691",
+      "type": "method",
+      "themes": [
+        "peft"
+      ],
+      "contribution": "Soft prompt tuning at the input that closes the gap to full model tuning once models exceed billions of parameters.",
+      "milestone": false
+    },
+    {
+      "key": "hu2021lora",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "authors": "Edward J. Hu, Yelong Shen, Phillip Wallis et al.",
+      "year": 2021,
+      "month": 6,
+      "venue": "ICLR 2022",
+      "arxiv": "2106.09685",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "type": "method",
+      "themes": [
+        "peft"
+      ],
+      "contribution": "Low-rank update matrices trained beside frozen weights and mergeable at inference; the dominant PEFT method.",
+      "milestone": true
+    },
+    {
+      "key": "dettmers2023qlora",
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "authors": "Tim Dettmers, Artidoro Pagnoni, Ari Holtzman et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2305.14314",
+      "url": "https://arxiv.org/abs/2305.14314",
+      "type": "method",
+      "themes": [
+        "peft",
+        "quantization"
+      ],
+      "contribution": "Fine-tunes LoRA adapters through a frozen 4-bit (NF4) base with double quantization and paged optimizers, fitting 65B models on one 48 GB GPU.",
+      "milestone": true
+    },
+    {
+      "key": "liu2024dora",
+      "title": "DoRA: Weight-Decomposed Low-Rank Adaptation",
+      "authors": "Shih-Yang Liu, Chien-Yi Wang, Hongxu Yin et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "ICML 2024",
+      "arxiv": "2402.09353",
+      "url": "https://arxiv.org/abs/2402.09353",
+      "type": "method",
+      "themes": [
+        "peft"
+      ],
+      "contribution": "Decomposes weights into magnitude and direction and applies LoRA to the direction, improving on LoRA with no extra inference cost.",
+      "milestone": false
+    },
+    {
+      "key": "han2024parameter",
+      "title": "Parameter-Efficient Fine-Tuning for Large Models: A Comprehensive Survey",
+      "authors": "Zeyu Han, Chao Gao, Jinyang Liu et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2403.14608",
+      "url": "https://arxiv.org/abs/2403.14608",
+      "type": "survey",
+      "themes": [
+        "peft"
+      ],
+      "contribution": "Comprehensive survey of PEFT algorithms, system designs and applications for large models.",
+      "milestone": false
+    },
+    {
+      "key": "biderman2024lora",
+      "title": "LoRA Learns Less and Forgets Less",
+      "authors": "Dan Biderman, Jacob Portes, Jose Javier Gonzalez Ortiz et al.",
+      "year": 2024,
+      "month": 5,
+      "venue": "TMLR 2024",
+      "arxiv": "2405.09673",
+      "url": "https://arxiv.org/abs/2405.09673",
+      "type": "method",
+      "themes": [
+        "peft"
+      ],
+      "contribution": "Controlled comparison showing LoRA underperforms full fine-tuning on code and math but forgets less of the base model abilities.",
+      "milestone": false
+    },
+    {
+      "key": "schulman2025lora",
+      "title": "LoRA Without Regret",
+      "authors": "John Schulman et al. (Thinking Machines Lab)",
+      "year": 2025,
+      "month": 9,
+      "venue": "Thinking Machines Lab blog (Connectionism)",
+      "arxiv": null,
+      "url": "https://thinkingmachines.ai/blog/lora/",
+      "type": "method",
+      "themes": [
+        "peft"
+      ],
+      "contribution": "Experiments showing LoRA matches full fine-tuning for small-to-medium supervised data and for RL when applied to all layers with about a 10x learning rate, and where it falls short.",
+      "milestone": false
+    },
+    {
+      "key": "frantar2023sparsegpt",
+      "title": "SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot",
+      "authors": "Elias Frantar, Dan Alistarh",
+      "year": 2023,
+      "month": 1,
+      "venue": "ICML 2023",
+      "arxiv": "2301.00774",
+      "url": "https://arxiv.org/abs/2301.00774",
+      "type": "method",
+      "themes": [
+        "compression-small-models"
+      ],
+      "contribution": "One-shot pruning of 175B-scale GPT models to 50-60% unstructured sparsity without retraining.",
+      "milestone": false
+    },
+    {
+      "key": "sun2023simple",
+      "title": "A Simple and Effective Pruning Approach for Large Language Models",
+      "authors": "Mingjie Sun, Zhuang Liu, Anna Bair et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "ICLR 2024",
+      "arxiv": "2306.11695",
+      "url": "https://arxiv.org/abs/2306.11695",
+      "type": "method",
+      "themes": [
+        "compression-small-models"
+      ],
+      "contribution": "Wanda: prunes by weight magnitude times input activation norm with no weight update, competitive with reconstruction-based pruning.",
+      "milestone": false
+    },
+    {
+      "key": "muralidharan2024compact",
+      "title": "Compact Language Models via Pruning and Knowledge Distillation",
+      "authors": "Saurav Muralidharan, Sharath Turuvekere Sreenivas, Raviraj Joshi et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2407.14679",
+      "url": "https://arxiv.org/abs/2407.14679",
+      "type": "method",
+      "themes": [
+        "compression-small-models"
+      ],
+      "contribution": "Minitron: structured depth, width, attention and MLP pruning plus distillation to derive smaller models with up to 40x fewer training tokens.",
+      "milestone": false
+    },
+    {
+      "key": "gu2023minillm",
+      "title": "MiniLLM: On-Policy Distillation of Large Language Models",
+      "authors": "Yuxian Gu, Li Dong, Furu Wei et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "ICLR 2024",
+      "arxiv": "2306.08543",
+      "url": "https://arxiv.org/abs/2306.08543",
+      "type": "method",
+      "themes": [
+        "compression-small-models"
+      ],
+      "contribution": "Distills LLMs into small models with reverse KL and on-policy optimization, improving response quality, exposure bias and calibration.",
+      "milestone": false
+    },
+    {
+      "key": "bercovich2024puzzle",
+      "title": "Puzzle: Distillation-Based NAS for Inference-Optimized LLMs",
+      "authors": "Akhiad Bercovich, Tomer Ronen, Talor Abramovich et al.",
+      "year": 2024,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2411.19146",
+      "url": "https://arxiv.org/abs/2411.19146",
+      "type": "method",
+      "themes": [
+        "compression-small-models"
+      ],
+      "contribution": "Distillation-based neural architecture search with blockwise local distillation that derives hardware-targeted models such as Nemotron-51B from Llama-70B.",
+      "milestone": false
+    },
+    {
+      "key": "nvidia2025nvidia",
+      "title": "NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model",
+      "authors": "NVIDIA, Aarti Basant, Abhijit Khairnar et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "Technical report",
+      "arxiv": "2508.14444",
+      "url": "https://arxiv.org/abs/2508.14444",
+      "type": "model",
+      "themes": [
+        "compression-small-models"
+      ],
+      "contribution": "Hybrid Mamba-Transformer 9B reasoning model compressed with Minitron to run 128k-token inference on one A10G, with up to 6x throughput versus Qwen3-8B.",
+      "milestone": false
+    },
+    {
+      "key": "liu2024mobilellm",
+      "title": "MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases",
+      "authors": "Zechun Liu, Changsheng Zhao, Forrest Iandola et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "ICML 2024",
+      "arxiv": "2402.14905",
+      "url": "https://arxiv.org/abs/2402.14905",
+      "type": "model",
+      "themes": [
+        "compression-small-models"
+      ],
+      "contribution": "Design study for sub-billion on-device LLMs favoring deep-and-thin models, embedding sharing and grouped-query attention.",
+      "milestone": false
+    },
+    {
+      "key": "gerganov2023llamacpp",
+      "title": "llama.cpp: LLM inference in C/C++",
+      "authors": "Georgi Gerganov et al. (ggml-org)",
+      "year": 2023,
+      "month": 3,
+      "venue": "Open-source software (GitHub)",
+      "arxiv": null,
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "type": "system",
+      "themes": [
+        "compression-small-models"
+      ],
+      "contribution": "Dependency-free C/C++ LLM inference engine and quantized GGUF model format that standardized local and on-device deployment.",
+      "milestone": false
+    },
+    {
+      "key": "reddi2019mlperf",
+      "title": "MLPerf Inference Benchmark",
+      "authors": "Vijay Janapa Reddi, Christine Cheng, David Kanter et al.",
+      "year": 2019,
+      "month": 11,
+      "venue": "ISCA 2020",
+      "arxiv": "1911.02549",
+      "url": "https://arxiv.org/abs/1911.02549",
+      "type": "benchmark",
+      "themes": [
+        "measurement"
+      ],
+      "contribution": "Industry benchmark methodology and rules for comparing ML inference systems across very different architectures.",
+      "milestone": true
+    },
+    {
+      "key": "mlcommons2026mlcommons",
+      "title": "MLCommons Releases New MLPerf Inference v6.0 Benchmark Results",
+      "authors": "MLCommons",
+      "year": 2026,
+      "month": 4,
+      "venue": "Press release",
+      "arxiv": null,
+      "url": "https://www.globenewswire.com/news-release/2026/04/01/3266801/0/en/mlcommons-releases-new-mlperf-inference-v6-0-benchmark-results.html",
+      "type": "benchmark",
+      "themes": [
+        "measurement"
+      ],
+      "contribution": "MLPerf Inference v6.0 results release, adding GPT-OSS 120B, a vision-language model and text-to-video tests.",
+      "milestone": false
+    },
+    {
+      "key": "chen2025inferencemax",
+      "title": "InferenceMAX™: Open Source Inference Benchmarking",
+      "authors": "Kimbo Chen, Dylan Patel, Daniel Nishball et al.",
+      "year": 2025,
+      "month": 10,
+      "venue": "SemiAnalysis newsletter",
+      "arxiv": null,
+      "url": "https://newsletter.semianalysis.com/p/inferencemax-open-source-inference",
+      "type": "benchmark",
+      "themes": [
+        "measurement"
+      ],
+      "contribution": "Open-source nightly benchmark of SGLang, vLLM and TensorRT-LLM on NVIDIA and AMD systems, reporting throughput-interactivity curves, cost per million tokens and tokens per megawatt.",
+      "milestone": false
+    },
+    {
+      "key": "chung2025mlenergy",
+      "title": "The ML.ENERGY Benchmark: Toward Automated Inference Energy Measurement and Optimization",
+      "authors": "Jae-Won Chung, Jeff J. Ma, Ruofan Wu et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "NeurIPS 2025 Datasets and Benchmarks",
+      "arxiv": "2505.06371",
+      "url": "https://arxiv.org/abs/2505.06371",
+      "type": "benchmark",
+      "themes": [
+        "measurement"
+      ],
+      "contribution": "Benchmark and tooling for automated inference energy measurement and optimization across 40 models and 6 tasks.",
+      "milestone": false
+    },
+    {
+      "key": "elsworth2025measuring",
+      "title": "Measuring the environmental impact of delivering AI at Google Scale",
+      "authors": "Cooper Elsworth, Keguo Huang, David Patterson et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2508.15734",
+      "url": "https://arxiv.org/abs/2508.15734",
+      "type": "method",
+      "themes": [
+        "measurement"
+      ],
+      "contribution": "Full-stack measurement of energy, emissions and water per production Gemini prompt, including idle capacity and data-center overhead.",
+      "milestone": false
+    },
+    {
+      "key": "fadelargerich2026watt",
+      "title": "Watt Counts: Energy-Aware Benchmark for Sustainable LLM Inference on Heterogeneous GPU Architectures",
+      "authors": "Mauricio Fadel Argerich, Jonathan Fürst, Marta Patiño-Martínez",
+      "year": 2026,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2604.09048",
+      "url": "https://arxiv.org/abs/2604.09048",
+      "type": "benchmark",
+      "themes": [
+        "measurement"
+      ],
+      "contribution": "Open dataset and benchmark of LLM inference energy (over 5,000 experiments, 50 LLMs, 10 GPUs) showing that GPU choice drives efficiency.",
+      "milestone": false
+    },
+    {
+      "key": "agrawal2024etalon",
+      "title": "Etalon: Holistic Performance Evaluation Framework for LLM Inference Systems",
+      "authors": "Amey Agrawal, Anmol Agarwal, Nitin Kedia et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2407.07000",
+      "url": "https://arxiv.org/abs/2407.07000",
+      "type": "benchmark",
+      "themes": [
+        "measurement",
+        "serving-systems"
+      ],
+      "contribution": "Evaluation framework for LLM inference systems with the fluidity-index metric for user-facing streaming performance.",
+      "milestone": false
+    },
+    {
+      "key": "wang2024burstgpt",
+      "title": "BurstGPT: A Real-world Workload Dataset to Optimize LLM Serving Systems",
+      "authors": "Yuxin Wang, Yuhan Chen, Zeyu Li et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2401.17644",
+      "url": "https://arxiv.org/abs/2401.17644",
+      "type": "dataset",
+      "themes": [
+        "measurement",
+        "serving-systems"
+      ],
+      "contribution": "Real-world LLM serving traces (10.31M requests over 213 days from Azure OpenAI GPT services) for workload-realistic evaluation.",
+      "milestone": false
+    },
+    {
+      "key": "hsieh2024ruler",
+      "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+      "authors": "Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "COLM 2024",
+      "arxiv": "2404.06654",
+      "url": "https://arxiv.org/abs/2404.06654",
+      "type": "benchmark",
+      "themes": [
+        "measurement",
+        "kv-cache"
+      ],
+      "contribution": "Synthetic long-context benchmark with configurable length and complexity that measures effective rather than claimed context size.",
+      "milestone": false
+    },
+    {
+      "key": "li2024scbench",
+      "title": "SCBench: A KV Cache-Centric Analysis of Long-Context Methods",
+      "authors": "Yucheng Li, Huiqiang Jiang, Qianhui Wu et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "ICLR 2025",
+      "arxiv": "2412.10319",
+      "url": "https://arxiv.org/abs/2412.10319",
+      "type": "benchmark",
+      "themes": [
+        "measurement",
+        "kv-cache"
+      ],
+      "contribution": "KV-cache-centric benchmark of long-context methods using shared-context, multi-turn requests.",
+      "milestone": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MLPerf Inference",
+      "key": "reddi2019mlperf",
+      "measures": "Throughput and latency of complete systems on fixed reference models under audited rules",
+      "status": "active",
+      "note": "Version 6.0 (April 2026) added GPT-OSS 120B, a vision-language model and text-to-video tests; periodic rounds trail new models."
+    },
+    {
+      "name": "InferenceMAX (later InferenceX)",
+      "key": "chen2025inferencemax",
+      "measures": "Nightly throughput per GPU versus per-user speed, cost per million tokens and tokens per provisioned megawatt across SGLang, vLLM and TensorRT-LLM",
+      "status": "active",
+      "note": "Open source and continuous, so it tracks software releases; vendors cite favorable slices, so read whole curves."
+    },
+    {
+      "name": "ML.ENERGY Benchmark",
+      "key": "chung2025mlenergy",
+      "measures": "Measured inference energy for 40 model architectures across 6 tasks, with automated optimization recommendations",
+      "status": "active",
+      "note": "Shows energy savings above 40% from configuration alone."
+    },
+    {
+      "name": "Watt Counts",
+      "key": "fadelargerich2026watt",
+      "measures": "Energy of 50 LLMs on 10 NVIDIA GPUs in batch and server scenarios (over 5,000 experiments)",
+      "status": "active",
+      "note": "2026 preprint under review; NVIDIA GPUs only; open to community submissions."
+    },
+    {
+      "name": "Spec-Bench",
+      "key": "xia2024unlocking",
+      "measures": "Speedup of speculative decoding methods in one shared hardware and software environment across task types",
+      "status": "active",
+      "note": "Mostly small-batch latency; production gains at large batch are smaller."
+    },
+    {
+      "name": "RULER",
+      "key": "hsieh2024ruler",
+      "measures": "Effective context length with synthetic retrieval and reasoning tasks at configurable lengths",
+      "status": "active",
+      "note": "Standard check that sparse attention and KV compression keep long-context accuracy."
+    },
+    {
+      "name": "SCBench",
+      "key": "li2024scbench",
+      "measures": "KV-cache methods across generation, compression, retrieval and loading with shared-context, multi-turn requests",
+      "status": "active",
+      "note": "Exposes failures of sub-O(n)-memory methods in multi-turn use."
+    },
+    {
+      "name": "Etalon (fluidity-index)",
+      "key": "agrawal2024etalon",
+      "measures": "User-facing streaming performance of inference systems beyond TTFT and TPOT summaries",
+      "status": "contested",
+      "note": "Proposed replacement metric; TTFT and TPOT remain the common reporting units."
+    },
+    {
+      "name": "BurstGPT",
+      "key": "wang2024burstgpt",
+      "measures": "Real serving workload: 10.31M request traces from Azure OpenAI GPT services over 213 days",
+      "status": "active",
+      "note": "Used to replay bursty, realistic load instead of synthetic Poisson arrivals."
+    },
+    {
+      "name": "Gemini per-prompt footprint method",
+      "key": "elsworth2025measuring",
+      "measures": "Full-stack energy, emissions and water per median production prompt",
+      "status": "contested",
+      "note": "Reports 0.24 Wh per median prompt, lower than many public estimates; boundaries differ from other studies."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2019-11",
+      "label": "MLPerf Inference benchmark launched",
+      "key": "reddi2019mlperf"
+    },
+    {
+      "date": "2021-06",
+      "label": "LoRA low-rank adaptation",
+      "key": "hu2021lora"
+    },
+    {
+      "date": "2022-05",
+      "label": "FlashAttention: IO-aware exact attention",
+      "key": "dao2022flashattention"
+    },
+    {
+      "date": "2022-07",
+      "label": "Orca iteration-level batching",
+      "key": "yu2022orca"
+    },
+    {
+      "date": "2022-08",
+      "label": "LLM.int8() 8-bit inference",
+      "key": "dettmers2022llmint8"
+    },
+    {
+      "date": "2022-10",
+      "label": "GPTQ one-shot 4-bit weights",
+      "key": "frantar2022gptq"
+    },
+    {
+      "date": "2022-11",
+      "label": "Speculative decoding introduced",
+      "key": "leviathan2022fast"
+    },
+    {
+      "date": "2023-05",
+      "label": "QLoRA fine-tunes 4-bit models",
+      "key": "dettmers2023qlora"
+    },
+    {
+      "date": "2023-06",
+      "label": "AWQ activation-aware weight quantization",
+      "key": "lin2023awq"
+    },
+    {
+      "date": "2023-09",
+      "label": "vLLM PagedAttention",
+      "key": "kwon2023efficient"
+    },
+    {
+      "date": "2023-12",
+      "label": "SGLang RadixAttention prefix reuse",
+      "key": "zheng2023sglang"
+    },
+    {
+      "date": "2024-01",
+      "label": "DistServe splits prefill, decode",
+      "key": "zhong2024distserve"
+    },
+    {
+      "date": "2024-01",
+      "label": "EAGLE feature-level draft heads",
+      "key": "li2024eagle"
+    },
+    {
+      "date": "2024-03",
+      "label": "Sarathi-Serve chunked prefill",
+      "key": "agrawal2024taming"
+    },
+    {
+      "date": "2024-05",
+      "label": "MLA cuts KV cache 93%",
+      "key": "deepseekai2024deepseekv2"
+    },
+    {
+      "date": "2025-03",
+      "label": "NVIDIA Dynamo disaggregated serving",
+      "key": "elmeleegy2025introducing"
+    },
+    {
+      "date": "2025-08",
+      "label": "gpt-oss ships MXFP4 weights",
+      "key": "openai2025gptoss120b"
+    },
+    {
+      "date": "2025-12",
+      "label": "DeepSeek Sparse Attention deployed",
+      "key": "deepseekai2025deepseekv32"
+    },
+    {
+      "date": "2026-03",
+      "label": "FlashAttention-4 targets Blackwell",
+      "key": "zadouri2026flashattention4"
+    },
+    {
+      "date": "2026-04",
+      "label": "MLPerf v6.0 adds GPT-OSS",
+      "key": "mlcommons2026mlcommons"
+    }
+  ],
+  "architecture_notes": "Canonical architecture: a two-loop LLM inference stack (offline model preparation, online request serving) plus a measurement loop.\n\n1) Offline preparation. Input is a pretrained checkpoint whose attention and MoE layout are fixed upstream: GQA or MLA KV layout [@ainslie2023gqa; @deepseekai2024deepseekv2], MoE experts [@deepseekai2024deepseekv3], optionally trained sparse or hybrid linear attention [@yuan2025native; @kimiteam2025kimi]. Steps: (a) adaptation with LoRA or QLoRA adapters, kept separate for multi-adapter serving or merged into the weights [@hu2021lora; @dettmers2023qlora]; (b) compression by structured pruning plus distillation [@muralidharan2024compact; @bercovich2024puzzle]; (c) quantization of weights, activations and KV cache to INT8, FP8, INT4 or FP4 by post-training methods (SmoothQuant, GPTQ, AWQ, QuaRot, MR-GPTQ) or by shipping a quantization-aware checkpoint [@xiao2022smoothquant; @frantar2022gptq; @lin2023awq; @ashkboos2024quarot; @egiazarian2025bridging; @openai2025gptoss120b]; (d) training a drafter (EAGLE-3 head, Medusa heads or MTP heads) [@li2025eagle3; @cai2024medusa; @gloeckle2024better]; (e) building an engine: TensorRT-LLM, vLLM or SGLang in the data center, llama.cpp with GGUF on local devices [@nvidia2023tensorrtllm; @kwon2023efficient; @zheng2023sglang; @gerganov2023llamacpp].\n\n2) Online data flow. Client request -> API front end -> KV-aware router that scores prefix-cache overlap across workers [@elmeleegy2025introducing; @zheng2023sglang] -> scheduler with iteration-level (continuous) batching, chunked prefill and SLO-aware admission or early rejection [@yu2022orca; @agrawal2024taming; @qin2024mooncake] -> prefill workers, compute-bound, running FlashAttention-class kernels and sparse prefill for long prompts [@shah2024flashattention3; @zadouri2026flashattention4; @jiang2024minference] -> KV transfer over NVLink or RDMA through a transfer library or cache layer (NIXL, LMCache, Mooncake store) [@elmeleegy2025introducing; @liu2025lmcache; @qin2024mooncake] -> decode workers, memory-bound, with a paged KV cache, serving kernels such as FlashInfer, quantized weights and KV, and a speculative draft-and-verify loop [@kwon2023efficient; @ye2025flashinfer; @liu2024kivi; @leviathan2022fast] -> streamed tokens back to the client.\n\n3) KV-cache hierarchy (shared component): GPU HBM blocks indexed by a radix tree of prefixes -> CPU DRAM -> SSD or remote store, with eviction (H2O, SnapKV, KVzip) or KV quantization when memory is short [@kwon2023efficient; @zheng2023sglang; @liu2025lmcache; @zhang2023h2o; @li2024snapkv; @kim2025kvzip].\n\n4) MoE layers: expert parallelism with all-to-all token dispatch and combine; load balancing at training time (auxiliary-loss-free routing) and at inference time (moving work off overloaded devices); optionally attention and expert FFN on separate GPU pools exchanging ping-pong micro-batches [@deepseekai2024deepseekv3; @nguyen2026leastloaded; @zhu2025megascaleinfer].\n\n5) Control plane: a planner or autoscaler that sizes and rate-matches prefill and decode pools [@elmeleegy2025introducing; @mitra2025beyond], and an adapter manager that pages LoRA weights next to the KV cache [@sheng2023slora].\n\nDesign variants to draw: (A) aggregated, with prefill and decode on the same GPUs and chunked prefill [@agrawal2024taming]; (B) prefill/decode disaggregated pools [@zhong2024distserve; @patel2023splitwise]; (C) disaggregation plus an attention/FFN split for MoE decode [@zhu2025megascaleinfer; @hadidi2026should]; (D) single device or on-device, llama.cpp with quantized GGUF weights, typically serving one user [@gerganov2023llamacpp; @liu2024mobilellm].\n\n6) Measurement loop: throughput-versus-interactivity curves, cost per million tokens and energy per request feed back into configuration choices [@reddi2019mlperf; @chen2025inferencemax; @chung2025mlenergy; @elsworth2025measuring].",
+  "verify_manually": [
+    "Semantic Scholar returned HTTP 429 after its first query and was dropped (three 60 s retries), so citation counts were not used; selection relied on venue, adoption and the reviewer's reading of the surveys.",
+    "TensorRT-LLM year/month (2023-08) is the GitHub repository creation date from the GitHub API, not a confirmed public release date.",
+    "Text Generation Inference year/month (2022-10) is the GitHub repository creation date; its 2026 archival is confirmed by the GitHub API (archived=true), but the March 2026 date and the README recommendation of vLLM, SGLang and local engines come from a search summary, not a direct read.",
+    "MLPerf Inference v6.0 contents (GPT-OSS 120B, vision-language model, text-to-video; also DLRMv3 and an edge YOLOv11 test) come from a WebSearch summary; the GlobeNewswire press release returned HTTP 403 when fetched.",
+    "DeepSeek-V3.2 DSA details (learned indexer selecting top-k KV entries on top of MLA, introduced by continued training) come from a search summary of the report; the arXiv abstract only states that DSA reduces complexity while preserving long-context performance.",
+    "InferenceMAX renaming to InferenceX (v2) was seen only in search results.",
+    "Venues entered from reviewer knowledge where the arXiv comment field was empty: FlashAttention (NeurIPS 2022), FlashAttention-2 (ICLR 2024), FlashAttention-3 (NeurIPS 2024), NSA (ACL 2025), SGLang (NeurIPS 2024), H2O (NeurIPS 2023), SnapKV (NeurIPS 2024), Sarathi-Serve (OSDI 2024), Splitwise (ISCA 2024), Mooncake (FAST 2025), S-LoRA (MLSys 2024), Medusa, EAGLE, Lookahead decoding and multi-token prediction (ICML 2024), EAGLE-2 (EMNLP 2024), EAGLE-3 (NeurIPS 2025), QuaRot (NeurIPS 2024), adapters (ICML 2019), prefix-tuning (ACL 2021), LoRA (ICLR 2022), QLoRA (NeurIPS 2023), SparseGPT (ICML 2023), Minitron (NeurIPS 2024). FlashAttention-4 as MLSys 2026 comes from search results.",
+    "Considered but not included or not verified: llm-d (Kubernetes-native distributed inference, CNCF Sandbox in March 2026; seen only in search results); the DistServe retrospective blog (hao-ai-lab.github.io/blogs/distserve-retro), not fetched; Huawei CloudMatrix384 serving (arXiv 2506.12708) and NCCL EP (arXiv 2603.13606), verified on arXiv but cut for space."
+  ]
+}

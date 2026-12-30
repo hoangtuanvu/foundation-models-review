@@ -1,0 +1,2083 @@
+{
+  "section": "domains",
+  "area": "domains",
+  "title": "Domain applications: health, legal, finance and the public sector",
+  "searched_on": "2026-12-29",
+  "summary_md": "Across health, law, finance and the public sector, general frontier models with retrieval, tools and careful prompting now match or beat most domain-pretrained models on exams [@nori2023generalist], and medical post-training often fails to beat its own base model [@jeong2024medical]. Five takeaways:\n\n1. Specialize where the gap is real: small fine-tuned models still win on narrow labeled tasks [@lehman2023clinical; @dominguezolmedo2024lawma], and sovereign models are mostly continued pretraining plus post-training of open bases [@ng2025sealion; @nguyen2026vai].\n2. Evaluation has moved from multiple-choice exams to physician rubrics, workflow environments and post-cutoff cases [@arora2025healthbench; @bedi2025medhelm; @yan2026livemedbench].\n3. Fabricated or misgrounded authority is the central legal risk; commercial retrieval tools reduce it but do not remove it [@dahl2024large; @magesh2024hallucinationfree].\n4. Finance fails on retrieval and arithmetic over filings, even for frontier agents [@islam2023financebench; @bigeard2025finance].\n5. Model-alone scores overstate what people achieve with the model; randomized trials show small or no gains [@goh2024large; @bean2025clinical; @lukac2025ambient].",
+  "searches": [
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND ti:\"large language models\" AND (ti:medicine OR ti:medical OR ti:healthcare) (sortBy=relevance)",
+      "results": 14,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND (ti:legal OR ti:law) AND (ti:\"language models\" OR ti:LLM OR ti:LLMs) (sortBy=relevance)",
+      "results": 6,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND (ti:finance OR ti:financial) AND (ti:\"language models\" OR ti:LLMs) (sortBy=relevance)",
+      "results": 13,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:\"domain specialization\" OR (ti:survey AND ti:\"domain adaptation\" AND ti:\"large language models\") (sortBy=relevance)",
+      "results": 20,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:Vietnamese AND (abs:legal OR abs:law) AND (abs:retrieval OR abs:\"question answering\") (sortBy=relevance)",
+      "results": 19,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:ALQAC OR abs:ALQAC OR abs:\"Zalo AI\" (sortBy=relevance)",
+      "results": 6,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:VMLU OR abs:VMLU (sortBy=relevance)",
+      "results": 3,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:SeaExam OR ti:SeaBench OR (ti:Southeast AND ti:Asian AND ti:benchmark) (sortBy=relevance)",
+      "results": 4,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:COLIEE OR (abs:COLIEE AND abs:statute) (sortBy=relevance)",
+      "results": 18,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:sovereign AND (ti:LLM OR ti:\"language model\" OR ti:\"language models\" OR ti:AI) (sortBy=submittedDate, descending)",
+      "results": 39,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:medical OR ti:clinical OR ti:health) AND (ti:LLM OR ti:LLMs OR ti:\"language model\" OR ti:\"language models\") AND (ti:benchmark OR ti:evaluation) (sortBy=submittedDate, descending)",
+      "results": 60,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:MedGemma OR ti:AMIE OR ti:HealthBench OR ti:MedHELM (sortBy=submittedDate, descending)",
+      "results": 40,
+      "kept": 5
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:randomized OR ti:randomised OR abs:\"randomized controlled trial\") AND (abs:\"large language model\" OR abs:LLM) AND (abs:clinicians OR abs:physicians) (sortBy=relevance)",
+      "results": 9,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:ambient OR ti:scribe OR ti:scribes) AND (abs:clinical OR abs:clinician OR abs:documentation) (sortBy=relevance)",
+      "results": 40,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:medical AND (ti:reasoning OR ti:R1) AND (abs:\"reinforcement learning\") (sortBy=relevance)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:legal OR ti:law OR ti:lawyers) AND (ti:LLM OR ti:LLMs OR ti:\"language models\" OR ti:agents OR ti:benchmark) (sortBy=submittedDate, descending)",
+      "results": 60,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:legal OR ti:law) AND (ti:hallucination OR ti:hallucinations OR ti:citation OR ti:citations OR ti:grounding) (sortBy=relevance)",
+      "results": 40,
+      "kept": 3
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:financial OR ti:finance) AND (ti:LLM OR ti:LLMs OR ti:\"language models\" OR ti:agent OR ti:agents) AND (ti:benchmark OR ti:evaluating OR ti:evaluation) (sortBy=submittedDate, descending)",
+      "results": 60,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:financial OR ti:finance) AND (ti:specialized OR ti:\"general-purpose\" OR ti:domain-specific) AND (ti:LLM OR ti:LLMs OR ti:\"language models\") (sortBy=relevance)",
+      "results": 10,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:government OR ti:\"public sector\" OR ti:\"public administration\" OR ti:\"public services\" OR ti:civil) AND (ti:LLM OR ti:LLMs OR ti:\"language models\" OR ti:\"generative AI\") (sortBy=relevance)",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:Vietnamese AND (ti:LLM OR ti:LLMs OR ti:\"language model\" OR ti:\"language models\" OR ti:benchmark) (sortBy=submittedDate, descending)",
+      "results": 60,
+      "kept": 3
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:tutor OR ti:tutoring OR ti:LearnLM OR ti:pedagogical) AND (ti:LLM OR ti:LLMs OR ti:\"language models\" OR ti:Gemini OR ti:AI) (sortBy=relevance)",
+      "results": 40,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:medical OR ti:clinical) AND (ti:abstention OR ti:abstain OR ti:calibration OR ti:uncertainty OR ti:overconfidence) AND (ti:LLM OR ti:LLMs OR ti:\"language models\") (sortBy=relevance)",
+      "results": 36,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:privacy OR ti:memorization OR ti:de-identification OR ti:deidentification OR ti:\"membership inference\") AND (ti:clinical OR ti:medical OR ti:patient OR ti:health OR ti:legal OR ti:financial) AND (ti:LLM OR ti:LLMs OR ti:\"language models\" OR ti:\"language model\") (sortBy=relevance)",
+      "results": 37,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:guardrail OR ti:guardrails OR ti:safeguard OR ti:safeguards) AND (ti:medical OR ti:clinical OR ti:healthcare OR ti:legal OR ti:financial OR ti:domain) (sortBy=relevance)",
+      "results": 28,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:contamination OR ti:saturation OR ti:memorization OR ti:\"multiple-choice\" OR ti:\"multiple choice\") AND (ti:medical OR ti:clinical OR ti:MedQA OR ti:legal OR ti:financial) AND (ti:LLM OR ti:LLMs OR ti:\"language models\" OR ti:benchmarks OR ti:benchmark) (sortBy=relevance)",
+      "results": 16,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:\"speech recognition\" OR ti:ASR) AND (ti:medical OR ti:clinical OR ti:doctor OR ti:healthcare) (sortBy=relevance)",
+      "results": 34,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:\"continual pre-training\" OR ti:\"continued pretraining\" OR ti:\"continual pretraining\" OR ti:\"domain-adaptive\") AND (ti:domain OR ti:medical OR ti:legal OR ti:financial OR ti:biomedical) (sortBy=relevance)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:Lawma OR (ti:legal AND ti:specialization) OR ti:FinSearchComp OR ti:\"Finance Agent\" (sortBy=relevance)",
+      "results": 14,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:pathology OR ti:radiology OR ti:\"chest x-ray\" OR ti:CT) AND (ti:\"vision-language\" OR ti:multimodal OR ti:\"foundation model\") AND (ti:generalist OR ti:assistant OR ti:report) (sortBy=submittedDate, descending)",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:clinical OR ti:medical OR ti:EHR OR ti:hospital) AND (ti:agent OR ti:agents OR ti:agentic) AND (ti:benchmark OR ti:environment OR ti:evaluation) (sortBy=relevance)",
+      "results": 40,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list batch: 119 candidate IDs of landmark and scope-named works (known-item lookup, title check)",
+      "results": 119,
+      "kept": 63
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list batch: 24 further candidate IDs (known-item lookup, title check)",
+      "results": 24,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list batch: final 84 arXiv IDs, titles re-checked before writing",
+      "results": 84,
+      "kept": 84
+    },
+    {
+      "source": "Web search",
+      "query": "VMLU Vietnamese Multitask Language Understanding benchmark LLM",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Zalo AI Challenge 2021 legal text retrieval dataset",
+      "results": 10,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "VQA-RAD dataset Scientific Data 2018 visual question answering radiology",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "COLIEE 2025 competition legal information extraction entailment overview summary",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "MedGemma 2 release 2026 Google technical report",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "ambient AI scribe randomized controlled trial NEJM AI 2025 clinician burnout",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "UK government Microsoft 365 Copilot cross-government experiment findings report",
+      "results": 19,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "large language model influence on diagnostic reasoning randomized clinical trial JAMA Network Open 2024 Goh",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "challenge.zalo.ai Zalo AI Challenge 2021 Legal Text Retrieval task official",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report (report text read through a page indexer)",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://aclanthology.org/2025.acl-long.563/ (VMLU abstract and metadata, read through a page indexer)",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "POST /graph/v1/paper/batch (citation counts for the 84 included arXiv IDs)",
+      "results": 84,
+      "kept": 84
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "POST /graph/v1/paper/batch (venue and journal for the 84 included arXiv IDs)",
+      "results": 84,
+      "kept": 84
+    }
+  ],
+  "counts": {
+    "screened": 1136,
+    "included": 90
+  },
+  "themes": [
+    {
+      "id": "domain-adaptation",
+      "title": "Domain adaptation and the generalist-versus-specialist question",
+      "takeaway": "Domain pretraining reliably helps encoders and narrow tasks, but a domain variant of a large generative model has to be tested against its own base model, and it often fails that test.",
+      "body_md": "Every vertical on this page began with the same recipe: take a general model and keep training it on domain text. Domain-adaptive pretraining (DAPT) on in-domain text, followed by task-adaptive pretraining (TAPT) on the task's own unlabeled text, improved RoBERTa across four domains (biomedical and computer-science papers, news, reviews) and eight classification tasks, in both high- and low-resource settings, and TAPT still helped after DAPT [@gururangan2020dont]. Two refinements followed. With abundant domain text, pretraining from scratch with an in-domain vocabulary beat continual pretraining of a general model [@gu2020domainspecific]. And the gain depends on the task: in law, domain pretraining helped most on tasks that differ most from general text [@zheng2021pretraining].\n\n**Generative models.** ChipNeMo turned the recipe into an industrial pipeline for chip design: domain-adaptive tokenization, domain-adaptive continued pretraining, alignment with domain-specific instructions and domain-adapted retrieval. ChipNeMo-70B beat GPT-4 on two of three uses (an engineering-assistant chatbot and EDA script generation), stayed competitive on bug summarization, and showed no degradation in generic capabilities [@liu2023chipnemo]. Raw-corpus continued pretraining has a cost: it adds knowledge but drastically hurts prompting ability for question answering. Rewriting the corpus as reading-comprehension tasks avoids that loss, and a 7B model trained this way was competitive with the 50B BloombergGPT in finance [@cheng2023adapting]. The same continued-pretraining-plus-post-training pipeline underlies most sovereign models (see the sovereign theme).\n\n**The generalist challenge.** Medprompt, a composition of prompting strategies, put GPT-4 at the state of the art on all nine MultiMedQA benchmark datasets, beat Med-PaLM 2 with an order of magnitude fewer model calls, cut MedQA error by 27% and passed 90% for the first time [@nori2023generalist]. Controlled comparisons then asked whether medical post-training helps at all. With prompts optimized separately for each model, [@jeong2024medical] compared seven medical LLMs and two medical VLMs with their own base models: in the 3-shot setting the medical LLMs were better in only 12.1% of cases, tied in 49.8% and were worse in 38.2%. An independent audit of MedGemma 2 found a robust MedQA gain at 4B (84.0 against 75.6 for its Gemma 4 base) that was not larger on benchmarks listed as training data, but no gain at 26B [@toksoz2026robust].\n\n| Study | Comparison | Result |\n|---|---|---|\n| [@nori2023generalist] | Prompted GPT-4 vs specialist medical models | State of the art on all nine MultiMedQA datasets |\n| [@jeong2024medical] | Medical LLMs vs their own base (3-shot) | Better in 12.1% of cases, worse in 38.2% |\n| [@toksoz2026robust] | MedGemma 2 vs Gemma 4 | Gain at 4B, none at 26B |\n| [@lehman2023clinical] | Small clinical T5 vs in-context LLMs | Small specialized models win |\n| [@dominguezolmedo2024lawma] | Lightly fine-tuned small models vs GPT-4.5 and Claude 3.7 Sonnet | Fine-tuned models win |\n\n**Where specialists still win.** Narrow, labeled, high-volume tasks favor small fine-tuned models. Across 12 models from 220M to 175B parameters on three EHR tasks, small specialized clinical models, such as T5 trained from scratch on MIMIC notes, substantially beat all in-context learning approaches [@lehman2023clinical], and on 260 legal annotation tasks a few hundred to a thousand labeled examples were usually enough for a small fine-tuned model to beat commercial models [@dominguezolmedo2024lawma].\n\n**Retrieval instead of retraining.** For knowledge that changes, retrieval is the cheaper lever. The MIRAGE benchmark (7,663 questions) and the MedRAG toolkit tested 41 combinations of corpora, retrievers and backbones; MedRAG raised the accuracy of six LLMs by up to 18% over chain-of-thought prompting and lifted GPT-3.5 and Mixtral to GPT-4 level, with log-linear scaling and a lost-in-the-middle effect [@xiong2024benchmarking]. A survey of LLMs in finance, healthcare and law covers the wider application literature [@chen2024survey].\n\n(our reading) The practical rule: start from a strong generalist with retrieval and prompting; fine-tune small models for narrow labeling at volume; pay for continued pretraining when the language, vocabulary or document style is far from the base model's data; and always evaluate against the base model, on held-out or post-cutoff items, with an abstention regression check [@peng2026guardrail].",
+      "open_problems": [
+        "Predicting before training whether continued pretraining will beat the base model plus retrieval.",
+        "Adapting to a domain without eroding general skills, safety refusals or abstention.",
+        "Choosing per task between a fine-tuned small model and a prompted frontier model at deployment cost."
+      ]
+    },
+    {
+      "id": "clinical-language",
+      "title": "Clinical and biomedical language models: from encoders to diagnostic dialogue",
+      "takeaway": "Medical language models moved from domain encoders and exam scores to physician rubrics, workflow environments and diagnostic agents, where frontier generalists with scaffolding now lead.",
+      "body_md": "**Encoders.** BioBERT continued BERT pretraining on biomedical text and improved biomedical named-entity recognition by 0.62 F1, relation extraction by 2.80 F1 and question answering by 12.24 MRR [@lee2019biobert]. PubMedBERT pretrained from scratch on PubMed text and introduced the BLURB benchmark [@gu2020domainspecific]. GatorTron scaled clinical encoders from 110M to 8.9B parameters, trained from scratch on more than 90B words including more than 82B words of de-identified clinical text, and improved natural language inference by 9.6% and medical question answering by 9.5% [@yang2022gatortron]. BioGPT brought generative pretraining to biomedical literature and beat earlier models on most of six tasks [@luo2022biogpt].\n\n**The exam era.** MedQA supplied the exam: 12,723 English, 34,251 simplified Chinese and 14,123 traditional Chinese board-exam questions, with best scores at release of only 36.7%, 42.0% and 70.1% (English, traditional Chinese, simplified Chinese) [@jin2020disease]. Med-PaLM combined six existing datasets and the new HealthSearchQA into MultiMedQA with a human evaluation framework; Flan-PaLM reached 67.6% on MedQA, more than 17 points above the prior best, and instruction prompt tuning produced Med-PaLM, which still fell short of clinicians [@singhal2022large]. Med-PaLM 2 reached 86.5%, and physicians preferred its answers to physicians' answers on eight of nine axes for 1,066 consumer questions [@singhal2023expertlevel]. Open models followed with continued pretraining on PubMed and medical guidelines: MEDITRON-70B came within 5% of GPT-4 and 10% of Med-PaLM 2 [@chen2023meditron70b]. MedGemma, built on Gemma 3 at 4B and 27B, gives an open baseline, and fine-tuning it cut errors in EHR information retrieval by 50% [@sellergren2025medgemma]. (our reading) Once a prompted generalist matched the specialists on the same exams [@nori2023generalist], multiple-choice accuracy stopped separating frontier models.\n\n**Rubrics and workflows.** HealthBench replaced multiple choice with 5,000 multi-turn conversations graded against 48,562 rubric criteria written by 262 physicians; scores rose from 16% (GPT-3.5 Turbo) and 32% (GPT-4o) to 60% (o3), and the top score on its Hard subset was 32% [@arora2025healthbench]. HealthBench Professional moved to real clinician chats in three uses (care consult, writing and documentation, medical research), with rubrics adjudicated by three or more physicians; its examples were selected for difficulty against OpenAI's own frontier models, and GPT-5.4 in ChatGPT for Clinicians outperformed all other models and specialist-matched physicians with web access [@hicks2026healthbench]. MedHELM built a clinician-validated taxonomy of 5 categories, 22 subcategories and 121 tasks over 35 benchmarks; reasoning models led (DeepSeek R1 had a 66% win rate), and scores were lowest for clinical decision support (0.56-0.72) and administration and workflow (0.53-0.63) [@bedi2025medhelm]. MedAgentBench placed agents in a FHIR-compliant virtual EHR with 300 physician-written tasks over 100 patient profiles; the best model succeeded on 69.67% [@jiang2025medagentbench].\n\n**Diagnostic dialogue.** AMIE, trained with self-play, met 20 primary-care physicians in a randomized, double-blind, text-based OSCE over 149 scenarios; specialists rated it better on 28 of 32 axes and patient actors on 24 of 26 [@tu2024conversational]. MAI-DxO made diagnosis sequential and cost-aware over 304 NEJM case records: paired with o3 it reached 80% accuracy against a 20% average for generalist physicians, while cutting diagnostic cost by 20% relative to the physicians [@nori2025sequential].\n\n(our reading) Gains now come mostly from scaffolding around frontier generalists (rubrics, tools, orchestration, retrieval) rather than from domain pretraining. AMIE and MAI-DxO were tested in constrained settings (text chat, published case records), so the trials in the deployment theme are the better guide to clinical value.",
+      "open_problems": [
+        "Showing that rubric and simulation gains translate into patient outcomes.",
+        "Evaluating diagnostic agents in multi-visit, multimodal workflows rather than text chat or published cases.",
+        "Grading open-ended clinical answers reliably without physician review of every item."
+      ]
+    },
+    {
+      "id": "medical-multimodal-speech",
+      "title": "Medical vision-language models, report generation and clinical speech",
+      "takeaway": "Medical multimodal models follow the general recipe (domain image encoder, connector, LLM, instruction data mined from papers), and the open problems are grounding, 3D data and clinically meaningful evaluation rather than architecture.",
+      "body_md": "**Data from the literature.** A common data source is figures and captions from PubMed Central. BiomedCLIP trained a CLIP-style model on PMC-15M, 15 million image-text pairs from 4.4 million articles, and beat the radiology-specific BioViL on radiology tasks such as RSNA pneumonia detection [@zhang2023biomedclip]. LLaVA-Med used GPT-4 to turn PMC captions into instruction data and trained with a two-stage curriculum, concept alignment and then instruction tuning, in under 15 hours on eight A100s [@li2023llavamed]. Med-Flamingo continued OpenFlamingo-9B on interleaved medical image-text data for few-shot visual question answering and improved clinician ratings by up to 20% [@moor2023medflamingo]. MedGemma adds MedSigLIP, a medically tuned SigLIP encoder, and reports out-of-distribution gains over its base of 2.6-10% on multimodal question answering and 15.5-18.1% on chest X-ray finding classification [@sellergren2025medgemma].\n\n**Generalists and specialists.** Med-PaLM M handled the 14 tasks of MultiMedBench, from medical question answering and mammography to report generation and genomic variant calling, with one set of weights [@tu2023generalist]. Med-Gemini added web search with an uncertainty-guided search strategy, reached 91.1% on MedQA, set the state of the art on 10 of 14 medical benchmarks and beat GPT-4V by an average relative margin of 44.5% on seven multimodal benchmarks [@saab2024capabilities]. RadFM extended training to 3D with MedMD, 16M 2D and 3D scans covering over 5000 diseases, and introduced RadBench [@wu2023generalist]. Specialist models remain competitive in data-rich subfields. CheXagent trained on CheXinstruct and was tested on CheXbench across eight task types; in an assessment with eight radiologists, residents saved 36% of reporting time with its drafts, which improved writing efficiency in 81% of cases for residents and 61% for attendings [@chen2024visionlanguage]. PathChat paired an encoder pretrained on 100 million histology images from over 100,000 patient cases with an LLM, and reached 87% diagnostic accuracy on multiple-choice questions when clinical context was given [@lu2023foundational].\n\n**Grounded reports.** Radiology report generation needs checks per finding. MAIRA-2 localizes individual findings on the image, and its RadFact framework uses an LLM's logical inference to score correctness and completeness sentence by sentence [@bannur2024maira2]. (our reading) Sentence-level, grounded scoring does for radiology what citation checking does for law (see the legal theme): it makes each claim checkable.\n\n**Benchmarks.** VQA-RAD collected clinician-generated questions and answers about radiology images [@lau2018dataset]. (our reading) Newer suites such as CheXbench, RadBench and MultiMedBench each arrived with one model, so cross-paper comparison is weak, and none of them measures time saved or harm.\n\n**Clinical speech.** Ambient documentation chains speech recognition and note generation. ACI-Bench was the largest dataset of doctor-patient dialogues paired with visit notes when released [@yim2023acibench]. Domain ASR is still a bottleneck in lower-resource languages. VietMed offers 16h of labeled Vietnamese medical speech, 1000h of unlabeled medical speech and 1200h of unlabeled general speech, covering all ICD-10 disease groups and all accents within the country; its XLSR-53-Viet model, pretrained without any medical data, cut word error rate from 51.8% (XLSR-53) to 29.6% [@leduc2024vietmed]. The randomized trial of ambient scribes in the deployment theme found modest time savings [@lukac2025ambient].",
+      "open_problems": [
+        "Shared, clinically meaningful report-generation benchmarks that score grounding and errors.",
+        "3D and longitudinal imaging at scale with privacy-preserving data access.",
+        "Medical speech recognition and note generation for low-resource languages and accents."
+      ]
+    },
+    {
+      "id": "legal",
+      "title": "Legal language models, benchmarks and hallucinated authority",
+      "takeaway": "Legal NLP has mature benchmarks and domain models, but the binding constraint is fabricated or misgrounded authority, which commercial retrieval-augmented tools reduce but do not remove.",
+      "body_md": "**Domain models.** LEGAL-BERT compared three strategies (BERT out of the box, further pretraining on legal text, pretraining from scratch on legal text) and found that the usual pretraining and fine-tuning guidelines do not always carry over to law [@chalkidis2020legalbert]. CaseHOLD, with over 53,000 multiple-choice questions on case holdings, showed that pretraining on about 3.5M decisions with a custom legal vocabulary added 7.2% F1, a 12% improvement over BERT, and that gains track how domain-specific a task is [@zheng2021pretraining]. The Pile of Law released 256GB of open English legal and administrative text (court opinions, contracts, administrative rules, legislative records) and drew on legal norms for filtering toxic and private content [@henderson2022pile]. In the LLM era, SaulLM-7B continued Mistral 7B on more than 30B legal tokens under the MIT license [@colombo2024saullm7b]. Chinese systems add structure. DISC-LawLLM fine-tuned on legal-syllogism instructions and added a retrieval module [@yue2023disclawllm], and Chatlaw emulates the standard operating procedures of law firms with role-specialized agents on a role-aligned mixture-of-experts model, reporting 7.73% higher accuracy than GPT-4 on LawBench and an 11-point higher score on the Unified Qualification Exam for Legal Professionals [@cui2023chatlaw].\n\n**Benchmarks.** LegalBench collected 162 tasks with legal professionals across six types of legal reasoning and evaluated 20 LLMs [@guha2023legalbench]. LawBench tests Chinese law at three cognitive levels in 20 tasks over 51 LLMs; GPT-4 led, and legal fine-tuning helped but left models far from reliable [@fei2023lawbench]. CaselawQA (260 legal annotation tasks) found GPT-4.5 and Claude 3.7 Sonnet highly variable and generally short of what legal work requires, while small, lightly fine-tuned models did better [@dominguezolmedo2024lawma]. COLIEE, in its 12th edition in 2025, runs case and statute retrieval and entailment: eight teams submitted 21 case-retrieval runs with a top F1 of 0.3604, and the winning case-entailment system used BM25 retrieval with DeepSeek-V3 and QwQ-32B reranking [@goebel2026coliee].\n\n**Hallucinated authority.** On specific, verifiable questions about random US federal court cases, legal hallucinations occurred between 58% of the time (ChatGPT 4) and 88% (Llama 2), and models could not reliably tell when they were hallucinating [@dahl2024large]. Retrieval did not end the problem. The first preregistered evaluation of AI legal research tools found that Lexis+ AI, Westlaw AI-Assisted Research and Ask Practical Law AI each hallucinated between 17% and 33% of the time: less than GPT-4, but enough to show that providers' claims are overstated [@magesh2024hallucinationfree]. Fabricated citations now reach the courts. [@liu2026checks] found more than 1,000 court filings with fabricated citations, rising each year, and built a detection benchmark from 1,300 excerpts with injected errors; an agentic GPT-5 detector reached 84.4% recall but only 55.0% F1 at 15.3 steps per excerpt, and restricted access to legal databases limited detection.\n\n**Vietnamese legal NLP.** ALQAC 2021 set three Vietnamese statute-law tasks (retrieval, entailment and question answering) [@nguyen2022summary]. VLQA adds a Vietnamese legal dataset tested on retrieval and question answering [@nguyen2025vlqa], and VAI-1.3 reports 88.78 document recall on its Vietnamese legal harness [@nguyen2026vai]. We could not reach the official page for the Zalo AI 2021 legal retrieval data (see verify manually).\n\n(our reading) In legal applications the citation is the answer. Systems need retrieval over current, authoritative sources, a check that each cited authority exists and supports the claim, and abstention when nothing does. Benchmarks that grade answer text without resolving authority overstate readiness.",
+      "open_problems": [
+        "Automatic verification that each cited authority exists, is current and supports the claim.",
+        "Legal benchmarks for civil-law and low-resource jurisdictions, including Vietnamese law.",
+        "Keeping models and indexes current as statutes change."
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Finance: numeric reasoning over documents, domain models and agents",
+      "takeaway": "Finance moved from domain-pretrained models to retrieval and agent benchmarks over filings, where frontier systems still fail most realistic questions.",
+      "body_md": "**Domain models.** FinBERT adapted BERT to financial sentiment and improved every measured metric on two datasets, even with a smaller training set and only part of the model fine-tuned [@araci2019finbert]. BloombergGPT is the large-scale case: a 50B model trained on a 363B-token dataset built from Bloomberg's data sources plus 345B general-purpose tokens, which outperformed existing models on financial tasks by significant margins without losing performance on general LLM benchmarks [@wu2023bloomberggpt]. Open efforts took cheaper routes. FinGPT proposed a data-centric, open-source pipeline with lightweight LoRA adaptation [@yang2023fingpt], and PIXIU fine-tuned LLaMA into FinMA on 136K instruction samples and released an evaluation benchmark of 5 tasks and 9 datasets [@xie2023pixiu]. Reading-comprehension continued pretraining made a 7B model competitive with BloombergGPT [@cheng2023adapting]. Early tests compared ChatGPT and GPT-4 with fine-tuned and domain-pretrained models on eight datasets in five categories of financial text analytics [@li2023chatgpt].\n\n**Numeric reasoning over reports.** Financial question answering is largely arithmetic over tables and text. FinQA paired questions written by financial experts over financial reports with gold reasoning programs, and large pretrained models fell far short of expert humans [@chen2021finqa]. TAT-QA mixed tables and text from financial reports; its TAGOP baseline reached 58.0 F1 against 90.8 for humans [@zhu2021tatqa]. ConvFinQA chained numerical reasoning across conversation turns [@chen2022convfinqa]. FinBen grew the field's datasets into a 36-dataset, 24-task benchmark and evaluated 15 LLMs: GPT-4 led on information extraction and stock trading, Gemini on text generation and forecasting, and instruction-tuned models gained little on complex tasks such as question answering [@xie2024finben].\n\n**Retrieval and agents over filings.** FinanceBench holds 10,231 questions about publicly traded companies with evidence in their filings; across 16 model configurations reviewed manually on 150 cases (2,400 reviews), GPT-4-Turbo with a retrieval system answered incorrectly or refused 81% of questions [@islam2023financebench]. The Finance Agent Benchmark gives agents Google Search and EDGAR access for 537 expert-written research questions in nine categories; the best model, o3, scored 46.8% at $3.79 per query [@bigeard2025finance].\n\n**Look-ahead bias.** Finance adds its own evaluation trap: a model may know what happened after a document's date. For stock-return predictions from GPT sentiment, [@glasserman2023assessing] separated look-ahead bias from a distraction effect, in which general knowledge of the companies named interferes with reading the text. In sample, anonymized headlines did better, so distraction outweighed look-ahead bias, especially for larger companies; out of sample, look-ahead bias was not a concern. A related study of financial statement analysis was temporarily withdrawn by its authors (see verify manually).\n\n(our reading) As in law, the binding constraint is retrieval and arithmetic over long, versioned documents rather than domain vocabulary. The levers are table-aware parsing, retrieval keyed by filing date, tool calls or programs for arithmetic, and evaluation on filings published after the model's training cutoff.",
+      "open_problems": [
+        "Evaluations free of look-ahead bias for models trained on news and filings.",
+        "Reliable arithmetic and table reasoning across long, multi-document filings.",
+        "Agent benchmarks that price errors, not only accuracy and cost per query."
+      ]
+    },
+    {
+      "id": "sovereign-public-sector",
+      "title": "Sovereign and regional models, regional evaluation and public-sector use",
+      "takeaway": "Sovereign LLMs are mostly continued pretraining and post-training of open bases, judged on natively sourced regional benchmarks, and public-sector evidence shows real but uneven, largely self-reported gains.",
+      "body_md": "**Recipes.** Almost every regional model adapts an open base. SeaLLMs built on Llama-2 with an extended vocabulary, continued pretraining and specialized instruction and alignment tuning, and beat ChatGPT-3.5 by large margins in non-Latin languages such as Thai, Khmer, Lao and Burmese [@nguyen2023seallms]. Sailor continually pretrained Qwen1.5 (0.5B to 7B) on 200B to 400B tokens, using BPE dropout, aggressive cleaning and deduplication, and small proxy models to set the data mixture [@dou2024sailor]. SEA-LION v3 built Llama- and Gemma-based instruct models for 11 Southeast Asian languages with large-scale continued pretraining and multi-stage post-training (instruction tuning, alignment, model merging) [@ng2025sealion]. Typhoon applied continual training for Thai, introduced the ThaiExam benchmark and reported performance on par with GPT-3.5 in Thai at 7B parameters [@pipatanakul2023typhoon]. For Japanese, Swallow extended Llama 2's vocabulary and found that performance rose monotonically with continual-pretraining data up to 100B tokens, beating models trained from scratch [@fujii2024continual]. For Portuguese, Sabiá further pretrained GPT-J and LLaMA with 3% or less of their original pretraining budget, and Sabiá-65B performed on par with GPT-3.5-turbo [@pires2023sabia]. Training from scratch is the exception: Jais (13B; Arabic, English and code) [@sengupta2023jais] and PhoGPT (3.7B parameters, 102B Vietnamese tokens) [@nguyen2023phogpt]. Vietnamese work spans both routes. VinaLLaMA added 800B trained tokens to LLaMA-2 and trained its chat model on 1 million synthetic samples [@nguyen2023vinallama]. VAI-1.3 post-trains Nemotron 3 Super 120B-A12B Base with continual pretraining, two-stage SFT (SFT-8K and SFT-128K), reinforcement learning with verifiable rewards and on-policy distillation over more than 80B Vietnamese token exposures, and reports 85.47 on VMLU and 97.99 on Vi-Safety, against 76.56 and 81.54 for the Nemotron 3 Super instruction-tuned model [@nguyen2026vai].\n\n**Regional evaluation.** Translated benchmarks miss local knowledge. SEA-HELM organizes Southeast Asian evaluation into five pillars: NLP classics, LLM-specifics, SEA linguistics, SEA culture and safety [@susanto2025seahelm]. SeaExam (regional school exams) and SeaBench (multi-turn local scenarios) discern model performance better than translated benchmarks [@liu2025seaexam]. VMLU covers Vietnamese general knowledge, reading comprehension, reasoning and conversation, and shows that prompt design shifts scores [@bui2025vmlu]. Public administration adds a freshness problem. After Vietnam's 2025 administrative reform cut provinces from 63 to 34 and commune-level units from 10,035 to 3,321, at least 20 of 67 models knew of it; given old and new passages from the same source, small models unaware of the reform gave 14-30% outdated answers, against 0-5% for five models that knew, and in a post hoc test with reasoning on, an \"as of\" date in the question removed outdated answers for seven of eight models [@lam2026viadminshift].\n\n**Public-sector use.** The evidence is thin and mostly self-reported. In the UK's cross-government Microsoft 365 Copilot experiment (20,000 government employees, 30 September to 31 December 2024), participants reported saving an average of 26 minutes a day and 82% said they would not want to return to pre-Copilot working conditions; the report also notes limits on complex, nuanced or data-heavy work and says human oversight was required at all times [@governmentdigitalservice2025microsoft]. A preregistered field experiment in a public-sector setting found the effect depends on the task: on a documents task answer quality rose 17% and completion time improved 34%, while on a data task quality fell 12% with no significant difference in time [@fitzpatrick2025assessing].\n\n(our reading) For sovereign deployments, evaluate on natively sourced exams, local safety sets and dated administrative facts, and serve legal and administrative knowledge through retrieval over current sources rather than from model weights.",
+      "open_problems": [
+        "Natively sourced benchmarks and safety sets for more regional languages.",
+        "Measured, not self-reported, productivity and quality outcomes in public-sector deployments.",
+        "Keeping administrative and legal knowledge current after reforms."
+      ]
+    },
+    {
+      "id": "evaluation-risk",
+      "title": "Cross-domain evaluation and risk: contamination, saturation, abstention, privacy and guardrails",
+      "takeaway": "Exam-style scores overstate domain competence because format cues, contamination, weak abstention and fine-tuning that erodes refusals all hide risk, so stronger evaluations add held-out items, validated graders and paired comparisons with the base model.",
+      "body_md": "**Saturation and contamination.** Medical multiple-choice exams are saturated at the top: Med-PaLM 2 scored 86.5% on MedQA in 2023 [@singhal2023expertlevel] and Med-Gemini 91.1% in 2024 [@saab2024capabilities]. Recent studies show why such scores overstate competence. On 3,076 questions from MedQA, MedMCQA, PubMedQA and MedBullets, withholding the answer options cut mean accuracy across 14 models from 82.3% to 50.9%, with the largest drops for medically specialized models, and the strongest models could reconstruct one question in four from its options [@nananukul2026small]. LiveMedBench harvests new cases weekly to stay ahead of training cutoffs; across 38 LLMs the best scored 39.2%, 84% of models degraded on post-cutoff cases, and 35-48% of failures came from applying knowledge to the patient's context [@yan2026livemedbench]. The MedGemma 2 audit adds controls: gains were not larger on benchmarks listed as training data, probes found no item-level memorization, and replacing the correct option with \"None of the other answers\" widened the gain to +19.7 rather than shrinking it; the protocol still mattered, since greedy decoding collapsed thinking mode (14.0% against 83.5%) [@toksoz2026robust]. Correct answers can also expire, as the Vietnamese administrative-reform benchmark shows [@lam2026viadminshift].\n\n**Graders.** Rubric grading at scale needs model graders. MedHELM's LLM jury agreed with clinician ratings (ICC 0.47) more than clinicians agreed with each other on average (0.43), and more than ROUGE-L (0.36) or BERTScore (0.44) [@bedi2025medhelm]. HealthBench adds a Consensus subset of 34 behavior dimensions validated by physician consensus [@arora2025healthbench]. (our reading) Agreement at this level is enough to rank systems but not to certify single answers.\n\n**Abstention.** MedAbstain found that even high-accuracy models often fail to abstain under uncertainty; explicit abstention options helped far more than input perturbations, while larger models and advanced prompting brought little improvement [@machcha2026knowing]. Domain fine-tuning can make this worse: in a paired audit of 25 biomedical fine-tunes against 11 base models, median abstention fell from 8.3% to 4.2%, with drops in 21 of 25 pairs [@peng2026guardrail]. Legal models show the same weakness as an inability to tell when they are hallucinating [@dahl2024large].\n\n**Privacy.** Clinical models raise memorization risk. Simple probing methods could not meaningfully extract patient names and associated conditions from a BERT model trained on MIMIC-III notes, but the authors warn that more sophisticated attacks may succeed [@lehman2021bert]. (our reading) Generative models trained on text that is not de-identified raise the stakes; GatorTron's clinical corpus, for example, was de-identified [@yang2022gatortron].\n\n**Harm-based scoring.** NOHARM scores consultation advice by potential harm rather than accuracy. Across 1,100 tasks in 10 specialties, applying the recommendations of 20 LLMs and 4 clinical RAG tools directly carried potential for severe harm in up to 24.6% of cases, errors of omission made up more than 80% of severe errors, and clinical AI tools did better than generalist LLMs [@wu2025first].\n\n(our reading) A defensible domain evaluation combines a comparison with the base model, held-out or perturbed items, rubric or harm-based grading with a validated grader, an abstention measure, and a safety regression check after every fine-tune.",
+      "open_problems": [
+        "Contamination-resistant benchmarks that stay comparable over time.",
+        "Calibrated abstention that survives domain fine-tuning.",
+        "Privacy guarantees for generative models trained on clinical or legal records."
+      ]
+    },
+    {
+      "id": "deployment-education",
+      "title": "Deployment evidence: clinics, classrooms and offices",
+      "takeaway": "Randomized studies show that strong model-alone scores do not carry over to what people achieve with the model, while narrow tools that assist an expert deliver modest, measured gains.",
+      "body_md": "**Diagnosis with and without the model.** In a single-blind randomized trial with 50 physicians (26 attendings, 24 residents), access to an LLM on top of conventional resources did not improve diagnostic reasoning: scores were 76% against 74% (adjusted difference 2 points, 95% CI -4 to 8) and time per case was 519 against 565 seconds, while the LLM alone scored 16 points higher than the conventional-resources group [@goh2024large]. Members of the public fared no better. With 1,298 participants and ten medical scenarios, LLMs alone identified relevant conditions in 94.9% of cases and the right disposition in 56.3%, but participants using the same LLMs identified conditions in less than 34.5% of cases and disposition in less than 44.2%, no better than the control group [@bean2025clinical]. In NOHARM's randomized study of 101 generalist physicians, AI assistance improved performance over conventional resources, but physicians often omitted valuable AI recommendations and still scored below many AI systems alone [@wu2025first]. (our reading) The failure sits at the interface between person and model, so evaluations that skip the human step overstate benefit.\n\n**Ambient scribes.** A three-arm pragmatic randomized trial assigned 238 outpatient physicians in 14 specialties to one of two AI scribes or usual care [@lukac2025ambient]. Nabla users reduced time in notes by 9.5% (95% CI -17.2 to -1.8), while DAX Copilot showed no significant change (-1.7%). The scribes were used in 29.5% (Nabla) and 33.5% (DAX) of visits, and clinicians noted clinically significant inaccuracies \"occasionally\" [@lukac2025ambient]. ACI-Bench and medical ASR datasets are the offline counterparts [@yim2023acibench; @leduc2024vietmed].\n\n**Offices.** The UK cross-government Copilot experiment reported an average self-reported saving of 26 minutes a day and positive sentiment, with limits on complex and nuanced work [@governmentdigitalservice2025microsoft]. The preregistered public-sector field experiment found gains on document work and a quality loss on data work [@fitzpatrick2025assessing]. (our reading) Outcomes depend on the task mix, which favors task-level pilots with measured outcomes over blanket rollouts.\n\n**Education.** Tutor CoPilot, a randomized trial with 900 tutors and 1,800 K-12 students, raised topic mastery by 4 percentage points, and by 9 points for students of lower-rated tutors, at about $20 per tutor per year; tutors using it asked more guiding questions [@wang2024tutor]. LearnLM trains Gemini for pedagogical instruction following, and experts preferred it with average preference strengths of +31% over GPT-4o, +11% over Claude 3.5 Sonnet and +13% over Gemini 1.5 Pro [@learnlmteam2024learnlm].\n\n**Diagnosis as a process.** Sequential diagnosis with MAI-DxO [@nori2025sequential] and AMIE's OSCE study [@tu2024conversational] are strong model-alone results in constrained settings, not trial evidence. (our reading) The interventions with measured benefit so far, scribes and tutoring support, assist an expert rather than replace their judgment.",
+      "open_problems": [
+        "Interfaces that lead people to act on correct model suggestions and reject wrong ones.",
+        "Trials that measure patient, student or citizen outcomes, not only time saved.",
+        "Monitoring the accuracy of ambient documentation after deployment."
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "key": "gururangan2020dont",
+      "title": "Don't Stop Pretraining: Adapt Language Models to Domains and Tasks",
+      "authors": "Suchin Gururangan, Ana Marasović, Swabha Swayamdipta et al.",
+      "year": 2020,
+      "month": 4,
+      "venue": "ACL 2020",
+      "arxiv": "2004.10964",
+      "url": "https://arxiv.org/abs/2004.10964",
+      "type": "method",
+      "themes": [
+        "domain-adaptation"
+      ],
+      "contribution": "Showed that a second phase of pretraining on domain text (DAPT) and then on task text (TAPT) improves RoBERTa across four domains and eight classification tasks.",
+      "milestone": true
+    },
+    {
+      "key": "liu2023chipnemo",
+      "title": "ChipNeMo: Domain-Adapted LLMs for Chip Design",
+      "authors": "Mingjie Liu, Teodor-Dumitru Ene, Robert Kirby et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2311.00176",
+      "url": "https://arxiv.org/abs/2311.00176",
+      "type": "model",
+      "themes": [
+        "domain-adaptation"
+      ],
+      "contribution": "Combined domain-adaptive tokenization, continued pretraining, domain instruction alignment and domain-adapted retrieval into chip-design assistants that beat GPT-4 on two of three uses.",
+      "milestone": false
+    },
+    {
+      "key": "cheng2023adapting",
+      "title": "Adapting Large Language Models to Domains via Reading Comprehension",
+      "authors": "Daixuan Cheng, Shaohan Huang, Furu Wei",
+      "year": 2023,
+      "month": 9,
+      "venue": "ICLR 2024",
+      "arxiv": "2309.09530",
+      "url": "https://arxiv.org/abs/2309.09530",
+      "type": "method",
+      "themes": [
+        "domain-adaptation",
+        "finance"
+      ],
+      "contribution": "Rewrote raw domain corpora as reading-comprehension tasks so that continued pretraining adds domain knowledge without hurting prompting ability, in biomedicine, finance and law.",
+      "milestone": false
+    },
+    {
+      "key": "nori2023generalist",
+      "title": "Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine",
+      "authors": "Harsha Nori, Yin Tat Lee, Sheng Zhang et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2311.16452",
+      "url": "https://arxiv.org/abs/2311.16452",
+      "type": "method",
+      "themes": [
+        "domain-adaptation",
+        "clinical-language"
+      ],
+      "contribution": "Showed that GPT-4 with Medprompt, a composition of prompting strategies, reaches the state of the art on all nine MultiMedQA datasets, ahead of specialist models such as Med-PaLM 2.",
+      "milestone": true
+    },
+    {
+      "key": "jeong2024medical",
+      "title": "Medical Adaptation of Large Language and Vision-Language Models: Are We Making Progress?",
+      "authors": "Daniel P. Jeong, Saurabh Garg, Zachary C. Lipton et al.",
+      "year": 2024,
+      "month": 11,
+      "venue": "EMNLP 2024",
+      "arxiv": "2411.04118",
+      "url": "https://arxiv.org/abs/2411.04118",
+      "type": "benchmark",
+      "themes": [
+        "domain-adaptation",
+        "evaluation-risk"
+      ],
+      "contribution": "Compared seven medical LLMs and two medical VLMs head-to-head with their own base models, with prompts optimized per model, and found that medical adaptation rarely helps.",
+      "milestone": false
+    },
+    {
+      "key": "lehman2023clinical",
+      "title": "Do We Still Need Clinical Language Models?",
+      "authors": "Eric Lehman, Evan Hernandez, Diwakar Mahajan et al.",
+      "year": 2023,
+      "month": 2,
+      "venue": "CHIL 2023",
+      "arxiv": "2302.08091",
+      "url": "https://arxiv.org/abs/2302.08091",
+      "type": "benchmark",
+      "themes": [
+        "domain-adaptation",
+        "clinical-language"
+      ],
+      "contribution": "Found that small clinical models trained on clinical notes substantially outperform in-context learning with general models up to 175B parameters on EHR tasks.",
+      "milestone": false
+    },
+    {
+      "key": "xiong2024benchmarking",
+      "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
+      "authors": "Guangzhi Xiong, Qiao Jin, Zhiyong Lu et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "Annual Meeting of the Association for Computational Linguistics",
+      "arxiv": "2402.13178",
+      "url": "https://arxiv.org/abs/2402.13178",
+      "type": "benchmark",
+      "themes": [
+        "domain-adaptation",
+        "clinical-language"
+      ],
+      "contribution": "Introduced the MIRAGE benchmark and the MedRAG toolkit and mapped how corpora, retrievers and backbone LLMs affect medical RAG.",
+      "milestone": false
+    },
+    {
+      "key": "toksoz2026robust",
+      "title": "How robust are MedGemma 2's medical gains? An independent, contamination-aware audit against its own base model",
+      "authors": "Seda Bayat Toksöz, Gültekin Işık",
+      "year": 2026,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2612.12130",
+      "url": "https://arxiv.org/abs/2612.12130",
+      "type": "benchmark",
+      "themes": [
+        "domain-adaptation",
+        "evaluation-risk"
+      ],
+      "contribution": "Audited MedGemma 2 against its own Gemma 4 base with contamination and format probes, finding a robust gain at 4B and none at 26B.",
+      "milestone": false
+    },
+    {
+      "key": "lee2019biobert",
+      "title": "BioBERT: a pre-trained biomedical language representation model for biomedical text mining",
+      "authors": "Jinhyuk Lee, Wonjin Yoon, Sungdong Kim et al.",
+      "year": 2019,
+      "month": 1,
+      "venue": "Bioinformatics",
+      "arxiv": "1901.08746",
+      "url": "https://arxiv.org/abs/1901.08746",
+      "type": "model",
+      "themes": [
+        "clinical-language"
+      ],
+      "contribution": "Continued BERT pretraining on biomedical corpora and improved biomedical named-entity recognition, relation extraction and question answering.",
+      "milestone": true
+    },
+    {
+      "key": "gu2020domainspecific",
+      "title": "Domain-Specific Language Model Pretraining for Biomedical Natural Language Processing",
+      "authors": "Yu Gu, Robert Tinn, Hao Cheng et al.",
+      "year": 2020,
+      "month": 7,
+      "venue": "ACM Transactions on Computing for Healthcare",
+      "arxiv": "2007.15779",
+      "url": "https://arxiv.org/abs/2007.15779",
+      "type": "model",
+      "themes": [
+        "clinical-language",
+        "domain-adaptation"
+      ],
+      "contribution": "Showed that pretraining from scratch on PubMed beats continual pretraining of a general model when domain text is abundant, and introduced the BLURB benchmark.",
+      "milestone": false
+    },
+    {
+      "key": "yang2022gatortron",
+      "title": "GatorTron: A Large Clinical Language Model to Unlock Patient Information from Unstructured Electronic Health Records",
+      "authors": "Xi Yang, Aokun Chen, Nima PourNejatian et al.",
+      "year": 2022,
+      "month": 2,
+      "venue": "npj Digital Medicine",
+      "arxiv": "2203.03540",
+      "url": "https://arxiv.org/abs/2203.03540",
+      "type": "model",
+      "themes": [
+        "clinical-language"
+      ],
+      "contribution": "Trained clinical encoders of up to 8.9B parameters from scratch on more than 90B words, most of them de-identified clinical text.",
+      "milestone": false
+    },
+    {
+      "key": "luo2022biogpt",
+      "title": "BioGPT: Generative Pre-trained Transformer for Biomedical Text Generation and Mining",
+      "authors": "Renqian Luo, Liai Sun, Yingce Xia et al.",
+      "year": 2022,
+      "month": 10,
+      "venue": "Briefings in Bioinformatics",
+      "arxiv": "2210.10341",
+      "url": "https://arxiv.org/abs/2210.10341",
+      "type": "model",
+      "themes": [
+        "clinical-language"
+      ],
+      "contribution": "Pretrained a GPT-style generative model on biomedical literature for biomedical text generation and mining.",
+      "milestone": false
+    },
+    {
+      "key": "singhal2022large",
+      "title": "Large Language Models Encode Clinical Knowledge",
+      "authors": "Karan Singhal, Shekoofeh Azizi, Tao Tu et al.",
+      "year": 2022,
+      "month": 12,
+      "venue": "Nature",
+      "arxiv": "2212.13138",
+      "url": "https://arxiv.org/abs/2212.13138",
+      "type": "model",
+      "themes": [
+        "clinical-language",
+        "evaluation-risk"
+      ],
+      "contribution": "Introduced the MultiMedQA benchmark with a human evaluation framework, and Med-PaLM, an instruction-prompt-tuned Flan-PaLM for medical question answering.",
+      "milestone": true
+    },
+    {
+      "key": "singhal2023expertlevel",
+      "title": "Towards Expert-Level Medical Question Answering with Large Language Models",
+      "authors": "Karan Singhal, Tao Tu, Juraj Gottweis et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2305.09617",
+      "url": "https://arxiv.org/abs/2305.09617",
+      "type": "model",
+      "themes": [
+        "clinical-language"
+      ],
+      "contribution": "Med-PaLM 2 reached 86.5% on MedQA, and physicians preferred its long-form answers to physician answers on eight of nine axes.",
+      "milestone": false
+    },
+    {
+      "key": "chen2023meditron70b",
+      "title": "MEDITRON-70B: Scaling Medical Pretraining for Large Language Models",
+      "authors": "Zeming Chen, Alejandro Hernández Cano, Angelika Romanou et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2311.16079",
+      "url": "https://arxiv.org/abs/2311.16079",
+      "type": "model",
+      "themes": [
+        "clinical-language",
+        "domain-adaptation"
+      ],
+      "contribution": "Released open 7B and 70B medical LLMs built by continued pretraining of Llama-2 on PubMed and medical guidelines.",
+      "milestone": false
+    },
+    {
+      "key": "sellergren2025medgemma",
+      "title": "MedGemma Technical Report",
+      "authors": "Andrew Sellergren, Sahar Kazemzadeh, Tiam Jaroensri et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "Nature Medicine",
+      "arxiv": "2507.05201",
+      "url": "https://arxiv.org/abs/2507.05201",
+      "type": "model",
+      "themes": [
+        "clinical-language",
+        "medical-multimodal-speech"
+      ],
+      "contribution": "Released open medical models on Gemma 3 (4B and 27B) and the MedSigLIP image encoder, with gains over the base models on medical text, image and agentic tasks.",
+      "milestone": true
+    },
+    {
+      "key": "tu2024conversational",
+      "title": "Towards Conversational Diagnostic AI",
+      "authors": "Tao Tu, Anil Palepu, Mike Schaekermann et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2401.05654",
+      "url": "https://arxiv.org/abs/2401.05654",
+      "type": "system",
+      "themes": [
+        "clinical-language",
+        "deployment-education"
+      ],
+      "contribution": "Introduced AMIE, a diagnostic dialogue system trained with self-play, and compared it with primary-care physicians in a randomized, text-based OSCE.",
+      "milestone": true
+    },
+    {
+      "key": "nori2025sequential",
+      "title": "Sequential Diagnosis with Language Models",
+      "authors": "Harsha Nori, Mayank Daswani, Christopher Kelly et al.",
+      "year": 2025,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2506.22405",
+      "url": "https://arxiv.org/abs/2506.22405",
+      "type": "system",
+      "themes": [
+        "clinical-language"
+      ],
+      "contribution": "Turned diagnosis into a sequential, cost-aware benchmark built from 304 NEJM case records and introduced the MAI-DxO orchestrator.",
+      "milestone": false
+    },
+    {
+      "key": "jin2020disease",
+      "title": "What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams",
+      "authors": "Di Jin, Eileen Pan, Nassim Oufattole et al.",
+      "year": 2020,
+      "month": 9,
+      "venue": "Applied Sciences",
+      "arxiv": "2009.13081",
+      "url": "https://arxiv.org/abs/2009.13081",
+      "type": "benchmark",
+      "themes": [
+        "clinical-language",
+        "evaluation-risk"
+      ],
+      "contribution": "Released MedQA, multiple-choice questions from medical board exams in English, simplified Chinese and traditional Chinese.",
+      "milestone": true
+    },
+    {
+      "key": "arora2025healthbench",
+      "title": "HealthBench: Evaluating Large Language Models Towards Improved Human Health",
+      "authors": "Rahul K. Arora, Jason Wei, Rebecca Soskin Hicks et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2505.08775",
+      "url": "https://arxiv.org/abs/2505.08775",
+      "type": "benchmark",
+      "themes": [
+        "clinical-language",
+        "evaluation-risk"
+      ],
+      "contribution": "Introduced an open benchmark of 5,000 health conversations graded against rubrics written by 262 physicians.",
+      "milestone": true
+    },
+    {
+      "key": "hicks2026healthbench",
+      "title": "HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats",
+      "authors": "Rebecca Soskin Hicks, Mikhail Trofimov, Dominick Lim et al.",
+      "year": 2026,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2604.27470",
+      "url": "https://arxiv.org/abs/2604.27470",
+      "type": "benchmark",
+      "themes": [
+        "clinical-language"
+      ],
+      "contribution": "Built a benchmark from real clinician chats in care consult, documentation and research, with physician-adjudicated rubrics and a physician baseline.",
+      "milestone": false
+    },
+    {
+      "key": "bedi2025medhelm",
+      "title": "MedHELM: Holistic Evaluation of Large Language Models for Medical Tasks",
+      "authors": "Suhana Bedi, Hejie Cui, Miguel Fuentes et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2505.23802",
+      "url": "https://arxiv.org/abs/2505.23802",
+      "type": "benchmark",
+      "themes": [
+        "clinical-language",
+        "evaluation-risk"
+      ],
+      "contribution": "Built a clinician-validated taxonomy of 121 medical tasks and a holistic benchmark suite scored with an LLM jury.",
+      "milestone": false
+    },
+    {
+      "key": "jiang2025medagentbench",
+      "title": "MedAgentBench: A Realistic Virtual EHR Environment to Benchmark Medical LLM Agents",
+      "authors": "Yixing Jiang, Kameron C. Black, Gloria Geng et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2501.14654",
+      "url": "https://arxiv.org/abs/2501.14654",
+      "type": "benchmark",
+      "themes": [
+        "clinical-language"
+      ],
+      "contribution": "Introduced a FHIR-compliant virtual EHR with 300 physician-written tasks for benchmarking medical LLM agents.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2023biomedclip",
+      "title": "BiomedCLIP: a multimodal biomedical foundation model pretrained from fifteen million scientific image-text pairs",
+      "authors": "Sheng Zhang, Yanbo Xu, Naoto Usuyama et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2303.00915",
+      "url": "https://arxiv.org/abs/2303.00915",
+      "type": "model",
+      "themes": [
+        "medical-multimodal-speech"
+      ],
+      "contribution": "Trained a biomedical CLIP model on PMC-15M, 15 million figure-caption pairs from PubMed Central articles.",
+      "milestone": false
+    },
+    {
+      "key": "li2023llavamed",
+      "title": "LLaVA-Med: Training a Large Language-and-Vision Assistant for Biomedicine in One Day",
+      "authors": "Chunyuan Li, Cliff Wong, Sheng Zhang et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2306.00890",
+      "url": "https://arxiv.org/abs/2306.00890",
+      "type": "model",
+      "themes": [
+        "medical-multimodal-speech"
+      ],
+      "contribution": "Trained a biomedical visual assistant from PubMed Central figure-caption pairs with GPT-4-generated instruction data and a two-stage curriculum.",
+      "milestone": true
+    },
+    {
+      "key": "moor2023medflamingo",
+      "title": "Med-Flamingo: a Multimodal Medical Few-shot Learner",
+      "authors": "Michael Moor, Qian Huang, Shirley Wu et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "ML4H at NeurIPS 2023",
+      "arxiv": "2307.15189",
+      "url": "https://arxiv.org/abs/2307.15189",
+      "type": "model",
+      "themes": [
+        "medical-multimodal-speech"
+      ],
+      "contribution": "Adapted OpenFlamingo-9B to medicine with interleaved image-text data for few-shot medical visual question answering.",
+      "milestone": false
+    },
+    {
+      "key": "tu2023generalist",
+      "title": "Towards Generalist Biomedical AI",
+      "authors": "Tao Tu, Shekoofeh Azizi, Danny Driess et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2307.14334",
+      "url": "https://arxiv.org/abs/2307.14334",
+      "type": "model",
+      "themes": [
+        "medical-multimodal-speech"
+      ],
+      "contribution": "Introduced MultiMedBench (14 tasks) and Med-PaLM M, one multimodal model for clinical text, imaging and genomics with the same weights.",
+      "milestone": false
+    },
+    {
+      "key": "wu2023generalist",
+      "title": "Towards Generalist Foundation Model for Radiology by Leveraging Web-scale 2D&3D Medical Data",
+      "authors": "Chaoyi Wu, Xiaoman Zhang, Ya Zhang et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2308.02463",
+      "url": "https://arxiv.org/abs/2308.02463",
+      "type": "model",
+      "themes": [
+        "medical-multimodal-speech"
+      ],
+      "contribution": "Built RadFM, a radiology foundation model pretrained on 2D and 3D medical scans, with the RadBench benchmark.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024visionlanguage",
+      "title": "A Vision-Language Foundation Model to Enhance Efficiency of Chest X-ray Interpretation",
+      "authors": "Zhihong Chen, Maya Varma, Justin Xu et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2401.12208",
+      "url": "https://arxiv.org/abs/2401.12208",
+      "type": "model",
+      "themes": [
+        "medical-multimodal-speech"
+      ],
+      "contribution": "Introduced CheXagent, a chest X-ray vision-language model, with the CheXinstruct dataset and the CheXbench benchmark.",
+      "milestone": false
+    },
+    {
+      "key": "bannur2024maira2",
+      "title": "MAIRA-2: Grounded Radiology Report Generation",
+      "authors": "Shruthi Bannur, Kenza Bouzid, Daniel C. Castro et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2406.04449",
+      "url": "https://arxiv.org/abs/2406.04449",
+      "type": "model",
+      "themes": [
+        "medical-multimodal-speech",
+        "evaluation-risk"
+      ],
+      "contribution": "Introduced grounded radiology report generation, the MAIRA-2 model and the RadFact sentence-level evaluation framework.",
+      "milestone": false
+    },
+    {
+      "key": "saab2024capabilities",
+      "title": "Capabilities of Gemini Models in Medicine",
+      "authors": "Khaled Saab, Tao Tu, Wei-Hung Weng et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2404.18416",
+      "url": "https://arxiv.org/abs/2404.18416",
+      "type": "model",
+      "themes": [
+        "medical-multimodal-speech",
+        "clinical-language"
+      ],
+      "contribution": "Introduced Med-Gemini, multimodal Gemini models specialized in medicine that can use web search.",
+      "milestone": false
+    },
+    {
+      "key": "lu2023foundational",
+      "title": "A Foundational Multimodal Vision Language AI Assistant for Human Pathology",
+      "authors": "Ming Y. Lu, Bowen Chen, Drew F. K. Williamson et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2312.07814",
+      "url": "https://arxiv.org/abs/2312.07814",
+      "type": "model",
+      "themes": [
+        "medical-multimodal-speech"
+      ],
+      "contribution": "Built PathChat, a pathology vision-language assistant on a vision encoder pretrained on 100 million histology images.",
+      "milestone": false
+    },
+    {
+      "key": "lau2018dataset",
+      "title": "A dataset of clinically generated visual questions and answers about radiology images",
+      "authors": "Jason J. Lau, Soumya Gayen, Asma Ben Abacha et al.",
+      "year": 2018,
+      "month": 11,
+      "venue": "Scientific Data",
+      "arxiv": null,
+      "url": "https://www.nature.com/articles/sdata2018251",
+      "type": "dataset",
+      "themes": [
+        "medical-multimodal-speech"
+      ],
+      "contribution": "Released VQA-RAD, clinician-generated visual questions and answers about radiology images.",
+      "milestone": false
+    },
+    {
+      "key": "yim2023acibench",
+      "title": "ACI-BENCH: a Novel Ambient Clinical Intelligence Dataset for Benchmarking Automatic Visit Note Generation",
+      "authors": "Wen-wai Yim, Yujuan Fu, Asma Ben Abacha et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "Scientific Data",
+      "arxiv": "2306.02022",
+      "url": "https://arxiv.org/abs/2306.02022",
+      "type": "dataset",
+      "themes": [
+        "medical-multimodal-speech",
+        "deployment-education"
+      ],
+      "contribution": "Released the ACI-BENCH corpus of doctor-patient conversations paired with visit notes for benchmarking automatic note generation.",
+      "milestone": false
+    },
+    {
+      "key": "leduc2024vietmed",
+      "title": "VietMed: A Dataset and Benchmark for Automatic Speech Recognition of Vietnamese in the Medical Domain",
+      "authors": "Khai Le-Duc",
+      "year": 2024,
+      "month": 4,
+      "venue": "LREC-COLING 2024",
+      "arxiv": "2404.05659",
+      "url": "https://arxiv.org/abs/2404.05659",
+      "type": "dataset",
+      "themes": [
+        "medical-multimodal-speech",
+        "sovereign-public-sector"
+      ],
+      "contribution": "Released a Vietnamese medical speech recognition dataset with labeled and unlabeled audio, plus pretrained baseline models.",
+      "milestone": false
+    },
+    {
+      "key": "chalkidis2020legalbert",
+      "title": "LEGAL-BERT: The Muppets straight out of Law School",
+      "authors": "Ilias Chalkidis, Manos Fergadiotis, Prodromos Malakasiotis et al.",
+      "year": 2020,
+      "month": 10,
+      "venue": "Findings of EMNLP 2020",
+      "arxiv": "2010.02559",
+      "url": "https://arxiv.org/abs/2010.02559",
+      "type": "model",
+      "themes": [
+        "legal",
+        "domain-adaptation"
+      ],
+      "contribution": "Compared using BERT out of the box, further pretraining and pretraining from scratch for legal tasks, and released the LEGAL-BERT models.",
+      "milestone": false
+    },
+    {
+      "key": "zheng2021pretraining",
+      "title": "When Does Pretraining Help? Assessing Self-Supervised Learning for Law and the CaseHOLD Dataset",
+      "authors": "Lucia Zheng, Neel Guha, Brandon R. Anderson et al.",
+      "year": 2021,
+      "month": 4,
+      "venue": "ICAIL 2021",
+      "arxiv": "2104.08671",
+      "url": "https://arxiv.org/abs/2104.08671",
+      "type": "dataset",
+      "themes": [
+        "legal",
+        "domain-adaptation"
+      ],
+      "contribution": "Released the CaseHOLD dataset and showed that legal-domain pretraining helps most on tasks that differ most from general text.",
+      "milestone": false
+    },
+    {
+      "key": "henderson2022pile",
+      "title": "Pile of Law: Learning Responsible Data Filtering from the Law and a 256GB Open-Source Legal Dataset",
+      "authors": "Peter Henderson, Mark S. Krass, Lucia Zheng et al.",
+      "year": 2022,
+      "month": 7,
+      "venue": "NeurIPS 2022 Datasets and Benchmarks",
+      "arxiv": "2207.00220",
+      "url": "https://arxiv.org/abs/2207.00220",
+      "type": "dataset",
+      "themes": [
+        "legal"
+      ],
+      "contribution": "Released the 256GB Pile of Law and drew on legal norms to guide filtering of toxic and private content.",
+      "milestone": false
+    },
+    {
+      "key": "guha2023legalbench",
+      "title": "LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models",
+      "authors": "Neel Guha, Julian Nyarko, Daniel E. Ho et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2308.11462",
+      "url": "https://arxiv.org/abs/2308.11462",
+      "type": "benchmark",
+      "themes": [
+        "legal"
+      ],
+      "contribution": "Built 162 legal reasoning tasks with legal professionals and evaluated 20 LLMs.",
+      "milestone": true
+    },
+    {
+      "key": "fei2023lawbench",
+      "title": "LawBench: Benchmarking Legal Knowledge of Large Language Models",
+      "authors": "Zhiwei Fei, Xiaoyu Shen, Dawei Zhu et al.",
+      "year": 2023,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2309.16289",
+      "url": "https://arxiv.org/abs/2309.16289",
+      "type": "benchmark",
+      "themes": [
+        "legal"
+      ],
+      "contribution": "Benchmarked 51 LLMs on Chinese legal knowledge across three cognitive levels and 20 tasks.",
+      "milestone": false
+    },
+    {
+      "key": "colombo2024saullm7b",
+      "title": "SaulLM-7B: A pioneering Large Language Model for Law",
+      "authors": "Pierre Colombo, Telmo Pessoa Pires, Malik Boudiaf et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2403.03883",
+      "url": "https://arxiv.org/abs/2403.03883",
+      "type": "model",
+      "themes": [
+        "legal",
+        "domain-adaptation"
+      ],
+      "contribution": "Released a 7B legal LLM built by continued pretraining of Mistral 7B on more than 30B legal tokens.",
+      "milestone": false
+    },
+    {
+      "key": "cui2023chatlaw",
+      "title": "Chatlaw: A Multi-Agent Legal Assistant based on a Role-Aligned Mixture-of-Experts Architecture",
+      "authors": "Jiaxi Cui, Munan Ning, Zongjian Li et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "Fundamental Research",
+      "arxiv": "2306.16092",
+      "url": "https://arxiv.org/abs/2306.16092",
+      "type": "system",
+      "themes": [
+        "legal"
+      ],
+      "contribution": "Built a multi-agent legal assistant on a role-aligned mixture-of-experts model that emulates law-firm procedures.",
+      "milestone": false
+    },
+    {
+      "key": "yue2023disclawllm",
+      "title": "DISC-LawLLM: Fine-tuning Large Language Models for Intelligent Legal Services",
+      "authors": "Shengbin Yue, Wei Chen, Siyuan Wang et al.",
+      "year": 2023,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2309.11325",
+      "url": "https://arxiv.org/abs/2309.11325",
+      "type": "model",
+      "themes": [
+        "legal"
+      ],
+      "contribution": "Fine-tuned LLMs on legal-syllogism instruction data with a retrieval module for Chinese legal services, and released the DISC-Law-Eval benchmark.",
+      "milestone": false
+    },
+    {
+      "key": "dominguezolmedo2024lawma",
+      "title": "Lawma: The Power of Specialization for Legal Annotation",
+      "authors": "Ricardo Dominguez-Olmedo, Vedant Nanda, Rediet Abebe et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "ICLR 2025",
+      "arxiv": "2407.16615",
+      "url": "https://arxiv.org/abs/2407.16615",
+      "type": "method",
+      "themes": [
+        "legal",
+        "domain-adaptation"
+      ],
+      "contribution": "Showed on 260 legal annotation tasks that small, lightly fine-tuned models beat commercial LLMs given a few hundred to a thousand labels.",
+      "milestone": false
+    },
+    {
+      "key": "dahl2024large",
+      "title": "Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models",
+      "authors": "Matthew Dahl, Varun Magesh, Mirac Suzgun et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "Journal of Legal Analysis",
+      "arxiv": "2401.01301",
+      "url": "https://arxiv.org/abs/2401.01301",
+      "type": "benchmark",
+      "themes": [
+        "legal",
+        "evaluation-risk"
+      ],
+      "contribution": "Measured legal hallucination rates of 58% to 88% on verifiable questions about US federal court cases.",
+      "milestone": true
+    },
+    {
+      "key": "magesh2024hallucinationfree",
+      "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+      "authors": "Varun Magesh, Faiz Surani, Matthew Dahl et al.",
+      "year": 2024,
+      "month": 5,
+      "venue": "Journal of Empirical Legal Studies",
+      "arxiv": "2405.20362",
+      "url": "https://arxiv.org/abs/2405.20362",
+      "type": "benchmark",
+      "themes": [
+        "legal"
+      ],
+      "contribution": "Ran the first preregistered evaluation of commercial AI legal research tools and found hallucination rates of 17% to 33%.",
+      "milestone": true
+    },
+    {
+      "key": "liu2026checks",
+      "title": "Who Checks the Citations? Benchmarking Legal Hallucination Detection",
+      "authors": "Patty Liu, Dominik Stammbach, Peter Henderson",
+      "year": 2026,
+      "month": 6,
+      "venue": "COLM 2026",
+      "arxiv": "2606.21155",
+      "url": "https://arxiv.org/abs/2606.21155",
+      "type": "benchmark",
+      "themes": [
+        "legal",
+        "evaluation-risk"
+      ],
+      "contribution": "Benchmarked detection of fabricated and erroneous legal citations, motivated by more than 1,000 court filings with fabricated citations.",
+      "milestone": false
+    },
+    {
+      "key": "goebel2026coliee",
+      "title": "The COLIEE 2025 Competition on Legal Information Extraction and Entailment: Overview, Discussion, and Dataset Expansion",
+      "authors": "Randy Goebel, Yoshinobu Kano, Mi-Young Kim et al.",
+      "year": 2026,
+      "month": 2,
+      "venue": "The Review of Socionetwork Strategies",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s12626-026-00199-9",
+      "type": "benchmark",
+      "themes": [
+        "legal"
+      ],
+      "contribution": "Summarized the 12th COLIEE competition on case and statute retrieval and entailment, with a new pilot task on tort law.",
+      "milestone": false
+    },
+    {
+      "key": "nguyen2022summary",
+      "title": "A Summary of the ALQAC 2021 Competition",
+      "authors": "Nguyen Ha Thanh, Bui Minh Quan, Chau Nguyen et al.",
+      "year": 2022,
+      "month": 4,
+      "venue": "KSE 2021",
+      "arxiv": "2204.10717",
+      "url": "https://arxiv.org/abs/2204.10717",
+      "type": "benchmark",
+      "themes": [
+        "legal",
+        "sovereign-public-sector"
+      ],
+      "contribution": "Summarized the ALQAC 2021 competition on Vietnamese statute retrieval, legal entailment and question answering.",
+      "milestone": false
+    },
+    {
+      "key": "nguyen2025vlqa",
+      "title": "VLQA: The First Comprehensive, Large, and High-Quality Vietnamese Dataset for Legal Question Answering",
+      "authors": "Tan-Minh Nguyen, Hoang-Trung Nguyen, Trong-Khoi Dao et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2507.19995",
+      "url": "https://arxiv.org/abs/2507.19995",
+      "type": "dataset",
+      "themes": [
+        "legal",
+        "sovereign-public-sector"
+      ],
+      "contribution": "Released VLQA, a Vietnamese legal question answering dataset, with retrieval and question-answering experiments.",
+      "milestone": false
+    },
+    {
+      "key": "araci2019finbert",
+      "title": "FinBERT: Financial Sentiment Analysis with Pre-trained Language Models",
+      "authors": "Dogu Araci",
+      "year": 2019,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "1908.10063",
+      "url": "https://arxiv.org/abs/1908.10063",
+      "type": "model",
+      "themes": [
+        "finance"
+      ],
+      "contribution": "Adapted BERT to financial sentiment analysis and improved on the state of the art on two financial sentiment datasets.",
+      "milestone": false
+    },
+    {
+      "key": "wu2023bloomberggpt",
+      "title": "BloombergGPT: A Large Language Model for Finance",
+      "authors": "Shijie Wu, Ozan Irsoy, Steven Lu et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2303.17564",
+      "url": "https://arxiv.org/abs/2303.17564",
+      "type": "model",
+      "themes": [
+        "finance",
+        "domain-adaptation"
+      ],
+      "contribution": "Trained a 50B LLM on 363B tokens of financial data mixed with 345B general-purpose tokens.",
+      "milestone": true
+    },
+    {
+      "key": "yang2023fingpt",
+      "title": "FinGPT: Open-Source Financial Large Language Models",
+      "authors": "Hongyang Yang, Xiao-Yang Liu, Christina Dan Wang",
+      "year": 2023,
+      "month": 6,
+      "venue": "FinLLM Symposium at IJCAI 2023",
+      "arxiv": "2306.06031",
+      "url": "https://arxiv.org/abs/2306.06031",
+      "type": "model",
+      "themes": [
+        "finance"
+      ],
+      "contribution": "Proposed an open-source, data-centric framework for financial LLMs built on lightweight adaptation of open models.",
+      "milestone": false
+    },
+    {
+      "key": "xie2023pixiu",
+      "title": "PIXIU: A Large Language Model, Instruction Data and Evaluation Benchmark for Finance",
+      "authors": "Qianqian Xie, Weiguang Han, Xiao Zhang et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2306.05443",
+      "url": "https://arxiv.org/abs/2306.05443",
+      "type": "model",
+      "themes": [
+        "finance"
+      ],
+      "contribution": "Released FinMA, an instruction-tuned LLaMA for finance, with 136K instruction samples and an evaluation benchmark.",
+      "milestone": false
+    },
+    {
+      "key": "chen2021finqa",
+      "title": "FinQA: A Dataset of Numerical Reasoning over Financial Data",
+      "authors": "Zhiyu Chen, Wenhu Chen, Charese Smiley et al.",
+      "year": 2021,
+      "month": 9,
+      "venue": "EMNLP 2021",
+      "arxiv": "2109.00122",
+      "url": "https://arxiv.org/abs/2109.00122",
+      "type": "dataset",
+      "themes": [
+        "finance"
+      ],
+      "contribution": "Released expert-written question-answer pairs over financial reports with gold reasoning programs for numerical reasoning.",
+      "milestone": false
+    },
+    {
+      "key": "zhu2021tatqa",
+      "title": "TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance",
+      "authors": "Fengbin Zhu, Wenqiang Lei, Youcheng Huang et al.",
+      "year": 2021,
+      "month": 5,
+      "venue": "ACL 2021",
+      "arxiv": "2105.07624",
+      "url": "https://arxiv.org/abs/2105.07624",
+      "type": "dataset",
+      "themes": [
+        "finance"
+      ],
+      "contribution": "Released a question answering benchmark over hybrid tables and text from financial reports, with the TAGOP baseline.",
+      "milestone": false
+    },
+    {
+      "key": "chen2022convfinqa",
+      "title": "ConvFinQA: Exploring the Chain of Numerical Reasoning in Conversational Finance Question Answering",
+      "authors": "Zhiyu Chen, Shiyang Li, Charese Smiley et al.",
+      "year": 2022,
+      "month": 10,
+      "venue": "EMNLP 2022",
+      "arxiv": "2210.03849",
+      "url": "https://arxiv.org/abs/2210.03849",
+      "type": "dataset",
+      "themes": [
+        "finance"
+      ],
+      "contribution": "Extended numerical reasoning over financial reports to multi-turn conversational question answering.",
+      "milestone": false
+    },
+    {
+      "key": "islam2023financebench",
+      "title": "FinanceBench: A New Benchmark for Financial Question Answering",
+      "authors": "Pranab Islam, Anand Kannappan, Douwe Kiela et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2311.11944",
+      "url": "https://arxiv.org/abs/2311.11944",
+      "type": "benchmark",
+      "themes": [
+        "finance"
+      ],
+      "contribution": "Released 10,231 questions about public company filings and showed that GPT-4-Turbo with retrieval fails or refuses most of them.",
+      "milestone": true
+    },
+    {
+      "key": "xie2024finben",
+      "title": "FinBen: A Holistic Financial Benchmark for Large Language Models",
+      "authors": "Qianqian Xie, Weiguang Han, Zhengyu Chen et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2402.12659",
+      "url": "https://arxiv.org/abs/2402.12659",
+      "type": "benchmark",
+      "themes": [
+        "finance"
+      ],
+      "contribution": "Built a 36-dataset, 24-task financial benchmark and evaluated 15 LLMs.",
+      "milestone": false
+    },
+    {
+      "key": "li2023chatgpt",
+      "title": "Are ChatGPT and GPT-4 General-Purpose Solvers for Financial Text Analytics? A Study on Several Typical Tasks",
+      "authors": "Xianzhi Li, Samuel Chan, Xiaodan Zhu et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "EMNLP 2023 Industry Track",
+      "arxiv": "2305.05862",
+      "url": "https://arxiv.org/abs/2305.05862",
+      "type": "benchmark",
+      "themes": [
+        "finance",
+        "domain-adaptation"
+      ],
+      "contribution": "Compared ChatGPT and GPT-4 with fine-tuned and domain-pretrained models on eight financial text analytics datasets.",
+      "milestone": false
+    },
+    {
+      "key": "bigeard2025finance",
+      "title": "Finance Agent Benchmark: Benchmarking LLMs on Real-world Financial Research Tasks",
+      "authors": "Antoine Bigeard, Langston Nashold, Rayan Krishnan et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2508.00828",
+      "url": "https://arxiv.org/abs/2508.00828",
+      "type": "benchmark",
+      "themes": [
+        "finance"
+      ],
+      "contribution": "Built 537 expert-written financial research tasks for agents with Google Search and EDGAR tools.",
+      "milestone": false
+    },
+    {
+      "key": "glasserman2023assessing",
+      "title": "Assessing Look-Ahead Bias in Stock Return Predictions Generated By GPT Sentiment Analysis",
+      "authors": "Paul Glasserman, Caden Lin",
+      "year": 2023,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2309.17322",
+      "url": "https://arxiv.org/abs/2309.17322",
+      "type": "method",
+      "themes": [
+        "finance",
+        "evaluation-risk"
+      ],
+      "contribution": "Separated look-ahead bias from a distraction effect in GPT-sentiment stock-return predictions by anonymizing company names in headlines.",
+      "milestone": false
+    },
+    {
+      "key": "ng2025sealion",
+      "title": "SEA-LION: Southeast Asian Languages in One Network",
+      "authors": "Raymond Ng, Thanh Ngan Nguyen, Yuli Huang et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "IJCNLP-AACL 2025",
+      "arxiv": "2504.05747",
+      "url": "https://arxiv.org/abs/2504.05747",
+      "type": "model",
+      "themes": [
+        "sovereign-public-sector"
+      ],
+      "contribution": "Released SEA-LION v3 models for 11 Southeast Asian languages, built by continued pretraining and multi-stage post-training of Llama and Gemma bases.",
+      "milestone": true
+    },
+    {
+      "key": "nguyen2023seallms",
+      "title": "SeaLLMs -- Large Language Models for Southeast Asia",
+      "authors": "Xuan-Phi Nguyen, Wenxuan Zhang, Xin Li et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "ACL 2024 System Demonstrations",
+      "arxiv": "2312.00738",
+      "url": "https://arxiv.org/abs/2312.00738",
+      "type": "model",
+      "themes": [
+        "sovereign-public-sector"
+      ],
+      "contribution": "Built Southeast Asian LLMs on Llama-2 with vocabulary extension, continued pretraining, and instruction and alignment tuning.",
+      "milestone": false
+    },
+    {
+      "key": "nguyen2023phogpt",
+      "title": "PhoGPT: Generative Pre-training for Vietnamese",
+      "authors": "Dat Quoc Nguyen, Linh The Nguyen, Chi Tran et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2311.02945",
+      "url": "https://arxiv.org/abs/2311.02945",
+      "type": "model",
+      "themes": [
+        "sovereign-public-sector"
+      ],
+      "contribution": "Pretrained a 3.7B-parameter Vietnamese model from scratch on 102B tokens and released a chat variant.",
+      "milestone": false
+    },
+    {
+      "key": "nguyen2026vai",
+      "title": "VAI-1.3: Sovereign Vietnamese LLMs through Frontier-Scale Post-Training",
+      "authors": "Manh Quy Nguyen, Ngoc Dung Nguyen, Dinh Hoan Trinh et al.",
+      "year": 2026,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2612.05507",
+      "url": "https://arxiv.org/abs/2612.05507",
+      "type": "model",
+      "themes": [
+        "sovereign-public-sector",
+        "legal"
+      ],
+      "contribution": "Built sovereign Vietnamese LLMs by post-training Nemotron 3 Super 120B-A12B Base with continual pretraining, two-stage SFT, RLVR and on-policy distillation.",
+      "milestone": false
+    },
+    {
+      "key": "susanto2025seahelm",
+      "title": "SEA-HELM: Southeast Asian Holistic Evaluation of Language Models",
+      "authors": "Yosephine Susanto, Adithya Venkatadri Hulagadri, Jann Railey Montalan et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "Annual Meeting of the Association for Computational Linguistics",
+      "arxiv": "2502.14301",
+      "url": "https://arxiv.org/abs/2502.14301",
+      "type": "benchmark",
+      "themes": [
+        "sovereign-public-sector"
+      ],
+      "contribution": "Built a holistic Southeast Asian LLM evaluation suite with five pillars, including culture and safety.",
+      "milestone": false
+    },
+    {
+      "key": "dou2024sailor",
+      "title": "Sailor: Open Language Models for South-East Asia",
+      "authors": "Longxu Dou, Qian Liu, Guangtao Zeng et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "EMNLP 2024",
+      "arxiv": "2404.03608",
+      "url": "https://arxiv.org/abs/2404.03608",
+      "type": "model",
+      "themes": [
+        "sovereign-public-sector"
+      ],
+      "contribution": "Released 0.5B to 7B Southeast Asian models by continued pretraining of Qwen1.5 on 200B to 400B tokens.",
+      "milestone": false
+    },
+    {
+      "key": "pipatanakul2023typhoon",
+      "title": "Typhoon: Thai Large Language Models",
+      "authors": "Kunat Pipatanakul, Phatrasek Jirabovonvisut, Potsawee Manakul et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2312.13951",
+      "url": "https://arxiv.org/abs/2312.13951",
+      "type": "model",
+      "themes": [
+        "sovereign-public-sector"
+      ],
+      "contribution": "Built Thai LLMs by continual training of a strong open model and introduced the ThaiExam benchmark.",
+      "milestone": false
+    },
+    {
+      "key": "nguyen2023vinallama",
+      "title": "VinaLLaMA: LLaMA-based Vietnamese Foundation Model",
+      "authors": "Quan Nguyen, Huy Pham, Dung Dao",
+      "year": 2023,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2312.11011",
+      "url": "https://arxiv.org/abs/2312.11011",
+      "type": "model",
+      "themes": [
+        "sovereign-public-sector"
+      ],
+      "contribution": "Built a Vietnamese foundation model on LLaMA-2 with 800B additional tokens and a chat model trained on 1 million synthetic samples.",
+      "milestone": false
+    },
+    {
+      "key": "fujii2024continual",
+      "title": "Continual Pre-Training for Cross-Lingual LLM Adaptation: Enhancing Japanese Language Capabilities",
+      "authors": "Kazuki Fujii, Taishi Nakamura, Mengsay Loem et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "COLM 2024",
+      "arxiv": "2404.17790",
+      "url": "https://arxiv.org/abs/2404.17790",
+      "type": "model",
+      "themes": [
+        "sovereign-public-sector",
+        "domain-adaptation"
+      ],
+      "contribution": "Built Swallow by extending the Llama 2 vocabulary and continually pretraining on Japanese web text, and studied vocabulary expansion and parallel corpora.",
+      "milestone": false
+    },
+    {
+      "key": "sengupta2023jais",
+      "title": "Jais and Jais-chat: Arabic-Centric Foundation and Instruction-Tuned Open Generative Large Language Models",
+      "authors": "Neha Sengupta, Sunil Kumar Sahu, Bokang Jia et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2308.16149",
+      "url": "https://arxiv.org/abs/2308.16149",
+      "type": "model",
+      "themes": [
+        "sovereign-public-sector"
+      ],
+      "contribution": "Released 13B Arabic-centric foundation and chat models pretrained on Arabic, English and code.",
+      "milestone": false
+    },
+    {
+      "key": "pires2023sabia",
+      "title": "Sabiá: Portuguese Large Language Models",
+      "authors": "Ramon Pires, Hugo Abonizio, Thales Sales Almeida et al.",
+      "year": 2023,
+      "month": 4,
+      "venue": "BRACIS 2023",
+      "arxiv": "2304.07880",
+      "url": "https://arxiv.org/abs/2304.07880",
+      "type": "model",
+      "themes": [
+        "sovereign-public-sector"
+      ],
+      "contribution": "Showed that further pretraining GPT-J and LLaMA on Portuguese text with 3% or less of the original budget yields strong Portuguese models.",
+      "milestone": false
+    },
+    {
+      "key": "bui2025vmlu",
+      "title": "VMLU Benchmarks: A comprehensive benchmark toolkit for Vietnamese LLMs",
+      "authors": "Cuc Thi Bui, Nguyen Truong Son, Truong Van Trang et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "ACL 2025",
+      "arxiv": null,
+      "url": "https://aclanthology.org/2025.acl-long.563/",
+      "type": "benchmark",
+      "themes": [
+        "sovereign-public-sector"
+      ],
+      "contribution": "Released a benchmark toolkit for Vietnamese LLMs covering general knowledge, reading comprehension, reasoning and conversation.",
+      "milestone": false
+    },
+    {
+      "key": "liu2025seaexam",
+      "title": "SeaExam and SeaBench: Benchmarking LLMs with Local Multilingual Questions in Southeast Asia",
+      "authors": "Chaoqun Liu, Wenxuan Zhang, Jiahao Ying et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "Findings of NAACL 2025",
+      "arxiv": "2502.06298",
+      "url": "https://arxiv.org/abs/2502.06298",
+      "type": "benchmark",
+      "themes": [
+        "sovereign-public-sector"
+      ],
+      "contribution": "Built Southeast Asian benchmarks from regional exams and local multi-turn scenarios instead of translations.",
+      "milestone": false
+    },
+    {
+      "key": "governmentdigitalservice2025microsoft",
+      "title": "Microsoft 365 Copilot Experiment: Cross-Government Findings Report",
+      "authors": "Government Digital Service",
+      "year": 2025,
+      "month": 6,
+      "venue": "UK Government report",
+      "arxiv": null,
+      "url": "https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report",
+      "type": "benchmark",
+      "themes": [
+        "sovereign-public-sector",
+        "deployment-education"
+      ],
+      "contribution": "Reported the UK cross-government experiment that gave Microsoft 365 Copilot licences to 20,000 government employees for three months.",
+      "milestone": false
+    },
+    {
+      "key": "fitzpatrick2025assessing",
+      "title": "Assessing Generative AI value in a public sector context: evidence from a field experiment",
+      "authors": "Trevor Fitzpatrick, Seamus Kelly, Patrick Carey et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2502.09479",
+      "url": "https://arxiv.org/abs/2502.09479",
+      "type": "benchmark",
+      "themes": [
+        "sovereign-public-sector",
+        "deployment-education"
+      ],
+      "contribution": "Ran a preregistered field experiment on generative AI for document and data tasks in a public-sector setting.",
+      "milestone": false
+    },
+    {
+      "key": "lam2026viadminshift",
+      "title": "ViAdminShift: A Vietnamese Benchmark for Event-Level Knowledge Updates Built from the 2025 Administrative Reform",
+      "authors": "Phan Binh Nguyen Lam, Nguyen Thai Anh",
+      "year": 2026,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2611.03171",
+      "url": "https://arxiv.org/abs/2611.03171",
+      "type": "benchmark",
+      "themes": [
+        "sovereign-public-sector",
+        "evaluation-risk"
+      ],
+      "contribution": "Built a Vietnamese benchmark of event-level knowledge updates from the 2025 administrative reform and probed 67 models.",
+      "milestone": false
+    },
+    {
+      "key": "nananukul2026small",
+      "title": "From Small to Large: Assessing Medical Reasoning, Benchmark Contamination, and Model Size in Language Models",
+      "authors": "Navapat Nananukul, Mayank Kejriwal",
+      "year": 2026,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2611.00460",
+      "url": "https://arxiv.org/abs/2611.00460",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-risk"
+      ],
+      "contribution": "Measured how model size, option withholding and benchmark contamination affect accuracy on 3,076 medical exam questions.",
+      "milestone": false
+    },
+    {
+      "key": "yan2026livemedbench",
+      "title": "LiveMedBench: A Contamination-Free Medical Benchmark for LLMs with Automated Rubric Evaluation",
+      "authors": "Zhiling Yan, Dingjie Song, Zhe Fang et al.",
+      "year": 2026,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2602.10367",
+      "url": "https://arxiv.org/abs/2602.10367",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-risk",
+        "clinical-language"
+      ],
+      "contribution": "Built a weekly refreshed medical case benchmark with automated rubric grading to stay ahead of training cutoffs.",
+      "milestone": false
+    },
+    {
+      "key": "machcha2026knowing",
+      "title": "Knowing When to Abstain: Medical LLMs Under Clinical Uncertainty",
+      "authors": "Sravanthi Machcha, Sushrita Yerra, Sahil Gupta et al.",
+      "year": 2026,
+      "month": 1,
+      "venue": "EACL 2026",
+      "arxiv": "2601.12471",
+      "url": "https://arxiv.org/abs/2601.12471",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-risk"
+      ],
+      "contribution": "Introduced MedAbstain, a benchmark and protocol for abstention in medical multiple-choice question answering.",
+      "milestone": false
+    },
+    {
+      "key": "peng2026guardrail",
+      "title": "Guardrail Erosion in Domain Fine-Tuned Large Language Models: A Paired Audit of Knowledge-Centric Abstention in Biomedical LLMs",
+      "authors": "Stephen Peng, Vineet Jagadeesan Nair, Noah Broestl et al.",
+      "year": 2026,
+      "month": 11,
+      "venue": "ML4H 2026",
+      "arxiv": "2611.08780",
+      "url": "https://arxiv.org/abs/2611.08780",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-risk",
+        "domain-adaptation"
+      ],
+      "contribution": "Paired 25 biomedical fine-tuned models with their bases and measured how fine-tuning erodes knowledge-centric abstention.",
+      "milestone": false
+    },
+    {
+      "key": "lehman2021bert",
+      "title": "Does BERT Pretrained on Clinical Notes Reveal Sensitive Data?",
+      "authors": "Eric Lehman, Sarthak Jain, Karl Pichotta et al.",
+      "year": 2021,
+      "month": 4,
+      "venue": "NAACL 2021",
+      "arxiv": "2104.07762",
+      "url": "https://arxiv.org/abs/2104.07762",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-risk"
+      ],
+      "contribution": "Tested whether patient names and conditions can be recovered from a BERT model pretrained on clinical notes.",
+      "milestone": false
+    },
+    {
+      "key": "goh2024large",
+      "title": "Large Language Model Influence on Diagnostic Reasoning: A Randomized Clinical Trial",
+      "authors": "Ethan Goh, Robert Gallo, Jason Hom et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "JAMA Network Open",
+      "arxiv": null,
+      "url": "https://doi.org/10.1001/jamanetworkopen.2024.40969",
+      "type": "benchmark",
+      "themes": [
+        "deployment-education"
+      ],
+      "contribution": "Randomized 50 physicians to an LLM plus conventional resources or conventional resources alone on diagnostic reasoning cases.",
+      "milestone": false
+    },
+    {
+      "key": "bean2025clinical",
+      "title": "Clinical knowledge in LLMs does not translate to human interactions",
+      "authors": "Andrew M. Bean, Rebecca Payne, Guy Parsons et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2504.18919",
+      "url": "https://arxiv.org/abs/2504.18919",
+      "type": "benchmark",
+      "themes": [
+        "deployment-education"
+      ],
+      "contribution": "Showed in a study with 1,298 participants that members of the public using LLMs do no better than controls on medical scenarios.",
+      "milestone": false
+    },
+    {
+      "key": "wu2025first",
+      "title": "First, do NOHARM: a medical safety benchmark and randomized study of physician and AI teaming on clinical consultations",
+      "authors": "David Wu, Fateme Nateghi Haredasht, Saloni Kumar Maharaj et al.",
+      "year": 2025,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2512.01241",
+      "url": "https://arxiv.org/abs/2512.01241",
+      "type": "benchmark",
+      "themes": [
+        "evaluation-risk",
+        "deployment-education"
+      ],
+      "contribution": "Built a harm-based benchmark of 1,100 consultation cases and ran a randomized study of physician and AI teaming.",
+      "milestone": false
+    },
+    {
+      "key": "lukac2025ambient",
+      "title": "Ambient AI Scribes in Clinical Practice: A Randomized Trial",
+      "authors": "Paul J. Lukac, William Turner, Sitaram Vangala et al.",
+      "year": 2025,
+      "month": 11,
+      "venue": "NEJM AI",
+      "arxiv": null,
+      "url": "https://doi.org/10.1056/AIoa2501000",
+      "type": "benchmark",
+      "themes": [
+        "deployment-education",
+        "medical-multimodal-speech"
+      ],
+      "contribution": "Ran a three-arm randomized trial of two ambient AI scribes against usual care with 238 outpatient physicians.",
+      "milestone": false
+    },
+    {
+      "key": "wang2024tutor",
+      "title": "Tutor CoPilot: A Human-AI Approach for Scaling Real-Time Expertise",
+      "authors": "Rose E. Wang, Ana T. Ribeiro, Carly D. Robinson et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2410.03017",
+      "url": "https://arxiv.org/abs/2410.03017",
+      "type": "system",
+      "themes": [
+        "deployment-education"
+      ],
+      "contribution": "Ran a randomized trial of an LLM tool that gives tutors real-time expert-like guidance, with 900 tutors and 1,800 students.",
+      "milestone": false
+    },
+    {
+      "key": "learnlmteam2024learnlm",
+      "title": "LearnLM: Improving Gemini for Learning",
+      "authors": "LearnLM Team, Abhinit Modi, Aditya Srikanth Veerubhotla et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2412.16429",
+      "url": "https://arxiv.org/abs/2412.16429",
+      "type": "model",
+      "themes": [
+        "deployment-education"
+      ],
+      "contribution": "Trained Gemini for pedagogical instruction following and evaluated it with expert raters across learning scenarios.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024survey",
+      "title": "A Survey on Large Language Models for Critical Societal Domains: Finance, Healthcare, and Law",
+      "authors": "Zhiyu Zoey Chen, Jing Ma, Xinlu Zhang et al.",
+      "year": 2024,
+      "month": 5,
+      "venue": "TMLR 2024",
+      "arxiv": "2405.01769",
+      "url": "https://arxiv.org/abs/2405.01769",
+      "type": "survey",
+      "themes": [
+        "domain-adaptation"
+      ],
+      "contribution": "Surveyed the methods, applications, challenges and ethics of LLMs in finance, healthcare and law.",
+      "milestone": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MedQA",
+      "key": "jin2020disease",
+      "measures": "Multiple-choice medical board-exam questions in English, simplified Chinese and traditional Chinese",
+      "status": "saturated",
+      "note": "Med-PaLM 2 (86.5%) and Med-Gemini (91.1%) reported near-ceiling scores in their own papers; withholding the answer options cuts accuracy sharply, a sign of format and contamination effects."
+    },
+    {
+      "name": "MultiMedQA",
+      "key": "singhal2022large",
+      "measures": "Medical question answering across six existing datasets plus HealthSearchQA, with human evaluation axes",
+      "status": "saturated",
+      "note": "GPT-4 with Medprompt reached the state of the art on all nine of its benchmark datasets in 2023."
+    },
+    {
+      "name": "HealthBench",
+      "key": "arora2025healthbench",
+      "measures": "Open-ended health conversations graded against 48,562 physician-written rubric criteria",
+      "status": "active",
+      "note": "o3 scored 60% at release; the top score on the Hard subset was 32%."
+    },
+    {
+      "name": "HealthBench Professional",
+      "key": "hicks2026healthbench",
+      "measures": "Real clinician chats in care consult, writing and documentation, and medical research, with a physician baseline",
+      "status": "active",
+      "note": "Examples were selected for difficulty against OpenAI frontier models; GPT-5.4 in ChatGPT for Clinicians scored highest."
+    },
+    {
+      "name": "MedHELM",
+      "key": "bedi2025medhelm",
+      "measures": "121 clinician-defined medical tasks across 35 benchmarks, scored with an LLM jury",
+      "status": "active",
+      "note": "DeepSeek R1 had the highest win rate (66%) at release."
+    },
+    {
+      "name": "MedAgentBench",
+      "key": "jiang2025medagentbench",
+      "measures": "Agent tasks on patient records in a FHIR-compliant virtual EHR",
+      "status": "active",
+      "note": "The best model at release, Claude 3.5 Sonnet v2, succeeded on 69.67% of tasks."
+    },
+    {
+      "name": "LiveMedBench",
+      "key": "yan2026livemedbench",
+      "measures": "Weekly refreshed clinical cases graded with automated rubrics",
+      "status": "active",
+      "note": "The best of 38 LLMs scored 39.2%."
+    },
+    {
+      "name": "VQA-RAD",
+      "key": "lau2018dataset",
+      "measures": "Clinician-generated questions and answers about radiology images",
+      "status": "active",
+      "note": "(our reading) An early medical VQA dataset that newer medical VLM papers still report."
+    },
+    {
+      "name": "LegalBench",
+      "key": "guha2023legalbench",
+      "measures": "162 legal reasoning tasks built with legal professionals",
+      "status": "active",
+      "note": "Covers six types of legal reasoning."
+    },
+    {
+      "name": "LawBench",
+      "key": "fei2023lawbench",
+      "measures": "Chinese legal knowledge at three cognitive levels in 20 tasks",
+      "status": "active",
+      "note": "GPT-4 led the 51 LLMs evaluated at release."
+    },
+    {
+      "name": "COLIEE",
+      "key": "goebel2026coliee",
+      "measures": "Annual shared task on legal case and statute retrieval and entailment",
+      "status": "active",
+      "note": "In 2025 the top case-retrieval F1 was 0.3604."
+    },
+    {
+      "name": "FinanceBench",
+      "key": "islam2023financebench",
+      "measures": "Open-book questions about publicly traded companies, answered from their filings",
+      "status": "active",
+      "note": "GPT-4-Turbo with a retrieval system answered incorrectly or refused 81% of questions in a 150-case sample."
+    },
+    {
+      "name": "Finance Agent Benchmark",
+      "key": "bigeard2025finance",
+      "measures": "Expert-written financial research tasks for agents with Google Search and EDGAR tools",
+      "status": "active",
+      "note": "o3 scored 46.8% at $3.79 per query."
+    },
+    {
+      "name": "VMLU",
+      "key": "bui2025vmlu",
+      "measures": "Vietnamese general knowledge, reading comprehension, reasoning and conversation",
+      "status": "active",
+      "note": "VAI-1.3 reports 85.47, against 76.56 for the Nemotron 3 Super instruction-tuned model."
+    },
+    {
+      "name": "SEA-HELM",
+      "key": "susanto2025seahelm",
+      "measures": "Southeast Asian languages across five pillars, including culture and safety",
+      "status": "active",
+      "note": "Organizes evaluation into NLP classics, LLM-specifics, SEA linguistics, SEA culture and safety."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2018-11",
+      "label": "VQA-RAD radiology VQA dataset",
+      "key": "lau2018dataset"
+    },
+    {
+      "date": "2019-01",
+      "label": "BioBERT biomedical encoder",
+      "key": "lee2019biobert"
+    },
+    {
+      "date": "2020-04",
+      "label": "Domain-adaptive pretraining (DAPT)",
+      "key": "gururangan2020dont"
+    },
+    {
+      "date": "2020-09",
+      "label": "MedQA board-exam benchmark",
+      "key": "jin2020disease"
+    },
+    {
+      "date": "2022-12",
+      "label": "Med-PaLM and MultiMedQA",
+      "key": "singhal2022large"
+    },
+    {
+      "date": "2023-03",
+      "label": "BloombergGPT finance LLM",
+      "key": "wu2023bloomberggpt"
+    },
+    {
+      "date": "2023-06",
+      "label": "LLaVA-Med biomedical assistant",
+      "key": "li2023llavamed"
+    },
+    {
+      "date": "2023-08",
+      "label": "LegalBench legal reasoning tasks",
+      "key": "guha2023legalbench"
+    },
+    {
+      "date": "2023-11",
+      "label": "Medprompt: generalist beats specialists",
+      "key": "nori2023generalist"
+    },
+    {
+      "date": "2023-11",
+      "label": "FinanceBench filings QA",
+      "key": "islam2023financebench"
+    },
+    {
+      "date": "2024-01",
+      "label": "AMIE diagnostic dialogue",
+      "key": "tu2024conversational"
+    },
+    {
+      "date": "2024-01",
+      "label": "Legal hallucinations profiled",
+      "key": "dahl2024large"
+    },
+    {
+      "date": "2024-05",
+      "label": "Legal RAG tools still hallucinate",
+      "key": "magesh2024hallucinationfree"
+    },
+    {
+      "date": "2025-04",
+      "label": "SEA-LION v3 regional models",
+      "key": "ng2025sealion"
+    },
+    {
+      "date": "2025-05",
+      "label": "HealthBench physician rubrics",
+      "key": "arora2025healthbench"
+    },
+    {
+      "date": "2025-07",
+      "label": "MedGemma open medical models",
+      "key": "sellergren2025medgemma"
+    },
+    {
+      "date": "2025-11",
+      "label": "Ambient AI scribe randomized trial",
+      "key": "lukac2025ambient"
+    },
+    {
+      "date": "2026-04",
+      "label": "HealthBench Professional",
+      "key": "hicks2026healthbench"
+    },
+    {
+      "date": "2026-12",
+      "label": "VAI-1.3 sovereign Vietnamese LLMs",
+      "key": "nguyen2026vai"
+    }
+  ],
+  "architecture_notes": "Three canonical architectures recur across the four domains, plus the evaluation harness around them.\n\n(1) Build-time domain adaptation. Optional tokenizer or vocabulary extension for the domain or language [@liu2023chipnemo; @nguyen2023seallms; @fujii2024continual] -> continued pretraining on domain or national-language text [@gururangan2020dont; @chen2023meditron70b; @colombo2024saullm7b; @dou2024sailor], or pretraining from scratch when domain text is abundant [@gu2020domainspecific; @yang2022gatortron; @nguyen2023phogpt; @sengupta2023jais]; raw text can be rewritten as reading-comprehension tasks to keep prompting ability [@cheng2023adapting] -> domain instruction tuning [@yue2023disclawllm; @xie2023pixiu; @nguyen2023vinallama] -> alignment, reinforcement learning with verifiable rewards and on-policy distillation [@nguyen2026vai] or model merging [@ng2025sealion] -> evaluation against the model's own base [@jeong2024medical; @toksoz2026robust] with an abstention regression check [@peng2026guardrail].\n\n(2) Run-time retrieval and tools. Domain corpora (literature and guidelines, statutes and case law, filings) -> first-stage retrieval [@xiong2024benchmarking] -> LLM reranking of BM25 candidates [@goebel2026coliee] -> generation with citations -> a check that each cited authority exists and supports the claim [@liu2026checks; @magesh2024hallucinationfree] -> abstention or escalation when support is missing [@machcha2026knowing] -> human sign-off. Agents add tools: FHIR APIs over an EHR [@jiang2025medagentbench], web search and EDGAR for filings [@bigeard2025finance], web search inside a medical model [@saab2024capabilities], a cost-aware orchestrator that chooses which tests to order [@nori2025sequential], and role-specialized agents [@cui2023chatlaw].\n\n(3) Medical multimodal models. A domain image encoder, contrastive on figure-caption pairs or pretrained on medical images [@zhang2023biomedclip; @sellergren2025medgemma; @lu2023foundational] -> connector -> LLM, trained first on alignment and then on GPT-4-generated instructions [@li2023llavamed] or on interleaved image-text data [@moor2023medflamingo]. Variants handle 3D scans [@wu2023generalist], many biomedical modalities with one set of weights [@tu2023generalist], grounded findings scored sentence by sentence [@bannur2024maira2] and chest X-ray instruction data [@chen2024visionlanguage]. Ambient documentation is a speech pipeline: audio -> domain ASR [@leduc2024vietmed] -> note generation [@yim2023acibench] -> clinician review [@lukac2025ambient].\n\nEvaluation harness. Multiple-choice exams [@jin2020disease; @singhal2022large] -> physician rubrics with model graders or LLM juries [@arora2025healthbench; @bedi2025medhelm] -> contamination, option-withholding and post-cutoff probes [@nananukul2026small; @yan2026livemedbench] -> harm-based scoring [@wu2025first] -> randomized studies with people in the loop [@goh2024large; @bean2025clinical; @lukac2025ambient; @wang2024tutor].",
+  "verify_manually": [
+    "Zalo AI 2021 Legal Text Retrieval (Vietnamese): we could not find or open the official challenge page (challenge.zalo.ai); only third-party copies (Hugging Face, GitHub) and participant papers were seen, so the dataset is not included.",
+    "Kim, Muhn and Nikolaev, \"Financial Statement Analysis with Large Language Models\" (arXiv 2407.17866): the arXiv record says the paper was temporarily withdrawn after a co-author found inconsistencies; excluded.",
+    "MedGemma 2 (Gemma 4 base, December 2026): seen only in search-result extracts of Google announcements; no technical report found, so it is cited only through the independent audit (toksoz2026robust).",
+    "Other ambient-scribe studies (Afshar et al., NEJM AI, November 2025, stepped-wedge; a 2026 JAMIA crossover study; Olson et al., JAMA Network Open, October 2025): seen only in search extracts or PubMed metadata; not included.",
+    "UK departmental Copilot evaluations (for example DBT, DWP, HMRC and the Home Office), including a reported department trial with no clear productivity gain: search extracts only; not included.",
+    "Number of organisations in the UK cross-government Copilot experiment: not confirmed in the report text we read, so not stated.",
+    "COLIEE data sources (Federal Court of Canada case law; Japanese Civil Code bar-exam questions): known from participant papers, not checked in the 2025 overview text.",
+    "Earlier VMLU release by Zalo AI and JAIST (November 2023): seen only in a search extract; the entry cites the ACL 2025 paper.",
+    "Venues kept as arXiv preprint where a later journal or conference version may exist but was not checked: Med-PaLM 2, AMIE, Med-PaLM M, PathChat, BiomedCLIP, MedHELM, MedAgentBench, LegalBench, LawBench, PIXIU. Semantic Scholar lists Science for Sequential Diagnosis (MAI-DxO) and SSRN for LegalBench and the look-ahead-bias study; not confirmed.",
+    "VQA-RAD: title, authors and date come from the publisher page listing and search extracts; the dataset size was not checked.",
+    "Finance Agent Benchmark (arXiv 2508.00828): its arXiv v1 is dated 20 May 2025 although the identifier is from August 2025; the entry uses the v1 date."
+  ]
+}

@@ -1,0 +1,2031 @@
+{
+  "section": "vlm-image",
+  "area": "vlm",
+  "title": "Vision-language models: encoders, connectors and image understanding",
+  "searched_on": "2026-12-29",
+  "summary_md": "This section covers how image-understanding VLMs are built and judged: the vision encoder, the connector that feeds it to a language model, training recipes and data, resolution handling, unified generation, documents and grounding, reasoning, and evaluation. Five takeaways. First, contrastive encoders such as CLIP and SigLIP remain the default, but self-supervised, agglomerative and generative encoders now match or beat them on dense and detail-heavy work [@radford2021learning; @tschannen2025siglip; @simeoni2025dinov3; @ranzinger2023amradio; @fini2024multimodal]. Second, once the encoder is fixed, resolution and visual token count matter more than connector design [@mckinzie2024mm1], which is why tiling and native dynamic resolution spread [@chen2024far; @wang2024qwen2vl]. Third, recipes moved from frozen bridges to full training on curated instruction data [@li2023blip2; @liu2023improved; @deitke2024molmo]. Fourth, the 2025-2026 frontier is early fusion and RL-trained reasoning [@shukor2025scaling; @qwenteam2026qwen35; @huang2025visionr1; @glmvteam2025glm45v]. Fifth, benchmarks saturate quickly and many questions can be answered without the image [@chen2024right; @yue2024mmmupro].",
+  "searches": [
+    {
+      "source": "arXiv API",
+      "query": "id_list batch title check of 182 candidate arXiv IDs recalled from surveys and model reports (2 calls of up to 100 IDs)",
+      "results": 182,
+      "kept": 85
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "search/bulk query=\"vision-language model\" | \"vision language model\" | \"multimodal large language model\" | \"large vision-language model\" year=2025-2026 sort=citationCount:desc (top 40 screened)",
+      "results": 40,
+      "kept": 7
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "search/bulk query=OCR + (\"vision-language\" | \"document parsing\" | \"document understanding\") year=2025-2026 sort=citationCount:desc (top 40 screened)",
+      "results": 40,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:reasoning AND abs:\"reinforcement learning\" AND (ti:multimodal OR ti:visual OR ti:vision OR ti:VLM) AND submittedDate:[202501010000 TO 202612312359]",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:hallucination AND (ti:multimodal OR ti:\"vision-language\" OR ti:LVLM OR ti:LVLMs OR ti:MLLMs) AND submittedDate:[202501010000 TO 202612312359]",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:token AND (ti:pruning OR ti:compression OR ti:merging OR ti:reduction) AND (abs:\"vision-language\" OR abs:multimodal) AND submittedDate:[202501010000 TO 202612312359]",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:benchmark AND (ti:multimodal OR ti:\"vision-language\" OR ti:MLLMs) AND submittedDate:[202601010000 TO 202612312359]",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "search/bulk query=\"multimodal reasoning\" + \"reinforcement learning\" year=2025-2026 sort=citationCount:desc (top 40 screened) (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "search/bulk query=\"unified multimodal\" | \"native multimodal\" year=2025-2026 sort=citationCount:desc (top 40 screened) (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "search/bulk query=\"vision encoder\" | \"image encoder\" | \"visual representation learning\" year=2025-2026 sort=citationCount:desc (top 40 screened) (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Citation chaining",
+      "query": "Semantic Scholar references of arXiv:2306.13549 (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Citation chaining",
+      "query": "Semantic Scholar references of arXiv:2505.04921 (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Citation chaining",
+      "query": "Semantic Scholar references of arXiv:2505.02567 (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND (ti:\"multimodal large language\" OR ti:\"vision-language\" OR ti:\"vision language\" OR ti:\"multimodal reasoning\") AND submittedDate:[202501010000 TO 202612312359]",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:\"unified multimodal\" OR ti:\"native multimodal\" OR ti:\"early fusion\") AND submittedDate:[202501010000 TO 202612312359]",
+      "results": 50,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:\"vision encoder\" OR ti:\"visual encoder\" OR ti:\"image encoder\" OR ti:\"visual representation\" OR ti:\"visual pre-training\") AND (abs:\"vision-language\" OR abs:multimodal OR abs:MLLM) AND submittedDate:[202501010000 TO 202612312359]",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "Citation chaining",
+      "query": "Semantic Scholar references of arXiv:2306.13549 (A Survey on Multimodal Large Language Models)",
+      "results": 250,
+      "kept": 30
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:\"technical report\" AND (abs:\"vision-language\" OR abs:\"multimodal large language model\" OR abs:\"vision language model\") AND submittedDate:[202501010000 TO 202612312359] (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND (ti:\"multimodal large language\" OR ti:\"vision-language\" OR ti:\"vision language\") AND submittedDate:[202501010000 TO 202612312359] (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:\"vision encoder\" OR ti:\"visual encoder\" OR ti:\"image encoder\" OR ti:\"visual representation\") AND (abs:\"vision-language\" OR abs:multimodal) AND submittedDate:[202501010000 TO 202612312359] (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:OCR AND (abs:\"vision-language\" OR abs:VLM OR abs:document) AND submittedDate:[202501010000 TO 202612312359] (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:\"unified multimodal\" OR ti:\"native multimodal\") AND submittedDate:[202501010000 TO 202612312359] (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:Qwen3 OR ti:InternVL OR ti:Molmo OR ti:Gemma OR ti:LLaVA OR ti:Nemotron OR ti:GLM OR ti:Kimi OR ti:MiniCPM OR ti:DeepSeek OR ti:Llama OR ti:Phi) AND (abs:vision OR abs:multimodal OR abs:visual) AND submittedDate:[202507010000 TO 202612312359] (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:grounding AND (abs:\"multimodal large language model\" OR abs:MLLM OR abs:\"vision-language model\") (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:\"high-resolution\" OR ti:\"any resolution\" OR ti:\"dynamic resolution\") AND (abs:\"multimodal large language model\" OR abs:MLLM OR abs:\"vision-language\") (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:projector OR ti:connector OR ti:\"cross-attention\" OR ti:fusion) AND (abs:\"multimodal large language model\" OR abs:\"vision-language model\" OR abs:MLLM) (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:InternVL OR ti:Qwen3.5 OR ti:\"Qwen3-VL\" OR ti:LLaVA OR ti:Gemma OR ti:Nemotron OR ti:Eagle OR ti:PaliGemma OR ti:SigLIP OR ti:DINO OR ti:RADIO) AND submittedDate:[202601010000 TO 202612312359] (failed: HTTP 429 rate limit)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list=2601.20552 (title check for DeepSeek-OCR 2; succeeded after retries)",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "paper/batch (citationCount, venue) for the 182 candidate arXiv IDs",
+      "results": 181,
+      "kept": 84
+    },
+    {
+      "source": "Web search",
+      "query": "LLaVA-NeXT improved reasoning OCR world knowledge AnyRes blog llava-vl.github.io",
+      "results": 10,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "InternVL 2026 new open-source multimodal model release technical report",
+      "results": 10,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "Gemini 3 model card multimodal vision 2026",
+      "results": 14,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "GPT-4V(ision) system card OpenAI",
+      "results": 19,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "best open-weight vision-language model 2026 MMMU OCRBench state of the art release",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Qwen3.5 native multimodal vision-language model technical report 2026",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894 (read directly; release date, early-fusion claim, vision benchmark table)",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://llava-vl.github.io/blog/2024-01-30-llava-next/ (read directly; AnyRes grid, resolution, data and compute)",
+      "results": 1,
+      "kept": 1
+    }
+  ],
+  "counts": {
+    "screened": 807,
+    "included": 90
+  },
+  "themes": [
+    {
+      "id": "vision-encoders",
+      "title": "Vision encoders: contrastive, self-supervised and agglomerative",
+      "takeaway": "Language-supervised contrastive encoders remain the default VLM front end, but self-supervised, agglomerative and generative objectives supply the dense, spatial and text-reading detail that contrastive training tends to lose.",
+      "body_md": "Almost every model in this section starts from a Vision Transformer, which splits an image into patches, treats them as tokens and, when pretrained on enough data, matches or beats convolutional networks at lower training cost [@dosovitskiy2020image]. Designs differ mainly in how that encoder is pretrained.\n\n**Contrastive image-text pretraining.** CLIP trained an image encoder and a text encoder to pick the right caption within a batch, using 400 million web pairs; it matched the original ResNet-50 on zero-shot ImageNet without any of the 1.28 million labeled training images [@radford2021learning]. ALIGN showed that corpus scale can make up for noisy alt-text [@jia2021scaling]. Two refinements followed. SigLIP replaced the batch-wide softmax with a pairwise sigmoid loss; with locked-image tuning it reached 84.5% zero-shot ImageNet on four TPUv4 chips in two days, and it found that gains from larger batches fade quickly, with 32k enough [@zhai2023sigmoid]. EVA-CLIP pushed training techniques to a 5.0B-parameter model at 82.0% zero-shot top-1 [@sun2023evaclip]. SigLIP 2 folded captioning-based pretraining, self-distillation, masked prediction and online data curation into one recipe, improving localization and dense prediction and adding variants that keep the native aspect ratio [@tschannen2025siglip].\n\nData mattered as much as the loss. LAION-5B released 5.85 billion CLIP-filtered pairs for open replication [@schuhmann2022laion5b], and DataComp turned dataset design into a benchmark: its best filtered subset trained a ViT-L/14 to 79.2% zero-shot ImageNet, 3.7 points above OpenAI's CLIP at the same compute [@gadre2023datacomp].\n\n**Self-supervised encoders.** DINOv2 showed that self-supervised training on enough curated data produces features that beat OpenCLIP on most image- and pixel-level benchmarks [@oquab2023dinov2]. DINOv3 scaled the approach and added Gram anchoring to stop dense feature maps from degrading over long schedules [@simeoni2025dinov3]. Such features carry spatial detail that caption matching tends to drop, which is why VLM builders combine encoders: Eagle found that simply concatenating tokens from complementary encoders works as well as more elaborate mixing [@shi2024eagle].\n\n**Agglomerative and generative encoders.** AM-RADIO distills CLIP, DINOv2 and SAM into one student that keeps zero-shot language alignment, pixel-level detail and open-vocabulary segmentation [@ranzinger2023amradio]. AIMv2 pretrains the encoder with a multimodal decoder that autoregressively generates image patches and text, and reports better multimodal understanding than CLIP and SigLIP [@fini2024multimodal]. Perception Encoder argues from the other side: a carefully tuned contrastive recipe alone yields strong general features, but the best ones sit in intermediate layers and need language or spatial alignment to be drawn out [@bolya2025perception].\n\n**Trade-offs.** Encoder size is a second axis: PaLI found joint scaling of the vision and language sides important and trained a 4B-parameter ViT to measure it [@chen2022pali]. Contrastive encoders give the best zero-shot semantics, self-supervised ones the best dense features, and distilled or generative ones try to get both (our reading). ImageNet accuracy is a weak guide to how an encoder behaves inside a VLM, so builders mostly select by downstream VLM results (our reading). A 2026 scaling study adds a twist: the advantage of a pretrained encoder appears to shrink as compute grows [@chen2026far], a point taken up in the fusion theme.\n\n| Family | Pretraining signal | Typical strength in a VLM | Examples |\n|---|---|---|---|\n| Contrastive | match images to captions | semantic, zero-shot | CLIP, SigLIP 2 |\n| Self-supervised | self-distillation, masking | dense and spatial detail | DINOv2, DINOv3 |\n| Agglomerative | distill several teachers | combined strengths | AM-RADIO |\n| Generative | predict patches and text | multimodal understanding | AIMv2 |",
+      "open_problems": [
+        "No cheap proxy reliably predicts how an encoder will perform inside a VLM.",
+        "Keeping fine spatial and text detail without running a second encoder.",
+        "How far curated and recaptioned data can substitute for more raw web pairs."
+      ]
+    },
+    {
+      "id": "connectors-fusion",
+      "title": "Connecting vision to language: early generative VLMs, connectors and fusion",
+      "takeaway": "Connectors went from elaborate bridges between frozen models (Perceiver resampler, Q-Former) to a plain MLP feeding a decoder-only LLM; controlled studies find connector choice matters less than resolution and token count, and 2025-2026 scaling studies favor early fusion as compute grows.",
+      "body_md": "**Bridging frozen models (2021-2023).** The first generative VLMs reused a pretrained language model and learned a bridge to it. Frozen trained a vision encoder to emit a prefix of continuous embeddings for a frozen LM, which then learned new tasks from a few interleaved image-text examples [@tsimpoukelli2021multimodal]. SimVLM went the other way and trained end to end with a single prefix-LM objective on large-scale weakly supervised data [@wang2021simvlm]. Flamingo combined the two ideas at scale: it bridged frozen vision and language models, accepted arbitrarily interleaved images and text, and learned in context, beating models fine-tuned on far more task data on many benchmarks [@alayrac2022flamingo]. Its bridge is a Perceiver-style resampler that compresses visual features into a fixed set of latents, read by gated cross-attention layers inserted into the frozen LM. CoCa merged contrastive and captioning losses in one encoder-decoder [@yu2022coca], BLIP bootstrapped cleaner captions with a captioner and a filter [@li2022blip], PaLI scaled both towers on 10B multilingual image-text examples [@chen2022pali], and Kosmos-1 trained a multimodal LLM from scratch on interleaved web data [@huang2023language].\n\nBLIP-2 made the bridge cheap: a lightweight Querying Transformer (Q-Former), pretrained in two stages between a frozen image encoder and a frozen LLM, beat Flamingo-80B by 8.7% on zero-shot VQAv2 with 54x fewer trainable parameters [@li2023blip2].\n\n**The MLP projector wins on simplicity.** LLaVA-1.5 showed that an MLP projector from a 336-pixel CLIP encoder into the LLM, plus academic VQA data, reached state of the art on 11 benchmarks with 1.2M public samples and about a day on one 8-A100 node [@liu2023improved]. MM1's ablations explain why the simple design spread: the image encoder, image resolution and visual token count had substantial impact, while connector design was of comparatively negligible importance [@mckinzie2024mm1]. Idefics2 arrived at its design through similar controlled experiments on backbones, architecture, data and training [@laurencon2024matters].\n\n**Decoder-only versus cross-attention.** Two fusion styles coexist. Decoder-only models place visual tokens in the LLM's input sequence (LLaVA, Qwen-VL, InternVL). Cross-attention models keep them outside and read them through added layers, as in Flamingo and Llama 3's compositional vision experiments [@grattafiori2024llama]. CogVLM sits between the two, adding a trainable visual expert to the attention and FFN layers so deep fusion does not cost text ability [@wang2023cogvlm]. NVLM compared both styles at frontier scale, proposed a hybrid, and found dataset quality and task diversity mattered more than scale for every architecture; its multimodal training even improved text-only results [@dai2024nvlm]. When each wins (our reading of [@dai2024nvlm; @mckinzie2024mm1]): cross-attention keeps the sequence short for many or large images and leaves the LLM untouched; decoder-only fusion is simpler and handles OCR and fine detail better, which is why most open models use it.\n\n**Toward early fusion.** Recent evidence questions late fusion itself. A study of 457 native multimodal models found no inherent advantage for late-fusion designs over early-fusion ones without an image encoder, and that mixture-of-experts lets early fusion learn modality-specific weights [@shukor2025scaling]. A 2026 comparison of scaling laws predicts that encoder-free models catch up with encoder-based ones at about 10^22 FLOPs, with the LLM taking over the encoder's role in its early layers [@chen2026far]. Alibaba's Qwen team, releasing Qwen3.5 in February 2026, describes its flagship as natively multimodal through early text-vision fusion and reports gains over Qwen3-VL at similar scale [@qwenteam2026qwen35].\n\n| Connector | How vision enters the LLM | Trade-off | Example |\n|---|---|---|---|\n| Resampler + gated cross-attention | added cross-attention layers | fixed token budget; LM can stay frozen | Flamingo |\n| Q-Former | learned query tokens in the input | cheap; lossy for fine text | BLIP-2 |\n| MLP projector | every patch token in the input | simple; token-hungry | LLaVA-1.5 |\n| Visual expert | separate weights in each layer | deep fusion; more parameters | CogVLM |",
+      "open_problems": [
+        "Whether encoder-free early fusion beats a pretrained encoder at budgets labs actually train, not only in extrapolation.",
+        "Adding vision without eroding the LLM's text skills; some reports find gains, but they are not guaranteed.",
+        "Head-to-head connector comparisons are confounded by data, resolution and training budget."
+      ]
+    },
+    {
+      "id": "instruction-tuning-open-models",
+      "title": "Visual instruction tuning, data and open model families",
+      "takeaway": "LLaVA's recipe of a projector plus instruction tuning on synthetic conversations became the template; most progress since has come from better data, resolution handling, scale and post-training, now concentrated in a few open families.",
+      "body_md": "**The 2023 wave.** LLaVA used text-only GPT-4 to turn image annotations into multimodal instruction-following data and connected a vision encoder to an LLM, training the projection and the LLM on that data; it reported an 85.1% relative score against GPT-4 on synthetic instructions and, combined with GPT-4, 92.53% on ScienceQA [@liu2023visual]. Within weeks, MiniGPT-4 aligned a frozen encoder to the Vicuna LLM with a single projection layer [@zhu2023minigpt4], mPLUG-Owl trained a visual abstractor against a frozen LLM and then LoRA-tuned the LLM [@ye2023mplugowl], and InstructBLIP converted 26 public datasets to instruction format, added an instruction-aware Q-Former to BLIP-2 and reached state-of-the-art zero-shot results on 13 held-out sets [@dai2023instructblip]. LLaVA-1.5 then settled the template [@liu2023improved].\n\n**Data became the main lever.** ShareGPT4V showed that caption quality drives alignment: 100K GPT-4V captions, expanded to 1.2M by a captioner trained on them, improved both pretraining and fine-tuning [@chen2023sharegpt4v]. Molmo and its PixMo data avoided distilling from proprietary VLMs: human-collected detailed captions, free-form Q&A and 2D pointing data trained a 72B model that outperformed Claude 3.5 Sonnet and Gemini 1.5 Pro and Flash, second only to GPT-4o in the authors' evaluation [@deitke2024molmo]. Idefics2 was released together with the datasets created for its training, including the instruction collection The Cauldron [@laurencon2024matters]. LLaVA-NeXT raised input resolution to four times the pixels with an improved data mix, using 1.3M samples and about a day on 32 GPUs [@liu2024llavanext], and LLaVA-OneVision merged the line into one family for single-image, multi-image and video [@li2024llavaonevision].\n\n**Open families, 2024-2026.** The Qwen line added naive dynamic resolution and M-RoPE [@wang2024qwen2vl], then a native-resolution ViT trained from scratch with window attention, box and point localization and document parsing [@bai2025qwen25vl], then dense and MoE models with a native 256K interleaved context, interleaved-MRoPE and DeepStack multi-level ViT features [@bai2025qwen3vl]. InternVL scaled a 6B encoder and tiling [@chen2024far]; InternVL3.5 added Cascade RL and a Visual Resolution Router, reporting +16.0% reasoning and a 4.05x inference speedup over InternVL3 [@wang2025internvl35]. Other families made distinct bets: PaliGemma, a transfer-first 3B base on SigLIP-So400m and Gemma-2B [@beyer2024paligemma]; Pixtral, a 12B model whose encoder is trained from scratch for native resolution and which outperforms Llama-3.2 90B while 7x smaller [@agrawal2024pixtral]; Gemma 3, vision in 1-27B open models with 128K context [@gemmateam2025gemma3]; Kimi-VL, an MoE decoder activating 2.8B parameters with the native-resolution MoonViT [@kimiteam2025kimivl]; NVIDIA's Eagle, built on encoder mixtures [@shi2024eagle]; and GLM-4.5V, with RL-heavy post-training [@glmvteam2025glm45v]. Closed systems disclose less: the GPT-4V system card documents safety evaluations for image inputs, not architecture [@openai2023gpt4v], and the Gemini report presents one family spanning image, audio, video and text that improved the state of the art on all 20 multimodal benchmarks it examined [@geminiteam2023gemini].\n\n**What converged (our reading).** A SigLIP- or InternViT-class encoder at dynamic resolution, an MLP connector, staged training (connector alignment; broad pretraining on captions, interleaved, OCR and grounding data; instruction tuning; then preference or RL post-training), and increasingly MoE decoders. Differences between families now come mostly from data and post-training rather than architecture, and self-reported benchmark tables make fine-grained ranking unreliable.",
+      "open_problems": [
+        "Open-data recipes still trail the best open-weight models, most of which distill from proprietary VLMs.",
+        "Cross-family comparison relies on self-reported, overlapping benchmark suites.",
+        "Which training stages should unfreeze the encoder, and how much, remains empirical."
+      ]
+    },
+    {
+      "id": "high-resolution",
+      "title": "High resolution and the visual token budget",
+      "takeaway": "Fine detail needs pixels and pixels cost tokens: models moved from fixed 224-336 pixel inputs to tiling and native dynamic resolution, and now spend as much effort pruning, compressing and ordering visual tokens as adding them.",
+      "body_md": "Low, fixed input resolution was a main reason early VLMs failed on text, charts and small objects. MM1 found that image resolution and visual token count, together with the image encoder, have substantial impact [@mckinzie2024mm1], and the LLaVA-NeXT authors report that higher resolution also reduces hallucinated visual content [@liu2024llavanext].\n\n**Tiling.** The first fix kept a fixed-resolution encoder and cut the image into tiles. LLaVA-NeXT's AnyRes picks a grid such as 2x2 or 1x{2,3,4}, supporting up to 672x672, 336x1344 and 1344x336 inputs, four times the pixels of LLaVA-1.5 [@liu2024llavanext]. InternVL 1.5 generalized this to 1-40 tiles of 448x448 chosen by aspect ratio, for inputs up to 4K [@chen2024far]. NVLM added 1-D tile tags so the LLM knows where each tile sits, which significantly helped OCR and reasoning [@dai2024nvlm]. Tiling works with any encoder, but objects can be split across tile borders and the token count grows with the number of tiles (our reading).\n\n**Native dynamic resolution.** The second fix changes the encoder. Qwen2-VL maps an image at its own resolution to a variable number of tokens and uses M-RoPE to give each token height, width and time positions [@wang2024qwen2vl]. Qwen2.5-VL trained such a ViT from scratch with window attention to keep cost down [@bai2025qwen25vl]; Pixtral [@agrawal2024pixtral] and Kimi-VL's MoonViT, which reports 83.2 on InfoVQA [@kimiteam2025kimivl], follow the same route, and SigLIP 2 offers aspect-preserving variants [@tschannen2025siglip]. Pix2Struct's variable-resolution input anticipated this for documents [@lee2022pix2struct]. Native resolution avoids seams and distortion; its cost is encoder attention that grows with image area.\n\n**Spending fewer tokens.** Visual tokens often outnumber text tokens, so compression is now a design axis. Connectors such as the Q-Former and the Perceiver resampler fix the budget by construction [@li2023blip2; @alayrac2022flamingo]. FastV found attention over visual tokens extremely inefficient in deep LLM layers and pruned them after layer 2, cutting LLaVA-1.5-13B FLOPs by 45% without sacrificing performance on its image and video tasks [@chen2024image]. InternVL3.5's Visual Resolution Router adjusts the resolution of visual tokens per input [@wang2025internvl35]. DeepSeek-OCR took compression furthest: decoding text from vision tokens reached 97% precision below 10x compression and about 60% at 20x, and it beat GOT-OCR2.0 on OmniDocBench with 100 vision tokens per page [@wei2025deepseekocr]. Its successor questions the raster-scan order in which tokens reach the LLM and lets the encoder reorder them by image semantics [@wei2026deepseekocr2].\n\n| Strategy | Example | Visual tokens scale with | Main risk |\n|---|---|---|---|\n| Fixed resolution | LLaVA-1.5 | constant | misses small text |\n| Tiling | LLaVA-NeXT, InternVL 1.5 | number of tiles | seams, cost |\n| Native resolution | Qwen2-VL, Pixtral | image area | encoder cost |\n| Pruning or compression | FastV, DeepSeek-OCR | a set budget | dropping needed detail |",
+      "open_problems": [
+        "Choosing how many tokens an image needs for a given question; resolution routers are an early step.",
+        "Training-free pruning is mostly validated on short QA; its effect on dense OCR and multi-image inputs is less clear.",
+        "Optical compression of long text loses accuracy steeply beyond about 10x."
+      ]
+    },
+    {
+      "id": "native-unified",
+      "title": "Native and unified multimodal models",
+      "takeaway": "Models that both understand and generate images split into discrete-token autoregression, autoregression plus diffusion, and decoupled-encoder designs; their lasting effect is the shift toward natively multimodal pretraining.",
+      "body_md": "Most VLMs only read images. A parallel line trains one model to read and write them, which forces a choice of how to represent images inside the transformer.\n\n**Everything as discrete tokens.** Chameleon quantizes images into tokens and trains one early-fusion transformer over arbitrary image-text sequences; it needed a dedicated recipe for stable training and alignment, and in human judgments of long-form mixed-modal generation it matched or exceeded much larger models such as Gemini Pro and GPT-4V [@chameleonteam2024chameleon]. Emu3 used next-token prediction alone across images, text and video and reported surpassing SDXL in generation and LLaVA-1.6 in perception, without diffusion or compositional parts [@wang2024emu3].\n\n**Autoregression plus diffusion.** Transfusion trains one transformer with next-token loss on text and diffusion loss on continuous image patches; at up to 7B parameters and 2T tokens it scaled significantly better than modeling discrete image tokens, and modality-specific layers let it compress each image to 16 patches [@zhou2024transfusion]. Show-o mixes autoregressive and discrete-diffusion modeling in one transformer and matches specialist models of equal or larger size [@xie2024showo].\n\n**Decoupled encoders.** Understanding needs semantic features and generation needs reconstructable ones, and a single encoder serves both poorly. Janus gives each task its own visual pathway into one shared transformer, which alleviates that conflict [@wu2024janus]. BAGEL, an open decoder-only model pretrained on trillions of interleaved text, image, video and web tokens, reports emerging abilities as data grows, from free-form image manipulation to future-frame prediction and world navigation [@deng2025emerging].\n\n**From unified models to native pretraining.** The broader legacy is architectural. Kosmos-1 had already trained a perception model from scratch on interleaved web data [@huang2023language], and Gemini presented one family spanning image, audio, video and text [@geminiteam2023gemini]. Scaling-law work found no inherent advantage of late fusion over early fusion [@shukor2025scaling]; encoder-free models are predicted to catch up with encoder-based ones as compute grows [@chen2026far]; and in February 2026 a flagship open-weight model adopted early text-vision fusion [@qwenteam2026qwen35].\n\n**Trade-offs (our reading).** Discrete tokenizers make generation and sequence modeling uniform but lose the detail needed for OCR-grade understanding; continuous features help understanding but complicate generation; decoupled encoders work well but give up a single shared representation. Autoregressive image decoding is slow, and interleaved generation lacks agreed benchmarks. For pure image understanding, the strongest systems in this review are still encoder-based VLMs, so unified models matter most where generation or editing is required.",
+      "open_problems": [
+        "Whether generation training helps understanding, or the reverse, at matched compute.",
+        "A single visual representation that serves both reconstruction and semantics.",
+        "Agreed benchmarks for interleaved image-text generation."
+      ]
+    },
+    {
+      "id": "documents-grounding",
+      "title": "Documents, OCR and grounding",
+      "takeaway": "Reading text and pointing at things became built-in VLM skills: OCR-free document models fed into general VLMs and compact OCR specialists that now serve as data engines, while grounding moved from external detectors to coordinates written as text.",
+      "body_md": "**OCR-free document understanding.** Donut read document images end to end without an OCR engine, avoiding OCR's cost, its inflexibility across languages and document types, and error propagation [@kim2021ocrfree]. Pix2Struct pretrained by parsing masked web screenshots into simplified HTML, rendered prompts directly onto the image, and set the state of the art on six of nine tasks across documents, illustrations, user interfaces and natural images [@lee2022pix2struct]. Nougat converted scientific PDF pages into markup [@blecher2023nougat], and GOT-OCR 2.0 treated text, formulas, tables, charts and sheet music as characters for one 580M-parameter end-to-end model with region-level interactive OCR [@wei2024general].\n\n**General VLMs absorb OCR.** As resolution rose, general VLMs became strong readers. With an 8B LLM, Perception Encoder reports 94.6 on DocVQA [@bolya2025perception], above the 94.36% human accuracy given in the DocVQA paper [@mathew2020docvqa], and Qwen2.5-VL lists robust document parsing among its main gains [@bai2025qwen25vl]. Text-centric benchmarks such as TextVQA [@singh2019towards], DocVQA [@mathew2020docvqa], ChartQA [@masry2022chartqa] and OCRBench, which spans 29 datasets [@liu2023ocrbench], now appear in almost every model report (our reading).\n\n**OCR VLMs as data engines (2025-2026).** Document parsing became a source of LLM pretraining tokens. olmOCR fine-tuned a 7B VLM on 260,000 pages from over 100,000 PDFs and converts a million pages for about 176 USD, against over 6,240 USD with GPT-4o [@poznanski2025olmocr]. DeepSeek-OCR framed OCR as optical compression and reports 200k+ pages per day on one A100-40G [@wei2025deepseekocr]; DeepSeek-OCR 2 reorders visual tokens by image semantics rather than raster order, aimed at complex layouts [@wei2026deepseekocr2]. Compact specialists now compete with general VLMs on parsing cost (our reading).\n\n**Grounding and referring.** Kosmos-2 wrote referring expressions as Markdown links to location tokens and trained on grounded image-text pairs (GrIT) [@peng2023kosmos2]. Shikra showed that coordinates can simply be natural-language numbers, with no extra vocabulary, position encoder or detection module [@chen2023shikra]; most later models follow this pattern (our reading), including Qwen2.5-VL's boxes and points [@bai2025qwen25vl]. Ferret combined discrete coordinates with continuous region features to refer to free-form shapes, trained on 1.1M GRIT samples with 95K hard negatives, and reports less object hallucination [@you2023ferret]. PixMo added 2D pointing data [@deitke2024molmo], Visual-RFT uses IoU as a verifiable RL reward for detection [@liu2025visualrft], and DeepEyes uses its own grounding to zoom while reasoning [@zheng2025deepeyes]. When localization accuracy matters more than generality, a VLM can call a detector as a tool: Grounding DINO finds objects named in free text and reaches 52.5 AP zero-shot on COCO [@liu2023grounding].",
+      "open_problems": [
+        "DocVQA-style QA is saturated; page-level parsing with tables, formulas and reading order is where models still differ.",
+        "Coordinate formats (normalized, absolute, special tokens) differ across models and hurt transfer.",
+        "Long multi-page documents strain context even with optical compression."
+      ]
+    },
+    {
+      "id": "multimodal-reasoning",
+      "title": "Multimodal reasoning: chain-of-thought and reinforcement learning",
+      "takeaway": "After DeepSeek-R1, VLM reasoning moved from supervised chain-of-thought to RL with verifiable rewards, which helps most where answers can be checked, and \"thinking with images\" brings visual actions such as zooming into the reasoning loop.",
+      "body_md": "**Supervised chain-of-thought.** Multimodal-CoT split reasoning into rationale generation and answer inference, so that answers could build on rationales grounded in the image; a model under 1B parameters reached the state of the art on ScienceQA [@zhang2023multimodal]. Through 2024 most reasoning gains came from supervised rationales distilled from stronger models (our reading).\n\n**RL with verifiable rewards (2025).** DeepSeek-R1-style training reached VLMs within weeks. Visual-RFT samples several responses per input and scores them with task-specific verifiable rewards, such as IoU for object detection, then updates the policy with GRPO; one-shot fine-grained classification improved by 24.3% with about 100 samples [@liu2025visualrft]. Vision-R1 built a 200K multimodal chain-of-thought cold-start set by bridging images to text for DeepSeek-R1, then ran GRPO with progressive thinking suppression to curb overthinking; the 7B model reached 73.5% on MathVista, 0.4 points below OpenAI o1, and the 72B model 78.2% [@huang2025visionr1].\n\nProduction families made RL a standard stage. The GLM-4.1V-Thinking report argues that large-scale pretraining sets the ceiling and that RL with curriculum sampling reaches it across STEM, video, grounding, GUI agents and long documents; its 9B thinking model beat Qwen2.5-VL-72B on 29 benchmarks [@glmvteam2025glm45v]. Kimi-VL-Thinking-2506 combined long chain-of-thought SFT with RL and reports 64.0 on MMMU and 80.1 on MathVista while activating 2.8B decoder parameters [@kimiteam2025kimivl]. InternVL3.5 runs offline and then online RL in its Cascade RL stage [@wang2025internvl35].\n\n**Thinking with images.** Text-only reasoning chains can drift away from the image. DeepEyes trains a model end to end with RL, without cold-start SFT, to ground and zoom into regions during reasoning, using its own grounding ability rather than external tools; it reports gains in perception, grounding, hallucination and math [@zheng2025deepeyes].\n\n**Limits (our reading).** RL helps most where answers can be checked automatically: math, counting, multiple choice and box IoU. Open-ended description has no verifier, so gains there rely on learned reward models, with the reward-hacking risk that factually augmented rewards were designed to reduce [@sun2023aligning]. Benchmark gains can also reflect text-side shortcuts: MMMU-Pro removed text-answerable questions and saw scores fall by 16.8-26.9%, while chain-of-thought generally helped [@yue2024mmmupro]. MathVista, where GPT-4V scored 49.9% at release [@lu2023mathvista], and MMMU [@yue2023mmmu] remain the main yardsticks for this work. Long reasoning chains also add latency, a real cost for interactive use.",
+      "open_problems": [
+        "Rewards for open-ended visual tasks without checkable answers.",
+        "Separating better perception from better test-taking in RL gains.",
+        "Latency and cost of long visual reasoning chains in deployment."
+      ]
+    },
+    {
+      "id": "hallucination-evaluation",
+      "title": "Hallucination, alignment and evaluation",
+      "takeaway": "VLMs describe things that are not in the image largely because of language priors; dedicated probes and preference training reduce this, and benchmark design has had to fight the same priors because many questions can be answered without looking.",
+      "body_md": "**Measuring hallucination.** CHAIR scored how many objects mentioned in a caption are absent from the image; it found that captioners with the best standard metrics do not always hallucinate less, and that heavy hallucinators make errors driven by language priors [@rohrbach2018object]. POPE recast the problem as polling yes/no questions for large VLMs and found that objects frequent or co-occurring in instruction data are especially prone to be hallucinated [@li2023evaluating]. HallusionBench targets language hallucination entangled with visual illusion: on 346 images and 1,129 expert-written questions, GPT-4V reached 31.42% question-pair accuracy and every other evaluated model stayed below 16% [@guan2023hallusionbench].\n\n**Reducing it.** LLaVA-RLHF was the first LMM trained with RLHF; it fed captions and ground-truth options into the reward model to curb reward hacking, reached 94% of text-only GPT-4 on LLaVA-Bench and improved MMHal-Bench by 60% [@sun2023aligning]. Perception and data help too: higher input resolution [@liu2024llavanext] and grounding data [@you2023ferret] are each reported to reduce hallucination, and the RL-trained DeepEyes reports hallucination gains as a side effect [@zheng2025deepeyes]. Closed-model reports treat these risks mainly as safety evaluations [@openai2023gpt4v].\n\n**Benchmarks and their decay.** Classic benchmarks targeted single skills: VQAv2 paired each question with complementary images so that priors alone fail [@goyal2016making], GQA generated 22M compositional questions from scene graphs [@hudson2019gqa], and TextVQA, DocVQA and ChartQA measured reading [@singh2019towards; @mathew2020docvqa; @masry2022chartqa]. LLM-era suites broadened coverage: MME's 14 perception and cognition subtasks [@fu2023mme], MMBench with CircularEval for steadier multiple-choice scoring [@liu2023mmbench], SEED-Bench's 19K questions over 12 dimensions [@li2023seedbench], OCRBench [@liu2023ocrbench], MathVista's 6,141 problems, where GPT-4V scored 49.9% at release [@lu2023mathvista], and MMMU's 11.5K college-level questions, where GPT-4V and Gemini Ultra scored 56% and 59% [@yue2023mmmu].\n\nTwo problems followed. First, many questions do not need the image: Gemini Pro scored 42.9% on MMMU without visual input, which motivated the 1,500-sample, vision-indispensable MMStar [@chen2024right], and MMMU-Pro filtered text-answerable items and embedded questions in images [@yue2024mmmupro]. Second, scores climb fast. In its February 2026 launch post, Alibaba's Qwen team reports MMMU scores of 85.0 for Qwen3.5 and 87.2 for Gemini 3 Pro and MMMU-Pro scores of 79.0 and 81.0, while the same table reports 12 or less for every listed model on the much harder ZEROBench [@qwenteam2026qwen35]. Most numbers in model reports are self-run, and contamination checks are rare (our reading).",
+      "open_problems": [
+        "Hallucination probes cover object existence well but attributes, relations and counts poorly.",
+        "Benchmark contamination and self-reported scores make leaderboard gaps hard to trust.",
+        "Saturated suites (VQAv2, MME, MMBench) no longer separate frontier models."
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "key": "dosovitskiy2020image",
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "authors": "Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov et al.",
+      "year": 2020,
+      "month": 10,
+      "venue": "ICLR 2021",
+      "arxiv": "2010.11929",
+      "url": "https://arxiv.org/abs/2010.11929",
+      "type": "method",
+      "themes": [
+        "vision-encoders"
+      ],
+      "contribution": "Showed that a plain Transformer over 16x16 image patches matches or beats CNNs when pretrained at scale, giving VLMs their standard encoder backbone.",
+      "milestone": true
+    },
+    {
+      "key": "radford2021learning",
+      "title": "Learning Transferable Visual Models From Natural Language Supervision",
+      "authors": "Alec Radford, Jong Wook Kim, Chris Hallacy et al.",
+      "year": 2021,
+      "month": 2,
+      "venue": "ICML 2021",
+      "arxiv": "2103.00020",
+      "url": "https://arxiv.org/abs/2103.00020",
+      "type": "method",
+      "themes": [
+        "vision-encoders"
+      ],
+      "contribution": "Trained image and text encoders contrastively on 400M web image-text pairs, enabling zero-shot transfer and becoming the default VLM vision encoder.",
+      "milestone": true
+    },
+    {
+      "key": "jia2021scaling",
+      "title": "Scaling Up Visual and Vision-Language Representation Learning With Noisy Text Supervision",
+      "authors": "Chao Jia, Yinfei Yang, Ye Xia et al.",
+      "year": 2021,
+      "month": 2,
+      "venue": "ICML 2021",
+      "arxiv": "2102.05918",
+      "url": "https://arxiv.org/abs/2102.05918",
+      "type": "method",
+      "themes": [
+        "vision-encoders"
+      ],
+      "contribution": "ALIGN: showed that a larger but noisier alt-text corpus compensates for noise in contrastive dual-encoder training.",
+      "milestone": false
+    },
+    {
+      "key": "zhai2023sigmoid",
+      "title": "Sigmoid Loss for Language Image Pre-Training",
+      "authors": "Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "ICCV 2023",
+      "arxiv": "2303.15343",
+      "url": "https://arxiv.org/abs/2303.15343",
+      "type": "method",
+      "themes": [
+        "vision-encoders"
+      ],
+      "contribution": "SigLIP: replaced the batch-wide softmax with a pairwise sigmoid loss, decoupling the loss from batch size; its encoders are a common VLM front end.",
+      "milestone": true
+    },
+    {
+      "key": "tschannen2025siglip",
+      "title": "SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features",
+      "authors": "Michael Tschannen, Alexey Gritsenko, Xiao Wang et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2502.14786",
+      "url": "https://arxiv.org/abs/2502.14786",
+      "type": "model",
+      "themes": [
+        "vision-encoders",
+        "high-resolution"
+      ],
+      "contribution": "Added captioning, self-distillation, masked prediction and online data curation to sigmoid-loss training, improving dense features and adding native-aspect-ratio variants.",
+      "milestone": false
+    },
+    {
+      "key": "sun2023evaclip",
+      "title": "EVA-CLIP: Improved Training Techniques for CLIP at Scale",
+      "authors": "Quan Sun, Yuxin Fang, Ledell Wu et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2303.15389",
+      "url": "https://arxiv.org/abs/2303.15389",
+      "type": "model",
+      "themes": [
+        "vision-encoders"
+      ],
+      "contribution": "Scaled CLIP training with improved techniques, reaching 82.0% zero-shot ImageNet top-1 with a 5.0B-parameter model.",
+      "milestone": false
+    },
+    {
+      "key": "oquab2023dinov2",
+      "title": "DINOv2: Learning Robust Visual Features without Supervision",
+      "authors": "Maxime Oquab, Timothée Darcet, Théo Moutakanni et al.",
+      "year": 2023,
+      "month": 4,
+      "venue": "TMLR 2024",
+      "arxiv": "2304.07193",
+      "url": "https://arxiv.org/abs/2304.07193",
+      "type": "method",
+      "themes": [
+        "vision-encoders"
+      ],
+      "contribution": "Showed self-supervised pretraining on curated data yields general image- and pixel-level features that beat OpenCLIP on most benchmarks.",
+      "milestone": true
+    },
+    {
+      "key": "simeoni2025dinov3",
+      "title": "DINOv3",
+      "authors": "Oriane Siméoni, Huy V. Vo, Maximilian Seitzer et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2508.10104",
+      "url": "https://arxiv.org/abs/2508.10104",
+      "type": "model",
+      "themes": [
+        "vision-encoders"
+      ],
+      "contribution": "Scaled self-supervised training and introduced Gram anchoring to keep dense feature maps from degrading during long training.",
+      "milestone": false
+    },
+    {
+      "key": "ranzinger2023amradio",
+      "title": "AM-RADIO: Agglomerative Vision Foundation Model -- Reduce All Domains Into One",
+      "authors": "Mike Ranzinger, Greg Heinrich, Jan Kautz et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "CVPR 2024",
+      "arxiv": "2312.06709",
+      "url": "https://arxiv.org/abs/2312.06709",
+      "type": "method",
+      "themes": [
+        "vision-encoders"
+      ],
+      "contribution": "Distilled CLIP, DINOv2 and SAM into one agglomerative encoder that keeps each teacher's strengths.",
+      "milestone": false
+    },
+    {
+      "key": "fini2024multimodal",
+      "title": "Multimodal Autoregressive Pre-training of Large Vision Encoders",
+      "authors": "Enrico Fini, Mustafa Shukor, Xiujun Li et al.",
+      "year": 2024,
+      "month": 11,
+      "venue": "CVPR 2025",
+      "arxiv": "2411.14402",
+      "url": "https://arxiv.org/abs/2411.14402",
+      "type": "method",
+      "themes": [
+        "vision-encoders"
+      ],
+      "contribution": "AIMv2: pretrained vision encoders with a multimodal decoder that autoregressively generates image patches and text, outperforming CLIP and SigLIP for multimodal understanding.",
+      "milestone": false
+    },
+    {
+      "key": "bolya2025perception",
+      "title": "Perception Encoder: The best visual embeddings are not at the output of the network",
+      "authors": "Daniel Bolya, Po-Yao Huang, Peize Sun et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "NeurIPS 2025",
+      "arxiv": "2504.13181",
+      "url": "https://arxiv.org/abs/2504.13181",
+      "type": "model",
+      "themes": [
+        "vision-encoders",
+        "documents-grounding"
+      ],
+      "contribution": "Perception Encoder: showed a tuned contrastive recipe yields strong general features that sit in intermediate layers, with alignment methods to extract them.",
+      "milestone": false
+    },
+    {
+      "key": "schuhmann2022laion5b",
+      "title": "LAION-5B: An open large-scale dataset for training next generation image-text models",
+      "authors": "Christoph Schuhmann, Romain Beaumont, Richard Vencu et al.",
+      "year": 2022,
+      "month": 10,
+      "venue": "NeurIPS 2022 (Datasets and Benchmarks)",
+      "arxiv": "2210.08402",
+      "url": "https://arxiv.org/abs/2210.08402",
+      "type": "dataset",
+      "themes": [
+        "vision-encoders"
+      ],
+      "contribution": "Released 5.85B CLIP-filtered image-text pairs, the open data behind many CLIP replications.",
+      "milestone": false
+    },
+    {
+      "key": "gadre2023datacomp",
+      "title": "DataComp: In search of the next generation of multimodal datasets",
+      "authors": "Samir Yitzhak Gadre, Gabriel Ilharco, Alex Fang et al.",
+      "year": 2023,
+      "month": 4,
+      "venue": "NeurIPS 2023 (Datasets and Benchmarks)",
+      "arxiv": "2304.14108",
+      "url": "https://arxiv.org/abs/2304.14108",
+      "type": "dataset",
+      "themes": [
+        "vision-encoders"
+      ],
+      "contribution": "Made image-text dataset design a benchmark over a 12.8B-pair pool; filtering alone beat OpenAI CLIP ViT-L/14 at equal compute.",
+      "milestone": false
+    },
+    {
+      "key": "tsimpoukelli2021multimodal",
+      "title": "Multimodal Few-Shot Learning with Frozen Language Models",
+      "authors": "Maria Tsimpoukelli, Jacob Menick, Serkan Cabi et al.",
+      "year": 2021,
+      "month": 6,
+      "venue": "NeurIPS 2021",
+      "arxiv": "2106.13884",
+      "url": "https://arxiv.org/abs/2106.13884",
+      "type": "method",
+      "themes": [
+        "connectors-fusion"
+      ],
+      "contribution": "Frozen: trained a vision encoder to prefix a frozen language model, showing few-shot multimodal learning from interleaved prompts.",
+      "milestone": false
+    },
+    {
+      "key": "wang2021simvlm",
+      "title": "SimVLM: Simple Visual Language Model Pretraining with Weak Supervision",
+      "authors": "Zirui Wang, Jiahui Yu, Adams Wei Yu et al.",
+      "year": 2021,
+      "month": 8,
+      "venue": "ICLR 2022",
+      "arxiv": "2108.10904",
+      "url": "https://arxiv.org/abs/2108.10904",
+      "type": "method",
+      "themes": [
+        "connectors-fusion"
+      ],
+      "contribution": "Pretrained a vision-language model end to end with a single prefix-LM objective on weakly supervised web data.",
+      "milestone": false
+    },
+    {
+      "key": "alayrac2022flamingo",
+      "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
+      "authors": "Jean-Baptiste Alayrac, Jeff Donahue, Pauline Luc et al.",
+      "year": 2022,
+      "month": 4,
+      "venue": "NeurIPS 2022",
+      "arxiv": "2204.14198",
+      "url": "https://arxiv.org/abs/2204.14198",
+      "type": "model",
+      "themes": [
+        "connectors-fusion"
+      ],
+      "contribution": "Bridged frozen vision and language models with a resampler and cross-attention, enabling in-context few-shot learning on interleaved image-text input.",
+      "milestone": true
+    },
+    {
+      "key": "yu2022coca",
+      "title": "CoCa: Contrastive Captioners are Image-Text Foundation Models",
+      "authors": "Jiahui Yu, Zirui Wang, Vijay Vasudevan et al.",
+      "year": 2022,
+      "month": 5,
+      "venue": "TMLR 2022",
+      "arxiv": "2205.01917",
+      "url": "https://arxiv.org/abs/2205.01917",
+      "type": "method",
+      "themes": [
+        "connectors-fusion",
+        "vision-encoders"
+      ],
+      "contribution": "Unified contrastive and captioning objectives in one image-text encoder-decoder.",
+      "milestone": false
+    },
+    {
+      "key": "li2022blip",
+      "title": "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation",
+      "authors": "Junnan Li, Dongxu Li, Caiming Xiong et al.",
+      "year": 2022,
+      "month": 1,
+      "venue": "ICML 2022",
+      "arxiv": "2201.12086",
+      "url": "https://arxiv.org/abs/2201.12086",
+      "type": "method",
+      "themes": [
+        "connectors-fusion"
+      ],
+      "contribution": "Introduced caption bootstrapping (a captioner plus a filter) to clean noisy web pairs for unified understanding and generation pretraining.",
+      "milestone": false
+    },
+    {
+      "key": "li2023blip2",
+      "title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models",
+      "authors": "Junnan Li, Dongxu Li, Silvio Savarese et al.",
+      "year": 2023,
+      "month": 1,
+      "venue": "ICML 2023",
+      "arxiv": "2301.12597",
+      "url": "https://arxiv.org/abs/2301.12597",
+      "type": "method",
+      "themes": [
+        "connectors-fusion"
+      ],
+      "contribution": "Bridged a frozen image encoder and a frozen LLM with a lightweight Querying Transformer (Q-Former), beating Flamingo-80B on zero-shot VQAv2 with 54x fewer trainable parameters.",
+      "milestone": true
+    },
+    {
+      "key": "chen2022pali",
+      "title": "PaLI: A Jointly-Scaled Multilingual Language-Image Model",
+      "authors": "Xi Chen, Xiao Wang, Soravit Changpinyo et al.",
+      "year": 2022,
+      "month": 9,
+      "venue": "ICLR 2023",
+      "arxiv": "2209.06794",
+      "url": "https://arxiv.org/abs/2209.06794",
+      "type": "model",
+      "themes": [
+        "connectors-fusion",
+        "vision-encoders"
+      ],
+      "contribution": "Scaled vision and language components jointly, with a 4B-parameter ViT and 10B multilingual image-text examples.",
+      "milestone": false
+    },
+    {
+      "key": "huang2023language",
+      "title": "Language Is Not All You Need: Aligning Perception with Language Models",
+      "authors": "Shaohan Huang, Li Dong, Wenhui Wang et al.",
+      "year": 2023,
+      "month": 2,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2302.14045",
+      "url": "https://arxiv.org/abs/2302.14045",
+      "type": "model",
+      "themes": [
+        "connectors-fusion",
+        "native-unified"
+      ],
+      "contribution": "Kosmos-1: trained a multimodal LLM from scratch on interleaved web data, with in-context learning and OCR-free text reading.",
+      "milestone": false
+    },
+    {
+      "key": "liu2023visual",
+      "title": "Visual Instruction Tuning",
+      "authors": "Haotian Liu, Chunyuan Li, Qingyang Wu et al.",
+      "year": 2023,
+      "month": 4,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2304.08485",
+      "url": "https://arxiv.org/abs/2304.08485",
+      "type": "method",
+      "themes": [
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "LLaVA: introduced visual instruction tuning with GPT-4-generated multimodal instruction data and the encoder-projector-LLM template.",
+      "milestone": true
+    },
+    {
+      "key": "liu2023improved",
+      "title": "Improved Baselines with Visual Instruction Tuning",
+      "authors": "Haotian Liu, Chunyuan Li, Yuheng Li et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "CVPR 2024",
+      "arxiv": "2310.03744",
+      "url": "https://arxiv.org/abs/2310.03744",
+      "type": "method",
+      "themes": [
+        "instruction-tuning-open-models",
+        "connectors-fusion"
+      ],
+      "contribution": "LLaVA-1.5: an MLP projector, a 336-pixel CLIP encoder and academic VQA data gave a strong, cheap baseline (1.2M public samples, about a day on 8 A100s).",
+      "milestone": true
+    },
+    {
+      "key": "dai2023instructblip",
+      "title": "InstructBLIP: Towards General-purpose Vision-Language Models with Instruction Tuning",
+      "authors": "Wenliang Dai, Junnan Li, Dongxu Li et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2305.06500",
+      "url": "https://arxiv.org/abs/2305.06500",
+      "type": "method",
+      "themes": [
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "Converted 26 datasets to instruction format on BLIP-2 with an instruction-aware Q-Former, improving zero-shot results on held-out tasks.",
+      "milestone": false
+    },
+    {
+      "key": "zhu2023minigpt4",
+      "title": "MiniGPT-4: Enhancing Vision-Language Understanding with Advanced Large Language Models",
+      "authors": "Deyao Zhu, Jun Chen, Xiaoqian Shen et al.",
+      "year": 2023,
+      "month": 4,
+      "venue": "ICLR 2024",
+      "arxiv": "2304.10592",
+      "url": "https://arxiv.org/abs/2304.10592",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "Aligned a frozen visual encoder to the Vicuna LLM with one projection layer, reproducing several GPT-4-style multimodal abilities.",
+      "milestone": false
+    },
+    {
+      "key": "ye2023mplugowl",
+      "title": "mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality",
+      "authors": "Qinghao Ye, Haiyang Xu, Guohai Xu et al.",
+      "year": 2023,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2304.14178",
+      "url": "https://arxiv.org/abs/2304.14178",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "Added vision to an LLM through modular training of a visual abstractor, then LoRA tuning of the LLM.",
+      "milestone": false
+    },
+    {
+      "key": "liu2024llavanext",
+      "title": "LLaVA-NeXT: Improved reasoning, OCR, and world knowledge",
+      "authors": "Haotian Liu, Chunyuan Li, Yuheng Li et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "Blog post",
+      "arxiv": null,
+      "url": "https://llava-vl.github.io/blog/2024-01-30-llava-next/",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models",
+        "high-resolution"
+      ],
+      "contribution": "LLaVA-NeXT: introduced AnyRes tiling (4x the pixels of LLaVA-1.5) and an improved instruction mix, trained on 1.3M samples in about a day on 32 GPUs.",
+      "milestone": false
+    },
+    {
+      "key": "li2024llavaonevision",
+      "title": "LLaVA-OneVision: Easy Visual Task Transfer",
+      "authors": "Bo Li, Yuanhan Zhang, Dong Guo et al.",
+      "year": 2024,
+      "month": 8,
+      "venue": "TMLR",
+      "arxiv": "2408.03326",
+      "url": "https://arxiv.org/abs/2408.03326",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "Consolidated the LLaVA-NeXT line into one open model family for single-image, multi-image and video tasks.",
+      "milestone": false
+    },
+    {
+      "key": "chen2023sharegpt4v",
+      "title": "ShareGPT4V: Improving Large Multi-Modal Models with Better Captions",
+      "authors": "Lin Chen, Jinsong Li, Xiaoyi Dong et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "ECCV 2024",
+      "arxiv": "2311.12793",
+      "url": "https://arxiv.org/abs/2311.12793",
+      "type": "dataset",
+      "themes": [
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "Released 1.2M highly descriptive captions seeded from 100K GPT-4V captions, showing caption quality drives modality alignment.",
+      "milestone": false
+    },
+    {
+      "key": "dai2024nvlm",
+      "title": "NVLM: Open Frontier-Class Multimodal LLMs",
+      "authors": "Wenliang Dai, Nayeon Lee, Boxin Wang et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2409.11402",
+      "url": "https://arxiv.org/abs/2409.11402",
+      "type": "model",
+      "themes": [
+        "connectors-fusion",
+        "high-resolution"
+      ],
+      "contribution": "NVLM: compared decoder-only and cross-attention VLMs at frontier scale, proposed a hybrid and 1-D tile tags, and found data quality and diversity matter more than scale.",
+      "milestone": false
+    },
+    {
+      "key": "mckinzie2024mm1",
+      "title": "MM1: Methods, Analysis & Insights from Multimodal LLM Pre-training",
+      "authors": "Brandon McKinzie, Zhe Gan, Jean-Philippe Fauconnier et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2403.09611",
+      "url": "https://arxiv.org/abs/2403.09611",
+      "type": "model",
+      "themes": [
+        "connectors-fusion",
+        "high-resolution"
+      ],
+      "contribution": "MM1: ablated MLLM pretraining choices, finding encoder, resolution and visual token count matter far more than connector design.",
+      "milestone": false
+    },
+    {
+      "key": "laurencon2024matters",
+      "title": "What matters when building vision-language models?",
+      "authors": "Hugo Laurençon, Léo Tronchon, Matthieu Cord et al.",
+      "year": 2024,
+      "month": 5,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2405.02246",
+      "url": "https://arxiv.org/abs/2405.02246",
+      "type": "model",
+      "themes": [
+        "connectors-fusion",
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "Idefics2: controlled experiments on VLM design choices, released as an 8B open VLM with the datasets created for its training.",
+      "milestone": false
+    },
+    {
+      "key": "shukor2025scaling",
+      "title": "Scaling Laws for Native Multimodal Models",
+      "authors": "Mustafa Shukor, Enrico Fini, Victor Guilherme Turrisi da Costa et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "ICCV 2025",
+      "arxiv": "2504.07951",
+      "url": "https://arxiv.org/abs/2504.07951",
+      "type": "method",
+      "themes": [
+        "connectors-fusion",
+        "native-unified"
+      ],
+      "contribution": "Scaling-law study of 457 native multimodal models: no inherent advantage of late fusion over encoder-free early fusion, and MoE helps early fusion.",
+      "milestone": false
+    },
+    {
+      "key": "grattafiori2024llama",
+      "title": "The Llama 3 Herd of Models",
+      "authors": "Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2407.21783",
+      "url": "https://arxiv.org/abs/2407.21783",
+      "type": "model",
+      "themes": [
+        "connectors-fusion"
+      ],
+      "contribution": "Llama 3 report; adds image, video and speech to Llama 3 through a compositional approach, the basis of the Llama 3.2 Vision models.",
+      "milestone": false
+    },
+    {
+      "key": "chen2026far",
+      "title": "How Far Are We from Removing the Visual Encoder? Scaling Laws for Encoder-Free Multimodal Pretraining",
+      "authors": "Lin Chen, Bolin Ni, Qi Yang et al.",
+      "year": 2026,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2609.35457",
+      "url": "https://arxiv.org/abs/2609.35457",
+      "type": "method",
+      "themes": [
+        "connectors-fusion",
+        "native-unified",
+        "vision-encoders"
+      ],
+      "contribution": "Compared scaling laws of encoder-free and encoder-based MLLMs, predicting encoder-free models catch up at about 10^22 FLOPs.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024far",
+      "title": "How Far Are We to GPT-4V? Closing the Gap to Commercial Multimodal Models with Open-Source Suites",
+      "authors": "Zhe Chen, Weiyun Wang, Hao Tian et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "Science China Information Sciences 2024",
+      "arxiv": "2404.16821",
+      "url": "https://arxiv.org/abs/2404.16821",
+      "type": "model",
+      "themes": [
+        "high-resolution",
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "InternVL 1.5: a continuously trained InternViT-6B encoder plus dynamic tiling (1-40 tiles of 448x448, up to 4K input).",
+      "milestone": true
+    },
+    {
+      "key": "wang2024qwen2vl",
+      "title": "Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution",
+      "authors": "Peng Wang, Shuai Bai, Sinan Tan et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2409.12191",
+      "url": "https://arxiv.org/abs/2409.12191",
+      "type": "model",
+      "themes": [
+        "high-resolution",
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "Qwen2-VL: introduced naive dynamic resolution (a variable number of visual tokens per image) and M-RoPE positions across text, images and video.",
+      "milestone": true
+    },
+    {
+      "key": "chen2024image",
+      "title": "An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models",
+      "authors": "Liang Chen, Haozhe Zhao, Tianyu Liu et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "ECCV 2024",
+      "arxiv": "2403.06764",
+      "url": "https://arxiv.org/abs/2403.06764",
+      "type": "method",
+      "themes": [
+        "high-resolution"
+      ],
+      "contribution": "FastV: found visual tokens get inefficient attention in deep LLM layers and pruned them after layer 2, cutting LLaVA-1.5-13B FLOPs by 45%.",
+      "milestone": false
+    },
+    {
+      "key": "bai2025qwen25vl",
+      "title": "Qwen2.5-VL Technical Report",
+      "authors": "Shuai Bai, Keqin Chen, Xuejing Liu et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "Technical report",
+      "arxiv": "2502.13923",
+      "url": "https://arxiv.org/abs/2502.13923",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models",
+        "high-resolution",
+        "documents-grounding"
+      ],
+      "contribution": "Native dynamic-resolution ViT trained from scratch with window attention, plus box and point localization and document parsing.",
+      "milestone": false
+    },
+    {
+      "key": "bai2025qwen3vl",
+      "title": "Qwen3-VL Technical Report",
+      "authors": "Shuai Bai, Yuxuan Cai, Ruizhe Chen et al.",
+      "year": 2025,
+      "month": 11,
+      "venue": "Technical report",
+      "arxiv": "2511.21631",
+      "url": "https://arxiv.org/abs/2511.21631",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "Dense and MoE VLM family with a native 256K interleaved context, interleaved-MRoPE and DeepStack multi-level ViT features.",
+      "milestone": false
+    },
+    {
+      "key": "qwenteam2026qwen35",
+      "title": "Qwen3.5: Towards Native Multimodal Agents",
+      "authors": "Qwen Team",
+      "year": 2026,
+      "month": 2,
+      "venue": "Blog post (model release)",
+      "arxiv": null,
+      "url": "https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models",
+        "native-unified",
+        "connectors-fusion"
+      ],
+      "contribution": "Qwen3.5-397B-A17B: open-weight flagship described as natively multimodal through early text-vision fusion, reported to beat Qwen3-VL at similar scale.",
+      "milestone": false
+    },
+    {
+      "key": "wang2025internvl35",
+      "title": "InternVL3.5: Advancing Open-Source Multimodal Models in Versatility, Reasoning, and Efficiency",
+      "authors": "Weiyun Wang, Zhangwei Gao, Lixin Gu et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "Technical report",
+      "arxiv": "2508.18265",
+      "url": "https://arxiv.org/abs/2508.18265",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models",
+        "multimodal-reasoning",
+        "high-resolution"
+      ],
+      "contribution": "Added Cascade RL (offline then online), a Visual Resolution Router and decoupled vision-language deployment to the InternVL family.",
+      "milestone": false
+    },
+    {
+      "key": "wang2023cogvlm",
+      "title": "CogVLM: Visual Expert for Pretrained Language Models",
+      "authors": "Weihan Wang, Qingsong Lv, Wenmeng Yu et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2311.03079",
+      "url": "https://arxiv.org/abs/2311.03079",
+      "type": "model",
+      "themes": [
+        "connectors-fusion",
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "Added a trainable visual expert to the attention and FFN layers of a frozen LLM for deep fusion without hurting text ability.",
+      "milestone": false
+    },
+    {
+      "key": "deitke2024molmo",
+      "title": "Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models",
+      "authors": "Matt Deitke, Christopher Clark, Sangho Lee et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "CVPR 2025",
+      "arxiv": "2409.17146",
+      "url": "https://arxiv.org/abs/2409.17146",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models",
+        "documents-grounding"
+      ],
+      "contribution": "Open-weight, open-data VLMs trained on PixMo (human-collected detailed captions, Q&A and 2D pointing) without distilling from proprietary VLMs.",
+      "milestone": false
+    },
+    {
+      "key": "shi2024eagle",
+      "title": "Eagle: Exploring The Design Space for Multimodal LLMs with Mixture of Encoders",
+      "authors": "Min Shi, Fuxiao Liu, Shihao Wang et al.",
+      "year": 2024,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2408.15998",
+      "url": "https://arxiv.org/abs/2408.15998",
+      "type": "model",
+      "themes": [
+        "vision-encoders",
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "Explored mixtures of vision encoders and found simple concatenation of complementary encoders' tokens works as well as complex fusion.",
+      "milestone": false
+    },
+    {
+      "key": "beyer2024paligemma",
+      "title": "PaliGemma: A versatile 3B VLM for transfer",
+      "authors": "Lucas Beyer, Andreas Steiner, André Susano Pinto et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2407.07726",
+      "url": "https://arxiv.org/abs/2407.07726",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "A 3B transfer-oriented VLM built on SigLIP-So400m and Gemma-2B, evaluated on almost 40 tasks.",
+      "milestone": false
+    },
+    {
+      "key": "agrawal2024pixtral",
+      "title": "Pixtral 12B",
+      "authors": "Pravesh Agrawal, Szymon Antoniak, Emma Bou Hanna et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2410.07073",
+      "url": "https://arxiv.org/abs/2410.07073",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models",
+        "high-resolution"
+      ],
+      "contribution": "12B VLM with a vision encoder trained from scratch to take images at native resolution and aspect ratio.",
+      "milestone": false
+    },
+    {
+      "key": "gemmateam2025gemma3",
+      "title": "Gemma 3 Technical Report",
+      "authors": "Gemma Team, Aishwarya Kamath, Johan Ferret et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "Technical report",
+      "arxiv": "2503.19786",
+      "url": "https://arxiv.org/abs/2503.19786",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "Added vision understanding to 1-27B open Gemma models with 128K context and a local/global attention mix that cuts KV-cache memory.",
+      "milestone": false
+    },
+    {
+      "key": "kimiteam2025kimivl",
+      "title": "Kimi-VL Technical Report",
+      "authors": "Kimi Team, Angang Du, Bohong Yin et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "Technical report",
+      "arxiv": "2504.07491",
+      "url": "https://arxiv.org/abs/2504.07491",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models",
+        "multimodal-reasoning",
+        "high-resolution"
+      ],
+      "contribution": "MoE VLM activating 2.8B decoder parameters, with the native-resolution MoonViT encoder and a long-thinking variant trained with RL.",
+      "milestone": false
+    },
+    {
+      "key": "openai2023gpt4v",
+      "title": "GPT-4V(ision) System Card",
+      "authors": "OpenAI",
+      "year": 2023,
+      "month": 9,
+      "venue": "System card",
+      "arxiv": null,
+      "url": "https://openai.com/index/gpt-4v-system-card/",
+      "type": "system",
+      "themes": [
+        "instruction-tuning-open-models",
+        "hallucination-evaluation"
+      ],
+      "contribution": "Safety-focused system card for GPT-4 with image input, documenting evaluations and mitigations rather than architecture.",
+      "milestone": false
+    },
+    {
+      "key": "geminiteam2023gemini",
+      "title": "Gemini: A Family of Highly Capable Multimodal Models",
+      "authors": "Gemini Team, Rohan Anil, Sebastian Borgeaud et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "Technical report",
+      "arxiv": "2312.11805",
+      "url": "https://arxiv.org/abs/2312.11805",
+      "type": "model",
+      "themes": [
+        "instruction-tuning-open-models",
+        "native-unified"
+      ],
+      "contribution": "Gemini report: one model family spanning image, audio, video and text that improved the state of the art on all 20 multimodal benchmarks it examined.",
+      "milestone": false
+    },
+    {
+      "key": "chameleonteam2024chameleon",
+      "title": "Chameleon: Mixed-Modal Early-Fusion Foundation Models",
+      "authors": "Chameleon Team",
+      "year": 2024,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2405.09818",
+      "url": "https://arxiv.org/abs/2405.09818",
+      "type": "model",
+      "themes": [
+        "native-unified"
+      ],
+      "contribution": "Early-fusion, token-based model that understands and generates interleaved images and text, with a recipe for stable training.",
+      "milestone": true
+    },
+    {
+      "key": "wang2024emu3",
+      "title": "Emu3: Next-Token Prediction is All You Need",
+      "authors": "Xinlong Wang, Xiaosong Zhang, Zhengxiong Luo et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2409.18869",
+      "url": "https://arxiv.org/abs/2409.18869",
+      "type": "model",
+      "themes": [
+        "native-unified"
+      ],
+      "contribution": "Emu3: trained understanding and generation of images, text and video with next-token prediction alone.",
+      "milestone": false
+    },
+    {
+      "key": "zhou2024transfusion",
+      "title": "Transfusion: Predict the Next Token and Diffuse Images with One Multi-Modal Model",
+      "authors": "Chunting Zhou, Lili Yu, Arun Babu et al.",
+      "year": 2024,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2408.11039",
+      "url": "https://arxiv.org/abs/2408.11039",
+      "type": "method",
+      "themes": [
+        "native-unified"
+      ],
+      "contribution": "Combined next-token loss on text with diffusion loss on image patches in one transformer, scaling better than discrete image tokens.",
+      "milestone": false
+    },
+    {
+      "key": "wu2024janus",
+      "title": "Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation",
+      "authors": "Chengyue Wu, Xiaokang Chen, Zhiyu Wu et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "CVPR 2025",
+      "arxiv": "2410.13848",
+      "url": "https://arxiv.org/abs/2410.13848",
+      "type": "model",
+      "themes": [
+        "native-unified"
+      ],
+      "contribution": "Janus: decoupled visual encoding into separate understanding and generation pathways feeding one autoregressive transformer.",
+      "milestone": false
+    },
+    {
+      "key": "xie2024showo",
+      "title": "Show-o: One Single Transformer to Unify Multimodal Understanding and Generation",
+      "authors": "Jinheng Xie, Weijia Mao, Zechen Bai et al.",
+      "year": 2024,
+      "month": 8,
+      "venue": "ICLR 2025",
+      "arxiv": "2408.12528",
+      "url": "https://arxiv.org/abs/2408.12528",
+      "type": "model",
+      "themes": [
+        "native-unified"
+      ],
+      "contribution": "Show-o: unified autoregressive and discrete-diffusion modeling in a single transformer for understanding and generation.",
+      "milestone": false
+    },
+    {
+      "key": "deng2025emerging",
+      "title": "Emerging Properties in Unified Multimodal Pretraining",
+      "authors": "Chaorui Deng, Deyao Zhu, Kunchang Li et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2505.14683",
+      "url": "https://arxiv.org/abs/2505.14683",
+      "type": "model",
+      "themes": [
+        "native-unified"
+      ],
+      "contribution": "BAGEL: open decoder-only unified model pretrained on trillions of interleaved tokens, reporting emerging editing and world-navigation abilities.",
+      "milestone": false
+    },
+    {
+      "key": "kim2021ocrfree",
+      "title": "OCR-free Document Understanding Transformer",
+      "authors": "Geewook Kim, Teakgyu Hong, Moonbin Yim et al.",
+      "year": 2021,
+      "month": 11,
+      "venue": "ECCV 2022",
+      "arxiv": "2111.15664",
+      "url": "https://arxiv.org/abs/2111.15664",
+      "type": "model",
+      "themes": [
+        "documents-grounding"
+      ],
+      "contribution": "Donut: end-to-end document understanding without an external OCR engine.",
+      "milestone": true
+    },
+    {
+      "key": "lee2022pix2struct",
+      "title": "Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding",
+      "authors": "Kenton Lee, Mandar Joshi, Iulia Turc et al.",
+      "year": 2022,
+      "month": 10,
+      "venue": "ICML 2023",
+      "arxiv": "2210.03347",
+      "url": "https://arxiv.org/abs/2210.03347",
+      "type": "model",
+      "themes": [
+        "documents-grounding",
+        "high-resolution"
+      ],
+      "contribution": "Pretrained on parsing masked web screenshots into HTML, with variable-resolution input and prompts rendered onto the image.",
+      "milestone": false
+    },
+    {
+      "key": "blecher2023nougat",
+      "title": "Nougat: Neural Optical Understanding for Academic Documents",
+      "authors": "Lukas Blecher, Guillem Cucurull, Thomas Scialom et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "ICLR 2024",
+      "arxiv": "2308.13418",
+      "url": "https://arxiv.org/abs/2308.13418",
+      "type": "model",
+      "themes": [
+        "documents-grounding"
+      ],
+      "contribution": "Nougat: a Transformer that converts scientific PDF pages into markup.",
+      "milestone": false
+    },
+    {
+      "key": "wei2024general",
+      "title": "General OCR Theory: Towards OCR-2.0 via a Unified End-to-end Model",
+      "authors": "Haoran Wei, Chenglong Liu, Jinyue Chen et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2409.01704",
+      "url": "https://arxiv.org/abs/2409.01704",
+      "type": "model",
+      "themes": [
+        "documents-grounding"
+      ],
+      "contribution": "GOT-OCR 2.0: a 580M end-to-end OCR model for text, formulas, tables, charts and more, with region-level interactive OCR.",
+      "milestone": false
+    },
+    {
+      "key": "poznanski2025olmocr",
+      "title": "olmOCR: Unlocking Trillions of Tokens in PDFs with Vision Language Models",
+      "authors": "Jake Poznanski, Aman Rangapur, Jon Borchardt et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2502.18443",
+      "url": "https://arxiv.org/abs/2502.18443",
+      "type": "system",
+      "themes": [
+        "documents-grounding"
+      ],
+      "contribution": "Open toolkit and fine-tuned 7B VLM for PDF-to-text conversion at about 176 USD per million pages.",
+      "milestone": false
+    },
+    {
+      "key": "wei2025deepseekocr",
+      "title": "DeepSeek-OCR: Contexts Optical Compression",
+      "authors": "Haoran Wei, Yaofeng Sun, Yukun Li",
+      "year": 2025,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2510.18234",
+      "url": "https://arxiv.org/abs/2510.18234",
+      "type": "model",
+      "themes": [
+        "documents-grounding",
+        "high-resolution"
+      ],
+      "contribution": "Treated OCR as optical context compression, decoding text at 97% precision under 10x vision-token compression.",
+      "milestone": false
+    },
+    {
+      "key": "wei2026deepseekocr2",
+      "title": "DeepSeek-OCR 2: Visual Causal Flow",
+      "authors": "Haoran Wei, Yaofeng Sun, Yukun Li",
+      "year": 2026,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2601.20552",
+      "url": "https://arxiv.org/abs/2601.20552",
+      "type": "model",
+      "themes": [
+        "documents-grounding",
+        "high-resolution"
+      ],
+      "contribution": "DeepSeek-OCR 2: an encoder (DeepEncoder V2) that reorders visual tokens by image semantics instead of raster-scan order before the LLM reads them.",
+      "milestone": false
+    },
+    {
+      "key": "peng2023kosmos2",
+      "title": "Kosmos-2: Grounding Multimodal Large Language Models to the World",
+      "authors": "Zhiliang Peng, Wenhui Wang, Li Dong et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "ICLR 2024",
+      "arxiv": "2306.14824",
+      "url": "https://arxiv.org/abs/2306.14824",
+      "type": "model",
+      "themes": [
+        "documents-grounding"
+      ],
+      "contribution": "Kosmos-2: grounded an MLLM by writing referring expressions as Markdown links to location tokens, trained on grounded pairs (GrIT).",
+      "milestone": false
+    },
+    {
+      "key": "chen2023shikra",
+      "title": "Shikra: Unleashing Multimodal LLM's Referential Dialogue Magic",
+      "authors": "Keqin Chen, Zhao Zhang, Weili Zeng et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2306.15195",
+      "url": "https://arxiv.org/abs/2306.15195",
+      "type": "model",
+      "themes": [
+        "documents-grounding"
+      ],
+      "contribution": "Shikra: an MLLM that reads and writes box coordinates as plain natural-language numbers, with no extra vocabulary or detection modules.",
+      "milestone": false
+    },
+    {
+      "key": "you2023ferret",
+      "title": "Ferret: Refer and Ground Anything Anywhere at Any Granularity",
+      "authors": "Haoxuan You, Haotian Zhang, Zhe Gan et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "ICLR 2024",
+      "arxiv": "2310.07704",
+      "url": "https://arxiv.org/abs/2310.07704",
+      "type": "model",
+      "themes": [
+        "documents-grounding",
+        "hallucination-evaluation"
+      ],
+      "contribution": "Ferret: referring and grounding with a hybrid region representation (discrete coordinates plus continuous features) and the 1.1M-sample GRIT data.",
+      "milestone": false
+    },
+    {
+      "key": "liu2023grounding",
+      "title": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection",
+      "authors": "Shilong Liu, Zhaoyang Zeng, Tianhe Ren et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "ECCV 2024",
+      "arxiv": "2303.05499",
+      "url": "https://arxiv.org/abs/2303.05499",
+      "type": "model",
+      "themes": [
+        "documents-grounding"
+      ],
+      "contribution": "Grounding DINO: an open-set detector that finds objects named in text, reaching 52.5 AP zero-shot on COCO.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2023multimodal",
+      "title": "Multimodal Chain-of-Thought Reasoning in Language Models",
+      "authors": "Zhuosheng Zhang, Aston Zhang, Mu Li et al.",
+      "year": 2023,
+      "month": 2,
+      "venue": "TMLR",
+      "arxiv": "2302.00923",
+      "url": "https://arxiv.org/abs/2302.00923",
+      "type": "method",
+      "themes": [
+        "multimodal-reasoning"
+      ],
+      "contribution": "Multimodal-CoT: a two-stage chain-of-thought that separates rationale generation from answer inference.",
+      "milestone": false
+    },
+    {
+      "key": "liu2025visualrft",
+      "title": "Visual-RFT: Visual Reinforcement Fine-Tuning",
+      "authors": "Ziyu Liu, Zeyi Sun, Yuhang Zang et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "ICCV 2025",
+      "arxiv": "2503.01785",
+      "url": "https://arxiv.org/abs/2503.01785",
+      "type": "method",
+      "themes": [
+        "multimodal-reasoning",
+        "documents-grounding"
+      ],
+      "contribution": "Visual-RFT: RL with task-specific verifiable rewards (such as IoU) and GRPO for visual perception tasks.",
+      "milestone": false
+    },
+    {
+      "key": "huang2025visionr1",
+      "title": "Vision-R1: Incentivizing Reasoning Capability in Multimodal Large Language Models",
+      "authors": "Wenxuan Huang, Bohan Jia, Zijie Zhai et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "ICLR 2026",
+      "arxiv": "2503.06749",
+      "url": "https://arxiv.org/abs/2503.06749",
+      "type": "model",
+      "themes": [
+        "multimodal-reasoning"
+      ],
+      "contribution": "Vision-R1: R1-style reasoning VLM with a 200K multimodal CoT cold start built with DeepSeek-R1, then GRPO with progressive thinking suppression.",
+      "milestone": true
+    },
+    {
+      "key": "zheng2025deepeyes",
+      "title": "DeepEyes: Incentivizing \"Thinking with Images\" via Reinforcement Learning",
+      "authors": "Ziwei Zheng, Michael Yang, Jack Hong et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "ICLR 2026",
+      "arxiv": "2505.14362",
+      "url": "https://arxiv.org/abs/2505.14362",
+      "type": "model",
+      "themes": [
+        "multimodal-reasoning",
+        "documents-grounding"
+      ],
+      "contribution": "DeepEyes: trained \"thinking with images\" end to end with RL, letting the model ground and zoom during reasoning without cold-start SFT.",
+      "milestone": false
+    },
+    {
+      "key": "glmvteam2025glm45v",
+      "title": "GLM-4.5V and GLM-4.1V-Thinking: Towards Versatile Multimodal Reasoning with Scalable Reinforcement Learning",
+      "authors": "GLM-V Team, Wenyi Hong, Wenmeng Yu et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "Technical report",
+      "arxiv": "2507.01006",
+      "url": "https://arxiv.org/abs/2507.01006",
+      "type": "model",
+      "themes": [
+        "multimodal-reasoning",
+        "instruction-tuning-open-models"
+      ],
+      "contribution": "GLM-4.1V-Thinking and GLM-4.5V: reasoning-centric VLMs trained with RL with curriculum sampling; the 9B thinking model beats Qwen2.5-VL-72B on 29 benchmarks.",
+      "milestone": false
+    },
+    {
+      "key": "rohrbach2018object",
+      "title": "Object Hallucination in Image Captioning",
+      "authors": "Anna Rohrbach, Lisa Anne Hendricks, Kaylee Burns et al.",
+      "year": 2018,
+      "month": 9,
+      "venue": "EMNLP 2018",
+      "arxiv": "1809.02156",
+      "url": "https://arxiv.org/abs/1809.02156",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation"
+      ],
+      "contribution": "CHAIR: a metric for object hallucination in image captions, tracing hallucination to language priors.",
+      "milestone": false
+    },
+    {
+      "key": "li2023evaluating",
+      "title": "Evaluating Object Hallucination in Large Vision-Language Models",
+      "authors": "Yifan Li, Yifan Du, Kun Zhou et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "EMNLP 2023",
+      "arxiv": "2305.10355",
+      "url": "https://arxiv.org/abs/2305.10355",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation"
+      ],
+      "contribution": "POPE: polling-based yes/no probing of object hallucination in large VLMs.",
+      "milestone": true
+    },
+    {
+      "key": "sun2023aligning",
+      "title": "Aligning Large Multimodal Models with Factually Augmented RLHF",
+      "authors": "Zhiqing Sun, Sheng Shen, Shengcao Cao et al.",
+      "year": 2023,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2309.14525",
+      "url": "https://arxiv.org/abs/2309.14525",
+      "type": "method",
+      "themes": [
+        "hallucination-evaluation"
+      ],
+      "contribution": "LLaVA-RLHF: the first LMM trained with RLHF, using a factually augmented reward model to curb reward hacking and hallucination.",
+      "milestone": false
+    },
+    {
+      "key": "guan2023hallusionbench",
+      "title": "HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models",
+      "authors": "Tianrui Guan, Fuxiao Liu, Xiyang Wu et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "CVPR 2024",
+      "arxiv": "2310.14566",
+      "url": "https://arxiv.org/abs/2310.14566",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation"
+      ],
+      "contribution": "HallusionBench: diagnostic benchmark for language hallucination entangled with visual illusion (346 images, 1,129 questions).",
+      "milestone": false
+    },
+    {
+      "key": "goyal2016making",
+      "title": "Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering",
+      "authors": "Yash Goyal, Tejas Khot, Douglas Summers-Stay et al.",
+      "year": 2016,
+      "month": 12,
+      "venue": "CVPR 2017",
+      "arxiv": "1612.00837",
+      "url": "https://arxiv.org/abs/1612.00837",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation"
+      ],
+      "contribution": "VQAv2: balanced VQA with complementary image pairs so language priors alone cannot answer.",
+      "milestone": false
+    },
+    {
+      "key": "hudson2019gqa",
+      "title": "GQA: A New Dataset for Real-World Visual Reasoning and Compositional Question Answering",
+      "authors": "Drew A. Hudson, Christopher D. Manning",
+      "year": 2019,
+      "month": 2,
+      "venue": "CVPR 2019",
+      "arxiv": "1902.09506",
+      "url": "https://arxiv.org/abs/1902.09506",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation"
+      ],
+      "contribution": "GQA: 22M compositional questions generated from scene graphs with functional programs.",
+      "milestone": false
+    },
+    {
+      "key": "singh2019towards",
+      "title": "Towards VQA Models That Can Read",
+      "authors": "Amanpreet Singh, Vivek Natarajan, Meet Shah et al.",
+      "year": 2019,
+      "month": 4,
+      "venue": "CVPR 2019",
+      "arxiv": "1904.08920",
+      "url": "https://arxiv.org/abs/1904.08920",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation",
+        "documents-grounding"
+      ],
+      "contribution": "TextVQA: 45,336 questions that require reading text in natural images.",
+      "milestone": false
+    },
+    {
+      "key": "mathew2020docvqa",
+      "title": "DocVQA: A Dataset for VQA on Document Images",
+      "authors": "Minesh Mathew, Dimosthenis Karatzas, C. V. Jawahar",
+      "year": 2020,
+      "month": 7,
+      "venue": "WACV 2021",
+      "arxiv": "2007.00398",
+      "url": "https://arxiv.org/abs/2007.00398",
+      "type": "benchmark",
+      "themes": [
+        "documents-grounding",
+        "hallucination-evaluation"
+      ],
+      "contribution": "DocVQA: 50,000 questions on 12,000+ document images.",
+      "milestone": false
+    },
+    {
+      "key": "masry2022chartqa",
+      "title": "ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning",
+      "authors": "Ahmed Masry, Do Xuan Long, Jia Qing Tan et al.",
+      "year": 2022,
+      "month": 3,
+      "venue": "Findings of ACL 2022",
+      "arxiv": "2203.10244",
+      "url": "https://arxiv.org/abs/2203.10244",
+      "type": "benchmark",
+      "themes": [
+        "documents-grounding",
+        "hallucination-evaluation"
+      ],
+      "contribution": "ChartQA: chart question answering with visual and logical reasoning (9.6K human-written and 23.1K generated questions).",
+      "milestone": false
+    },
+    {
+      "key": "yue2023mmmu",
+      "title": "MMMU: A Massive Multi-discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI",
+      "authors": "Xiang Yue, Yuansheng Ni, Kai Zhang et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "CVPR 2024",
+      "arxiv": "2311.16502",
+      "url": "https://arxiv.org/abs/2311.16502",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation",
+        "multimodal-reasoning"
+      ],
+      "contribution": "MMMU: 11.5K college-level multi-discipline multimodal questions across 30 subjects.",
+      "milestone": true
+    },
+    {
+      "key": "yue2024mmmupro",
+      "title": "MMMU-Pro: A More Robust Multi-discipline Multimodal Understanding Benchmark",
+      "authors": "Xiang Yue, Tianyu Zheng, Yuansheng Ni et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "ACL 2025",
+      "arxiv": "2409.02813",
+      "url": "https://arxiv.org/abs/2409.02813",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation",
+        "multimodal-reasoning"
+      ],
+      "contribution": "MMMU-Pro: removes text-answerable questions, adds options and a vision-only setting; scores drop 16.8-26.9%.",
+      "milestone": false
+    },
+    {
+      "key": "liu2023mmbench",
+      "title": "MMBench: Is Your Multi-modal Model an All-around Player?",
+      "authors": "Yuan Liu, Haodong Duan, Yuanhan Zhang et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "ECCV 2024",
+      "arxiv": "2307.06281",
+      "url": "https://arxiv.org/abs/2307.06281",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation"
+      ],
+      "contribution": "MMBench: fine-grained ability benchmark with CircularEval for robust multiple-choice scoring.",
+      "milestone": false
+    },
+    {
+      "key": "fu2023mme",
+      "title": "MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models",
+      "authors": "Chaoyou Fu, Peixian Chen, Yunhang Shen et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "NeurIPS 2025 (Datasets and Benchmarks)",
+      "arxiv": "2306.13394",
+      "url": "https://arxiv.org/abs/2306.13394",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation"
+      ],
+      "contribution": "MME: perception and cognition evaluation over 14 subtasks.",
+      "milestone": false
+    },
+    {
+      "key": "li2023seedbench",
+      "title": "SEED-Bench: Benchmarking Multimodal LLMs with Generative Comprehension",
+      "authors": "Bohao Li, Rui Wang, Guangzhi Wang et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2307.16125",
+      "url": "https://arxiv.org/abs/2307.16125",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation"
+      ],
+      "contribution": "SEED-Bench: 19K human-annotated multiple-choice questions over 12 image and video dimensions.",
+      "milestone": false
+    },
+    {
+      "key": "lu2023mathvista",
+      "title": "MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts",
+      "authors": "Pan Lu, Hritik Bansal, Tony Xia et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "ICLR 2024",
+      "arxiv": "2310.02255",
+      "url": "https://arxiv.org/abs/2310.02255",
+      "type": "benchmark",
+      "themes": [
+        "multimodal-reasoning",
+        "hallucination-evaluation"
+      ],
+      "contribution": "MathVista: 6,141 mathematical reasoning problems in visual contexts.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024right",
+      "title": "Are We on the Right Way for Evaluating Large Vision-Language Models?",
+      "authors": "Lin Chen, Jinsong Li, Xiaoyi Dong et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2403.20330",
+      "url": "https://arxiv.org/abs/2403.20330",
+      "type": "benchmark",
+      "themes": [
+        "hallucination-evaluation"
+      ],
+      "contribution": "Showed many benchmark questions are answerable without the image and built the 1,500-sample, vision-indispensable MMStar.",
+      "milestone": false
+    },
+    {
+      "key": "liu2023ocrbench",
+      "title": "OCRBench: On the Hidden Mystery of OCR in Large Multimodal Models",
+      "authors": "Yuliang Liu, Zhang Li, Mingxin Huang et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "Science China Information Sciences 2024",
+      "arxiv": "2305.07895",
+      "url": "https://arxiv.org/abs/2305.07895",
+      "type": "benchmark",
+      "themes": [
+        "documents-grounding",
+        "hallucination-evaluation"
+      ],
+      "contribution": "OCRBench: text-related evaluation of LMMs over 29 datasets (recognition, scene-text VQA, document VQA, KIE, handwritten math).",
+      "milestone": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "VQAv2",
+      "key": "goyal2016making",
+      "measures": "Open-ended VQA on natural images, balanced with complementary image pairs",
+      "status": "saturated",
+      "note": "Built to defeat language priors; now a sanity check rather than a differentiator (our reading)."
+    },
+    {
+      "name": "GQA",
+      "key": "hudson2019gqa",
+      "measures": "Compositional reasoning over 22M scene-graph-generated questions",
+      "status": "saturated",
+      "note": "Humans 89.3% vs. 54.1% for strong VQA models at release; recent VLM scores cluster tightly (our reading)."
+    },
+    {
+      "name": "TextVQA",
+      "key": "singh2019towards",
+      "measures": "Reading and reasoning about text in natural images (45,336 questions)",
+      "status": "saturated",
+      "note": "Gap to humans was large at release; high-resolution VLMs largely closed it (our reading)."
+    },
+    {
+      "name": "DocVQA",
+      "key": "mathew2020docvqa",
+      "measures": "Question answering over document images (50,000 questions)",
+      "status": "saturated",
+      "note": "Perception Encoder with an 8B LLM reports 94.6, above the 94.36% human accuracy given by the dataset authors."
+    },
+    {
+      "name": "ChartQA",
+      "key": "masry2022chartqa",
+      "measures": "Chart question answering with visual and logical reasoning",
+      "status": "saturated",
+      "note": "Complex reasoning questions were the hard part at release; headline scores are now high (our reading)."
+    },
+    {
+      "name": "OCRBench",
+      "key": "liu2023ocrbench",
+      "measures": "Text recognition, scene-text VQA, document VQA, KIE and handwritten math over 29 datasets",
+      "status": "active",
+      "note": "A standard OCR yardstick in model reports (our reading)."
+    },
+    {
+      "name": "MMMU",
+      "key": "yue2023mmmu",
+      "measures": "College-level, multi-discipline questions over 30 heterogeneous image types (11.5K)",
+      "status": "contested",
+      "note": "GPT-4V 56% at release; vendors report 85.0-87.2 in February 2026; part is answerable without the image (MMStar)."
+    },
+    {
+      "name": "MMMU-Pro",
+      "key": "yue2024mmmupro",
+      "measures": "MMMU with text-answerable items removed, more options and a vision-only setting",
+      "status": "active",
+      "note": "Scores fell 16.8-26.9% versus MMMU; frontier vendor-reported scores were 79-81 in February 2026."
+    },
+    {
+      "name": "MMBench",
+      "key": "liu2023mmbench",
+      "measures": "Fine-grained perception and reasoning abilities via multiple choice with CircularEval",
+      "status": "saturated",
+      "note": "CircularEval reduces option-order luck; top models are close together (our reading)."
+    },
+    {
+      "name": "MME",
+      "key": "fu2023mme",
+      "measures": "Perception and cognition yes/no questions across 14 subtasks",
+      "status": "saturated",
+      "note": "Useful for broad coverage; small differences between strong models (our reading)."
+    },
+    {
+      "name": "SEED-Bench",
+      "key": "li2023seedbench",
+      "measures": "19K multiple-choice questions over 12 image and video dimensions",
+      "status": "saturated",
+      "note": "Large and human-annotated; superseded by harder suites (our reading)."
+    },
+    {
+      "name": "MathVista",
+      "key": "lu2023mathvista",
+      "measures": "Mathematical reasoning in visual contexts (6,141 problems)",
+      "status": "saturated",
+      "note": "GPT-4V 49.9% at release; the Qwen team reports 90.3 for Qwen3.5 on the mini split."
+    },
+    {
+      "name": "MMStar",
+      "key": "chen2024right",
+      "measures": "1,500 human-selected questions that require the image",
+      "status": "active",
+      "note": "Controls for text-only answerability and training-data leakage."
+    },
+    {
+      "name": "POPE",
+      "key": "li2023evaluating",
+      "measures": "Object hallucination via polling yes/no questions",
+      "status": "saturated",
+      "note": "Covers object existence only; attribute and relation hallucination need other probes (our reading)."
+    },
+    {
+      "name": "HallusionBench",
+      "key": "guan2023hallusionbench",
+      "measures": "Language hallucination and visual illusion with paired questions",
+      "status": "active",
+      "note": "GPT-4V 31.42% question-pair accuracy at release; all other evaluated models below 16%."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2020-10",
+      "label": "ViT: images as patch tokens",
+      "key": "dosovitskiy2020image"
+    },
+    {
+      "date": "2021-02",
+      "label": "CLIP contrastive image-text pretraining",
+      "key": "radford2021learning"
+    },
+    {
+      "date": "2021-11",
+      "label": "Donut: OCR-free document understanding",
+      "key": "kim2021ocrfree"
+    },
+    {
+      "date": "2022-04",
+      "label": "Flamingo few-shot interleaved VLM",
+      "key": "alayrac2022flamingo"
+    },
+    {
+      "date": "2023-01",
+      "label": "BLIP-2 Q-Former bridges frozen models",
+      "key": "li2023blip2"
+    },
+    {
+      "date": "2023-03",
+      "label": "SigLIP sigmoid contrastive loss",
+      "key": "zhai2023sigmoid"
+    },
+    {
+      "date": "2023-04",
+      "label": "LLaVA visual instruction tuning",
+      "key": "liu2023visual"
+    },
+    {
+      "date": "2023-04",
+      "label": "DINOv2 self-supervised visual features",
+      "key": "oquab2023dinov2"
+    },
+    {
+      "date": "2023-05",
+      "label": "POPE object hallucination probe",
+      "key": "li2023evaluating"
+    },
+    {
+      "date": "2023-10",
+      "label": "LLaVA-1.5 MLP projector baseline",
+      "key": "liu2023improved"
+    },
+    {
+      "date": "2023-11",
+      "label": "MMMU college-level benchmark",
+      "key": "yue2023mmmu"
+    },
+    {
+      "date": "2024-04",
+      "label": "InternVL 1.5 dynamic tiling",
+      "key": "chen2024far"
+    },
+    {
+      "date": "2024-05",
+      "label": "Chameleon early-fusion mixed-modal model",
+      "key": "chameleonteam2024chameleon"
+    },
+    {
+      "date": "2024-09",
+      "label": "Qwen2-VL native dynamic resolution",
+      "key": "wang2024qwen2vl"
+    },
+    {
+      "date": "2025-03",
+      "label": "Vision-R1: R1-style RL for VLMs",
+      "key": "huang2025visionr1"
+    },
+    {
+      "date": "2025-05",
+      "label": "BAGEL unified understanding and generation",
+      "key": "deng2025emerging"
+    },
+    {
+      "date": "2025-10",
+      "label": "DeepSeek-OCR optical context compression",
+      "key": "wei2025deepseekocr"
+    },
+    {
+      "date": "2025-11",
+      "label": "Qwen3-VL 256K interleaved context",
+      "key": "bai2025qwen3vl"
+    },
+    {
+      "date": "2026-02",
+      "label": "Qwen3.5 early-fusion open flagship",
+      "key": "qwenteam2026qwen35"
+    },
+    {
+      "date": "2026-09",
+      "label": "Encoder-free MLLM scaling laws",
+      "key": "chen2026far"
+    }
+  ],
+  "architecture_notes": "Canonical design (late fusion, decoder-only), left to right. (1) Image preprocessing: resize to a fixed size; tile into fixed-size crops (336 or 448 pixels) chosen by aspect ratio, as in AnyRes and dynamic tiling [@liu2024llavanext; @chen2024far]; or keep native resolution and aspect ratio [@wang2024qwen2vl; @agrawal2024pixtral]. (2) Vision encoder: a ViT [@dosovitskiy2020image] pretrained contrastively (CLIP, SigLIP, SigLIP 2) [@radford2021learning; @zhai2023sigmoid; @tschannen2025siglip], self-supervised (DINOv2, DINOv3) [@oquab2023dinov2; @simeoni2025dinov3], by multi-teacher distillation (AM-RADIO) [@ranzinger2023amradio] or autoregressively (AIMv2) [@fini2024multimodal]; optionally several encoders concatenated [@shi2024eagle], or features taken from intermediate or multiple layers [@bolya2025perception; @bai2025qwen3vl]. (3) Connector: an MLP projector is the default [@liu2023improved]; alternatives are a Q-Former with learned queries [@li2023blip2] or a Perceiver resampler [@alayrac2022flamingo]; visual-token pruning or compression can sit here or inside the LLM [@chen2024image; @wei2025deepseekocr], and token order can be learned rather than raster-scan [@wei2026deepseekocr2]. (4) Sequence assembly: visual tokens interleaved with text tokens, with tile tags [@dai2024nvlm] and multimodal rotary positions (M-RoPE) [@wang2024qwen2vl]. (5) LLM decoder, dense or mixture-of-experts [@kimiteam2025kimivl; @bai2025qwen3vl]. (6) Outputs: text answers, coordinates written as text for grounding [@chen2023shikra; @bai2025qwen25vl], markup for documents [@blecher2023nougat; @wei2024general]; an external detector can be called as a tool [@liu2023grounding].\nVariant B, cross-attention fusion: visual features stay outside the token sequence and are read by cross-attention layers inserted into the LLM [@alayrac2022flamingo; @grattafiori2024llama]; NVLM compares B with the decoder-only default and proposes a hybrid [@dai2024nvlm]. Variant C, deep fusion: separate visual-expert weights inside each LLM layer [@wang2023cogvlm]. Variant D, early fusion or native: image patches or discrete image tokens enter one transformer without a separately pretrained encoder, often with MoE [@chameleonteam2024chameleon; @shukor2025scaling; @chen2026far; @qwenteam2026qwen35]. Variant E, unified understanding and generation: an image output path added via discrete tokens [@wang2024emu3], a diffusion loss on patches [@zhou2024transfusion] or separate understanding and generation encoders [@wu2024janus; @deng2025emerging].\nTraining pipeline: (i) connector alignment on image-caption pairs [@liu2023improved]; (ii) broad pretraining on captions, interleaved web documents, OCR and grounding data [@mckinzie2024mm1; @alayrac2022flamingo]; (iii) visual instruction tuning [@liu2023visual; @dai2023instructblip]; (iv) preference or RL post-training [@sun2023aligning; @huang2025visionr1; @glmvteam2025glm45v].",
+  "verify_manually": [
+    "Molmo2 (arXiv:2601.10611), Step3-VL-10B (arXiv:2601.09668), MiniCPM-V 4.5 (arXiv:2509.18154), GLM-OCR (arXiv:2603.10910) and Ovis2.5 (arXiv:2508.11737) surfaced in Semantic Scholar or WebSearch results but could not be title-checked against the arXiv API because of HTTP 429 rate limits; not included.",
+    "Qwen3.5: no technical report was found; it is cited from the February 2026 launch blog. Its benchmark table, including the GPT-5.2 and Gemini 3 Pro columns, is vendor-reported and was not independently checked.",
+    "Gemini 3 and 3.1 Pro model cards (https://deepmind.google/models/model-cards/gemini-3-1-pro/): MMMU-Pro 81.0% (Gemini 3 Pro) and 80.5% (3.1 Pro) were seen only in a search summary; the cards were not fetched or included.",
+    "No 2026 InternVL release was found by WebSearch on 2026-12-29; check the OpenGVLab repositories directly.",
+    "Published venues of several preprints (for example MM1, NVLM, Eagle, Emu3, Transfusion, LLaVA-RLHF, SEED-Bench) were not confirmed and are listed as arXiv preprint; LLaVA-OneVision and Multimodal-CoT are listed as TMLR without a year.",
+    "Llama 3.2 Vision's cross-attention adapter design comes from the Llama 3 report's vision section; only the abstract (\"compositional approach\") was re-read for this review.",
+    "Flamingo's Perceiver resampler and gated cross-attention layers, and the name The Cauldron for Idefics2's released instruction data, are stated from the papers' bodies rather than their abstracts.",
+    "Nine date-filtered arXiv API searches (technical reports, surveys, encoders, OCR, unified models, model families, grounding, high resolution, connectors) and three Semantic Scholar bulk searches failed with HTTP 429; those themes rely on the verified candidate list, two successful Semantic Scholar bulk searches and citation chaining from one survey.",
+    "Benchmark status labels (active, saturated, contested) are our reading, not a measured saturation criterion."
+  ]
+}

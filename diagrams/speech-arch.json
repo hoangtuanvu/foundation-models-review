@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Speech pipelines: recognize, speak, converse",
+    "locale": "en",
+    "output": "build/speech-arch.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Input"
+        },
+        "backend": {
+          "label": "Model component"
+        },
+        "cloud": {
+          "label": "Speech language model"
+        },
+        "external": {
+          "label": "Output"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "mic",
+      "type": "frontend",
+      "label": "Speech in",
+      "sublabel": "16 kHz audio",
+      "icon": "person"
+    },
+    {
+      "id": "enc",
+      "type": "backend",
+      "label": "Speech encoder",
+      "sublabel": "Conformer or FastConformer",
+      "emphasis": true
+    },
+    {
+      "id": "ctc",
+      "type": "backend",
+      "label": "CTC decoder",
+      "sublabel": "fast, non-autoregressive"
+    },
+    {
+      "id": "tdt",
+      "type": "backend",
+      "label": "Transducer",
+      "sublabel": "RNN-T or TDT, streaming"
+    },
+    {
+      "id": "aed",
+      "type": "backend",
+      "label": "Attention or LLM decoder",
+      "sublabel": "Whisper-style or speech LLM"
+    },
+    {
+      "id": "transcript",
+      "type": "external",
+      "label": "Transcript",
+      "sublabel": "text, timestamps, translation",
+      "icon": "doc"
+    },
+    {
+      "id": "text",
+      "type": "frontend",
+      "label": "Text to speak",
+      "sublabel": "plus a voice prompt",
+      "icon": "doc"
+    },
+    {
+      "id": "acoustic",
+      "type": "backend",
+      "label": "Acoustic model",
+      "sublabel": "codec LM or flow matching"
+    },
+    {
+      "id": "voc",
+      "type": "backend",
+      "label": "Vocoder or codec decoder",
+      "sublabel": "HiFi-GAN, BigVGAN, codec"
+    },
+    {
+      "id": "spk",
+      "type": "external",
+      "label": "Speech out",
+      "sublabel": "waveform",
+      "icon": "bell"
+    },
+    {
+      "id": "duplex",
+      "type": "cloud",
+      "label": "Full-duplex speech LM",
+      "sublabel": "listens while it speaks",
+      "icon": "brain"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Recognize (ASR)",
+      "wraps": [
+        "enc",
+        "ctc",
+        "tdt",
+        "aed"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Speak (TTS)",
+      "wraps": [
+        "acoustic",
+        "voc"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "s1",
+      "from": "mic",
+      "to": "enc",
+      "label": "features",
+      "variant": "emphasis"
+    },
+    {
+      "id": "s2",
+      "from": "enc",
+      "to": "ctc",
+      "label": "frames"
+    },
+    {
+      "id": "s3",
+      "from": "enc",
+      "to": "tdt",
+      "label": "frames",
+      "variant": "emphasis"
+    },
+    {
+      "id": "s4",
+      "from": "enc",
+      "to": "aed",
+      "label": "frames"
+    },
+    {
+      "id": "s5",
+      "from": "ctc",
+      "to": "transcript",
+      "label": "tokens"
+    },
+    {
+      "id": "s6",
+      "from": "tdt",
+      "to": "transcript",
+      "label": "tokens",
+      "variant": "emphasis"
+    },
+    {
+      "id": "s7",
+      "from": "aed",
+      "to": "transcript",
+      "label": "tokens"
+    },
+    {
+      "id": "s8",
+      "from": "text",
+      "to": "acoustic",
+      "label": "text tokens",
+      "variant": "emphasis"
+    },
+    {
+      "id": "s9",
+      "from": "acoustic",
+      "to": "voc",
+      "label": "codec tokens or mels",
+      "variant": "emphasis"
+    },
+    {
+      "id": "s10",
+      "from": "voc",
+      "to": "spk",
+      "label": "waveform",
+      "variant": "emphasis"
+    },
+    {
+      "id": "s11",
+      "from": "mic",
+      "to": "duplex",
+      "label": "user audio stream",
+      "variant": "dashed"
+    },
+    {
+      "id": "s12",
+      "from": "duplex",
+      "to": "spk",
+      "label": "model audio stream",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Cascaded or end-to-end",
+      "items": [
+        "Voice agents chain ASR, an LLM and TTS; full-duplex models replace the chain with one model that can be interrupted."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1966 @@
+{
+  "section": "speech-asr",
+  "area": "speech",
+  "title": "Speech recognition, translation and speech representation",
+  "searched_on": "2026-12-29",
+  "summary_md": "This section covers how speech becomes text: end-to-end ASR objectives and encoders, self-supervised representations, weakly supervised and multilingual foundation models, LLM-based recognizers, streaming and on-device ASR, speech translation, diarization and multi-talker ASR, and low-resource, code-switched and fair ASR. Five takeaways stand out. (1) Encoders converged on the Conformer family, so the decoder now sets the trade-off: attention and LLM decoders give the best average WER, CTC and TDT decoders much higher throughput [@gulati2020conformer; @rekesh2023fast; @srivastav2025open]. (2) Whisper's 680,000 hours of weak supervision set the template, and later open models showed that curated, synthetic and pseudo-labeled data can beat it with far less audio [@radford2022robust; @puvvada2024less; @koluguri2025granary]. (3) Most 2025-2026 flagship recognizers feed a speech encoder into an LLM, gaining context and instruction-following at the cost of latency and fluent hallucinations [@bai2024seedasr; @nvidia2026nemotron; @baranski2026halas]. (4) Natively streaming models now approach offline accuracy at sub-second delay [@zeghidour2025streaming; @mistralai2026voxtral]. (5) Coverage passed 1,600 languages, yet accents, dialects and code-switching remain weak spots [@omnilingual2025omnilingual; @koenecke2020racial; @agro2025codeswitching].",
+  "searches": [
+    {
+      "source": "Semantic Scholar",
+      "query": "POST https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,year,citationCount,externalIds,venue,publicationDate,authors.name (121 arXiv ids)",
+      "results": 121,
+      "kept": 69
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "paper/search?query=survey%20speech%20recognition%20large%20language%20models&fields=title,year,citationCount,externalIds,venue,publicationDate&limit=40&year=2024-2026 (HTTP 429 after 3 retries; Semantic Scholar search dropped per protocol)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "paper/search?query=LLM-based%20automatic%20speech%20recognition&fields=title,year,citationCount,externalIds,venue,publicationDate&limit=40&year=2025-2026 (HTTP 429 after 3 retries; Semantic Scholar search dropped per protocol)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "open-source streaming speech recognition model 2026 low latency on-device",
+      "results": 10,
+      "kept": 3
+    },
+    {
+      "source": "Web search",
+      "query": "Qwen3-ASR technical report arXiv",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "speaker diarization 2026 new model pyannote community-1 Sortformer DER",
+      "results": 10,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "speech translation model 2026 end-to-end simultaneous open release",
+      "results": 10,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "Hugging Face Open ASR Leaderboard 2026 top models WER RTFx",
+      "results": 19,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Vietnamese speech recognition dataset benchmark 2025 2026 arXiv",
+      "results": 12,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "NVIDIA Parakeet Canary Nemotron speech ASR model release 2026",
+      "results": 20,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list=61 ids (batch verification)&max_results=100",
+      "results": 61,
+      "kept": 38
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list=60 ids (batch verification)&max_results=100",
+      "results": 60,
+      "kept": 31
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list=19 ids (batch verification)&max_results=100",
+      "results": 19,
+      "kept": 5
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:\"code-switching\" AND (ti:speech OR ti:ASR OR ti:recognition) AND submittedDate:[202401010000 TO 202612312359]&sortBy=relevance&max_results=20",
+      "results": 20,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=(ti:\"multi-talker\" OR ti:\"target speaker\" OR ti:\"target-speaker\" OR ti:\"speaker-attributed\") AND (ti:ASR OR ti:recognition OR ti:transcription) AND submittedDate:[202501010000 TO 202612312359]&sortBy=relevance&max_results=20",
+      "results": 20,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:hallucination AND (ti:ASR OR ti:speech OR ti:Whisper OR ti:transcription)&sortBy=relevance&max_results=20",
+      "results": 20,
+      "kept": 3
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:\"speech translation\" AND (abs:cascade OR abs:cascaded) AND abs:\"large language model\" AND submittedDate:[202401010000 TO 202612312359]&sortBy=relevance&max_results=20",
+      "results": 6,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=(ti:\"speech recognition\" OR ti:ASR OR ti:speech) AND (ti:survey OR ti:review) AND submittedDate:[202401010000 TO 202612312359]&sortBy=relevance&max_results=25",
+      "results": 25,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:\"self-supervised\" AND ti:speech AND submittedDate:[202501010000 TO 202612312359]&sortBy=relevance&max_results=20",
+      "results": 20,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:diarization AND submittedDate:[202601010000 TO 202612312359]&sortBy=relevance&max_results=20",
+      "results": 20,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=(ti:\"contextual biasing\" OR ti:hotword OR ti:\"context biasing\" OR ti:\"contextual ASR\") AND submittedDate:[202501010000 TO 202612312359]&sortBy=relevance&max_results=20",
+      "results": 20,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=(ti:\"speech recognition\" OR ti:ASR) AND (abs:LLM OR abs:\"large language model\") AND ti:streaming&sortBy=relevance&max_results=20",
+      "results": 12,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=abs:\"Open ASR Leaderboard\"&sortBy=relevance&max_results=20",
+      "results": 15,
+      "kept": 4
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=(abs:\"Southeast Asian\" OR abs:Vietnamese OR abs:Thai OR abs:Indonesian) AND ti:speech AND (ti:recognition OR ti:ASR) AND submittedDate:[202501010000 TO 202612312359]&sortBy=relevance&max_results=25",
+      "results": 21,
+      "kept": 4
+    },
+    {
+      "source": "Web search",
+      "query": "Graves 2006 \"Connectionist temporal classification: labelling unsegmented sequence data with recurrent neural networks\" ICML",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Panayotov 2015 \"Librispeech: an ASR corpus based on public domain audio books\" ICASSP",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Nemotron 3.5 Transcribe NVIDIA ASR model card architecture",
+      "results": 10,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "Koenecke 2020 \"Racial disparities in automated speech recognition\" PNAS",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe/",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "results": 1,
+      "kept": 1
+    }
+  ],
+  "counts": {
+    "screened": 400,
+    "included": 90
+  },
+  "themes": [
+    {
+      "id": "e2e-architectures",
+      "title": "End-to-end ASR: training objectives and encoder design",
+      "takeaway": "Three objectives (CTC, attention encoder-decoder and the transducer) still define ASR decoders, while encoders converged on convolution-augmented attention and now compete on speed more than on LibriSpeech WER.",
+      "body_md": "End-to-end (E2E) ASR replaced the hybrid HMM pipeline's separately trained acoustic, pronunciation and language models with one network trained on audio-text pairs. The survey by Prabhavalkar et al. organizes the field by output formulation and relates each formulation to the classical HMM architecture [@prabhavalkar2023endtoend].\n\n**Three objectives.** Connectionist temporal classification (CTC) lets a recurrent network label unsegmented sequences by summing over all alignments, and its first speech experiment on TIMIT beat both an HMM and a hybrid HMM-RNN [@graves2006connectionist]. The RNN transducer (RNN-T) removed the need for a predefined input-output alignment while conditioning each output on the previous ones, giving a fully probabilistic transducer built from RNNs [@graves2012sequence]. Attention encoder-decoders (AED) drop explicit alignment: Listen, Attend and Spell reached 14.1% WER on a voice-search subset without a dictionary or language model (10.3% with rescoring), still behind an 8.0% hybrid baseline at the time [@chan2015listen]. The families fail differently (our reading): CTC's conditional independence makes it fast and monotonic but a weak language model; AED models language well but can lose alignment on long or noisy input; the transducer sits between them and streams naturally. Joint CTC-attention training exploits this by using CTC to regularize attention, with 5.4-14.6% relative CER gains on WSJ and CHiME-4 [@kim2016joint].\n\n**Encoders.** SpecAugment's time and frequency masking brought LibriSpeech test-other to 6.8% WER without a language model [@park2019specaugment] and became a default ingredient of later recipes (our reading). The Conformer combined self-attention for global context with convolution for local context and reported 2.1%/4.3% WER on test/test-other without a language model and 1.9%/3.9% with one [@gulati2020conformer]. Its successors mostly target cost. Squeezeformer adds a Temporal U-Net that shortens the sequence seen by attention and simplifies the block, gaining 0.6-3.1 points on test-other over Conformer-CTC at equal FLOPs [@kim2022squeezeformer]. E-Branchformer runs convolution and self-attention in parallel branches with a better merge and reports 1.81%/3.65% without external data [@kim2022ebranchformer]. Zipformer runs its middle stacks at lower frame rates in a U-Net-like layout and reuses attention weights [@yao2023zipformer]. FastConformer's new downsampling scheme makes it 2.8x faster than Conformer, lets it scale to a billion parameters and, with limited-context attention plus a global token, transcribe up to 11 hours of audio [@rekesh2023fast].\n\n**Decoders and speed.** The token-and-duration transducer (TDT) predicts each token together with the number of frames it covers, so inference can skip frames; it is more accurate and up to 2.82x faster than a conventional transducer [@xu2023efficient]. With LibriSpeech near saturation, cross-dataset evaluation is what separates decoders: on the Open ASR Leaderboard, Conformer encoders with Transformer decoders give the best average WER, while CTC and TDT decoders give much higher inverse real-time factor (RTFx) for long-form and batched work [@srivastav2025open]. Decoder choice also interacts with external language models: for Vietnamese, the CTC head of a hybrid model fused with a 5-gram LM (10.38% WER) beat the same encoder's greedy TDT head (12.45%) [@purwar2026ctc].\n\n| Decoder | Alignment | Streaming | Typical strength |\n|---|---|---|---|\n| CTC | summed over monotonic paths [@graves2006connectionist] | natural | throughput [@srivastav2025open] |\n| AED | learned attention [@chan2015listen] | needs buffering [@machacek2023turning] | accuracy [@srivastav2025open] |\n| RNN-T / TDT | summed over monotonic paths [@graves2012sequence] | natural [@he2018streaming] | speed via frame skipping [@xu2023efficient] |\n| LLM decoder | via a projector [@ma2024embarrassingly] | needs extra machinery [@tang2026trade] | context and instructions [@bai2024seedasr] |",
+      "open_problems": [
+        "LibriSpeech gains no longer predict real-world accuracy, so new encoders need cross-domain and long-form evaluation by default.",
+        "There is no settled rule for which decoder head to deploy once external language models or hotword lists are added.",
+        "Attention over hour-long audio still relies on case-by-case engineering (limited context, global tokens, chunking)."
+      ]
+    },
+    {
+      "id": "ssl-representations",
+      "title": "Self-supervised speech representations",
+      "takeaway": "Masked prediction on unlabeled audio (wav2vec 2.0, HuBERT and their descendants) made ASR possible with minutes of labels and now lives on as the pretraining stage inside multilingual and low-resource systems.",
+      "body_md": "Self-supervised learning (SSL) pretrains an encoder on unlabeled audio and then fine-tunes it with few labels; Mohamed et al. review the families of methods and how they are evaluated [@mohamed2022selfsupervised].\n\n**Contrastive and masked prediction.** wav2vec 2.0 masks latent speech features and solves a contrastive task over jointly learned quantized targets. Fine-tuned on all LibriSpeech labels it reached 1.8/3.3 WER on clean/other, and with ten minutes of labels plus 53k hours of unlabeled audio it still reached 4.8/8.2 [@baevski2020wav2vec]. HuBERT replaced the contrastive loss with masked prediction of offline k-means cluster targets, starting from 100 clusters and refined over two iterations; it matched or beat wav2vec 2.0 for fine-tuning sets from 10 minutes to 960 hours, with up to 19%/13% relative WER reduction on dev-other/test-other at 1B parameters [@hsu2021hubert]. w2v-BERT trains contrastive and masked-language-modeling objectives jointly and end to end, avoiding HuBERT's iterative re-clustering, and reported 5-10% relative WER reduction over Conformer-based wav2vec 2.0 and HuBERT [@chung2021w2vbert]. BEST-RQ simplified target generation further with a random-projection quantizer: it matched earlier SSL results for non-streaming models and gave lower WER and latency than wav2vec 2.0 and w2v-BERT for streaming ones [@chiu2022selfsupervised]. data2vec moved from discrete targets to predicting contextualized latent representations of the whole input, with one method for speech, text and vision [@baevski2022data2vec].\n\n**Beyond ASR.** WavLM added masked speech denoising to masked prediction and scaled pretraining from 60k to 94k hours so that representations also serve speaker and paralinguistic tasks; WavLM Large led the SUPERB benchmark [@chen2021wavlm]. SUPERB standardized evaluation by training lightweight task heads on a frozen shared model across many speech tasks [@yang2021superb], and ML-SUPERB extended the protocol to ASR and language identification in 143 languages [@shi2023mlsuperb].\n\n**Multilingual scaling.** XLS-R trained wav2vec 2.0 models of up to 2B parameters on nearly half a million hours in 128 languages and lowered error rates on BABEL, MLS, Common Voice and VoxPopuli by 14-34% relative on average [@babu2021xlsr]. SSL then became the first stage of larger systems. USM pretrains its encoder on 12 million unlabeled hours in over 300 languages before fine-tuning [@zhang2023google]; MMS built wav2vec 2.0 models covering 1,406 languages [@pratap2023scaling]; SeamlessM4T learned w2v-BERT 2.0 representations from 1 million hours of speech [@seamlesscommunication2023seamlessm4t]; and Omnilingual ASR scaled SSL pretraining to 7B parameters [@omnilingual2025omnilingual]. For a single low-resource language, VietASR pretrained on 70,000 unlabeled hours and fine-tuned on 50 labeled hours to beat Whisper Large-v3 and commercial systems on real-world Vietnamese data [@zhuo2025vietasr].\n\n**SSL versus weak supervision.** Whisper showed that 680,000 hours of weakly supervised transcripts give robust models that transfer zero-shot without fine-tuning [@radford2022robust], while USM reported comparable or better accuracy than Whisper with a labeled set one-seventh the size by leaning on SSL [@zhang2023google]. The two are complementary more than rival (our reading): SSL supplies the acoustic encoder where transcripts are scarce, and weak or pseudo labels supply language knowledge where they are plentiful; SSL now matters less as a stand-alone benchmark race than as infrastructure for language coverage (our reading).",
+      "open_problems": [
+        "Few studies compare SSL and weakly supervised encoders at equal compute and data, so the trade-off is argued more than measured.",
+        "Objectives tuned for content (ASR) and for speaker or paralinguistic tasks still pull representations in different directions.",
+        "Frozen-encoder benchmarks (SUPERB-style) may not predict performance once encoders are fine-tuned or coupled to LLMs."
+      ]
+    },
+    {
+      "id": "speech-foundation-models",
+      "title": "Weakly supervised and multilingual speech foundation models",
+      "takeaway": "Whisper made large weakly supervised multitask models the default; the open models that followed compete on data curation, decoder efficiency and timestamps rather than on raw hours, and leaderboard ranks change within weeks.",
+      "body_md": "**The weak-supervision template.** Whisper trained a multitask encoder-decoder on 680,000 hours of multilingual audio paired with web transcripts; the models transfer to standard benchmarks zero-shot and are often competitive with fully supervised systems without fine-tuning [@radford2022robust]. Google's USM took the other route to scale, pretraining on 12 million unlabeled hours and fine-tuning on a smaller labeled set to cover more than 100 languages [@zhang2023google]. SeamlessM4T folded ASR into one model that also translates speech and text in up to 100 languages [@seamlesscommunication2023seamlessm4t].\n\n**Open models and data curation.** A parallel line builds fully open Whisper-style models with academic-scale resources: OWSM v4 adds a cleaning pipeline built from public toolkits that yields 166,000 hours in 75 languages, and the resulting models clearly beat earlier OWSM versions on multilingual benchmarks [@peng2025owsm]. OWSM-CTC showed that an encoder-only CTC model trained on 180k public hours is competitive on ASR, up to 24% better (relative) on speech translation, more robust and 3-4x faster than the encoder-decoder OWSM, with a 20x speed-up on long-form audio [@peng2024owsmctc]. NVIDIA's Canary argued that less can be more: a FastConformer encoder-decoder trained with machine-translated synthetic data, data balancing and noise-robust fine-tuning beat Whisper, OWSM and SeamlessM4T on English, French, Spanish and German with an order of magnitude less data [@puvvada2024less]. Granary released pseudo-labeled recognition and translation data for 25 European languages, filtered for hallucinations, and models trained on it reach similar accuracy with about 50% less data [@koluguri2025granary]. Canary-1B-v2, trained on 1.7M hours including Granary and with non-speech audio added to reduce hallucinations, outperforms Whisper-large-v3 on English ASR while running 10x faster; the same report introduces Parakeet-TDT-0.6B-v3 [@sekoyan2025canary]. The lesson across these papers (our reading) is that filtering, pseudo-labeling and balancing now buy more than additional raw hours.\n\n**Evaluation.** ESB argued for evaluating one system across many datasets and found E2E systems within 2.6% of dataset-specific state of the art [@gandhi2022esb]. The Open ASR Leaderboard turned this into a reproducible platform comparing 86 systems on 12 datasets with standardized WER and RTFx, with English short-form, long-form and multilingual tracks [@srivastav2025open]. Test material ranges from read audiobooks (LibriSpeech, about 1,000 hours) [@panayotov2015librispeech] and multi-domain English (GigaSpeech, 10,000 labeled hours) [@chen2021gigaspeech] to accented earnings calls (Earnings-22) [@delrio2022earnings22] and 102-language FLEURS [@conneau2022fleurs].\n\n**Late 2026: claims depend on the date.** Two releases weeks apart both claim the top open-model position on the Open ASR Leaderboard:\n\n| Date | Model | Claim as reported by its vendor |\n|---|---|---|\n| 2026-10-28 | Nemotron 3.5 Transcribe (NVIDIA) [@nvidia2026nemotron] | best open-weights model; mean WER 4.71% (English, 9 public sets), 4.62% (multilingual) |\n| 2026-12-11 | cohere-transcribe-2.0, 2B (Cohere) [@mack2026coheretranscribe] | first among open models, third overall |\n\nThe leaderboard changes as entries arrive, so a rank is a dated snapshot rather than a property of a model (our reading). The two systems also show the design split of 2026: NVIDIA's October 2026 report describes a speech-augmented LLM with roughly 4.3B active parameters [@nvidia2026nemotron], while Cohere's December 2026 report describes compact 2B and 0.5B recognizers that produce word timestamps by upsampling encoder frames from 80 ms to 10 ms, and reports that when serving with word timestamps in vLLM they deliver 4.3x and 6.6x the throughput of the fastest competing open model [@mack2026coheretranscribe].",
+      "open_problems": [
+        "Leaderboard ranks shift within weeks; results need dated snapshots, confidence intervals and disclosed text normalization.",
+        "Training data for most strong open-weight models is still not fully released, which limits contamination checks.",
+        "Long-form, far-field and conversational audio remain under-represented relative to read and broadcast speech."
+      ]
+    },
+    {
+      "id": "llm-based-asr",
+      "title": "LLM-based ASR: speech encoders with language-model decoders",
+      "takeaway": "Attaching a speech encoder to an LLM adds context use, instructions and multilingual reach and tops average-WER rankings in 2026, but it costs latency and brings fluent hallucinations that CTC and transducer models largely avoid.",
+      "body_md": "**The pattern.** An LLM-based recognizer passes the downsampled outputs of a speech encoder through a projector into a decoder-only LLM, which then generates the transcript [@fathullah2023prompting; @ma2024embarrassingly]. Fathullah et al. attached a Conformer encoder to LLaMA-7B and beat monolingual baselines by 18% on Multilingual LibriSpeech, even with the LLM frozen or with audio strides of almost one second [@fathullah2023prompting]. SLAM-ASR showed that elaborate designs are unnecessary: an off-the-shelf encoder, an LLM and a single trainable linear projector gave the best LibriSpeech results among LLM-based models at the time [@ma2024embarrassingly].\n\n**Industrial systems.** Seed-ASR feeds continuous speech representations together with contextual information into an LLM and reports 10-40% lower error rates than recent large ASR models on Chinese and English public sets, without extra language models for customization [@bai2024seedasr]. FireRedASR gives a controlled comparison: its 8.3B LLM variant reaches 3.05% average CER on public Mandarin benchmarks, only slightly better than its 1.1B attention encoder-decoder at 3.18% [@xu2025fireredasr]. Fun-ASR adds reinforcement learning and production features (streaming, hotwords, code-switching) and observes that most LLM-based systems that do well on open benchmarks underperform on real industry test sets [@an2025funasr]. Qwen3-ASR makes the same point about real-world gaps, covers language identification and ASR for 52 languages and dialects, and reports a 92 ms average time to first token for its 0.6B model [@shi2026qwen3asr]. Granite-speech keeps the text LLM intact by enabling its LoRA adapters only in speech mode, preserving the base model's text capabilities and safety [@saon2025granite]. Nemotron 3.5 Transcribe pushes the idea to instruction-controlled transcription: NVIDIA reports (October 2026) that one model produces verbatim, written-form, contextual or speaker-attributed transcripts in 40 languages and that, given a list of expected entities, it reduces named-entity errors six-fold on ContextASR-Bench [@nvidia2026nemotron].\n\n**Accuracy versus speed.** Across 86 systems, Conformer encoders with Transformer decoders achieve the best average WER, while CTC and TDT decoders have far better RTFx [@srivastav2025open]. Work in 2026 attacks sequential decoding directly. NLE refines an initial hypothesis from a pretrained speech encoder with a bidirectional LLM editor in parallel; its NLE++ variant reaches 5.67% average WER on the Open ASR Leaderboard at an RTFx of 1630, and NLE itself gives a 27x speed-up over its autoregressive baseline for single utterances [@dekel2026nle]. TRADE adds a transducer branch that uses the LLM's hidden states as its prediction network, giving 6.71% offline and 8.40% streaming (960 ms chunks) average WER from one checkpoint [@tang2026trade].\n\n**Hallucination.** Fluent text with no acoustic basis is the characteristic failure of strong autoregressive decoders. In an audit of Whisper, roughly 1% of transcriptions contained entire hallucinated phrases or sentences, and 38% of those carried explicit harms [@koenecke2024careless]. HALAS annotated naturally occurring hallucinations from seven state-of-the-art systems on real earnings calls, found them even in transcripts with low WER, and measured only 53.1% F1 for current detectors [@baranski2026halas]. A mechanistic study of CTC and RNN-T Conformers found that disrupting the final encoder stage yields garbled or repetitive output rather than fluent fabrication [@sayed2026anatomy], which supports the view that fluent hallucination is mostly a decoder-side language-model effect (our reading). Mitigations include training on non-speech audio, as in Canary-1B-v2 [@sekoyan2025canary], and aligning any generated transcript back to the audio, as Nemotron 3.5 Transcribe does with a CTC adapter for word timestamps [@nvidia2026nemotron]. For engineers the trade-off is concrete (our reading): LLM decoders buy context, instructions and small average-error gains; CTC and TDT keep throughput, monotonic alignment and a lower risk of invented text.",
+      "open_problems": [
+        "Open-benchmark WER under-predicts real-world gaps between LLM-based systems, and shared realistic test sets are missing.",
+        "Hallucination detection on natural speech is weak (about 53% F1), and WER does not separate fabricated text from ordinary errors.",
+        "Streaming, endpointing and timestamps for LLM decoders still need extra heads or aligners.",
+        "Serving cost at equal accuracy between billion-parameter LLM decoders and sub-billion CTC/TDT models is rarely reported."
+      ]
+    },
+    {
+      "id": "streaming-ondevice",
+      "title": "Streaming, on-device ASR and contextual biasing",
+      "takeaway": "Streaming moved from chunking offline models to natively streaming encoders and decoders that approach offline accuracy at sub-second delay, while biasing moved from trained context encoders to training-free boosting and LLM prompts.",
+      "body_md": "**Transducers on device.** He et al. built a streaming RNN-T recognizer for phones that beat a conventional CTC model on both latency and accuracy, and named the requirements that still frame the area: real-time streaming decoding, robustness to the long tail, use of user context such as contact lists, and high accuracy [@he2018streaming]. Cache-aware streaming adapted FastConformer by limiting look-ahead and past context and caching activations so the encoder runs incrementally, avoiding the train-inference mismatch of many streaming models and supporting CTC, RNN-T or hybrid decoders [@noroozi2023stateful]. That design underlies NVIDIA's Nemotron 3.5 ASR (June 2026), a 600M-parameter cache-aware FastConformer-RNNT that transcribes 40 language-locales with language-ID prompting, processes only new audio chunks while reusing cached encoder context, and lets users choose chunk sizes down to 80 ms at inference time [@nvidia2026nemotronasr]. An independent CPU-only study of more than 50 configurations (Whisper, Parakeet TDT, Canary, Conformer transducers, Qwen3-ASR and others) picked NVIDIA's Nemotron Speech Streaming as the best English streaming candidate; int4 quantization shrank it from 2.47 GB to 0.67 GB at 8.20% average streaming WER and 0.56 s algorithmic latency [@banfic2026pushing]. For Thai, a 115M-parameter FastConformer-Transducer reached accuracy comparable to Whisper Large-v3 at 45x lower compute [@sirichotedumrong2026typhoon].\n\n**Adapting offline models.** Whisper-Streaming wraps an offline encoder-decoder in a buffering policy and reaches 3.3 s latency on unsegmented long-form speech [@machacek2023turning]. WhisperX instead pre-segments audio with voice activity detection, which enables batched, time-accurate long-form transcription with a twelve-fold speed-up [@bain2023whisperx]; it improves throughput, not latency (our reading).\n\n**Natively streaming sequence models.** Delayed Streams Modeling (DSM) trains a decoder-only model on time-aligned audio and text streams with a delay between them; ASR is the case where text lags audio, and the approach reports state-of-the-art latency and accuracy while staying competitive with offline baselines [@zeghidour2025streaming]. Voxtral Realtime builds on DSM with a new causal audio encoder, is pretrained on 13 languages, and performs on par with Whisper at a 480 ms delay [@mistralai2026voxtral]. Moonshine v2 uses sliding-window self-attention to bound latency on edge devices and reports accuracy on par with models six times its size [@kudlur2026moonshine]. For speech LLMs, TRADE adds a frame-synchronous transducer branch so one checkpoint decodes offline or in 960 ms chunks [@tang2026trade]. Two designs now compete (our reading): streaming encoders with transducer heads, which are small and cheap, and delayed-stream decoders, which inherit LLM-style training and multilinguality.\n\n**Contextual biasing.** Users need rare names and domain terms recognized. CLAS learned a context encoder jointly with the recognizer and beat a separately trained biasing baseline by up to 68% relative WER [@pundak2018deep]. TurboBias takes the training-free route: a GPU-accelerated phrase-boosting tree applied by shallow fusion to CTC, transducer and AED models, in greedy or beam search, with up to 20K phrases and no noticeable slowdown [@andrusenko2025turbobias]. LLM-based systems pass context as text: Seed-ASR conditions on contextual information without extra language models [@bai2024seedasr], and NVIDIA reports (October 2026) that Nemotron 3.5 Transcribe cuts named-entity errors six-fold on ContextASR-Bench when given an entity list [@nvidia2026nemotron].",
+      "open_problems": [
+        "Latency is reported inconsistently (algorithmic delay, time to first token, final-token latency), which makes streaming results hard to compare.",
+        "Endpointing and turn detection for voice agents are still bolted on rather than learned jointly with recognition.",
+        "Biasing large entity lists without false insertions, especially for streaming LLM decoders, lacks a shared benchmark."
+      ]
+    },
+    {
+      "id": "speech-translation",
+      "title": "Speech translation: cascades, end-to-end models and simultaneous interpretation",
+      "takeaway": "End-to-end speech translation grew from a proof of concept into multilingual multitask models, cascades stay competitive wherever ASR and MT data outnumber parallel speech, and the 2025-2026 frontier is simultaneous speech-to-speech interpretation.",
+      "body_md": "**Cascade versus end-to-end.** Weiss et al. trained one sequence-to-sequence model that translates Spanish speech directly into English text, beating a cascade of separately trained recognition and translation models by 1.8 BLEU on Fisher, with a further 1.4 BLEU from multitask training with a shared encoder [@weiss2017sequence]. Sperber and Paulik's stock-taking explains why the question stayed open: cascades suffer from committing to the recognizer's intermediate output and from training components towards different objectives, but many end-to-end models fall short of their promise because of compromises made for scarce parallel data [@sperber2020speech]. Corpora such as CoVoST 2, covering 21 languages into English and English into 15 languages [@wang2020covost], and multilingual pretraining, such as XLS-R's average gain of 7.4 BLEU over 21 directions on CoVoST 2 [@babu2021xlsr], narrowed the data gap.\n\n**Multitask foundation models.** SeamlessM4T put speech-to-speech, speech-to-text, text-to-speech and text-to-text translation plus ASR for up to 100 languages into one model [@seamlesscommunication2023seamlessm4t]. NVIDIA's Canary addressed data scarcity with translation targets generated by machine translation [@puvvada2024less]; Granary scaled the idea with EuroLLM-generated pairs for 25 languages [@koluguri2025granary]; and Canary-1B-v2 delivers multilingual ASR and speech translation competitive with SeamlessM4T-v2-large and LLM-based systems [@sekoyan2025canary]. Decoder choices carry over from ASR: TDT gains over 1 BLEU on MuST-C and decodes 2.27x faster than a conventional transducer [@xu2023efficient], and the encoder-only OWSM-CTC improves speech translation by up to 24% relative over its encoder-decoder sibling [@peng2024owsmctc]. Speech LLMs such as Granite-speech and Nemotron 3.5 Transcribe also translate [@saon2025granite; @nvidia2026nemotron], which blurs the old boundary (our reading): the system is trained end to end, yet most of its translation knowledge comes from a text-pretrained LLM, much as in a cascade.\n\n**Simultaneous interpretation.** Hibiki is a decoder-only multistream model that consumes source speech and emits target text and audio synchronously. It learns per-word delays from aligned synthetic data built with an off-the-shelf MT system's perplexity, reports state-of-the-art quality, speaker fidelity and naturalness on French-English, and its inference is simple enough for batching and on-device use [@labiausse2025high]. Hibiki-Zero removes the need for word-level alignments altogether and adapts to a new input language with less than 1,000 hours of speech [@labiausse2026simultaneous]. Seed LiveInterpret 2.0 uses a duplex understanding-generation framework with large-scale pretraining and reinforcement learning; human interpreters judged it over 70% correct in complex scenarios [@cheng2025seed].\n\n**Where this leaves engineers (our reading).** For offline subtitles or document translation, a strong recognizer followed by an LLM or MT system remains the easiest system to debug and adapt. End-to-end models earn their place when latency, voice preservation or paralinguistic cues matter, which is why most 2025-2026 end-to-end work targets simultaneous speech-to-speech output rather than offline text.",
+      "open_problems": [
+        "Simultaneous speech-to-speech systems lack agreed metrics that combine translation quality, latency and voice fidelity.",
+        "Parallel speech-translation data remain scarce for most language pairs, so synthetic MT targets dominate training.",
+        "Preserving speaker voice and prosody without enabling impersonation is unresolved."
+      ]
+    },
+    {
+      "id": "diarization-multitalker",
+      "title": "Speaker diarization, VAD and multi-talker ASR",
+      "takeaway": "Diarization moved from clustering pipelines to end-to-end models that resolve speaker permutations by arrival order, and those models now plug into ASR and speech LLMs to produce speaker-attributed transcripts.",
+      "body_md": "Diarization answers \"who spoke when\"; multi-talker ASR adds \"what each speaker said\", including during overlap.\n\n**Pipelines and VAD.** pyannote.audio packaged trainable neural building blocks (voice activity detection, speaker change detection, overlapped speech detection and speaker embeddings) that can be jointly optimized into diarization pipelines, with pretrained models [@bredin2019pyannote]. Its later powerset formulation treats frame-level diarization as multi-class classification over speaker subsets instead of independent multi-label outputs; across 9 benchmarks this improved overlapped speech and robustness to domain mismatch and removed the detection threshold [@plaquet2023powerset]. VAD matters beyond diarization: pre-segmenting audio with VAD lets WhisperX batch long-form transcription for a twelve-fold speed-up and attach word timestamps by forced phoneme alignment [@bain2023whisperx].\n\n**End-to-end diarization.** EEND trained a single network on mixtures with permutation-free objectives and reported 12.28% DER against 28.77% for a clustering system [@fujita2019endtoend]. EEND-EDA added encoder-decoder attractors to handle an unknown number of speakers, reaching 15.29% DER on CALLHOME against 19.43% for x-vector clustering [@horiguchi2020endtoend]. Sortformer introduced a Sort Loss that resolves the permutation problem by ordering speakers, alone or with permutation-invariant loss, and injects speaker labels into an ASR encoder with sinusoidal kernels so that diarization timestamps supervise speaker tags in transcripts [@park2024sortformer]. Streaming Sortformer orders speakers by arrival time and keeps identities across chunks with an Arrival-Order Speaker Cache of frame-level embeddings [@medennikov2025streaming]. Nemotron 3 Diarization (November 2026) doubles capacity from four to eight speakers with a pure Transformer encoder and 80-to-10 ms upsampling, cuts training memory 2.8x, raises inference throughput up to 6.4x, and reports state-of-the-art DER on DIHARD III and CALLHOME [@medennikov2026nemotron].\n\n**Multi-talker and target-speaker ASR.** Serialized output training (SOT) lets an attention encoder-decoder emit all speakers' transcripts in one sequence, with no fixed maximum number of speakers and with dependencies between speakers' outputs modeled [@kanda2020serialized]. DiCoW conditions Whisper on diarization outputs rather than on speaker embeddings, which generalize poorly to unseen speakers, and was validated on AMI and NOTSOFAR-1 [@polok2024dicow]; conditioning DiCoW on Nemotron 3 Diarization gives state-of-the-art tcpWER on single-microphone AMI and NOTSOFAR-1 [@medennikov2026nemotron]. Speech LLMs absorb the stack: Nemotron 3.5 Transcribe injects speaker activity from a frozen diarization model into its encoder and trains with serialized output, and NVIDIA reports (October 2026) that, to its knowledge, it is the first speech LLM to outperform specialized cascaded systems on speaker-attributed ASR [@nvidia2026nemotron]. CHiME-6, with distant multi-microphone conversations in everyday homes and an unsegmented track, remains the reference for the hardest conditions [@watanabe2020chime6].\n\n**Design trend (our reading).** The field converged on a division of labor rather than one model: a compact streaming diarizer supplies frame-level speaker activity, and the recognizer (AED, transducer or LLM) consumes it as conditioning. This keeps diarization swappable and testable on its own, which matters because DER and tcpWER still vary widely across meeting, call and far-field domains.",
+      "open_problems": [
+        "Speaker-count limits (four, now eight) and long meetings with many participants remain hard for end-to-end diarizers.",
+        "DER and tcpWER on short benchmarks do not capture speaker confusion over hour-long recordings.",
+        "Far-field, overlap-heavy audio (CHiME-style) still shows large gaps relative to close-talk conditions."
+      ]
+    },
+    {
+      "id": "multilingual-lowresource-fairness",
+      "title": "Low-resource, code-switched and fair ASR, with a Southeast Asian lens",
+      "takeaway": "Language coverage grew from about one hundred to over 1,600 languages, but accuracy for low-resource languages, dialects, accents and code-switched speech still trails English, and the largest gains come from targeted data rather than bigger generic models.",
+      "body_md": "**Coverage.** MMS increased the number of supported languages 10-40x, with a single ASR model for 1,107 languages that more than halves Whisper's WER on 54 FLEURS languages while using a small fraction of the labeled data [@pratap2023scaling]. Omnilingual ASR extends coverage to over 1,600 languages, more than 500 of them never served by ASR before, combining a 7B self-supervised encoder, an LLM-inspired decoder designed for zero-shot generalization, and community recordings gathered through compensated local partnerships [@omnilingual2025omnilingual]. Evaluation has followed: FLEURS provides n-way parallel speech in 102 languages with about 12 hours of supervision each [@conneau2022fleurs], Common Voice crowdsources transcribed speech from tens of thousands of contributors [@ardila2019common], and ML-SUPERB benchmarks SSL models on 143 languages [@shi2023mlsuperb].\n\n**Southeast Asia and Vietnamese.** GigaSpeech 2 mined about 30,000 hours of automatically transcribed Thai, Indonesian and Vietnamese speech from YouTube; models trained on it cut WER on a realistic YouTube test set by 25-40% relative to Whisper large-v3 with 10% of its parameters [@yang2024gigaspeech2]. Dolphin extends the Whisper architecture to 40 Eastern languages, Southeast Asian ones included, plus 22 Chinese dialects [@meng2025dolphin]. For Vietnamese, PhoWhisper fine-tuned Whisper on 844 hours covering diverse accents [@le2024phowhisper]; VietASR showed that 70,000 hours of unlabeled audio plus 50 labeled hours can beat Whisper Large-v3 and commercial systems on real-world data [@zhuo2025vietasr]; and a December 2026 case study found a CTC head with a 5-gram LM (10.38% WER) beating greedy TDT decoding (12.45%) on 33,256 test clips [@purwar2026ctc]. General multilingual releases now cover the language too: Nemotron 3.5 ASR lists Vietnamese among its transcription-ready locales [@nvidia2026nemotronasr]. For Thai, Typhoon ASR showed that rigorous text normalization can matter as much as model scaling [@sirichotedumrong2026typhoon], a reminder that cross-language WER comparisons depend on normalization and segmentation conventions (our reading).\n\n**Code-switching.** A systematic review of code-switching in end-to-end ASR catalogs the languages, datasets, metrics and models studied and the gaps that remain [@agro2025codeswitching]. Language pairs with very different phonologies need specific modeling; TSPC uses an extended Vietnamese phoneme set as an intermediate representation for Vietnamese-English speech [@tran2025tspc]. Production LLM-based systems now list code-switching among their targeted optimizations [@an2025funasr].\n\n**Robustness and fairness.** Koenecke et al. found that five commercial systems had an average WER of 0.35 for Black speakers against 0.19 for white speakers on audio matched by age and gender [@koenecke2020racial]. Earnings-22 shows accuracy varying with speakers' country of origin on accented earnings calls [@delrio2022earnings22]. Speech Robust Bench tests models against 114 perturbations that simulate real-world corruptions [@shah2024speech]. Hallucination adds a separate risk in high-stakes use: 38% of the Whisper hallucinations audited in Careless Whisper carried explicit harms [@koenecke2024careless]. Across these results the practical pattern (our reading) is that in-language, in-domain data, even tens of hours, moves accuracy more than switching to a larger generic multilingual model.",
+      "open_problems": [
+        "Dialects, accents and code-switched speech lack shared test sets, so most gains are reported on single-paper or in-house data.",
+        "Low-resource gains rely on pseudo-labels and SSL whose errors are hard to audit without native-speaker review.",
+        "Fairness audits are rare outside English and are seldom repeated when models are updated.",
+        "Text normalization and word segmentation conventions (for example Vietnamese syllables or unsegmented Thai) distort cross-language WER comparisons."
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "key": "graves2006connectionist",
+      "title": "Connectionist temporal classification: labelling unsegmented sequence data with recurrent neural networks",
+      "authors": "Alex Graves, Santiago Fernández, Faustino Gomez et al.",
+      "year": 2006,
+      "month": 6,
+      "venue": "ICML 2006",
+      "arxiv": null,
+      "url": "https://doi.org/10.1145/1143844.1143891",
+      "type": "method",
+      "themes": [
+        "e2e-architectures"
+      ],
+      "contribution": "Introduced CTC, which trains recurrent networks to label unsegmented sequences by summing over all alignments, removing the need for pre-segmented training data.",
+      "milestone": true
+    },
+    {
+      "key": "graves2012sequence",
+      "title": "Sequence Transduction with Recurrent Neural Networks",
+      "authors": "Alex Graves",
+      "year": 2012,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "1211.3711",
+      "url": "https://arxiv.org/abs/1211.3711",
+      "type": "method",
+      "themes": [
+        "e2e-architectures"
+      ],
+      "contribution": "Proposed the RNN transducer, an end-to-end probabilistic model that maps an input sequence to an output sequence without a predefined alignment; the basis of streaming recognizers.",
+      "milestone": true
+    },
+    {
+      "key": "chan2015listen",
+      "title": "Listen, Attend and Spell",
+      "authors": "William Chan, Navdeep Jaitly, Quoc V. Le et al.",
+      "year": 2015,
+      "month": 8,
+      "venue": "ICASSP 2016",
+      "arxiv": "1508.01211",
+      "url": "https://arxiv.org/abs/1508.01211",
+      "type": "method",
+      "themes": [
+        "e2e-architectures"
+      ],
+      "contribution": "Introduced Listen, Attend and Spell, an attention encoder-decoder that transcribes speech to characters without a pronunciation dictionary or HMM alignment.",
+      "milestone": true
+    },
+    {
+      "key": "kim2016joint",
+      "title": "Joint CTC-Attention based End-to-End Speech Recognition using Multi-task Learning",
+      "authors": "Suyoun Kim, Takaaki Hori, Shinji Watanabe",
+      "year": 2016,
+      "month": 9,
+      "venue": "ICASSP 2017",
+      "arxiv": "1609.06773",
+      "url": "https://arxiv.org/abs/1609.06773",
+      "type": "method",
+      "themes": [
+        "e2e-architectures"
+      ],
+      "contribution": "Added a CTC loss to attention-based training to regularize alignment, the hybrid CTC/attention recipe that later toolkits adopted widely.",
+      "milestone": false
+    },
+    {
+      "key": "park2019specaugment",
+      "title": "SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition",
+      "authors": "Daniel S. Park, William Chan, Yu Zhang et al.",
+      "year": 2019,
+      "month": 4,
+      "venue": "Interspeech 2019",
+      "arxiv": "1904.08779",
+      "url": "https://arxiv.org/abs/1904.08779",
+      "type": "method",
+      "themes": [
+        "e2e-architectures"
+      ],
+      "contribution": "Introduced time warping and time/frequency masking of input features, a simple augmentation that set LibriSpeech and Switchboard records and became standard.",
+      "milestone": true
+    },
+    {
+      "key": "gulati2020conformer",
+      "title": "Conformer: Convolution-augmented Transformer for Speech Recognition",
+      "authors": "Anmol Gulati, James Qin, Chung-Cheng Chiu et al.",
+      "year": 2020,
+      "month": 5,
+      "venue": "Interspeech 2020",
+      "arxiv": "2005.08100",
+      "url": "https://arxiv.org/abs/2005.08100",
+      "type": "method",
+      "themes": [
+        "e2e-architectures"
+      ],
+      "contribution": "Combined self-attention and convolution in one block, producing the encoder that dominated ASR from 2020 onward.",
+      "milestone": true
+    },
+    {
+      "key": "kim2022squeezeformer",
+      "title": "Squeezeformer: An Efficient Transformer for Automatic Speech Recognition",
+      "authors": "Sehoon Kim, Amir Gholami, Albert Shaw et al.",
+      "year": 2022,
+      "month": 6,
+      "venue": "NeurIPS 2022",
+      "arxiv": "2206.00888",
+      "url": "https://arxiv.org/abs/2206.00888",
+      "type": "method",
+      "themes": [
+        "e2e-architectures"
+      ],
+      "contribution": "Re-examined Conformer design, adding a Temporal U-Net and simpler blocks for better accuracy at equal FLOPs.",
+      "milestone": false
+    },
+    {
+      "key": "kim2022ebranchformer",
+      "title": "E-Branchformer: Branchformer with Enhanced merging for speech recognition",
+      "authors": "Kwangyoun Kim, Felix Wu, Yifan Peng et al.",
+      "year": 2022,
+      "month": 9,
+      "venue": "IEEE SLT 2022",
+      "arxiv": "2210.00077",
+      "url": "https://arxiv.org/abs/2210.00077",
+      "type": "method",
+      "themes": [
+        "e2e-architectures"
+      ],
+      "contribution": "Improved the parallel-branch Branchformer encoder with a better merge module, setting LibriSpeech records without external data.",
+      "milestone": false
+    },
+    {
+      "key": "yao2023zipformer",
+      "title": "Zipformer: A faster and better encoder for automatic speech recognition",
+      "authors": "Zengwei Yao, Liyong Guo, Xiaoyu Yang et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "ICLR 2024",
+      "arxiv": "2310.11230",
+      "url": "https://arxiv.org/abs/2310.11230",
+      "type": "method",
+      "themes": [
+        "e2e-architectures"
+      ],
+      "contribution": "Proposed a faster encoder with multi-rate U-Net stacks, attention-weight reuse and BiasNorm, released in the open-source icefall toolkit.",
+      "milestone": false
+    },
+    {
+      "key": "rekesh2023fast",
+      "title": "Fast Conformer with Linearly Scalable Attention for Efficient Speech Recognition",
+      "authors": "Dima Rekesh, Nithin Rao Koluguri, Samuel Kriman et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "ASRU 2023",
+      "arxiv": "2305.05084",
+      "url": "https://arxiv.org/abs/2305.05084",
+      "type": "method",
+      "themes": [
+        "e2e-architectures",
+        "streaming-ondevice"
+      ],
+      "contribution": "Redesigned Conformer downsampling to be 2.8x faster and scalable to billions of parameters and hours-long audio; the encoder used in NVIDIA Canary and Nemotron ASR models.",
+      "milestone": true
+    },
+    {
+      "key": "xu2023efficient",
+      "title": "Efficient Sequence Transduction by Jointly Predicting Tokens and Durations",
+      "authors": "Hainan Xu, Fei Jia, Somshubra Majumdar et al.",
+      "year": 2023,
+      "month": 4,
+      "venue": "ICML 2023",
+      "arxiv": "2304.06795",
+      "url": "https://arxiv.org/abs/2304.06795",
+      "type": "method",
+      "themes": [
+        "e2e-architectures",
+        "speech-translation"
+      ],
+      "contribution": "Introduced the token-and-duration transducer (TDT), which predicts how many frames each token covers so decoding can skip frames, improving speed and accuracy.",
+      "milestone": false
+    },
+    {
+      "key": "prabhavalkar2023endtoend",
+      "title": "End-to-End Speech Recognition: A Survey",
+      "authors": "Rohit Prabhavalkar, Takaaki Hori, Tara N. Sainath et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "IEEE/ACM TASLP",
+      "arxiv": "2303.03329",
+      "url": "https://arxiv.org/abs/2303.03329",
+      "type": "survey",
+      "themes": [
+        "e2e-architectures"
+      ],
+      "contribution": "Survey and taxonomy of end-to-end ASR models and their relation to classical HMM-based systems.",
+      "milestone": false
+    },
+    {
+      "key": "baevski2020wav2vec",
+      "title": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations",
+      "authors": "Alexei Baevski, Henry Zhou, Abdelrahman Mohamed et al.",
+      "year": 2020,
+      "month": 6,
+      "venue": "NeurIPS 2020",
+      "arxiv": "2006.11477",
+      "url": "https://arxiv.org/abs/2006.11477",
+      "type": "method",
+      "themes": [
+        "ssl-representations"
+      ],
+      "contribution": "Self-supervised pretraining by masking latent speech and solving a contrastive task over learned quantized units; showed usable ASR from ten minutes of labels.",
+      "milestone": true
+    },
+    {
+      "key": "hsu2021hubert",
+      "title": "HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units",
+      "authors": "Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai et al.",
+      "year": 2021,
+      "month": 6,
+      "venue": "IEEE/ACM TASLP 2021",
+      "arxiv": "2106.07447",
+      "url": "https://arxiv.org/abs/2106.07447",
+      "type": "method",
+      "themes": [
+        "ssl-representations"
+      ],
+      "contribution": "Self-supervised masked prediction of offline k-means cluster targets, refined iteratively, matching or beating wav2vec 2.0 across label budgets.",
+      "milestone": true
+    },
+    {
+      "key": "chen2021wavlm",
+      "title": "WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing",
+      "authors": "Sanyuan Chen, Chengyi Wang, Zhengyang Chen et al.",
+      "year": 2021,
+      "month": 10,
+      "venue": "IEEE JSTSP 2022",
+      "arxiv": "2110.13900",
+      "url": "https://arxiv.org/abs/2110.13900",
+      "type": "model",
+      "themes": [
+        "ssl-representations"
+      ],
+      "contribution": "Added masked speech denoising and gated relative position bias to masked prediction, giving representations that also serve speaker and paralinguistic tasks.",
+      "milestone": false
+    },
+    {
+      "key": "chung2021w2vbert",
+      "title": "W2v-BERT: Combining Contrastive Learning and Masked Language Modeling for Self-Supervised Speech Pre-Training",
+      "authors": "Yu-An Chung, Yu Zhang, Wei Han et al.",
+      "year": 2021,
+      "month": 8,
+      "venue": "ASRU 2021",
+      "arxiv": "2108.06209",
+      "url": "https://arxiv.org/abs/2108.06209",
+      "type": "method",
+      "themes": [
+        "ssl-representations"
+      ],
+      "contribution": "Combined contrastive learning and masked language modeling in one end-to-end self-supervised objective; its 2.0 version underlies SeamlessM4T.",
+      "milestone": false
+    },
+    {
+      "key": "baevski2022data2vec",
+      "title": "data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language",
+      "authors": "Alexei Baevski, Wei-Ning Hsu, Qiantong Xu et al.",
+      "year": 2022,
+      "month": 2,
+      "venue": "ICML 2022",
+      "arxiv": "2202.03555",
+      "url": "https://arxiv.org/abs/2202.03555",
+      "type": "method",
+      "themes": [
+        "ssl-representations"
+      ],
+      "contribution": "Unified self-supervised learning across speech, text and vision by predicting contextualized latent representations.",
+      "milestone": false
+    },
+    {
+      "key": "chiu2022selfsupervised",
+      "title": "Self-supervised Learning with Random-projection Quantizer for Speech Recognition",
+      "authors": "Chung-Cheng Chiu, James Qin, Yu Zhang et al.",
+      "year": 2022,
+      "month": 2,
+      "venue": "ICML 2022",
+      "arxiv": "2202.01855",
+      "url": "https://arxiv.org/abs/2202.01855",
+      "type": "method",
+      "themes": [
+        "ssl-representations"
+      ],
+      "contribution": "BEST-RQ: self-supervised targets from a random-projection quantizer, simplifying pretraining and helping streaming models.",
+      "milestone": false
+    },
+    {
+      "key": "babu2021xlsr",
+      "title": "XLS-R: Self-supervised Cross-lingual Speech Representation Learning at Scale",
+      "authors": "Arun Babu, Changhan Wang, Andros Tjandra et al.",
+      "year": 2021,
+      "month": 11,
+      "venue": "Interspeech 2022",
+      "arxiv": "2111.09296",
+      "url": "https://arxiv.org/abs/2111.09296",
+      "type": "model",
+      "themes": [
+        "ssl-representations",
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Scaled wav2vec 2.0 pretraining to 2B parameters and nearly half a million hours in 128 languages for cross-lingual ASR and translation.",
+      "milestone": false
+    },
+    {
+      "key": "yang2021superb",
+      "title": "SUPERB: Speech processing Universal PERformance Benchmark",
+      "authors": "Shu-wen Yang, Po-Han Chi, Yung-Sung Chuang et al.",
+      "year": 2021,
+      "month": 5,
+      "venue": "Interspeech 2021",
+      "arxiv": "2105.01051",
+      "url": "https://arxiv.org/abs/2105.01051",
+      "type": "benchmark",
+      "themes": [
+        "ssl-representations"
+      ],
+      "contribution": "Benchmark that evaluates frozen self-supervised representations across many speech tasks with lightweight task heads.",
+      "milestone": false
+    },
+    {
+      "key": "shi2023mlsuperb",
+      "title": "ML-SUPERB: Multilingual Speech Universal PERformance Benchmark",
+      "authors": "Jiatong Shi, Dan Berrebbi, William Chen et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "Interspeech 2023",
+      "arxiv": "2305.10615",
+      "url": "https://arxiv.org/abs/2305.10615",
+      "type": "benchmark",
+      "themes": [
+        "ssl-representations",
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Extended SUPERB to multilingual ASR and language identification across 143 languages.",
+      "milestone": false
+    },
+    {
+      "key": "mohamed2022selfsupervised",
+      "title": "Self-Supervised Speech Representation Learning: A Review",
+      "authors": "Abdelrahman Mohamed, Hung-yi Lee, Lasse Borgholt et al.",
+      "year": 2022,
+      "month": 5,
+      "venue": "IEEE JSTSP 2022",
+      "arxiv": "2205.10643",
+      "url": "https://arxiv.org/abs/2205.10643",
+      "type": "survey",
+      "themes": [
+        "ssl-representations"
+      ],
+      "contribution": "Major review of self-supervised speech representation learning methods and their evaluation.",
+      "milestone": false
+    },
+    {
+      "key": "radford2022robust",
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "authors": "Alec Radford, Jong Wook Kim, Tao Xu et al.",
+      "year": 2022,
+      "month": 12,
+      "venue": "ICML 2023",
+      "arxiv": "2212.04356",
+      "url": "https://arxiv.org/abs/2212.04356",
+      "type": "model",
+      "themes": [
+        "speech-foundation-models"
+      ],
+      "contribution": "Whisper: multitask encoder-decoder trained on 680,000 hours of weakly supervised web audio that transfers zero-shot across domains and languages.",
+      "milestone": true
+    },
+    {
+      "key": "zhang2023google",
+      "title": "Google USM: Scaling Automatic Speech Recognition Beyond 100 Languages",
+      "authors": "Yu Zhang, Wei Han, James Qin et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2303.01037",
+      "url": "https://arxiv.org/abs/2303.01037",
+      "type": "model",
+      "themes": [
+        "speech-foundation-models",
+        "ssl-representations"
+      ],
+      "contribution": "USM: encoder pretrained on 12M unlabeled hours in 300+ languages and fine-tuned for ASR in 100+ languages with far fewer labels than Whisper.",
+      "milestone": false
+    },
+    {
+      "key": "peng2024owsmctc",
+      "title": "OWSM-CTC: An Open Encoder-Only Speech Foundation Model for Speech Recognition, Translation, and Language Identification",
+      "authors": "Yifan Peng, Yui Sudo, Muhammad Shakeel et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "ACL 2024",
+      "arxiv": "2402.12654",
+      "url": "https://arxiv.org/abs/2402.12654",
+      "type": "model",
+      "themes": [
+        "speech-foundation-models"
+      ],
+      "contribution": "Encoder-only CTC speech foundation model on public data that is competitive with encoder-decoder OWSM while more robust and 3-4x faster.",
+      "milestone": false
+    },
+    {
+      "key": "peng2025owsm",
+      "title": "OWSM v4: Improving Open Whisper-Style Speech Models via Data Scaling and Cleaning",
+      "authors": "Yifan Peng, Shakeel Muhammad, Yui Sudo et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "Interspeech 2025",
+      "arxiv": "2506.00338",
+      "url": "https://arxiv.org/abs/2506.00338",
+      "type": "model",
+      "themes": [
+        "speech-foundation-models"
+      ],
+      "contribution": "Fully open Whisper-style models trained with a 166,000-hour cleaned public dataset in 75 languages.",
+      "milestone": false
+    },
+    {
+      "key": "puvvada2024less",
+      "title": "Less is More: Accurate Speech Recognition & Translation without Web-Scale Data",
+      "authors": "Krishna C. Puvvada, Piotr Żelasko, He Huang et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "Interspeech 2024",
+      "arxiv": "2406.19674",
+      "url": "https://arxiv.org/abs/2406.19674",
+      "type": "model",
+      "themes": [
+        "speech-foundation-models",
+        "speech-translation"
+      ],
+      "contribution": "Canary: FastConformer encoder-decoder for ASR and translation that beats web-scale models with an order of magnitude less data, using synthetic MT targets and data balancing.",
+      "milestone": false
+    },
+    {
+      "key": "sekoyan2025canary",
+      "title": "Canary-1B-v2 & Parakeet-TDT-0.6B-v3: Efficient and High-Performance Models for Multilingual ASR and AST",
+      "authors": "Monica Sekoyan, Nithin Rao Koluguri, Nune Tadevosyan et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "Technical report",
+      "arxiv": "2509.14128",
+      "url": "https://arxiv.org/abs/2509.14128",
+      "type": "model",
+      "themes": [
+        "speech-foundation-models",
+        "speech-translation",
+        "llm-based-asr"
+      ],
+      "contribution": "Report on Canary-1B-v2 and Parakeet-TDT-0.6B-v3: 25-language ASR and translation trained on 1.7M hours, with non-speech audio added to curb hallucination.",
+      "milestone": false
+    },
+    {
+      "key": "koluguri2025granary",
+      "title": "Granary: Speech Recognition and Translation Dataset in 25 European Languages",
+      "authors": "Nithin Rao Koluguri, Monica Sekoyan, George Zelenfroynd et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "Interspeech 2025",
+      "arxiv": "2505.13404",
+      "url": "https://arxiv.org/abs/2505.13404",
+      "type": "dataset",
+      "themes": [
+        "speech-foundation-models",
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Open pseudo-labeled ASR and translation corpus for 25 European languages built with a hallucination-filtering pipeline.",
+      "milestone": false
+    },
+    {
+      "key": "srivastav2025open",
+      "title": "Open ASR Leaderboard: Towards Reproducible and Transparent Multilingual and Long-Form Speech Recognition Evaluation",
+      "authors": "Vaibhav Srivastav, Steven Zheng, Eric Bezzam et al.",
+      "year": 2025,
+      "month": 10,
+      "venue": "Interspeech",
+      "arxiv": "2510.06961",
+      "url": "https://arxiv.org/abs/2510.06961",
+      "type": "benchmark",
+      "themes": [
+        "speech-foundation-models",
+        "llm-based-asr"
+      ],
+      "contribution": "Reproducible leaderboard that standardizes WER and RTFx across 86 systems and 12 datasets, exposing the accuracy-throughput trade-off between decoders.",
+      "milestone": true
+    },
+    {
+      "key": "mack2026coheretranscribe",
+      "title": "cohere-transcribe-2.0: Robust speech recognition with timestamps",
+      "authors": "Julian Mack, Ekagra Ranjan, Shaun Cassini et al.",
+      "year": 2026,
+      "month": 12,
+      "venue": "Technical report",
+      "arxiv": "2612.19230",
+      "url": "https://arxiv.org/abs/2612.19230",
+      "type": "model",
+      "themes": [
+        "speech-foundation-models"
+      ],
+      "contribution": "Open 2B and 0.5B ASR models for 14 languages with word timestamps from upsampled encoder frames, claiming the top open-model rank in December 2026.",
+      "milestone": false
+    },
+    {
+      "key": "fathullah2023prompting",
+      "title": "Prompting Large Language Models with Speech Recognition Abilities",
+      "authors": "Yassir Fathullah, Chunyang Wu, Egor Lakomkin et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "ICASSP 2024",
+      "arxiv": "2307.11795",
+      "url": "https://arxiv.org/abs/2307.11795",
+      "type": "method",
+      "themes": [
+        "llm-based-asr"
+      ],
+      "contribution": "Early demonstration that prepending Conformer audio embeddings to LLaMA-7B yields multilingual ASR, even with the LLM frozen.",
+      "milestone": false
+    },
+    {
+      "key": "ma2024embarrassingly",
+      "title": "An Embarrassingly Simple Approach for LLM with Strong ASR Capacity",
+      "authors": "Ziyang Ma, Guanrou Yang, Yifan Yang et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2402.08846",
+      "url": "https://arxiv.org/abs/2402.08846",
+      "type": "method",
+      "themes": [
+        "llm-based-asr"
+      ],
+      "contribution": "SLAM-ASR: showed that an off-the-shelf speech encoder, an LLM and a single trainable linear projector suffice for strong LLM-based ASR.",
+      "milestone": false
+    },
+    {
+      "key": "bai2024seedasr",
+      "title": "Seed-ASR: Understanding Diverse Speech and Contexts with LLM-based Speech Recognition",
+      "authors": "Ye Bai, Jingping Chen, Jitong Chen et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "Technical report",
+      "arxiv": "2407.04675",
+      "url": "https://arxiv.org/abs/2407.04675",
+      "type": "model",
+      "themes": [
+        "llm-based-asr",
+        "streaming-ondevice"
+      ],
+      "contribution": "Seed-ASR: audio-conditioned LLM that feeds speech representations and context into an LLM, setting the industrial LLM-based ASR recipe.",
+      "milestone": true
+    },
+    {
+      "key": "xu2025fireredasr",
+      "title": "FireRedASR: Open-Source Industrial-Grade Mandarin Speech Recognition Models from Encoder-Decoder to LLM Integration",
+      "authors": "Kai-Tuo Xu, Feng-Long Xie, Xu Tang et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "Technical report",
+      "arxiv": "2501.14350",
+      "url": "https://arxiv.org/abs/2501.14350",
+      "type": "model",
+      "themes": [
+        "llm-based-asr"
+      ],
+      "contribution": "Open Mandarin models in LLM and attention encoder-decoder variants, a controlled comparison of the two decoder types at industrial scale.",
+      "milestone": false
+    },
+    {
+      "key": "an2025funasr",
+      "title": "Fun-ASR Technical Report",
+      "authors": "Keyu An, Yanni Chen, Zhigao Chen et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "Technical report",
+      "arxiv": "2509.12508",
+      "url": "https://arxiv.org/abs/2509.12508",
+      "type": "model",
+      "themes": [
+        "llm-based-asr",
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Production LLM-based ASR with reinforcement learning, streaming, hotwords and code-switching, documenting the gap between open benchmarks and industry test sets.",
+      "milestone": false
+    },
+    {
+      "key": "saon2025granite",
+      "title": "Granite-speech: open-source speech-aware LLMs with strong English ASR capabilities",
+      "authors": "George Saon, Avihu Dekel, Alexander Brooks et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "ASRU 2025",
+      "arxiv": "2505.08699",
+      "url": "https://arxiv.org/abs/2505.08699",
+      "type": "model",
+      "themes": [
+        "llm-based-asr",
+        "speech-translation"
+      ],
+      "contribution": "Open 2B/8B speech-aware LLMs for English ASR and translation that keep the text LLM intact by enabling LoRA adapters only in speech mode.",
+      "milestone": false
+    },
+    {
+      "key": "shi2026qwen3asr",
+      "title": "Qwen3-ASR Technical Report",
+      "authors": "Xian Shi, Xiong Wang, Zhifang Guo et al.",
+      "year": 2026,
+      "month": 1,
+      "venue": "Technical report",
+      "arxiv": "2601.21337",
+      "url": "https://arxiv.org/abs/2601.21337",
+      "type": "model",
+      "themes": [
+        "llm-based-asr",
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Qwen3-ASR family (1.7B/0.6B) for 52 languages and dialects built on Qwen3-Omni, plus an LLM-based non-autoregressive forced aligner.",
+      "milestone": false
+    },
+    {
+      "key": "nvidia2026nemotron",
+      "title": "NVIDIA Nemotron 3.5 Transcribe: Intelligent Transcription with a Speech LLM",
+      "authors": "NVIDIA",
+      "year": 2026,
+      "month": 10,
+      "venue": "Technical report",
+      "arxiv": null,
+      "url": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe/",
+      "type": "model",
+      "themes": [
+        "llm-based-asr",
+        "diarization-multitalker",
+        "speech-foundation-models"
+      ],
+      "contribution": "Speech-augmented LLM with an integrated frozen diarization model that performs instruction-controlled, speaker-attributed transcription and translation in 40 languages.",
+      "milestone": false
+    },
+    {
+      "key": "dekel2026nle",
+      "title": "NLE: Non-autoregressive LLM-based ASR by Transcript Editing",
+      "authors": "Avihu Dekel, Samuel Thomas, Takashi Fukada et al.",
+      "year": 2026,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2603.08397",
+      "url": "https://arxiv.org/abs/2603.08397",
+      "type": "method",
+      "themes": [
+        "llm-based-asr"
+      ],
+      "contribution": "Non-autoregressive LLM-based ASR that edits an initial hypothesis in parallel, sharply cutting latency relative to autoregressive decoding.",
+      "milestone": false
+    },
+    {
+      "key": "tang2026trade",
+      "title": "TRADE: Transducer-Augmented Decoder for Speech LLM",
+      "authors": "Yun Tang, Shanil Puri, Shinji Watanabe et al.",
+      "year": 2026,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2606.08486",
+      "url": "https://arxiv.org/abs/2606.08486",
+      "type": "method",
+      "themes": [
+        "llm-based-asr",
+        "streaming-ondevice"
+      ],
+      "contribution": "Adds a transducer branch to a speech LLM so one checkpoint supports frame-synchronous streaming, long-form decoding and end-of-utterance cues.",
+      "milestone": false
+    },
+    {
+      "key": "koenecke2024careless",
+      "title": "Careless Whisper: Speech-to-Text Hallucination Harms",
+      "authors": "Allison Koenecke, Anna Seo Gyeong Choi, Katelyn X. Mei et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "FAccT 2024",
+      "arxiv": "2402.08021",
+      "url": "https://arxiv.org/abs/2402.08021",
+      "type": "benchmark",
+      "themes": [
+        "llm-based-asr",
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Audit showing that about 1% of Whisper transcriptions contained fully hallucinated phrases or sentences, many of them harmful.",
+      "milestone": false
+    },
+    {
+      "key": "baranski2026halas",
+      "title": "HALAS: A Human-Annotated Dataset of Hallucinations of Modern ASR Systems",
+      "authors": "Mateusz Barański, Jan Jasiński, Julitta Bartolewska et al.",
+      "year": 2026,
+      "month": 6,
+      "venue": "Interspeech 2026",
+      "arxiv": "2606.23048",
+      "url": "https://arxiv.org/abs/2606.23048",
+      "type": "dataset",
+      "themes": [
+        "llm-based-asr"
+      ],
+      "contribution": "First human-annotated dataset of naturally occurring hallucinations from seven modern ASR systems on real earnings-call audio.",
+      "milestone": false
+    },
+    {
+      "key": "sayed2026anatomy",
+      "title": "The Anatomy of an ASR Hallucination",
+      "authors": "Hamees Sayed, Apoorv Singh, Kumar Aman et al.",
+      "year": 2026,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2609.04404",
+      "url": "https://arxiv.org/abs/2609.04404",
+      "type": "method",
+      "themes": [
+        "llm-based-asr"
+      ],
+      "contribution": "Mechanistic study locating the final encoder stage as the point where CTC and RNN-T recognizers depend on acoustic grounding.",
+      "milestone": false
+    },
+    {
+      "key": "he2018streaming",
+      "title": "Streaming End-to-end Speech Recognition For Mobile Devices",
+      "authors": "Yanzhang He, Tara N. Sainath, Rohit Prabhavalkar et al.",
+      "year": 2018,
+      "month": 11,
+      "venue": "ICASSP 2019",
+      "arxiv": "1811.06621",
+      "url": "https://arxiv.org/abs/1811.06621",
+      "type": "system",
+      "themes": [
+        "streaming-ondevice"
+      ],
+      "contribution": "Built a streaming RNN-T recognizer for mobile devices that beat a CTC baseline on latency and accuracy, and set out the requirements for on-device ASR.",
+      "milestone": false
+    },
+    {
+      "key": "noroozi2023stateful",
+      "title": "Stateful Conformer with Cache-based Inference for Streaming Automatic Speech Recognition",
+      "authors": "Vahid Noroozi, Somshubra Majumdar, Ankur Kumar et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "ICASSP 2024",
+      "arxiv": "2312.17279",
+      "url": "https://arxiv.org/abs/2312.17279",
+      "type": "method",
+      "themes": [
+        "streaming-ondevice"
+      ],
+      "contribution": "Cache-aware streaming FastConformer with limited context and activation caching that avoids the train/inference mismatch of streaming models.",
+      "milestone": false
+    },
+    {
+      "key": "machacek2023turning",
+      "title": "Turning Whisper into Real-Time Transcription System",
+      "authors": "Dominik Macháček, Raj Dabre, Ondřej Bojar",
+      "year": 2023,
+      "month": 7,
+      "venue": "IJCNLP-AACL 2023 (demo)",
+      "arxiv": "2307.14743",
+      "url": "https://arxiv.org/abs/2307.14743",
+      "type": "system",
+      "themes": [
+        "streaming-ondevice"
+      ],
+      "contribution": "Whisper-Streaming: a buffering policy that turns offline Whisper into a real-time transcription system.",
+      "milestone": false
+    },
+    {
+      "key": "zeghidour2025streaming",
+      "title": "Streaming Sequence-to-Sequence Learning with Delayed Streams Modeling",
+      "authors": "Neil Zeghidour, Eugene Kharitonov, Manu Orsini et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2509.08753",
+      "url": "https://arxiv.org/abs/2509.08753",
+      "type": "method",
+      "themes": [
+        "streaming-ondevice"
+      ],
+      "contribution": "Delayed Streams Modeling: a decoder-only formulation over time-aligned audio and text streams that yields streaming ASR and TTS from one framework.",
+      "milestone": false
+    },
+    {
+      "key": "mistralai2026voxtral",
+      "title": "Voxtral Realtime",
+      "authors": "Mistral-AI, Alexander H. Liu, Andy Ehrenberg et al.",
+      "year": 2026,
+      "month": 2,
+      "venue": "Technical report",
+      "arxiv": "2602.11298",
+      "url": "https://arxiv.org/abs/2602.11298",
+      "type": "model",
+      "themes": [
+        "streaming-ondevice"
+      ],
+      "contribution": "Natively streaming ASR built on Delayed Streams Modeling that matches Whisper quality at a 480 ms delay.",
+      "milestone": false
+    },
+    {
+      "key": "kudlur2026moonshine",
+      "title": "Moonshine v2: Ergodic Streaming Encoder ASR for Latency-Critical Speech Applications",
+      "authors": "Manjunath Kudlur, Evan King, James Wang et al.",
+      "year": 2026,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2602.12241",
+      "url": "https://arxiv.org/abs/2602.12241",
+      "type": "model",
+      "themes": [
+        "streaming-ondevice"
+      ],
+      "contribution": "Edge-oriented streaming encoder with sliding-window attention that bounds latency while matching much larger models.",
+      "milestone": false
+    },
+    {
+      "key": "banfic2026pushing",
+      "title": "Pushing the Limits of On-Device Streaming ASR: A Compact, High-Accuracy English Model for Low-Latency Inference",
+      "authors": "Nenad Banfic, David Fan, Kunal Vaishnavi et al.",
+      "year": 2026,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2604.14493",
+      "url": "https://arxiv.org/abs/2604.14493",
+      "type": "benchmark",
+      "themes": [
+        "streaming-ondevice"
+      ],
+      "contribution": "CPU-only benchmark of 50+ ASR configurations that identifies a quantized compact streaming model for on-device English ASR.",
+      "milestone": false
+    },
+    {
+      "key": "nvidia2026nemotronasr",
+      "title": "Nemotron 3.5 ASR",
+      "authors": "NVIDIA",
+      "year": 2026,
+      "month": 6,
+      "venue": "Model card",
+      "arxiv": null,
+      "url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "type": "model",
+      "themes": [
+        "streaming-ondevice",
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Model card (nemotron-3.5-asr-streaming-0.6b) for a 600M-parameter cache-aware FastConformer-RNNT covering 40 language-locales with language-ID prompting.",
+      "milestone": false
+    },
+    {
+      "key": "pundak2018deep",
+      "title": "Deep context: end-to-end contextual speech recognition",
+      "authors": "Golan Pundak, Tara N. Sainath, Rohit Prabhavalkar et al.",
+      "year": 2018,
+      "month": 8,
+      "venue": "IEEE SLT 2018",
+      "arxiv": "1808.02480",
+      "url": "https://arxiv.org/abs/1808.02480",
+      "type": "method",
+      "themes": [
+        "streaming-ondevice"
+      ],
+      "contribution": "CLAS: all-neural contextual biasing that learns a context encoder jointly with the recognizer.",
+      "milestone": false
+    },
+    {
+      "key": "andrusenko2025turbobias",
+      "title": "TurboBias: Universal ASR Context-Biasing powered by GPU-accelerated Phrase-Boosting Tree",
+      "authors": "Andrei Andrusenko, Vladimir Bataev, Lilit Grigoryan et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "ASRU 2025",
+      "arxiv": "2508.07014",
+      "url": "https://arxiv.org/abs/2508.07014",
+      "type": "method",
+      "themes": [
+        "streaming-ondevice"
+      ],
+      "contribution": "Training-free GPU-accelerated phrase-boosting tree for context biasing of CTC, transducer and attention encoder-decoder models.",
+      "milestone": false
+    },
+    {
+      "key": "weiss2017sequence",
+      "title": "Sequence-to-Sequence Models Can Directly Translate Foreign Speech",
+      "authors": "Ron J. Weiss, Jan Chorowski, Navdeep Jaitly et al.",
+      "year": 2017,
+      "month": 3,
+      "venue": "Interspeech 2017",
+      "arxiv": "1703.08581",
+      "url": "https://arxiv.org/abs/1703.08581",
+      "type": "method",
+      "themes": [
+        "speech-translation"
+      ],
+      "contribution": "Showed that one sequence-to-sequence model can translate foreign speech directly into text, beating a cascade.",
+      "milestone": false
+    },
+    {
+      "key": "sperber2020speech",
+      "title": "Speech Translation and the End-to-End Promise: Taking Stock of Where We Are",
+      "authors": "Matthias Sperber, Matthias Paulik",
+      "year": 2020,
+      "month": 4,
+      "venue": "ACL 2020",
+      "arxiv": "2004.06358",
+      "url": "https://arxiv.org/abs/2004.06358",
+      "type": "survey",
+      "themes": [
+        "speech-translation"
+      ],
+      "contribution": "Survey and taxonomy of cascaded versus end-to-end speech translation that explains where the end-to-end promise falls short.",
+      "milestone": false
+    },
+    {
+      "key": "wang2020covost",
+      "title": "CoVoST 2 and Massively Multilingual Speech-to-Text Translation",
+      "authors": "Changhan Wang, Anne Wu, Juan Pino",
+      "year": 2020,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2007.10310",
+      "url": "https://arxiv.org/abs/2007.10310",
+      "type": "dataset",
+      "themes": [
+        "speech-translation"
+      ],
+      "contribution": "Multilingual speech translation corpus covering 21 languages into English and English into 15 languages, released under CC0.",
+      "milestone": false
+    },
+    {
+      "key": "seamlesscommunication2023seamlessm4t",
+      "title": "SeamlessM4T: Massively Multilingual & Multimodal Machine Translation",
+      "authors": "Seamless Communication, Loïc Barrault, Yu-An Chung et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "Technical report",
+      "arxiv": "2308.11596",
+      "url": "https://arxiv.org/abs/2308.11596",
+      "type": "model",
+      "themes": [
+        "speech-translation",
+        "speech-foundation-models"
+      ],
+      "contribution": "Single massively multilingual model for speech and text translation and ASR in up to 100 languages.",
+      "milestone": true
+    },
+    {
+      "key": "labiausse2025high",
+      "title": "High-Fidelity Simultaneous Speech-To-Speech Translation",
+      "authors": "Tom Labiausse, Laurent Mazaré, Edouard Grave et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "ICML 2025",
+      "arxiv": "2502.03382",
+      "url": "https://arxiv.org/abs/2502.03382",
+      "type": "model",
+      "themes": [
+        "speech-translation",
+        "streaming-ondevice"
+      ],
+      "contribution": "Hibiki: decoder-only multistream model for simultaneous speech-to-text and speech-to-speech translation with learned per-word delays.",
+      "milestone": false
+    },
+    {
+      "key": "cheng2025seed",
+      "title": "Seed LiveInterpret 2.0: End-to-end Simultaneous Speech-to-speech Translation with Your Voice",
+      "authors": "Shanbo Cheng, Yu Bao, Zhichao Huang et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "Technical report",
+      "arxiv": "2507.17527",
+      "url": "https://arxiv.org/abs/2507.17527",
+      "type": "model",
+      "themes": [
+        "speech-translation"
+      ],
+      "contribution": "Product-level end-to-end simultaneous speech-to-speech interpretation with voice cloning, trained with large-scale pretraining and reinforcement learning.",
+      "milestone": false
+    },
+    {
+      "key": "labiausse2026simultaneous",
+      "title": "Simultaneous Speech-to-Speech Translation Without Aligned Data",
+      "authors": "Tom Labiausse, Romain Fabre, Yannick Estève et al.",
+      "year": 2026,
+      "month": 2,
+      "venue": "ICML 2026",
+      "arxiv": "2602.11072",
+      "url": "https://arxiv.org/abs/2602.11072",
+      "type": "method",
+      "themes": [
+        "speech-translation"
+      ],
+      "contribution": "Hibiki-Zero: simultaneous speech translation trained without word-level aligned data and adaptable to a new language with under 1,000 hours.",
+      "milestone": false
+    },
+    {
+      "key": "fujita2019endtoend",
+      "title": "End-to-End Neural Speaker Diarization with Permutation-Free Objectives",
+      "authors": "Yusuke Fujita, Naoyuki Kanda, Shota Horiguchi et al.",
+      "year": 2019,
+      "month": 9,
+      "venue": "Interspeech 2019",
+      "arxiv": "1909.05952",
+      "url": "https://arxiv.org/abs/1909.05952",
+      "type": "method",
+      "themes": [
+        "diarization-multitalker"
+      ],
+      "contribution": "EEND: end-to-end neural diarization trained with permutation-free objectives that handles overlapping speech directly.",
+      "milestone": true
+    },
+    {
+      "key": "horiguchi2020endtoend",
+      "title": "End-to-End Speaker Diarization for an Unknown Number of Speakers with Encoder-Decoder Based Attractors",
+      "authors": "Shota Horiguchi, Yusuke Fujita, Shinji Watanabe et al.",
+      "year": 2020,
+      "month": 5,
+      "venue": "Interspeech 2020",
+      "arxiv": "2005.09921",
+      "url": "https://arxiv.org/abs/2005.09921",
+      "type": "method",
+      "themes": [
+        "diarization-multitalker"
+      ],
+      "contribution": "EEND-EDA: encoder-decoder attractors that let end-to-end diarization handle an unknown number of speakers.",
+      "milestone": false
+    },
+    {
+      "key": "bredin2019pyannote",
+      "title": "pyannote.audio: neural building blocks for speaker diarization",
+      "authors": "Hervé Bredin, Ruiqing Yin, Juan Manuel Coria et al.",
+      "year": 2019,
+      "month": 11,
+      "venue": "ICASSP 2020",
+      "arxiv": "1911.01255",
+      "url": "https://arxiv.org/abs/1911.01255",
+      "type": "system",
+      "themes": [
+        "diarization-multitalker"
+      ],
+      "contribution": "Open-source toolkit of trainable neural building blocks and pretrained models for diarization pipelines.",
+      "milestone": false
+    },
+    {
+      "key": "plaquet2023powerset",
+      "title": "Powerset multi-class cross entropy loss for neural speaker diarization",
+      "authors": "Alexis Plaquet, Hervé Bredin",
+      "year": 2023,
+      "month": 10,
+      "venue": "Interspeech 2023",
+      "arxiv": "2310.13025",
+      "url": "https://arxiv.org/abs/2310.13025",
+      "type": "method",
+      "themes": [
+        "diarization-multitalker"
+      ],
+      "contribution": "Powerset multi-class loss for neural diarization that improves overlap handling and removes the detection threshold.",
+      "milestone": false
+    },
+    {
+      "key": "park2024sortformer",
+      "title": "Sortformer: A Novel Approach for Permutation-Resolved Speaker Supervision in Speech-to-Text Systems",
+      "authors": "Taejin Park, Ivan Medennikov, Kunal Dhawan et al.",
+      "year": 2024,
+      "month": 9,
+      "venue": "ICML 2025",
+      "arxiv": "2409.06656",
+      "url": "https://arxiv.org/abs/2409.06656",
+      "type": "method",
+      "themes": [
+        "diarization-multitalker"
+      ],
+      "contribution": "Sort Loss and arrival-time ordering of speakers, bridging diarization timestamps and ASR tokens for speaker-attributed transcription.",
+      "milestone": false
+    },
+    {
+      "key": "medennikov2025streaming",
+      "title": "Streaming Sortformer: Speaker Cache-Based Online Speaker Diarization with Arrival-Time Ordering",
+      "authors": "Ivan Medennikov, Taejin Park, Weiqing Wang et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "Interspeech 2025",
+      "arxiv": "2507.18446",
+      "url": "https://arxiv.org/abs/2507.18446",
+      "type": "method",
+      "themes": [
+        "diarization-multitalker",
+        "streaming-ondevice"
+      ],
+      "contribution": "Streaming Sortformer with an arrival-order speaker cache for real-time multi-speaker tracking.",
+      "milestone": false
+    },
+    {
+      "key": "medennikov2026nemotron",
+      "title": "Nemotron 3 Diarization: Advancing the Accuracy-Efficiency Frontier in Streaming Speaker Diarization",
+      "authors": "Ivan Medennikov, Taejin Park, Tatiana Timofeeva et al.",
+      "year": 2026,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2611.12246",
+      "url": "https://arxiv.org/abs/2611.12246",
+      "type": "model",
+      "themes": [
+        "diarization-multitalker"
+      ],
+      "contribution": "Nemotron 3 Diarization: streaming end-to-end diarization for up to eight speakers with higher accuracy and throughput.",
+      "milestone": false
+    },
+    {
+      "key": "kanda2020serialized",
+      "title": "Serialized Output Training for End-to-End Overlapped Speech Recognition",
+      "authors": "Naoyuki Kanda, Yashesh Gaur, Xiaofei Wang et al.",
+      "year": 2020,
+      "month": 3,
+      "venue": "Interspeech 2020",
+      "arxiv": "2003.12687",
+      "url": "https://arxiv.org/abs/2003.12687",
+      "type": "method",
+      "themes": [
+        "diarization-multitalker"
+      ],
+      "contribution": "Serialized output training: one decoder emits all overlapping speakers' transcripts in sequence, with no limit on the number of speakers.",
+      "milestone": false
+    },
+    {
+      "key": "polok2024dicow",
+      "title": "DiCoW: Diarization-Conditioned Whisper for Target Speaker Automatic Speech Recognition",
+      "authors": "Alexander Polok, Dominik Klement, Martin Kocour et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2501.00114",
+      "url": "https://arxiv.org/abs/2501.00114",
+      "type": "method",
+      "themes": [
+        "diarization-multitalker"
+      ],
+      "contribution": "Conditions Whisper on diarization outputs instead of speaker embeddings for target-speaker ASR that generalizes across domains.",
+      "milestone": false
+    },
+    {
+      "key": "bain2023whisperx",
+      "title": "WhisperX: Time-Accurate Speech Transcription of Long-Form Audio",
+      "authors": "Max Bain, Jaesung Huh, Tengda Han et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "Interspeech 2023",
+      "arxiv": "2303.00747",
+      "url": "https://arxiv.org/abs/2303.00747",
+      "type": "system",
+      "themes": [
+        "diarization-multitalker",
+        "streaming-ondevice"
+      ],
+      "contribution": "VAD-based segmentation and forced phoneme alignment around Whisper for batched long-form transcription with word timestamps.",
+      "milestone": false
+    },
+    {
+      "key": "watanabe2020chime6",
+      "title": "CHiME-6 Challenge:Tackling Multispeaker Speech Recognition for Unsegmented Recordings",
+      "authors": "Shinji Watanabe, Michael Mandel, Jon Barker et al.",
+      "year": 2020,
+      "month": 4,
+      "venue": "CHiME 2020 Workshop",
+      "arxiv": "2004.09249",
+      "url": "https://arxiv.org/abs/2004.09249",
+      "type": "benchmark",
+      "themes": [
+        "diarization-multitalker"
+      ],
+      "contribution": "Challenge and baselines for distant multi-microphone conversational diarization and recognition in home environments.",
+      "milestone": false
+    },
+    {
+      "key": "pratap2023scaling",
+      "title": "Scaling Speech Technology to 1,000+ Languages",
+      "authors": "Vineel Pratap, Andros Tjandra, Bowen Shi et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "JMLR 2024",
+      "arxiv": "2305.13516",
+      "url": "https://arxiv.org/abs/2305.13516",
+      "type": "model",
+      "themes": [
+        "multilingual-lowresource-fairness",
+        "ssl-representations"
+      ],
+      "contribution": "MMS: wav2vec 2.0 pretraining on 1,406 languages and a single ASR model for 1,107 languages.",
+      "milestone": true
+    },
+    {
+      "key": "omnilingual2025omnilingual",
+      "title": "Omnilingual ASR: Open-Source Multilingual Speech Recognition for 1600+ Languages",
+      "authors": "Omnilingual ASR team, Gil Keren, Artyom Kozhevnikov et al.",
+      "year": 2025,
+      "month": 11,
+      "venue": "Technical report",
+      "arxiv": "2511.09690",
+      "url": "https://arxiv.org/abs/2511.09690",
+      "type": "model",
+      "themes": [
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Open ASR for 1,600+ languages with a 7B self-supervised encoder and an LLM-inspired decoder designed for extension to unseen languages.",
+      "milestone": false
+    },
+    {
+      "key": "meng2025dolphin",
+      "title": "Dolphin: A Large-Scale Automatic Speech Recognition Model for Eastern Languages",
+      "authors": "Yangyang Meng, Jinpeng Li, Guodong Lin et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "Technical report",
+      "arxiv": "2503.20212",
+      "url": "https://arxiv.org/abs/2503.20212",
+      "type": "model",
+      "themes": [
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Whisper-style multilingual ASR targeting 40 Eastern languages, Southeast Asian ones included, and 22 Chinese dialects.",
+      "milestone": false
+    },
+    {
+      "key": "yang2024gigaspeech2",
+      "title": "GigaSpeech 2: An Evolving, Large-Scale and Multi-domain ASR Corpus for Low-Resource Languages with Automated Crawling, Transcription and Refinement",
+      "authors": "Yifan Yang, Zheshu Song, Jianheng Zhuo et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "ACL 2025",
+      "arxiv": "2406.11546",
+      "url": "https://arxiv.org/abs/2406.11546",
+      "type": "dataset",
+      "themes": [
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "About 30,000 hours of automatically transcribed Thai, Indonesian and Vietnamese speech from YouTube, with realistic test sets.",
+      "milestone": false
+    },
+    {
+      "key": "le2024phowhisper",
+      "title": "PhoWhisper: Automatic Speech Recognition for Vietnamese",
+      "authors": "Thanh-Thien Le, Linh The Nguyen, Dat Quoc Nguyen",
+      "year": 2024,
+      "month": 3,
+      "venue": "ICLR 2024 Tiny Papers",
+      "arxiv": "2406.02555",
+      "url": "https://arxiv.org/abs/2406.02555",
+      "type": "model",
+      "themes": [
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Vietnamese ASR models fine-tuned from Whisper on 844 hours covering diverse accents.",
+      "milestone": false
+    },
+    {
+      "key": "zhuo2025vietasr",
+      "title": "VietASR: Achieving Industry-level Vietnamese ASR with 50-hour labeled data and Large-Scale Speech Pretraining",
+      "authors": "Jianheng Zhuo, Yifan Yang, Yiwen Shao et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "Interspeech 2025",
+      "arxiv": "2505.21527",
+      "url": "https://arxiv.org/abs/2505.21527",
+      "type": "method",
+      "themes": [
+        "multilingual-lowresource-fairness",
+        "ssl-representations"
+      ],
+      "contribution": "Showed that self-supervised pretraining on 70,000 unlabeled hours plus 50 labeled hours yields industry-level Vietnamese ASR.",
+      "milestone": false
+    },
+    {
+      "key": "tran2025tspc",
+      "title": "TSPC: A Two-Stage Phoneme-Centric Architecture for code-switching Vietnamese-English Speech Recognition",
+      "authors": "Tran Nguyen Anh, Truong Dinh Dung, Vo Van Nam et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2509.05983",
+      "url": "https://arxiv.org/abs/2509.05983",
+      "type": "method",
+      "themes": [
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Two-stage phoneme-centric model for Vietnamese-English code-switched ASR using an extended Vietnamese phoneme set.",
+      "milestone": false
+    },
+    {
+      "key": "purwar2026ctc",
+      "title": "When CTC With Shallow N-Gram Fusion Outscores TDT: A Case Study in Vietnamese Speech Recognition",
+      "authors": "Anupam Purwar, Mohit Srivastava, Debrup Paul et al.",
+      "year": 2026,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2612.45150",
+      "url": "https://arxiv.org/abs/2612.45150",
+      "type": "method",
+      "themes": [
+        "multilingual-lowresource-fairness",
+        "e2e-architectures"
+      ],
+      "contribution": "Case study in which the CTC head of a hybrid TDT-CTC model, fused with a 5-gram LM, beats its greedy TDT head on Vietnamese.",
+      "milestone": false
+    },
+    {
+      "key": "agro2025codeswitching",
+      "title": "Code-Switching in End-to-End Automatic Speech Recognition: A Systematic Literature Review",
+      "authors": "Maha Tufail Agro, Atharva Kulkarni, Karima Kadaoui et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2507.07741",
+      "url": "https://arxiv.org/abs/2507.07741",
+      "type": "survey",
+      "themes": [
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Systematic literature review of code-switching in end-to-end ASR: languages, datasets, metrics and models.",
+      "milestone": false
+    },
+    {
+      "key": "koenecke2020racial",
+      "title": "Racial disparities in automated speech recognition",
+      "authors": "Allison Koenecke, Andrew Nam, Emily Lake et al.",
+      "year": 2020,
+      "month": 3,
+      "venue": "PNAS 2020",
+      "arxiv": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7149386",
+      "type": "benchmark",
+      "themes": [
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Landmark audit showing large racial disparities in the word error rates of five commercial ASR systems.",
+      "milestone": false
+    },
+    {
+      "key": "shah2024speech",
+      "title": "Speech Robust Bench: A Robustness Benchmark For Speech Recognition",
+      "authors": "Muhammad A. Shah, David Solans Noguero, Mikko A. Heikkila et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2403.07937",
+      "url": "https://arxiv.org/abs/2403.07937",
+      "type": "benchmark",
+      "themes": [
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Robustness benchmark of 114 input perturbations that simulate real-world corruptions for ASR.",
+      "milestone": false
+    },
+    {
+      "key": "sirichotedumrong2026typhoon",
+      "title": "Typhoon ASR Real-time: FastConformer-Transducer for Thai Automatic Speech Recognition",
+      "authors": "Warit Sirichotedumrong, Adisai Na-Thalang, Potsawee Manakul et al.",
+      "year": 2026,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2601.13044",
+      "url": "https://arxiv.org/abs/2601.13044",
+      "type": "model",
+      "themes": [
+        "multilingual-lowresource-fairness",
+        "streaming-ondevice"
+      ],
+      "contribution": "Compact streaming FastConformer-Transducer for Thai showing that text normalization can matter as much as model scale.",
+      "milestone": false
+    },
+    {
+      "key": "panayotov2015librispeech",
+      "title": "Librispeech: An ASR corpus based on public domain audio books",
+      "authors": "Vassil Panayotov, Guoguo Chen, Daniel Povey et al.",
+      "year": 2015,
+      "month": 4,
+      "venue": "ICASSP 2015",
+      "arxiv": null,
+      "url": "https://ieeexplore.ieee.org/abstract/document/7178964",
+      "type": "dataset",
+      "themes": [
+        "e2e-architectures",
+        "speech-foundation-models"
+      ],
+      "contribution": "About 1,000 hours of read English audiobook speech; the standard ASR benchmark for a decade.",
+      "milestone": false
+    },
+    {
+      "key": "ardila2019common",
+      "title": "Common Voice: A Massively-Multilingual Speech Corpus",
+      "authors": "Rosana Ardila, Megan Branson, Kelly Davis et al.",
+      "year": 2019,
+      "month": 12,
+      "venue": "LREC 2020",
+      "arxiv": "1912.06670",
+      "url": "https://arxiv.org/abs/1912.06670",
+      "type": "dataset",
+      "themes": [
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "Crowdsourced, massively multilingual transcribed speech corpus with ongoing releases.",
+      "milestone": false
+    },
+    {
+      "key": "conneau2022fleurs",
+      "title": "FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech",
+      "authors": "Alexis Conneau, Min Ma, Simran Khanuja et al.",
+      "year": 2022,
+      "month": 5,
+      "venue": "IEEE SLT 2022",
+      "arxiv": "2205.12446",
+      "url": "https://arxiv.org/abs/2205.12446",
+      "type": "benchmark",
+      "themes": [
+        "multilingual-lowresource-fairness",
+        "speech-foundation-models"
+      ],
+      "contribution": "N-way parallel speech benchmark in 102 languages built on FLoRes-101.",
+      "milestone": false
+    },
+    {
+      "key": "chen2021gigaspeech",
+      "title": "GigaSpeech: An Evolving, Multi-domain ASR Corpus with 10,000 Hours of Transcribed Audio",
+      "authors": "Guoguo Chen, Shuzhou Chai, Guanbo Wang et al.",
+      "year": 2021,
+      "month": 6,
+      "venue": "Interspeech 2021",
+      "arxiv": "2106.06909",
+      "url": "https://arxiv.org/abs/2106.06909",
+      "type": "dataset",
+      "themes": [
+        "speech-foundation-models"
+      ],
+      "contribution": "10,000 hours of labeled multi-domain English speech from audiobooks, podcasts and YouTube.",
+      "milestone": false
+    },
+    {
+      "key": "delrio2022earnings22",
+      "title": "Earnings-22: A Practical Benchmark for Accents in the Wild",
+      "authors": "Miguel Del Rio, Peter Ha, Quinten McNamara et al.",
+      "year": 2022,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2203.15591",
+      "url": "https://arxiv.org/abs/2203.15591",
+      "type": "benchmark",
+      "themes": [
+        "speech-foundation-models",
+        "multilingual-lowresource-fairness"
+      ],
+      "contribution": "119-hour benchmark of accented English earnings calls from global companies.",
+      "milestone": false
+    },
+    {
+      "key": "gandhi2022esb",
+      "title": "ESB: A Benchmark For Multi-Domain End-to-End Speech Recognition",
+      "authors": "Sanchit Gandhi, Patrick von Platen, Alexander M. Rush",
+      "year": 2022,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2210.13352",
+      "url": "https://arxiv.org/abs/2210.13352",
+      "type": "benchmark",
+      "themes": [
+        "speech-foundation-models"
+      ],
+      "contribution": "Multi-dataset benchmark that evaluates one ASR system across domains, speaking styles and transcription conventions.",
+      "milestone": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "LibriSpeech",
+      "key": "panayotov2015librispeech",
+      "measures": "WER on read English audiobook speech (about 1,000 h; clean and other test sets)",
+      "status": "saturated",
+      "note": "Best published WERs are below 2% on test-clean (1.81% for E-Branchformer without external data), so it no longer separates strong systems."
+    },
+    {
+      "name": "Common Voice",
+      "key": "ardila2019common",
+      "measures": "WER/CER on crowdsourced transcribed speech in many languages",
+      "status": "active",
+      "note": "Grows with each release; results are comparable only within one version."
+    },
+    {
+      "name": "FLEURS",
+      "key": "conneau2022fleurs",
+      "measures": "Multilingual ASR (and related tasks) on n-way parallel speech in 102 languages",
+      "status": "active",
+      "note": "Main multilingual yardstick, e.g. MMS versus Whisper on 54 languages."
+    },
+    {
+      "name": "GigaSpeech",
+      "key": "chen2021gigaspeech",
+      "measures": "WER on multi-domain English (audiobooks, podcasts, YouTube; 10,000 labeled hours)",
+      "status": "active",
+      "note": "Mixes read and spontaneous speech; part of most multi-domain evaluations."
+    },
+    {
+      "name": "Earnings-22",
+      "key": "delrio2022earnings22",
+      "measures": "WER on 119 h of accented English earnings calls",
+      "status": "active",
+      "note": "Long-form, entity-dense and accented; WERs stay far above read-speech levels (TRADE: 10.88% without external segmentation)."
+    },
+    {
+      "name": "ESB",
+      "key": "gandhi2022esb",
+      "measures": "One system evaluated across many datasets, domains and transcription conventions",
+      "status": "active",
+      "note": "Showed E2E systems within 2.6% of dataset-specific state of the art."
+    },
+    {
+      "name": "Open ASR Leaderboard",
+      "key": "srivastav2025open",
+      "measures": "Average WER and RTFx for 86 systems on 12 datasets; English short/long-form and multilingual tracks",
+      "status": "active",
+      "note": "Top open-model claims changed between October and December 2026; cite ranks with dates."
+    },
+    {
+      "name": "SUPERB",
+      "key": "yang2021superb",
+      "measures": "Frozen self-supervised representations across many speech tasks with lightweight heads",
+      "status": "active",
+      "note": "Measures representation quality, not end-to-end ASR accuracy."
+    },
+    {
+      "name": "ML-SUPERB",
+      "key": "shi2023mlsuperb",
+      "measures": "Multilingual SSL evaluation for ASR and language ID in 143 languages",
+      "status": "active",
+      "note": "Covers endangered as well as high-resource languages."
+    },
+    {
+      "name": "CoVoST 2",
+      "key": "wang2020covost",
+      "measures": "BLEU for speech translation, 21 languages into English and English into 15",
+      "status": "active",
+      "note": "Standard multilingual speech-translation test bed (e.g. XLS-R +7.4 BLEU average)."
+    },
+    {
+      "name": "CHiME-6",
+      "key": "watanabe2020chime6",
+      "measures": "Distant multi-microphone conversational diarization and recognition, segmented and unsegmented tracks",
+      "status": "active",
+      "note": "Far-field overlap remains hard; successors in CHiME-7/8 keep the setting."
+    },
+    {
+      "name": "Speech Robust Bench",
+      "key": "shah2024speech",
+      "measures": "ASR robustness to 114 real-world input perturbations",
+      "status": "active",
+      "note": "Complements clean-speech WER with degradation curves."
+    },
+    {
+      "name": "GigaSpeech 2 test sets",
+      "key": "yang2024gigaspeech2",
+      "measures": "WER on realistic YouTube speech in Thai, Indonesian and Vietnamese",
+      "status": "active",
+      "note": "One of few public Southeast Asian test beds with spontaneous speech."
+    },
+    {
+      "name": "HALAS",
+      "key": "baranski2026halas",
+      "measures": "Span-level labels of natural hallucinations from seven ASR systems on earnings calls",
+      "status": "active",
+      "note": "Detectors reach only 53.1% F1; WER alone misses these errors."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2006-06",
+      "label": "CTC: alignment-free sequence labeling",
+      "key": "graves2006connectionist"
+    },
+    {
+      "date": "2012-11",
+      "label": "RNN transducer introduced",
+      "key": "graves2012sequence"
+    },
+    {
+      "date": "2015-08",
+      "label": "Listen, Attend and Spell",
+      "key": "chan2015listen"
+    },
+    {
+      "date": "2017-03",
+      "label": "Direct end-to-end speech translation",
+      "key": "weiss2017sequence"
+    },
+    {
+      "date": "2018-11",
+      "label": "Streaming RNN-T on phones",
+      "key": "he2018streaming"
+    },
+    {
+      "date": "2019-04",
+      "label": "SpecAugment data augmentation",
+      "key": "park2019specaugment"
+    },
+    {
+      "date": "2019-09",
+      "label": "End-to-end neural diarization (EEND)",
+      "key": "fujita2019endtoend"
+    },
+    {
+      "date": "2020-05",
+      "label": "Conformer encoder",
+      "key": "gulati2020conformer"
+    },
+    {
+      "date": "2020-06",
+      "label": "wav2vec 2.0 self-supervision",
+      "key": "baevski2020wav2vec"
+    },
+    {
+      "date": "2021-06",
+      "label": "HuBERT masked prediction",
+      "key": "hsu2021hubert"
+    },
+    {
+      "date": "2022-12",
+      "label": "Whisper: 680k-hour weak supervision",
+      "key": "radford2022robust"
+    },
+    {
+      "date": "2023-05",
+      "label": "FastConformer efficient encoder",
+      "key": "rekesh2023fast"
+    },
+    {
+      "date": "2023-05",
+      "label": "MMS: 1,107-language ASR",
+      "key": "pratap2023scaling"
+    },
+    {
+      "date": "2023-08",
+      "label": "SeamlessM4T multitask translation model",
+      "key": "seamlesscommunication2023seamlessm4t"
+    },
+    {
+      "date": "2024-07",
+      "label": "Seed-ASR: LLM-based recognition",
+      "key": "bai2024seedasr"
+    },
+    {
+      "date": "2025-09",
+      "label": "Delayed Streams Modeling for streaming",
+      "key": "zeghidour2025streaming"
+    },
+    {
+      "date": "2025-10",
+      "label": "Open ASR Leaderboard paper",
+      "key": "srivastav2025open"
+    },
+    {
+      "date": "2025-11",
+      "label": "Omnilingual ASR: 1,600+ languages",
+      "key": "omnilingual2025omnilingual"
+    },
+    {
+      "date": "2026-10",
+      "label": "Nemotron 3.5 Transcribe speech LLM",
+      "key": "nvidia2026nemotron"
+    }
+  ],
+  "architecture_notes": "Canonical offline recognizer (data flow, left to right): audio -> log-Mel filterbank features, masked in time and frequency during training by SpecAugment [@park2019specaugment] -> convolutional subsampling -> encoder stack. The default encoder block is the Conformer (feed-forward, multi-head self-attention, convolution module, feed-forward) [@gulati2020conformer]; efficiency variants change the frame rate or the block: FastConformer's redesigned downsampling and limited-context attention with a global token for long audio [@rekesh2023fast], Zipformer's U-Net-like multi-rate stacks [@yao2023zipformer], Squeezeformer's Temporal U-Net [@kim2022squeezeformer] and E-Branchformer's parallel attention/convolution branches [@kim2022ebranchformer]. The encoder can be initialized by self-supervised pretraining on unlabeled audio: contrastive (wav2vec 2.0) [@baevski2020wav2vec], masked prediction of cluster targets (HuBERT) [@hsu2021hubert] or random-projection targets (BEST-RQ) [@chiu2022selfsupervised].\n\nDecoder heads on the same encoder (the main design variable): (a) CTC head, frame-synchronous and conditionally independent, optionally fused with an n-gram LM at decode time [@graves2006connectionist; @purwar2026ctc]; (b) transducer: prediction network over previous tokens plus a joint network [@graves2012sequence], or TDT whose joint network also outputs a duration so decoding skips frames [@xu2023efficient]; (c) attention encoder-decoder with cross-attention [@chan2015listen], often trained jointly with an auxiliary CTC loss [@kim2016joint] and extended with task/language prompts for translation [@puvvada2024less; @radford2022robust]; (d) LLM decoder: a projector (often a single linear layer) maps downsampled encoder frames into the embedding space of a decoder-only LLM, with instructions or context as text prompt [@ma2024embarrassingly; @bai2024seedasr]; 2026 variants add a non-autoregressive editor [@dekel2026nle] or a transducer branch that uses LLM hidden states as the prediction network [@tang2026trade].\n\nStreaming variants: chunked encoder with limited look-ahead and cached activations, feeding CTC or RNN-T heads [@noroozi2023stateful; @nvidia2026nemotronasr]; or a decoder-only model over time-aligned audio and text streams with the text delayed by a fixed lag (Delayed Streams Modeling) [@zeghidour2025streaming; @mistralai2026voxtral].\n\nSide components around the recognizer: VAD and segmentation [@bredin2019pyannote; @bain2023whisperx]; diarization by a powerset segmentation model [@plaquet2023powerset] or an end-to-end Sortformer with an arrival-order speaker cache [@park2024sortformer; @medennikov2025streaming], whose frame-level speaker activity conditions the recognizer for speaker-attributed output [@polok2024dicow] or is injected into a speech LLM trained with serialized output [@kanda2020serialized; @nvidia2026nemotron]; contextual biasing by a boosting tree in shallow fusion [@andrusenko2025turbobias] or by an entity list in the prompt [@nvidia2026nemotron]; timestamps by forced alignment [@bain2023whisperx], an auxiliary CTC model [@sekoyan2025canary] or encoder frames upsampled from 80 ms to 10 ms [@mack2026coheretranscribe]. Outputs: transcript, speech translation from the same decoder [@seamlesscommunication2023seamlessm4t], and language ID [@shi2026qwen3asr].",
+  "verify_manually": [
+    "CTC (Graves et al., ICML 2006): month set to 6 from the conference dates; the search result gave the DOI and proceedings but not the month.",
+    "Open ASR Leaderboard paper (arXiv 2510.06961): venue listed as Interspeech by Semantic Scholar, year not confirmed.",
+    "Nemotron 3.5 Transcribe figures (4.71%/4.62% mean WER, six-fold entity-error reduction, 2,238 s of audio per second) come from NVIDIA's own project page, not an independent evaluation.",
+    "Top open-model claims for Nemotron 3.5 Transcribe (2026-10) and cohere-transcribe-2.0 (2026-12) should be checked against the live Open ASR Leaderboard on the day the site is built.",
+    "Koenecke et al. 2020 (PNAS) WER figures (0.35 vs 0.19) and LibriSpeech facts (about 1,000 h, LibriVox) were read from search-result summaries of the official pages; the pages themselves were not fetched.",
+    "PhoWhisper (arXiv 2406.02555): the arXiv API gives a v1 date of 2024-03-27 although the identifier is from June 2024; year/month taken from the API.",
+    "Seen in search results but not read, so left out: pyannote speaker-diarization-community-1 model card (Hugging Face), NVIDIA nemotron-asr-streaming NIM model card, Qwen-Audio-3.0/3.1-ASR and Hy ASR 3.0 technical reports (arXiv 2609.07549, 2610.28711, 2611.14908; titles verified, bodies not read).",
+    "Not verified and not cited: Whisper large-v3-turbo, Canary-Qwen-2.5B, Parakeet-TDT-0.6B-v2 and other model-card-only releases; MuST-C corpus paper (ACL Anthology).",
+    "Semantic Scholar reference chaining from the seed surveys could not run (HTTP 429 after 3 retries); coverage relies on the arXiv API, one Semantic Scholar batch lookup and targeted web searches."
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "One backbone, four modalities",
+    "locale": "en",
+    "output": "build/overview.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Input"
+        },
+        "backend": {
+          "label": "Encoder or adapter"
+        },
+        "cloud": {
+          "label": "Language model core"
+        },
+        "external": {
+          "label": "Output or tool"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "text",
+      "type": "frontend",
+      "label": "Text",
+      "sublabel": "prompts and documents",
+      "icon": "doc"
+    },
+    {
+      "id": "vision",
+      "type": "frontend",
+      "label": "Images and video",
+      "sublabel": "pixels and frames",
+      "icon": "eye"
+    },
+    {
+      "id": "audio",
+      "type": "frontend",
+      "label": "Audio and speech",
+      "sublabel": "waveforms",
+      "icon": "bell"
+    },
+    {
+      "id": "tok",
+      "type": "backend",
+      "label": "Text tokenizer",
+      "sublabel": "BPE or SentencePiece"
+    },
+    {
+      "id": "venc",
+      "type": "backend",
+      "label": "Vision encoder",
+      "sublabel": "ViT: CLIP, SigLIP"
+    },
+    {
+      "id": "aenc",
+      "type": "backend",
+      "label": "Audio encoder",
+      "sublabel": "Whisper or BEATs features"
+    },
+    {
+      "id": "codec",
+      "type": "backend",
+      "label": "Neural audio codec",
+      "sublabel": "discrete audio tokens"
+    },
+    {
+      "id": "adapt",
+      "type": "backend",
+      "label": "Adapters",
+      "sublabel": "MLP, Q-Former, downsampling"
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "Decoder-only LLM",
+      "sublabel": "Transformer, MoE or hybrid SSM",
+      "icon": "brain",
+      "emphasis": true
+    },
+    {
+      "id": "textout",
+      "type": "external",
+      "label": "Text and tool calls",
+      "sublabel": "answers, code, actions"
+    },
+    {
+      "id": "speechout",
+      "type": "external",
+      "label": "Speech out",
+      "sublabel": "codec decoder or vocoder",
+      "icon": "bell"
+    },
+    {
+      "id": "tools",
+      "type": "external",
+      "label": "Retrieval and tools",
+      "sublabel": "RAG, APIs, MCP",
+      "icon": "tool"
+    },
+    {
+      "id": "imgout",
+      "type": "external",
+      "label": "Images and video out",
+      "sublabel": "diffusion or flow decoder"
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "text",
+      "to": "tok",
+      "label": "characters"
+    },
+    {
+      "id": "c2",
+      "from": "tok",
+      "to": "llm",
+      "label": "token IDs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c3",
+      "from": "vision",
+      "to": "venc",
+      "label": "patches"
+    },
+    {
+      "id": "c4",
+      "from": "venc",
+      "to": "adapt",
+      "label": "visual features"
+    },
+    {
+      "id": "c5",
+      "from": "audio",
+      "to": "aenc",
+      "label": "log-mel frames"
+    },
+    {
+      "id": "c6",
+      "from": "aenc",
+      "to": "adapt",
+      "label": "audio features"
+    },
+    {
+      "id": "c7",
+      "from": "adapt",
+      "to": "llm",
+      "label": "soft tokens",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c8",
+      "from": "audio",
+      "to": "codec",
+      "label": "encode",
+      "variant": "dashed"
+    },
+    {
+      "id": "c9",
+      "from": "codec",
+      "to": "llm",
+      "label": "audio tokens",
+      "variant": "dashed"
+    },
+    {
+      "id": "c10",
+      "from": "llm",
+      "to": "textout",
+      "label": "next-token output",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c11",
+      "from": "llm",
+      "to": "speechout",
+      "label": "speech tokens"
+    },
+    {
+      "id": "c12",
+      "from": "llm",
+      "to": "tools",
+      "label": "call"
+    },
+    {
+      "id": "c13",
+      "from": "tools",
+      "to": "llm",
+      "label": "results",
+      "variant": "dashed"
+    },
+    {
+      "id": "c14",
+      "from": "llm",
+      "to": "imgout",
+      "label": "conditioning",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Where the field converged",
+      "items": [
+        "Most open VLMs and ALMs pair a pretrained encoder with a small adapter into a decoder-only LLM.",
+        "Understanding reads continuous encoder features; speech generation writes discrete codec tokens."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Dashed paths",
+      "items": [
+        "Used by some families only: full-duplex speech models that read codec tokens directly, and image or video generators conditioned on a multimodal LLM."
+      ]
+    }
+  ]
+}

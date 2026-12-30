@@ -1,0 +1,19 @@
+{
+  "name": "llm-vlm-alm-speech-review",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A literature review of large language, vision-language, audio-language and speech models (2017-2026), as a static website.",
+  "scripts": {
+    "ingest": "node scripts/ingest.mjs",
+    "build": "node build.mjs",
+    "test": "node --test test/",
+    "check": "node scripts/check-links.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "marked": "^18.4.5"
+  }
+}

@@ -1,0 +1,2010 @@
+{
+ "section": "llm-foundations",
+ "area": "llm",
+ "title": "LLM foundations: architectures, scaling and pretraining",
+ "searched_on": "2026-12-29",
+ "summary_md": "Open LLMs converged on one decoder-only block: pre-norm RMSNorm, rotary positions, SwiGLU and grouped or latent attention [@vaswani2017attention; @su2021roformer; @ainslie2023gqa; @deepseekai2024deepseekv2]. Scaling laws moved from bigger models on modest data [@kaplan2020scaling] to compute-optimal training [@hoffmann2022training] and then to deliberate over-training for cheaper inference [@sardana2023beyond]. Sparse mixture-of-experts is now the default for open flagships, and the largest 2025-26 models activate about 3-6% of their weights per token (our calculation) [@deepseekai2026deepseekv4; @kimiteam2026kimik3]. Million-token windows rest on sparse, compressed or linear-time attention, often in Mamba or delta-rule hybrids [@nvidia2025nemotron3; @kimiteam2025kimilinear], yet independent tests show that models use far less context than they accept [@hsieh2024ruler; @modarressi2025nolima]. Data curation, through deduplication, model-based filtering and synthetic rephrasing, is the strongest pretraining lever and the one closed labs disclose least [@li2024datacomp; @su2024nemotroncc; @anthropic2026claude]. Sovereign efforts, including Southeast Asian and Vietnamese models, now mostly adapt open frontier bases instead of training from scratch (our reading) [@aulia2026sealion; @nguyen2026vai].",
+ "searches": [
+  {
+   "source": "arXiv API",
+   "query": "ti:\"technical report\" AND cat:cs.CL (sortBy=submittedDate, descending)",
+   "results": 100,
+   "kept": 2
+  },
+  {
+   "source": "arXiv API",
+   "query": "abs:\"mixture-of-experts\" AND abs:\"language model\" (sortBy=submittedDate, descending)",
+   "results": 50,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "abs:\"diffusion language model\" (sortBy=submittedDate, descending)",
+   "results": 50,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "ti:\"DeepSeek-V4\" OR ti:\"DeepSeek V4\" OR ti:\"Qwen3.5\" OR ti:\"Qwen3-Next\" OR ti:\"Qwen4\" OR ti:\"GLM-5\" OR ti:\"Kimi K2.5\" OR ti:\"Kimi K3\" OR ti:\"Nemotron 3\" OR ti:\"Llama 4\" OR ti:\"Llama 5\" OR ti:\"Mistral 3\" OR ti:\"OLMo 4\" OR ti:\"Olmo 3\" (sortBy=submittedDate, descending) (query failed; replaced by the per-family queries below)",
+   "results": 0,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "abs:hybrid AND abs:Mamba AND abs:attention AND abs:\"language model\" (sortBy=submittedDate, descending)",
+   "results": 50,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "ti:\"scaling law\" AND (cat:cs.CL OR cat:cs.LG) (sortBy=submittedDate, descending)",
+   "results": 50,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "abs:Vietnamese AND abs:\"large language model\" (sortBy=submittedDate, descending)",
+   "results": 50,
+   "kept": 2
+  },
+  {
+   "source": "arXiv API",
+   "query": "abs:\"Southeast Asian\" AND abs:\"language model\" (sortBy=submittedDate, descending)",
+   "results": 38,
+   "kept": 3
+  },
+  {
+   "source": "arXiv API",
+   "query": "(ti:tokenizer OR ti:tokenization OR ti:\"tokenizer-free\" OR ti:\"byte-level\") AND cat:cs.CL (sortBy=submittedDate, descending)",
+   "results": 50,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "ti:DeepSeek AND cat:cs.CL (sortBy=submittedDate, descending)",
+   "results": 60,
+   "kept": 2
+  },
+  {
+   "source": "arXiv API",
+   "query": "ti:Qwen AND ti:\"technical report\" (sortBy=submittedDate, descending)",
+   "results": 16,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "(ti:Kimi OR ti:GLM OR ti:MiniMax) AND cat:cs.CL (sortBy=submittedDate, descending)",
+   "results": 27,
+   "kept": 4
+  },
+  {
+   "source": "arXiv API",
+   "query": "(ti:Nemotron OR ti:Olmo OR ti:OLMo OR ti:Gemma OR ti:Llama OR ti:Mistral) AND (ti:report OR ti:model OR ti:models OR ti:open) (sortBy=submittedDate, descending)",
+   "results": 80,
+   "kept": 3
+  },
+  {
+   "source": "arXiv API",
+   "query": "(ti:pretraining OR ti:pre-training) AND (ti:data OR ti:dataset OR ti:corpus) AND cat:cs.CL (sortBy=submittedDate, descending)",
+   "results": 60,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "ti:looped OR ti:\"recurrent depth\" OR ti:\"recursive reasoning\" OR abs:\"looped language model\" (sortBy=submittedDate, descending)",
+   "results": 40,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "(ti:looped OR ti:\"recurrent depth\" OR ti:\"recurrent-depth\") AND (cat:cs.CL OR cat:cs.LG)",
+   "results": 40,
+   "kept": 1
+  },
+  {
+   "source": "arXiv API",
+   "query": "ti:\"system card\" (sortBy=submittedDate, descending)",
+   "results": 9,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "(ti:\"long-context\" OR ti:\"long context\") AND (ti:pretraining OR ti:training OR ti:extension OR ti:scaling) AND cat:cs.CL",
+   "results": 50,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "ti:\"multi-head latent attention\" OR ti:\"grouped-query attention\" OR ti:\"gated attention\" OR ti:\"sparse attention\" OR ti:\"rotary position\"",
+   "results": 50,
+   "kept": 1
+  },
+  {
+   "source": "arXiv API",
+   "query": "(ti:FP4 OR ti:FP8 OR ti:\"low-precision\" OR ti:MXFP4 OR ti:NVFP4) AND ti:training AND cat:cs.LG",
+   "results": 40,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "ti:survey AND (ti:\"large language models\" OR ti:\"language models\") AND (abs:architecture OR abs:pretraining OR abs:\"mixture of experts\" OR abs:\"state space\")",
+   "results": 50,
+   "kept": 0
+  },
+  {
+   "source": "Citation chaining",
+   "query": "Semantic Scholar references of arXiv:2303.18223 (zhao2023survey)",
+   "results": 460,
+   "kept": 26
+  },
+  {
+   "source": "Citation chaining",
+   "query": "Semantic Scholar references of arXiv:2508.09834 (sun2025speed)",
+   "results": 0,
+   "kept": 0
+  },
+  {
+   "source": "Citation chaining",
+   "query": "Semantic Scholar references of arXiv:2407.06204 (cai2024survey)",
+   "results": 215,
+   "kept": 21
+  },
+  {
+   "source": "Web search",
+   "query": "Qwen3.5 open-weight model architecture Gated DeltaNet hybrid attention Qwen official blog 2026",
+   "results": 10,
+   "kept": 0
+  },
+  {
+   "source": "Web search",
+   "query": "Anthropic Claude system card 2026 pdf",
+   "results": 20,
+   "kept": 1
+  },
+  {
+   "source": "Web search",
+   "query": "OpenAI \"Improving Language Understanding by Generative Pre-Training\" Radford 2018 release date June (date check)",
+   "results": 10,
+   "kept": 1
+  },
+  {
+   "source": "Web search",
+   "query": "OpenAI GPT-2 \"Language Models are Unsupervised Multitask Learners\" release date February 2019 (date check)",
+   "results": 10,
+   "kept": 0
+  },
+  {
+   "source": "arXiv API",
+   "query": "id_list verification of the 190 shortlisted candidates (batches of 40-48 IDs)",
+   "results": 190,
+   "kept": 80
+  },
+  {
+   "source": "arXiv API",
+   "query": "id_list verification of further 2025-26 IDs found while screening",
+   "results": 24,
+   "kept": 5
+  },
+  {
+   "source": "arXiv API",
+   "query": "id_list final check of the 85 included arXiv IDs (all returned, titles unchanged)",
+   "results": 85,
+   "kept": 85
+  },
+  {
+   "source": "Semantic Scholar",
+   "query": "paper/batch lookup of the shortlisted candidates for venues and citation counts",
+   "results": 189,
+   "kept": 79
+  },
+  {
+   "source": "Web page",
+   "query": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+   "results": 1,
+   "kept": 1
+  },
+  {
+   "source": "Web page",
+   "query": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+   "results": 1,
+   "kept": 1
+  },
+  {
+   "source": "Web page",
+   "query": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+   "results": 1,
+   "kept": 1
+  },
+  {
+   "source": "Web page",
+   "query": "https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894",
+   "results": 1,
+   "kept": 1
+  },
+  {
+   "source": "Web page",
+   "query": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude+Opus+5+System+Card.pdf",
+   "results": 1,
+   "kept": 1
+  }
+ ],
+ "counts": {
+  "screened": 1734,
+  "included": 90
+ },
+ "themes": [
+  {
+   "id": "architecture-lineage",
+   "title": "From the Transformer to the 2026 decoder block",
+   "takeaway": "Open LLMs converged on one decoder-only block (pre-norm RMSNorm, RoPE, SwiGLU, grouped or latent attention); the 2025-26 changes target attention gating, KV-cache size and the residual stream.",
+   "body_md": "The Transformer replaced recurrence with attention alone and reached 28.4 BLEU on WMT 2014 English-to-German translation [@vaswani2017attention]. Three pretraining recipes followed. GPT-1 pretrained a Transformer decoder generatively and then fine-tuned it, improving the state of the art on 9 of 12 tasks [@radford2018improving]. BERT pretrained an encoder bidirectionally on masked tokens and reached 80.5 on GLUE [@devlin2018bert]. T5 cast every task as text-to-text and compared objectives and architectures in one systematic study [@raffel2019exploring]. Scale then settled the contest. GPT-2, a 1.5B-parameter decoder, set zero-shot records on 7 of 8 language-modeling datasets while still underfitting its training data [@radford2019language], and GPT-3, at 175B parameters, learned tasks from a few prompt examples with no gradient updates [@brown2020language]. Encoders and encoder-decoders survive in embedding and translation work, but all the open model families reviewed in this section are decoder-only models (our reading) [@zhao2023survey].\n\nInside the block, the changes were small and cumulative. Rotary position embedding (RoPE) rotates query and key vectors so that attention depends explicitly on relative position [@su2021roformer]. RMSNorm drops the re-centering step of LayerNorm and keeps comparable quality with 7-64% less running time [@zhang2019root]. Gated linear units such as SwiGLU improve the feed-forward layer over ReLU or GELU [@shazeer2020glu]. LLaMA combined pre-normalization, RMSNorm, SwiGLU and RoPE in one open model (our reading of the paper body) [@touvron2023llama], and that combination became the default. Norm placement matters at scale: Megatron-LM found the position of layer normalization critical as BERT-like models grow [@shoeybi2019megatron].\n\nAttention changed mainly to shrink the key-value (KV) cache, which limits memory during decoding. Grouped-query attention (GQA) shares each key-value head across a group of query heads; a multi-head checkpoint can be uptrained with 5% of its original pretraining compute, giving quality close to multi-head attention at speed close to multi-query attention [@ainslie2023gqa]. Multi-head latent attention (MLA) compresses keys and values into a latent vector; with it DeepSeek-V2 cut its KV cache by 93.3% [@deepseekai2024deepseekv2]. In 2025 a systematic study of 30 variants, at 15B MoE and 1.7B dense scale on 3.5T tokens, found that a head-specific sigmoid gate after attention improves quality and training stability, tolerates larger learning rates, removes the attention sink and helps long-context extrapolation [@qiu2025gated].\n\nThe 2026 reports move the target to the residual stream. DeepSeek-V4 adds manifold-constrained hyper-connections (mHC) to strengthen residual connections [@deepseekai2026deepseekv4], and Kimi K3 adds Attention Residuals to improve information flow across depth [@kimiteam2026kimik3]. Both ship inside frontier MoE models, so their separate effect has not been measured in public (our reading).\n\n| Component | 2017 Transformer | Common 2024-26 choice (our reading) |\n|---|---|---|\n| Position | sinusoidal, absolute | RoPE, rescaled for long context [@su2021roformer] |\n| Normalization | LayerNorm after each sub-layer | RMSNorm before each sub-layer [@zhang2019root] |\n| Feed-forward | ReLU MLP | SwiGLU or MoE experts [@shazeer2020glu] |\n| Attention | multi-head | GQA or MLA, optionally gated [@ainslie2023gqa; @deepseekai2024deepseekv2; @qiu2025gated] |\n| Residual | identity | identity; hyper-connections in DeepSeek-V4 [@deepseekai2026deepseekv4] |",
+   "open_problems": [
+    "Most block ablations stop at 15B parameters or below; whether gains such as attention gating hold at trillion-parameter MoE scale is not shown in public.",
+    "Residual-stream changes (mHC, Attention Residuals) have no independent ablation outside the labs that introduced them.",
+    "The best KV-saving scheme (GQA, MLA or compressed sparse attention) depends on hardware and context length, and no public comparison covers all three.",
+    "Why attention sinks form, and whether output gating is the right fix, is still unsettled."
+   ]
+  },
+  {
+   "id": "scaling-and-training",
+   "title": "Scaling laws, over-training and training systems",
+   "takeaway": "Scaling laws moved from bigger models on modest data to compute-optimal training and then to deliberate over-training for cheaper inference; FP8 and NVFP4 precision and new optimizers lower the cost of each training token.",
+   "body_md": "Kaplan et al. fitted power laws linking loss to model size, data and compute over more than seven orders of magnitude, and concluded that compute is best spent on large models trained on modest data and stopped early [@kaplan2020scaling]. Chinchilla reversed the allocation. Across more than 400 models, from 70M to 16B parameters and 5 to 500B tokens, model size and training tokens should grow in equal proportion; the resulting 70B model, trained on 4x more data than Gopher, beat Gopher, GPT-3, Jurassic-1 and MT-NLG and reached 67.5% on MMLU [@hoffmann2022training; @hendrycks2020measuring]. Porian et al. reproduced both laws and traced the gap to last-layer compute, warmup length and scale-dependent optimizer tuning; they also found careful learning-rate decay not essential to the Chinchilla result [@porian2024resolving].\n\nTwo corrections followed. When unique data runs short, repeating it for up to 4 epochs costs almost nothing, but with more repetition the value of added compute decays toward zero [@muennighoff2023scaling]. When a model must serve heavy traffic, the cost of training plus inference favours smaller models trained longer: around 1B requests justifies over-training, and quality keeps rising up to 10,000 tokens per parameter [@sardana2023beyond]. LLaMA made over-training mainstream, with its 13B model beating GPT-3 on most benchmarks [@touvron2023llama]. By 2024, 8B models were trained on 15T tokens [@su2024nemotroncc], about 1,900 tokens per parameter (our calculation). Scaling laws also forecast: OpenAI predicted some of GPT-4's performance from runs using at most 1/1,000th of its compute [@openai2023gpt4].\n\n| Regime | Rule of thumb | Source |\n|---|---|---|\n| Kaplan (2020) | grow parameters faster than data, stop early | [@kaplan2020scaling] |\n| Chinchilla (2022) | grow parameters and tokens equally | [@hoffmann2022training] |\n| Data-constrained (2023) | up to 4 epochs of repeats are almost free | [@muennighoff2023scaling] |\n| Inference-aware (2023) | over-train smaller models for high demand | [@sardana2023beyond] |\n\nSystems made each step possible. Megatron-LM's intra-layer model parallelism trained an 8.3B model on 512 GPUs at 15.1 PetaFLOPs with 76% scaling efficiency [@shoeybi2019megatron]. ZeRO removed memory redundancy in data- and model-parallel training and trained models over 100B parameters with super-linear speedup on 400 GPUs [@rajbhandari2019zero]. Precision fell in steps: FP8, in its E4M3 and E5M2 encodings, matched 16-bit training quality [@micikevicius2022fp8], and NVFP4 trained a 12B model on 10T tokens to accuracy comparable with FP8, using random Hadamard transforms, two-dimensional quantization, stochastic rounding and a few high-precision layers [@nvidia2025pretraining]. Nemotron-H introduced an FP8 training recipe [@nvidia2025nemotronh], and Nemotron 3 Super and Ultra are trained in NVFP4 [@nvidia2025nemotron3].\n\nStability is the other limit. Attention-logit growth and output-logit divergence, which destabilize large runs, also appear in small models at high learning rates, so fixes can be tested cheaply [@wortsman2023small]. Optimizers are moving past AdamW. Muon gave about 2x the compute efficiency of AdamW when training Moonlight, a 3B-active, 16B-total MoE, on 5.7T tokens [@liu2025muon]; its MuonClip variant pretrained Kimi K2, with 1T total parameters, on 15.5T tokens with zero loss spikes [@kimiteam2025kimik2]; and DeepSeek-V4 uses Muon for faster convergence and stability [@deepseekai2026deepseekv4]. DeepSeek-V3 reports 2.788M H800 GPU hours for its full training with no irrecoverable loss spikes [@deepseekai2024deepseekv3], one of the few public cost figures for a frontier model (our reading).",
+   "open_problems": [
+    "No accepted scaling law jointly covers MoE sparsity, hybrid token mixers and low-precision training, which the 2026 flagships combine.",
+    "Loss scales predictably; downstream abilities, especially after post-training, do not.",
+    "Evidence for 4-bit pretraining beyond 12B parameters and 10T tokens comes only from vendor reports.",
+    "The advantage of Muon over well-tuned AdamW at frontier scale lacks independent replication."
+   ]
+  },
+  {
+   "id": "mixture-of-experts",
+   "title": "Sparse mixture-of-experts becomes the default",
+   "takeaway": "The largest 2025-26 open releases we reviewed are all sparse MoE models; experts became smaller and more numerous, and the largest models activate only about 3-6% of their weights per token.",
+   "body_md": "A mixture-of-experts (MoE) layer sends each token to a few of many feed-forward experts, so the parameter count grows while compute per token stays nearly flat. The sparsely-gated MoE layer achieved over 1000x gains in model capacity with only minor losses in computational efficiency, in models up to 137B parameters [@shazeer2017outrageously]. Switch Transformers simplified routing, trained sparse models in bfloat16 for the first time, gave up to 7x pretraining speedups at equal compute, and reached trillion-parameter models with a 4x speedup over T5-XXL [@fedus2021switch].\n\nMixtral 8x7B brought sparse models to open weights. It keeps the Mistral 7B architecture but replaces each feed-forward block with 8 experts with 2 selected per token, 47B total and 13B active parameters, a 32k context, and results matching or beating Llama 2 70B and GPT-3.5 [@jiang2024mixtral]. DeepSeekMoE split experts more finely and isolated a few always-active shared experts; its 2B model matched GShard 2.9B, which has 1.5 times the expert parameters and computation, and its 16B model matched LLaMA2 7B with about 40% of the compute [@dai2024deepseekmoe]. DeepSeek-V2 paired it with latent attention at 236B total and 21B active parameters [@deepseekai2024deepseekv2], and DeepSeek-V3, at 671B total and 37B active, added auxiliary-loss-free load balancing and a multi-token prediction objective [@deepseekai2024deepseekv3].\n\nThe 2025-26 releases kept this recipe and pushed scale. Llama 4 was Meta's first MoE family; Maverick alternates dense and MoE layers, with 128 routed experts and a shared expert [@meta2025llama4]. Kimi K2 reached 1T total and 32B active parameters [@kimiteam2025kimik2]. OpenAI's gpt-oss models are open-weight MoE reasoning models [@openai2025gptoss], and Qwen3 spans dense and MoE models up to 235B [@yang2025qwen3]. Qwen3.5 fuses Gated DeltaNet linear attention with a sparse MoE at 397B total and 17B active [@qwenteam2026qwen35]. Nemotron 3 Super and Ultra use LatentMoE [@nvidia2025nemotron3], and the Stable LatentMoE of Kimi K3 activates 16 of 896 routed experts per token [@kimiteam2026kimik3]. MiniMax-01 combines lightning attention with 32 experts at 456B total and 45.9B active [@minimax2025minimax01].\n\n| Model (year) | Total | Active | Active share (our calculation) | Source |\n|---|---|---|---|---|\n| Mixtral 8x7B (2024) | 47B | 13B | 28% | [@jiang2024mixtral] |\n| DeepSeek-V3 (2024) | 671B | 37B | 5.5% | [@deepseekai2024deepseekv3] |\n| Llama 4 Maverick (2025) | 400B | 17B | 4.3% | [@meta2025llama4] |\n| Kimi K2 (2025) | 1T | 32B | 3.2% | [@kimiteam2025kimik2] |\n| Qwen3.5 (2026) | 397B | 17B | 4.3% | [@qwenteam2026qwen35] |\n| DeepSeek-V4-Pro (2026) | 1.6T | 49B | 3.1% | [@deepseekai2026deepseekv4] |\n| Kimi K3 (2026) | 2.8T | 104B | 3.7% | [@kimiteam2026kimik3] |\n\nThe trend in this sample is clear (our reading): the active share fell from about a quarter to 3-6% at the top end, while MiniMax-01 and mid-size models such as the Nemotron 3 based 30B-A3B and 120B-A12B checkpoints [@aulia2026sealion] sit near 10%. Total parameters set memory and serving cost; active parameters set compute per token. That is why the same releases also cut the KV cache with latent, sparse or linear attention: when only a few billion parameters fire per token, memory traffic rather than arithmetic becomes the bottleneck (our reading).",
+   "open_problems": [
+    "What experts specialize in, and whether fine-grained routing helps transfer to new domains or languages, is poorly understood.",
+    "Serving 1-3T-parameter models needs expert parallelism across many GPUs; memory, not compute, now limits deployment.",
+    "Load balancing without auxiliary losses has no independent study at the scale of hundreds of routed experts.",
+    "Scaling laws for sparsity (expert count, granularity, shared experts, active share) are not settled."
+   ]
+  },
+  {
+   "id": "long-context",
+   "title": "Long context: longer windows, uneven use",
+   "takeaway": "Context windows grew from thousands to millions of tokens through RoPE rescaling, sequence parallelism and cheaper attention, but independent tests show models use much less of the window than they accept.",
+   "body_md": "Because RoPE encodes position by rotation [@su2021roformer], a window can be stretched after pretraining. Position Interpolation linearly down-scales position indices to fit the original range and extends RoPE models such as LLaMA to 32,768 tokens within 1,000 fine-tuning steps [@chen2023extending]. YaRN extends the window with 10x fewer tokens and 2.5x fewer training steps than earlier methods [@peng2023yarn]. Ring Attention splits long sequences into blocks across devices, so the trainable length grows with the number of devices, to millions of tokens [@liu2023ring].\n\nAdvertised windows grew fast. Gemini 1.5 reports near-perfect retrieval (over 99%) up to at least 10M tokens, against 200K for Claude 3.0 and 128K for GPT-4 Turbo at the time [@geminiteam2024gemini15]. Llama 3 supports 128K tokens [@grattafiori2024llama], as does DeepSeek-V2 [@deepseekai2024deepseekv2], and Llama 4 Scout advertises 10M [@meta2025llama4]. Nemotron 3, DeepSeek-V4 and Kimi K3 support 1M tokens [@nvidia2025nemotron3; @deepseekai2026deepseekv4; @kimiteam2026kimik3].\n\nThe cost of attention is the obstacle, and the 2025-26 releases attack it directly. DeepSeek-V3.2 introduced DeepSeek Sparse Attention to cut long-context computation while preserving quality [@deepseekai2025deepseekv32]. DeepSeek-V4 combines compressed sparse and heavily compressed attention; at 1M tokens its Pro model needs 27% of the single-token inference FLOPs and 10% of the KV cache of V3.2 [@deepseekai2026deepseekv4]. Kimi Linear cuts KV cache use by up to 75% and decodes up to 6x faster at 1M tokens [@kimiteam2025kimilinear]. MiniMax-01 trains with a 1M-token window and extrapolates to 4M at inference [@minimax2025minimax01]. A gate on the attention output also improves length extrapolation [@qiu2025gated].\n\nAccepting tokens is not the same as using them. Liu et al. found performance highest when the relevant passage sits at the start or end of the input and significantly lower when it sits in the middle [@liu2023lost]. RULER tested 17 models on 13 tasks: all claimed 32K tokens or more, yet only half kept satisfactory performance at 32K, despite near-perfect scores on the plain needle test [@hsieh2024ruler]. NoLiMa removed literal word overlap between question and needle; at 32K, 11 of 13 models fell below 50% of their short-context scores, and GPT-4o dropped from 99.3% to 69.7% [@modarressi2025nolima].\n\n| Evidence | What is tested | Result |\n|---|---|---|\n| Gemini 1.5 report [@geminiteam2024gemini15] | literal needle retrieval | over 99% up to 10M tokens |\n| RULER [@hsieh2024ruler] | 13 tasks, incl. multi-hop tracing and aggregation | half of 17 models hold up at 32K |\n| NoLiMa [@modarressi2025nolima] | retrieval without literal overlap | 11 of 13 models below half their baseline at 32K |\n\nThese results do not contradict each other: vendor tests measure literal lookup, while RULER and NoLiMa measure inference over the context (our reading). No source we found tests the 1M-10M windows of 2025-26 models with NoLiMa-style tasks. The three lines of work answer different questions: position rescaling and ring attention make long training possible, sparse and linear attention make long inference affordable, and RULER-style tests check whether the window is actually used. For builders, the practical rule is to test the target task at the target length rather than trust the advertised window (our reading).",
+   "open_problems": [
+    "There is no independent test of 1M-10M-token windows on inference-heavy tasks; the 10M window of Llama 4 Scout is untested in our sources.",
+    "Sparse and compressed attention may drop rare but decisive tokens; their failure modes are not mapped.",
+    "Natural long documents are scarce, so long-context training leans on synthetic or concatenated data (our reading).",
+    "How RoPE rescaling interacts with hybrid linear-attention layers is barely studied."
+   ]
+  },
+  {
+   "id": "beyond-attention",
+   "title": "Beyond attention: state-space, linear and hybrid models, diffusion and looping",
+   "takeaway": "Pure recurrent and state-space models did not replace attention, but hybrids that keep a minority of attention layers now power several 2025-26 flagships; diffusion and looped models are credible but still small.",
+   "body_md": "Structured state-space models (S4) targeted sequences of 10,000 or more steps with an efficient parameterization of a classical state-space system [@gu2021efficiently]. Mamba made the state update depend on the input (selective state spaces), giving 5x higher inference throughput than Transformers and linear scaling in sequence length [@gu2023mamba]. Mamba-2's state-space duality links these models to attention, and its core layer runs 2-8x faster [@dao2024transformers]. RWKV writes linear attention as an RNN that trains in parallel and runs with constant memory, and matches similar-size Transformers up to 14B parameters [@peng2023rwkv]. Gated DeltaNet joins gating, which erases memory quickly, with the delta rule, which updates it precisely, and beats Mamba2 and DeltaNet; hybrids that add sliding-window attention or Mamba2 layers improved it further [@yang2024gated].\n\nA fixed-size state cannot hold everything, so pure recurrent models lag on retrieval-heavy tasks (our reading), and production models mix layer types. Jamba interleaves Transformer and Mamba layers with MoE, fits on one 80GB GPU and handles 256K tokens [@lieber2024jamba]. Nemotron-H replaces most attention layers with Mamba layers, whose compute and memory per generated token are constant, and runs up to 3x faster than similar-size Transformers at similar accuracy [@nvidia2025nemotronh]. Nemotron 3 carries the hybrid, now with MoE, to 1M tokens [@nvidia2025nemotron3]. Kimi Delta Attention refines Gated DeltaNet with finer-grained gating; a 48B-total, 3B-active layerwise hybrid of it and MLA beat full MLA attention under an identical recipe [@kimiteam2025kimilinear], and Kimi K3 is built on the same mechanism [@kimiteam2026kimik3]. Qwen3.5 fuses Gated DeltaNet with sparse MoE [@qwenteam2026qwen35], and MiniMax-01 relies on lightning attention [@minimax2025minimax01]. DeepSeek-V4 is the counter-example: it keeps softmax attention but compresses and sparsifies it [@deepseekai2026deepseekv4].\n\n| Token mixer | Memory per generated token | Examples |\n|---|---|---|\n| Full softmax attention | grows with context | Llama 3 [@grattafiori2024llama] |\n| Compressed or sparse attention | grows, but more slowly | DeepSeek-V3.2, V4 [@deepseekai2025deepseekv32; @deepseekai2026deepseekv4] |\n| State-space (Mamba, Mamba-2) | constant | Jamba, Nemotron-H, Nemotron 3 [@lieber2024jamba; @nvidia2025nemotronh; @nvidia2025nemotron3] |\n| Linear attention and gated delta rule | constant | MiniMax-01, Qwen3.5, Kimi Linear, Kimi K3 [@minimax2025minimax01; @qwenteam2026qwen35; @kimiteam2025kimilinear; @kimiteam2026kimik3] |\n\nHybrids keep some attention layers, so their memory still grows, but far more slowly than in a full-attention model (our reading).\n\nTwo further directions change the objective or the depth rather than the token mixer. LLaDA trains an 8B masked diffusion model from scratch that is competitive with LLaMA3 8B in in-context learning and surpasses GPT-4o on a reversal poem completion task [@nie2025large]. A recurrent-depth (looped) model iterates one block at test time: a 3.5B model trained on 800B tokens improved on reasoning benchmarks with up to the compute of a 50B-parameter model [@geiping2025scaling]. In our sample both are studied at 8B parameters or less, far below the hybrid flagships (our reading).",
+   "open_problems": [
+    "Constant-size state still loses on exact recall; the best ratio and placement of attention layers in hybrids is unsettled.",
+    "Diffusion language models lack evidence at frontier scale and mature serving tools.",
+    "Looped models trade parameters for test-time compute; how that trade scales with data and model size is open.",
+    "Kernels, quantization and serving support for new token mixers lag behind softmax attention (our reading)."
+   ]
+  },
+  {
+   "id": "pretraining-data",
+   "title": "Pretraining data: from curated mixes to filtered, rephrased web text",
+   "takeaway": "Data quality is the strongest pretraining lever: filtered and deduplicated web data beats curated mixes, model-based filtering and synthetic rephrasing raise quality per token, and data openness now separates fully open families from the rest.",
+   "body_md": "Early corpora were curated. T5 introduced C4, the Colossal Clean Crawled Corpus [@raffel2019exploring]; GPT-2 trained on WebText, a new dataset of millions of web pages [@radford2019language]; and the Pile combined 22 subsets into 825 GiB [@gao2020pile]. RefinedWeb then showed that properly filtered and deduplicated web data alone can outperform models trained on the Pile; it extracted five trillion tokens from Common Crawl and released 600B of them [@penedo2023refinedweb]. Scale followed. FineWeb provides 15T tokens from 96 Common Crawl snapshots, and its educational subset FineWeb-Edu (1.3T tokens) lifts knowledge and reasoning benchmarks such as MMLU and ARC [@penedo2024fineweb]; Dolma released a 3T-token open corpus with its tools [@soldaini2024dolma].\n\nData work became measurable once data itself was benchmarked. DataComp-LM fixes the training code and varies the data: from a 240T-token pool, with 53 downstream evaluations and models from 412M to 7B parameters, model-based filtering proved key, and its 7B baseline reached 64% on MMLU with 2.6T tokens, using 6.6x less compute than Llama 3 8B [@li2024datacomp]. Such aggressive filtering removes about 90% of the data, too much for 15T-token runs. Nemotron-CC answered with classifier ensembles, synthetic rephrasing and fewer heuristic filters: its 6.3T tokens match DCLM on MMLU with four times more unique real tokens, and an 8B model trained on 15T tokens, 7.2T of them from Nemotron-CC, beat Llama 3.1 8B by 5 MMLU points [@su2024nemotroncc].\n\nThree other levers recur. Deduplication: one 61-word sentence appeared over 60,000 times in C4, and deduplicated training made models emit memorized text ten times less often [@lee2021deduplicating]. Mixing: DoReMi sets domain weights with a 280M proxy model and transfers them to an 8B model, gaining 6.5 points of average few-shot accuracy [@xie2023doremi]. Synthetic data: phi-1, a 1.3B code model trained for 4 days on 8 A100s, used 6B tokens of textbook-quality web data and 1B synthetic tokens [@gunasekar2023textbooks]. Repetition limits how far a small corpus stretches [@muennighoff2023scaling], and a survey maps selection methods [@albalak2024survey]. FineWeb2 adapts one pipeline to over 1,000 languages, producing 20 TB and 5B documents [@penedo2025fineweb2].\n\n| Corpus | Scale | Distinctive step |\n|---|---|---|\n| The Pile [@gao2020pile] | 825 GiB, 22 subsets | curated mix |\n| RefinedWeb [@penedo2023refinedweb] | 600B-token public extract | web only, filtering and dedup |\n| Dolma [@soldaini2024dolma] | 3T tokens | open toolkit |\n| FineWeb / FineWeb-Edu [@penedo2024fineweb] | 15T / 1.3T tokens | educational filter |\n| DCLM pool [@li2024datacomp] | 240T tokens | a benchmark for data |\n| Nemotron-CC [@su2024nemotroncc] | 6.3T tokens | ensembles and rephrasing |\n| FineWeb2 [@penedo2025fineweb2] | 20 TB, 1,000+ languages | per-language pipeline |\n\nOpenness now divides the field. The Claude Opus 5 system card describes its data in one paragraph: public web data, public and private datasets, and synthetic data from other models, cleaned by deduplication and classification and crawled by a bot that follows robots.txt [@anthropic2026claude]. Apertus trains only on openly available data and applies robots.txt opt-outs retroactively [@projectapertus2025apertus], and Olmo 3 releases every data point it used [@teamolmo2025olmo3].",
+   "open_problems": [
+    "Model-based quality filters can carry the biases of their training labels and drop dialects or low-resource text (our reading); their effect on non-English data is rarely measured.",
+    "How much synthetic rephrasing a corpus can hold before quality or diversity falls is not well quantified.",
+    "Mixture optimization at trillion-token scale remains largely empirical.",
+    "There is no shared standard for data provenance, consent and opt-out across labs."
+   ]
+  },
+  {
+   "id": "tokenization-multilingual",
+   "title": "Tokenization, multilingual and sovereign models",
+   "takeaway": "Subword tokenizers still dominate and tax non-English languages; byte-level models are closing the gap, and Southeast Asian and Vietnamese models increasingly adapt strong open bases instead of training from scratch.",
+   "body_md": "Byte-pair encoding (BPE) splits rare words into subword units so a fixed vocabulary covers open text [@sennrich2015neural]. SentencePiece trains subword models directly on raw text, without language-specific pre-tokenization [@kudo2018sentencepiece], and GPT-2 applied BPE to bytes, so any string can be encoded from a 256-symbol base vocabulary [@radford2019language]. These choices are not neutral. The same text can need up to 15x more tokens in one language than in another, and byte- or character-level encodings still differ by over 4x; that raises cost and latency and shrinks the usable context for the affected languages [@petrov2023language].\n\nByte-level models try to remove the tokenizer. The Byte Latent Transformer groups bytes into patches by next-byte entropy and matches token-based models in a FLOP-controlled scaling study up to 8B parameters and 4T bytes [@pagnoni2024byte]. H-Net learns its own segmentation end to end; at the byte level it beats a BPE Transformer, and with more hierarchy stages it matches a token model twice its size [@hwang2025dynamic].\n\nMultilingual pretraining began with mT5, covering 101 languages [@xue2020mt5], and BLOOM, a 176B open-access model trained on 46 natural and 13 programming languages [@bigscience2022bloom]. Qwen3 expanded its coverage from 29 to 119 languages [@yang2025qwen3], FineWeb2 supplies web data for over 1,000 [@penedo2025fineweb2], and Apertus trains 8B and 70B models on 15T tokens in over 1,800 languages, with about 40% of the pretraining data allocated to non-English content [@projectapertus2025apertus].\n\nSoutheast Asian and Vietnamese work shows four patterns (our reading).\n\n| Pattern | Example | What was done |\n|---|---|---|\n| Extend vocabulary, continue pretraining | SeaLLMs [@nguyen2023seallms] | Llama-2 base with an extended vocabulary |\n| Regional family on open bases | SEA-LION v3 [@ng2025sealion]; SEA-LION-v4.8 [@aulia2026sealion] | Llama and Gemma bases, then Nemotron 3 |\n| National model from scratch | PhoGPT [@nguyen2023phogpt] | 3.7B parameters, 102B Vietnamese tokens |\n| National model on a frontier base | VAI-1.3 [@nguyen2026vai] | Nemotron 3 Super 120B-A12B Base |\n\nSEA-LION covers 11 languages, including Vietnamese, through continued pretraining and multi-stage post-training [@ng2025sealion]. SEA-LION-v4.8 adapts Nemotron 3 at 30B-A3B and 120B-A12B and raises SEA-HELM scores from 46.06 to 51.57 and from 49.30 to 63.44 [@aulia2026sealion]. PhoGPT trained 3.7B parameters from scratch on 102B Vietnamese tokens with an 8192-token context [@nguyen2023phogpt]. VAI-1.3 instead starts from a pretrained Nemotron 3 Super base and rebuilds the pipeline: continued pretraining, two-stage supervised fine-tuning, reinforcement learning with verifiable rewards and on-policy distillation, with over 80B Vietnamese token exposures across stages [@nguyen2026vai]. The move from training from scratch to adapting open frontier bases is the clearest trend in this sample (our reading); it gives up control of the tokenizer and pretraining data in exchange for frontier reasoning at lower cost.\n\nEvaluation needs the same care. In MMLU, 28% of questions need culturally sensitive knowledge, and 84.9% of the questions that need geographic knowledge concern North America or Europe, which motivated Global-MMLU [@singh2024global]. SEA-HELM scores Filipino, Indonesian, Tamil, Thai and Vietnamese across five pillars, culture and safety among them [@susanto2025seahelm].",
+   "open_problems": [
+    "Tokenizer efficiency for Vietnamese and other Southeast Asian languages on new frontier bases is rarely reported.",
+    "How much continued pretraining erodes base-model reasoning at 100B+ scale lacks open, comparable evaluation.",
+    "Byte-level models are unproven above 8B parameters.",
+    "Culturally grounded benchmarks for Vietnamese and other Southeast Asian languages remain few."
+   ]
+  },
+  {
+   "id": "open-model-families",
+   "title": "Open model families and what closed reports disclose",
+   "takeaway": "Open-weight models moved close to the frontier in 2025-26 (DeepSeek, Qwen, Kimi, Gemma, Nemotron, Llama, gpt-oss), but openness ranges from weights alone to full data and checkpoints, and closed labs disclose almost nothing about architecture or data.",
+   "body_md": "LLaMA showed in 2023 that 7-65B models trained only on public data could compete, with its 13B model beating GPT-3 on most benchmarks [@touvron2023llama]. Llama 3 scaled to a 405B dense Transformer with a 128K window, comparable to GPT-4 on many tasks [@grattafiori2024llama]. Llama 4 moved to natively multimodal MoE models: Scout with 17B active parameters, 16 experts and a 10M window, and Maverick with 17B active and 400B total parameters, both distilled from the larger Behemoth [@meta2025llama4]. Mixtral was an early open-weight MoE under Apache 2.0 [@jiang2024mixtral], and BLOOM an early open multilingual model [@bigscience2022bloom].\n\nChinese labs set much of the 2025-26 open frontier. Qwen3 offers dense and MoE models from 0.6B to 235B, with thinking and non-thinking modes in one model, under Apache 2.0 [@yang2025qwen3], and Qwen3.5-397B-A17B is a native vision-language hybrid [@qwenteam2026qwen35]. DeepSeek went from V3 [@deepseekai2024deepseekv3] to V3.2, whose high-compute variant reached gold-medal level at the 2025 IMO and IOI [@deepseekai2025deepseekv32], and then to V4, whose Pro and Flash models support 1M tokens [@deepseekai2026deepseekv4]. Kimi K3 (2.8T total, 104B active) adds native vision and reports about 2.5x the scaling efficiency of K2; by its own account it still trails Claude Fable 5 and GPT-5.6 Sol [@kimiteam2026kimik3].\n\nUS labs also released strong open models. Gemma 4 spans dense and MoE models from 2.3B to 31B, all natively multimodal, with an encoder-free 12B model and a thinking mode [@gemmateam2026gemma4]. OpenAI released gpt-oss-120b and gpt-oss-20b under Apache 2.0 [@openai2025gptoss]. NVIDIA's Nemotron 3 (Nano, Super, Ultra) is a hybrid Mamba-Transformer MoE family whose weights, training software, recipes and redistributable data are to be released openly [@nvidia2025nemotron3]. Olmo 3, at 7B and 32B, releases the entire model flow: every stage, checkpoint, data point and dependency [@teamolmo2025olmo3].\n\n| Openness level | What is released | Examples |\n|---|---|---|\n| Fully open | weights, data, code, checkpoints | Olmo 3 [@teamolmo2025olmo3], Apertus [@projectapertus2025apertus] |\n| Open weights and a technical report | weights and a detailed report | DeepSeek-V4, Kimi K3, Qwen3, Gemma 4, Nemotron 3 |\n| Open weights and a short card or post | weights and a short description | gpt-oss [@openai2025gptoss], Llama 4 [@meta2025llama4] |\n| Closed | a report or system card only | GPT-4 [@openai2023gpt4], Gemini 1.5 [@geminiteam2024gemini15], Claude Opus 5 [@anthropic2026claude] |\n\nClosed models are known only through reports. The GPT-4 report describes a Transformer pre-trained to predict the next token and then aligned, and says some of its performance was predicted from runs with at most 1/1,000th of its compute [@openai2023gpt4]. Gemini 1.5 reports multimodal recall over millions of tokens [@geminiteam2024gemini15]. The Claude Opus 5 system card gives its training data in one paragraph [@anthropic2026claude]. Comparisons therefore rest on benchmarks that saturate quickly: MMLU and its 57 tasks [@hendrycks2020measuring] no longer separate frontier models (our reading), and on MMLU-Pro, where accuracy is 16-33% lower than on MMLU [@wang2024mmlupro], a 2026 vendor table already lists models between 85.7 and 89.8 [@qwenteam2026qwen35]. A 2023 survey maps the earlier landscape [@zhao2023survey].",
+   "open_problems": [
+    "Open has no agreed definition; licenses, data release and checkpoint access vary widely.",
+    "Saturated benchmarks such as MMLU, and soon MMLU-Pro, make family-level comparisons unreliable.",
+    "Reproducing a frontier open model needs compute that few public groups have, so open weights do not mean reproducible science.",
+    "Closed reports give too little detail to place those models in architecture or scaling comparisons."
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "key": "vaswani2017attention",
+   "title": "Attention Is All You Need",
+   "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar et al.",
+   "year": 2017,
+   "month": 6,
+   "venue": "NeurIPS 2017",
+   "arxiv": "1706.03762",
+   "url": "https://arxiv.org/abs/1706.03762",
+   "type": "method",
+   "themes": [
+    "architecture-lineage"
+   ],
+   "contribution": "Introduced the Transformer, built on attention alone without recurrence; 28.4 BLEU on WMT 2014 English-to-German.",
+   "milestone": true
+  },
+  {
+   "key": "brown2020language",
+   "title": "Language Models are Few-Shot Learners",
+   "authors": "Tom B. Brown, Benjamin Mann, Nick Ryder et al.",
+   "year": 2020,
+   "month": 5,
+   "venue": "NeurIPS 2020",
+   "arxiv": "2005.14165",
+   "url": "https://arxiv.org/abs/2005.14165",
+   "type": "model",
+   "themes": [
+    "architecture-lineage",
+    "scaling-and-training"
+   ],
+   "contribution": "GPT-3: a 175B-parameter decoder, 10x any earlier non-sparse model, that learns tasks from few-shot prompts without gradient updates.",
+   "milestone": true
+  },
+  {
+   "key": "devlin2018bert",
+   "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+   "authors": "Jacob Devlin, Ming-Wei Chang, Kenton Lee et al.",
+   "year": 2018,
+   "month": 10,
+   "venue": "NAACL 2019",
+   "arxiv": "1810.04805",
+   "url": "https://arxiv.org/abs/1810.04805",
+   "type": "model",
+   "themes": [
+    "architecture-lineage"
+   ],
+   "contribution": "BERT: bidirectional masked-language-model pretraining of a Transformer encoder; GLUE score of 80.5.",
+   "milestone": true
+  },
+  {
+   "key": "raffel2019exploring",
+   "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+   "authors": "Colin Raffel, Noam Shazeer, Adam Roberts et al.",
+   "year": 2019,
+   "month": 10,
+   "venue": "JMLR 2020",
+   "arxiv": "1910.10683",
+   "url": "https://arxiv.org/abs/1910.10683",
+   "type": "model",
+   "themes": [
+    "architecture-lineage",
+    "pretraining-data"
+   ],
+   "contribution": "T5: casts every NLP task as text-to-text, compares pretraining objectives and architectures systematically, and introduces the C4 corpus.",
+   "milestone": true
+  },
+  {
+   "key": "su2021roformer",
+   "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+   "authors": "Jianlin Su, Yu Lu, Shengfeng Pan et al.",
+   "year": 2021,
+   "month": 4,
+   "venue": "Neurocomputing 2024",
+   "arxiv": "2104.09864",
+   "url": "https://arxiv.org/abs/2104.09864",
+   "type": "method",
+   "themes": [
+    "architecture-lineage",
+    "long-context"
+   ],
+   "contribution": "Rotary position embedding (RoPE): encodes absolute position with a rotation matrix so attention depends explicitly on relative position.",
+   "milestone": true
+  },
+  {
+   "key": "ainslie2023gqa",
+   "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+   "authors": "Joshua Ainslie, James Lee-Thorp, Michiel de Jong et al.",
+   "year": 2023,
+   "month": 5,
+   "venue": "EMNLP 2023",
+   "arxiv": "2305.13245",
+   "url": "https://arxiv.org/abs/2305.13245",
+   "type": "method",
+   "themes": [
+    "architecture-lineage"
+   ],
+   "contribution": "Grouped-query attention: a few shared key-value heads; uptraining a multi-head checkpoint with 5% of pretraining compute gives near multi-head quality at near multi-query speed.",
+   "milestone": false
+  },
+  {
+   "key": "zhang2019root",
+   "title": "Root Mean Square Layer Normalization",
+   "authors": "Biao Zhang, Rico Sennrich",
+   "year": 2019,
+   "month": 10,
+   "venue": "NeurIPS 2019",
+   "arxiv": "1910.07467",
+   "url": "https://arxiv.org/abs/1910.07467",
+   "type": "method",
+   "themes": [
+    "architecture-lineage"
+   ],
+   "contribution": "RMSNorm: drops the re-centering of LayerNorm; comparable quality with 7-64% less running time.",
+   "milestone": false
+  },
+  {
+   "key": "shazeer2020glu",
+   "title": "GLU Variants Improve Transformer",
+   "authors": "Noam Shazeer",
+   "year": 2020,
+   "month": 2,
+   "venue": "arXiv preprint",
+   "arxiv": "2002.05202",
+   "url": "https://arxiv.org/abs/2002.05202",
+   "type": "method",
+   "themes": [
+    "architecture-lineage"
+   ],
+   "contribution": "Tests GLU variants such as SwiGLU in Transformer feed-forward layers; some improve quality over ReLU or GELU.",
+   "milestone": false
+  },
+  {
+   "key": "qiu2025gated",
+   "title": "Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free",
+   "authors": "Zihan Qiu, Zekun Wang, Bo Zheng et al.",
+   "year": 2025,
+   "month": 5,
+   "venue": "NeurIPS 2025",
+   "arxiv": "2505.06708",
+   "url": "https://arxiv.org/abs/2505.06708",
+   "type": "method",
+   "themes": [
+    "architecture-lineage",
+    "long-context"
+   ],
+   "contribution": "Study of 30 variants (15B MoE and 1.7B dense, 3.5T tokens): a head-specific sigmoid gate after attention improves quality and stability, removes the attention sink and helps length extrapolation.",
+   "milestone": false
+  },
+  {
+   "key": "kaplan2020scaling",
+   "title": "Scaling Laws for Neural Language Models",
+   "authors": "Jared Kaplan, Sam McCandlish, Tom Henighan et al.",
+   "year": 2020,
+   "month": 1,
+   "venue": "arXiv preprint",
+   "arxiv": "2001.08361",
+   "url": "https://arxiv.org/abs/2001.08361",
+   "type": "method",
+   "themes": [
+    "scaling-and-training"
+   ],
+   "contribution": "Power-law scaling of loss with model size, data and compute over more than seven orders of magnitude; favoured large models trained on modest data.",
+   "milestone": true
+  },
+  {
+   "key": "hoffmann2022training",
+   "title": "Training Compute-Optimal Large Language Models",
+   "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch et al.",
+   "year": 2022,
+   "month": 3,
+   "venue": "NeurIPS 2022",
+   "arxiv": "2203.15556",
+   "url": "https://arxiv.org/abs/2203.15556",
+   "type": "method",
+   "themes": [
+    "scaling-and-training"
+   ],
+   "contribution": "Chinchilla: 400+ training runs show parameters and tokens should scale equally; a 70B model on 4x more data beat Gopher and GPT-3 (67.5% MMLU).",
+   "milestone": true
+  },
+  {
+   "key": "porian2024resolving",
+   "title": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models",
+   "authors": "Tomer Porian, Mitchell Wortsman, Jenia Jitsev et al.",
+   "year": 2024,
+   "month": 6,
+   "venue": "NeurIPS 2024",
+   "arxiv": "2406.19146",
+   "url": "https://arxiv.org/abs/2406.19146",
+   "type": "method",
+   "themes": [
+    "scaling-and-training"
+   ],
+   "contribution": "Explains the Kaplan-Chinchilla discrepancy by last-layer compute, warmup and scale-dependent optimizer tuning; careful learning-rate decay is not essential.",
+   "milestone": false
+  },
+  {
+   "key": "muennighoff2023scaling",
+   "title": "Scaling Data-Constrained Language Models",
+   "authors": "Niklas Muennighoff, Alexander M. Rush, Boaz Barak et al.",
+   "year": 2023,
+   "month": 5,
+   "venue": "NeurIPS 2023",
+   "arxiv": "2305.16264",
+   "url": "https://arxiv.org/abs/2305.16264",
+   "type": "method",
+   "themes": [
+    "scaling-and-training",
+    "pretraining-data"
+   ],
+   "contribution": "Scaling laws for repeated data: up to 4 epochs is almost as good as unique data; with more repetition the value of added compute decays to zero.",
+   "milestone": false
+  },
+  {
+   "key": "sardana2023beyond",
+   "title": "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws",
+   "authors": "Nikhil Sardana, Jacob Portes, Sasha Doubov et al.",
+   "year": 2023,
+   "month": 12,
+   "venue": "ICML 2024",
+   "arxiv": "2401.00448",
+   "url": "https://arxiv.org/abs/2401.00448",
+   "type": "method",
+   "themes": [
+    "scaling-and-training"
+   ],
+   "contribution": "Adds inference cost to scaling laws: with about 1B requests, smaller models trained longer are optimal; quality improves up to 10,000 tokens per parameter.",
+   "milestone": false
+  },
+  {
+   "key": "shoeybi2019megatron",
+   "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+   "authors": "Mohammad Shoeybi, Mostofa Patwary, Raul Puri et al.",
+   "year": 2019,
+   "month": 9,
+   "venue": "arXiv preprint",
+   "arxiv": "1909.08053",
+   "url": "https://arxiv.org/abs/1909.08053",
+   "type": "system",
+   "themes": [
+    "scaling-and-training",
+    "architecture-lineage"
+   ],
+   "contribution": "Megatron-LM intra-layer model parallelism: an 8.3B model on 512 GPUs at 15.1 PetaFLOPs and 76% scaling efficiency.",
+   "milestone": true
+  },
+  {
+   "key": "rajbhandari2019zero",
+   "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+   "authors": "Samyam Rajbhandari, Jeff Rasley, Olatunji Ruwase et al.",
+   "year": 2019,
+   "month": 10,
+   "venue": "SC 2020",
+   "arxiv": "1910.02054",
+   "url": "https://arxiv.org/abs/1910.02054",
+   "type": "system",
+   "themes": [
+    "scaling-and-training"
+   ],
+   "contribution": "ZeRO removes memory redundancy in data- and model-parallel training; trains 100B+ models with super-linear speedup on 400 GPUs at 15 PetaFLOPs.",
+   "milestone": false
+  },
+  {
+   "key": "micikevicius2022fp8",
+   "title": "FP8 Formats for Deep Learning",
+   "authors": "Paulius Micikevicius, Dusan Stosic, Neil Burgess et al.",
+   "year": 2022,
+   "month": 9,
+   "venue": "arXiv preprint",
+   "arxiv": "2209.05433",
+   "url": "https://arxiv.org/abs/2209.05433",
+   "type": "method",
+   "themes": [
+    "scaling-and-training"
+   ],
+   "contribution": "Defines the E4M3 and E5M2 FP8 encodings and shows FP8 training matches 16-bit result quality.",
+   "milestone": false
+  },
+  {
+   "key": "nvidia2025pretraining",
+   "title": "Pretraining Large Language Models with NVFP4",
+   "authors": "NVIDIA, Felix Abecassis, Anjulie Agrusa et al.",
+   "year": 2025,
+   "month": 9,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2509.25149",
+   "url": "https://arxiv.org/abs/2509.25149",
+   "type": "method",
+   "themes": [
+    "scaling-and-training"
+   ],
+   "contribution": "NVFP4 4-bit pretraining: a 12B model on 10T tokens matches FP8 using random Hadamard transforms, 2D quantization, stochastic rounding and selective high-precision layers.",
+   "milestone": false
+  },
+  {
+   "key": "wortsman2023small",
+   "title": "Small-scale proxies for large-scale Transformer training instabilities",
+   "authors": "Mitchell Wortsman, Peter J. Liu, Lechao Xiao et al.",
+   "year": 2023,
+   "month": 9,
+   "venue": "ICLR 2024",
+   "arxiv": "2309.14322",
+   "url": "https://arxiv.org/abs/2309.14322",
+   "type": "method",
+   "themes": [
+    "scaling-and-training"
+   ],
+   "contribution": "Reproduces large-scale training instabilities (attention-logit growth, output-logit divergence) in small models at high learning rates and shows mitigations transfer.",
+   "milestone": false
+  },
+  {
+   "key": "liu2025muon",
+   "title": "Muon is Scalable for LLM Training",
+   "authors": "Jingyuan Liu, Jianlin Su, Xingcheng Yao et al.",
+   "year": 2025,
+   "month": 2,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2502.16982",
+   "url": "https://arxiv.org/abs/2502.16982",
+   "type": "method",
+   "themes": [
+    "scaling-and-training"
+   ],
+   "contribution": "Scales the Muon optimizer to LLMs with about 2x the compute efficiency of AdamW; Moonlight, a 3B/16B MoE, trained on 5.7T tokens.",
+   "milestone": false
+  },
+  {
+   "key": "shazeer2017outrageously",
+   "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+   "authors": "Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz et al.",
+   "year": 2017,
+   "month": 1,
+   "venue": "ICLR 2017",
+   "arxiv": "1701.06538",
+   "url": "https://arxiv.org/abs/1701.06538",
+   "type": "method",
+   "themes": [
+    "mixture-of-experts"
+   ],
+   "contribution": "Sparsely-gated mixture-of-experts layer: over 1000x more model capacity with minor efficiency loss; models up to 137B parameters.",
+   "milestone": false
+  },
+  {
+   "key": "fedus2021switch",
+   "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+   "authors": "William Fedus, Barret Zoph, Noam Shazeer",
+   "year": 2021,
+   "month": 1,
+   "venue": "JMLR 2022",
+   "arxiv": "2101.03961",
+   "url": "https://arxiv.org/abs/2101.03961",
+   "type": "method",
+   "themes": [
+    "mixture-of-experts"
+   ],
+   "contribution": "Switch Transformer: simplified routing and bfloat16 training; up to 7x pretraining speedup and trillion-parameter models with a 4x speedup over T5-XXL.",
+   "milestone": true
+  },
+  {
+   "key": "jiang2024mixtral",
+   "title": "Mixtral of Experts",
+   "authors": "Albert Q. Jiang, Alexandre Sablayrolles, Antoine Roux et al.",
+   "year": 2024,
+   "month": 1,
+   "venue": "arXiv preprint",
+   "arxiv": "2401.04088",
+   "url": "https://arxiv.org/abs/2401.04088",
+   "type": "model",
+   "themes": [
+    "mixture-of-experts",
+    "open-model-families"
+   ],
+   "contribution": "Mixtral 8x7B: 8 experts with 2 per token, 47B total and 13B active, 32k context; matches or beats Llama 2 70B and GPT-3.5; Apache 2.0.",
+   "milestone": false
+  },
+  {
+   "key": "dai2024deepseekmoe",
+   "title": "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models",
+   "authors": "Damai Dai, Chengqi Deng, Chenggang Zhao et al.",
+   "year": 2024,
+   "month": 1,
+   "venue": "ACL 2024",
+   "arxiv": "2401.06066",
+   "url": "https://arxiv.org/abs/2401.06066",
+   "type": "method",
+   "themes": [
+    "mixture-of-experts"
+   ],
+   "contribution": "DeepSeekMoE: fine-grained routed experts plus isolated shared experts; its 16B model matches LLaMA2 7B with about 40% of the compute.",
+   "milestone": false
+  },
+  {
+   "key": "deepseekai2024deepseekv2",
+   "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+   "authors": "DeepSeek-AI, Aixin Liu, Bei Feng et al.",
+   "year": 2024,
+   "month": 5,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2405.04434",
+   "url": "https://arxiv.org/abs/2405.04434",
+   "type": "model",
+   "themes": [
+    "mixture-of-experts",
+    "architecture-lineage",
+    "long-context"
+   ],
+   "contribution": "DeepSeek-V2: 236B/21B MoE with Multi-head Latent Attention; 128K context, 93.3% smaller KV cache, 42.5% lower training cost, 5.76x throughput.",
+   "milestone": false
+  },
+  {
+   "key": "deepseekai2024deepseekv3",
+   "title": "DeepSeek-V3 Technical Report",
+   "authors": "DeepSeek-AI, Aixin Liu, Bei Feng et al.",
+   "year": 2024,
+   "month": 12,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2412.19437",
+   "url": "https://arxiv.org/abs/2412.19437",
+   "type": "model",
+   "themes": [
+    "mixture-of-experts",
+    "scaling-and-training",
+    "open-model-families"
+   ],
+   "contribution": "DeepSeek-V3: 671B/37B MoE with auxiliary-loss-free load balancing and multi-token prediction; 14.8T tokens in 2.788M H800 GPU hours without irrecoverable loss spikes.",
+   "milestone": true
+  },
+  {
+   "key": "kimiteam2025kimik2",
+   "title": "Kimi K2: Open Agentic Intelligence",
+   "authors": "Kimi Team, Yifan Bai, Yiping Bao et al.",
+   "year": 2025,
+   "month": 7,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2507.20534",
+   "url": "https://arxiv.org/abs/2507.20534",
+   "type": "model",
+   "themes": [
+    "mixture-of-experts",
+    "scaling-and-training"
+   ],
+   "contribution": "Kimi K2: 1T-total, 32B-active MoE pretrained on 15.5T tokens with the MuonClip optimizer and zero loss spikes.",
+   "milestone": false
+  },
+  {
+   "key": "openai2025gptoss",
+   "title": "gpt-oss-120b & gpt-oss-20b Model Card",
+   "authors": "OpenAI, Sandhini Agarwal, Lama Ahmad et al.",
+   "year": 2025,
+   "month": 8,
+   "venue": "Model card (arXiv)",
+   "arxiv": "2508.10925",
+   "url": "https://arxiv.org/abs/2508.10925",
+   "type": "model",
+   "themes": [
+    "mixture-of-experts",
+    "open-model-families"
+   ],
+   "contribution": "gpt-oss-120b and gpt-oss-20b: open-weight MoE reasoning models trained with distillation and RL, released under Apache 2.0.",
+   "milestone": false
+  },
+  {
+   "key": "chen2023extending",
+   "title": "Extending Context Window of Large Language Models via Positional Interpolation",
+   "authors": "Shouyuan Chen, Sherman Wong, Liangjian Chen et al.",
+   "year": 2023,
+   "month": 6,
+   "venue": "arXiv preprint",
+   "arxiv": "2306.15595",
+   "url": "https://arxiv.org/abs/2306.15595",
+   "type": "method",
+   "themes": [
+    "long-context"
+   ],
+   "contribution": "Position Interpolation: down-scales RoPE position indices to extend models such as LLaMA to 32,768 tokens within 1,000 fine-tuning steps.",
+   "milestone": false
+  },
+  {
+   "key": "peng2023yarn",
+   "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+   "authors": "Bowen Peng, Jeffrey Quesnelle, Honglu Fan et al.",
+   "year": 2023,
+   "month": 8,
+   "venue": "ICLR 2024",
+   "arxiv": "2309.00071",
+   "url": "https://arxiv.org/abs/2309.00071",
+   "type": "method",
+   "themes": [
+    "long-context"
+   ],
+   "contribution": "YaRN: RoPE context extension needing 10x fewer tokens and 2.5x fewer training steps than earlier methods.",
+   "milestone": false
+  },
+  {
+   "key": "liu2023ring",
+   "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context",
+   "authors": "Hao Liu, Matei Zaharia, Pieter Abbeel",
+   "year": 2023,
+   "month": 10,
+   "venue": "ICLR 2024",
+   "arxiv": "2310.01889",
+   "url": "https://arxiv.org/abs/2310.01889",
+   "type": "system",
+   "themes": [
+    "long-context"
+   ],
+   "contribution": "Ring Attention: blockwise attention distributed across devices so trainable context grows with device count, to millions of tokens.",
+   "milestone": false
+  },
+  {
+   "key": "liu2023lost",
+   "title": "Lost in the Middle: How Language Models Use Long Contexts",
+   "authors": "Nelson F. Liu, Kevin Lin, John Hewitt et al.",
+   "year": 2023,
+   "month": 7,
+   "venue": "TACL 2024",
+   "arxiv": "2307.03172",
+   "url": "https://arxiv.org/abs/2307.03172",
+   "type": "benchmark",
+   "themes": [
+    "long-context"
+   ],
+   "contribution": "Shows models use long inputs unevenly: performance is highest when relevant information is at the start or end and degrades in the middle.",
+   "milestone": true
+  },
+  {
+   "key": "hsieh2024ruler",
+   "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+   "authors": "Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman et al.",
+   "year": 2024,
+   "month": 4,
+   "venue": "COLM",
+   "arxiv": "2404.06654",
+   "url": "https://arxiv.org/abs/2404.06654",
+   "type": "benchmark",
+   "themes": [
+    "long-context"
+   ],
+   "contribution": "RULER: 13 synthetic long-context tasks beyond needle retrieval; of 17 models claiming 32K or more, only half perform satisfactorily at 32K.",
+   "milestone": false
+  },
+  {
+   "key": "modarressi2025nolima",
+   "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+   "authors": "Ali Modarressi, Hanieh Deilamsalehy, Franck Dernoncourt et al.",
+   "year": 2025,
+   "month": 2,
+   "venue": "ICML 2025",
+   "arxiv": "2502.05167",
+   "url": "https://arxiv.org/abs/2502.05167",
+   "type": "benchmark",
+   "themes": [
+    "long-context"
+   ],
+   "contribution": "NoLiMa: needle tests without literal overlap; at 32K, 11 of 13 models fall below half their short-context scores.",
+   "milestone": false
+  },
+  {
+   "key": "geminiteam2024gemini15",
+   "title": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+   "authors": "Gemini Team, Petko Georgiev, Ving Ian Lei et al.",
+   "year": 2024,
+   "month": 3,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2403.05530",
+   "url": "https://arxiv.org/abs/2403.05530",
+   "type": "model",
+   "themes": [
+    "long-context",
+    "open-model-families"
+   ],
+   "contribution": "Gemini 1.5: closed multimodal models reporting near-perfect (over 99%) retrieval up to at least 10M tokens.",
+   "milestone": false
+  },
+  {
+   "key": "deepseekai2025deepseekv32",
+   "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models",
+   "authors": "DeepSeek-AI, Aixin Liu, Aoxue Mei et al.",
+   "year": 2025,
+   "month": 12,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2512.02556",
+   "url": "https://arxiv.org/abs/2512.02556",
+   "type": "model",
+   "themes": [
+    "long-context",
+    "open-model-families"
+   ],
+   "contribution": "DeepSeek-V3.2: introduces DeepSeek Sparse Attention to cut long-context computation while preserving quality.",
+   "milestone": false
+  },
+  {
+   "key": "gu2021efficiently",
+   "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+   "authors": "Albert Gu, Karan Goel, Christopher Ré",
+   "year": 2021,
+   "month": 10,
+   "venue": "ICLR 2022",
+   "arxiv": "2111.00396",
+   "url": "https://arxiv.org/abs/2111.00396",
+   "type": "method",
+   "themes": [
+    "beyond-attention"
+   ],
+   "contribution": "S4: a structured state-space sequence model that efficiently handles very long sequences of 10,000 or more steps.",
+   "milestone": false
+  },
+  {
+   "key": "gu2023mamba",
+   "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+   "authors": "Albert Gu, Tri Dao",
+   "year": 2023,
+   "month": 12,
+   "venue": "COLM 2024",
+   "arxiv": "2312.00752",
+   "url": "https://arxiv.org/abs/2312.00752",
+   "type": "method",
+   "themes": [
+    "beyond-attention"
+   ],
+   "contribution": "Mamba: selective state spaces with 5x higher inference throughput than Transformers and linear scaling in sequence length.",
+   "milestone": true
+  },
+  {
+   "key": "dao2024transformers",
+   "title": "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality",
+   "authors": "Tri Dao, Albert Gu",
+   "year": 2024,
+   "month": 5,
+   "venue": "ICML 2024",
+   "arxiv": "2405.21060",
+   "url": "https://arxiv.org/abs/2405.21060",
+   "type": "method",
+   "themes": [
+    "beyond-attention"
+   ],
+   "contribution": "Mamba-2 via state-space duality, linking state-space models and attention; core layer 2-8x faster.",
+   "milestone": false
+  },
+  {
+   "key": "peng2023rwkv",
+   "title": "RWKV: Reinventing RNNs for the Transformer Era",
+   "authors": "Bo Peng, Eric Alcaide, Quentin Anthony et al.",
+   "year": 2023,
+   "month": 5,
+   "venue": "Findings of EMNLP 2023",
+   "arxiv": "2305.13048",
+   "url": "https://arxiv.org/abs/2305.13048",
+   "type": "method",
+   "themes": [
+    "beyond-attention"
+   ],
+   "contribution": "RWKV: linear-attention RNN trained in parallel like a Transformer; up to 14B parameters, on par with similar-size Transformers.",
+   "milestone": false
+  },
+  {
+   "key": "yang2024gated",
+   "title": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
+   "authors": "Songlin Yang, Jan Kautz, Ali Hatamizadeh",
+   "year": 2024,
+   "month": 12,
+   "venue": "ICLR 2025",
+   "arxiv": "2412.06464",
+   "url": "https://arxiv.org/abs/2412.06464",
+   "type": "method",
+   "themes": [
+    "beyond-attention"
+   ],
+   "contribution": "Gated DeltaNet: combines gating with the delta rule for linear attention; beats Mamba2 and DeltaNet.",
+   "milestone": false
+  },
+  {
+   "key": "lieber2024jamba",
+   "title": "Jamba: A Hybrid Transformer-Mamba Language Model",
+   "authors": "Opher Lieber, Barak Lenz, Hofit Bata et al.",
+   "year": 2024,
+   "month": 3,
+   "venue": "arXiv preprint",
+   "arxiv": "2403.19887",
+   "url": "https://arxiv.org/abs/2403.19887",
+   "type": "model",
+   "themes": [
+    "beyond-attention"
+   ],
+   "contribution": "Jamba: interleaved Transformer and Mamba layers with MoE; fits one 80GB GPU and handles up to 256K tokens.",
+   "milestone": false
+  },
+  {
+   "key": "nvidia2025nemotronh",
+   "title": "Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models",
+   "authors": "NVIDIA, Aaron Blakeman, Aarti Basant et al.",
+   "year": 2025,
+   "month": 4,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2504.03624",
+   "url": "https://arxiv.org/abs/2504.03624",
+   "type": "model",
+   "themes": [
+    "beyond-attention",
+    "scaling-and-training"
+   ],
+   "contribution": "Nemotron-H: replaces most attention layers with Mamba, up to 3x faster inference at similar accuracy; FP8 training recipe; MiniPuzzle compression from 56B to 47B.",
+   "milestone": false
+  },
+  {
+   "key": "nvidia2025nemotron3",
+   "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence",
+   "authors": "NVIDIA, Aaron Blakeman, Aaron Grattafiori et al.",
+   "year": 2025,
+   "month": 12,
+   "venue": "White paper (arXiv)",
+   "arxiv": "2512.20856",
+   "url": "https://arxiv.org/abs/2512.20856",
+   "type": "model",
+   "themes": [
+    "beyond-attention",
+    "mixture-of-experts",
+    "open-model-families"
+   ],
+   "contribution": "Nemotron 3 (Nano, Super, Ultra): MoE hybrid Mamba-Transformer with up to 1M context; Super and Ultra trained in NVFP4 with LatentMoE and MTP layers.",
+   "milestone": false
+  },
+  {
+   "key": "kimiteam2025kimilinear",
+   "title": "Kimi Linear: An Expressive, Efficient Attention Architecture",
+   "authors": "Kimi Team, Yu Zhang, Zongyu Lin et al.",
+   "year": 2025,
+   "month": 10,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2510.26692",
+   "url": "https://arxiv.org/abs/2510.26692",
+   "type": "model",
+   "themes": [
+    "beyond-attention",
+    "long-context"
+   ],
+   "contribution": "Kimi Linear: Kimi Delta Attention hybrid (3B active, 48B total) that beats full MLA, uses up to 75% less KV cache and decodes up to 6x faster at 1M tokens.",
+   "milestone": false
+  },
+  {
+   "key": "minimax2025minimax01",
+   "title": "MiniMax-01: Scaling Foundation Models with Lightning Attention",
+   "authors": "MiniMax, Aonian Li, Bangwei Gong et al.",
+   "year": 2025,
+   "month": 1,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2501.08313",
+   "url": "https://arxiv.org/abs/2501.08313",
+   "type": "model",
+   "themes": [
+    "beyond-attention",
+    "mixture-of-experts",
+    "long-context"
+   ],
+   "contribution": "MiniMax-01: lightning attention with a 32-expert MoE, 456B total and 45.9B active; 1M-token training window, 4M at inference.",
+   "milestone": false
+  },
+  {
+   "key": "nie2025large",
+   "title": "Large Language Diffusion Models",
+   "authors": "Shen Nie, Fengqi Zhu, Zebin You et al.",
+   "year": 2025,
+   "month": 2,
+   "venue": "NeurIPS 2025",
+   "arxiv": "2502.09992",
+   "url": "https://arxiv.org/abs/2502.09992",
+   "type": "model",
+   "themes": [
+    "beyond-attention"
+   ],
+   "contribution": "LLaDA: an 8B masked diffusion language model trained from scratch, competitive with LLaMA3 8B and better than GPT-4o on reversal poem completion.",
+   "milestone": false
+  },
+  {
+   "key": "geiping2025scaling",
+   "title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
+   "authors": "Jonas Geiping, Sean McLeish, Neel Jain et al.",
+   "year": 2025,
+   "month": 2,
+   "venue": "NeurIPS 2025",
+   "arxiv": "2502.05171",
+   "url": "https://arxiv.org/abs/2502.05171",
+   "type": "method",
+   "themes": [
+    "beyond-attention"
+   ],
+   "contribution": "Recurrent-depth (looped) model: a 3.5B model trained on 800B tokens scales test-time compute in latent space up to the load of a 50B model.",
+   "milestone": false
+  },
+  {
+   "key": "gao2020pile",
+   "title": "The Pile: An 800GB Dataset of Diverse Text for Language Modeling",
+   "authors": "Leo Gao, Stella Biderman, Sid Black et al.",
+   "year": 2020,
+   "month": 12,
+   "venue": "arXiv preprint",
+   "arxiv": "2101.00027",
+   "url": "https://arxiv.org/abs/2101.00027",
+   "type": "dataset",
+   "themes": [
+    "pretraining-data"
+   ],
+   "contribution": "The Pile: an 825 GiB English corpus built from 22 diverse subsets.",
+   "milestone": false
+  },
+  {
+   "key": "penedo2023refinedweb",
+   "title": "The RefinedWeb Dataset for Falcon LLM: Outperforming Curated Corpora with Web Data, and Web Data Only",
+   "authors": "Guilherme Penedo, Quentin Malartic, Daniel Hesslow et al.",
+   "year": 2023,
+   "month": 6,
+   "venue": "arXiv preprint",
+   "arxiv": "2306.01116",
+   "url": "https://arxiv.org/abs/2306.01116",
+   "type": "dataset",
+   "themes": [
+    "pretraining-data"
+   ],
+   "contribution": "RefinedWeb: filtered and deduplicated web data alone outperforms models trained on the Pile; 600B-token public extract.",
+   "milestone": false
+  },
+  {
+   "key": "penedo2024fineweb",
+   "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
+   "authors": "Guilherme Penedo, Hynek Kydlíček, Loubna Ben allal et al.",
+   "year": 2024,
+   "month": 6,
+   "venue": "NeurIPS 2024 Datasets and Benchmarks",
+   "arxiv": "2406.17557",
+   "url": "https://arxiv.org/abs/2406.17557",
+   "type": "dataset",
+   "themes": [
+    "pretraining-data"
+   ],
+   "contribution": "FineWeb: 15T tokens from 96 Common Crawl snapshots, plus FineWeb-Edu (1.3T tokens) that improves MMLU and ARC.",
+   "milestone": true
+  },
+  {
+   "key": "soldaini2024dolma",
+   "title": "Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research",
+   "authors": "Luca Soldaini, Rodney Kinney, Akshita Bhagia et al.",
+   "year": 2024,
+   "month": 1,
+   "venue": "ACL 2024",
+   "arxiv": "2402.00159",
+   "url": "https://arxiv.org/abs/2402.00159",
+   "type": "dataset",
+   "themes": [
+    "pretraining-data"
+   ],
+   "contribution": "Dolma: an open 3T-token pretraining corpus with its curation toolkit.",
+   "milestone": false
+  },
+  {
+   "key": "li2024datacomp",
+   "title": "DataComp-LM: In search of the next generation of training sets for language models",
+   "authors": "Jeffrey Li, Alex Fang, Georgios Smyrnis et al.",
+   "year": 2024,
+   "month": 6,
+   "venue": "NeurIPS 2024 Datasets and Benchmarks",
+   "arxiv": "2406.11794",
+   "url": "https://arxiv.org/abs/2406.11794",
+   "type": "benchmark",
+   "themes": [
+    "pretraining-data"
+   ],
+   "contribution": "DataComp-LM: data-curation benchmark with a 240T-token pool and 53 evaluations; model-based filtering gives a 7B model 64% MMLU with 2.6T tokens.",
+   "milestone": false
+  },
+  {
+   "key": "su2024nemotroncc",
+   "title": "Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset",
+   "authors": "Dan Su, Kezhi Kong, Ying Lin et al.",
+   "year": 2024,
+   "month": 12,
+   "venue": "ACL 2025",
+   "arxiv": "2412.02595",
+   "url": "https://arxiv.org/abs/2412.02595",
+   "type": "dataset",
+   "themes": [
+    "pretraining-data",
+    "scaling-and-training"
+   ],
+   "contribution": "Nemotron-CC: 6.3T tokens via classifier ensembles and synthetic rephrasing; matches DCLM with 4x more unique real tokens; an 8B model on 15T tokens beats Llama 3.1 8B by 5 MMLU points.",
+   "milestone": false
+  },
+  {
+   "key": "lee2021deduplicating",
+   "title": "Deduplicating Training Data Makes Language Models Better",
+   "authors": "Katherine Lee, Daphne Ippolito, Andrew Nystrom et al.",
+   "year": 2021,
+   "month": 7,
+   "venue": "ACL 2022",
+   "arxiv": "2107.06499",
+   "url": "https://arxiv.org/abs/2107.06499",
+   "type": "method",
+   "themes": [
+    "pretraining-data"
+   ],
+   "contribution": "Deduplication tools for training data (one sentence repeated 60,000+ times in C4); deduplicated models emit memorized text ten times less often.",
+   "milestone": false
+  },
+  {
+   "key": "xie2023doremi",
+   "title": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
+   "authors": "Sang Michael Xie, Hieu Pham, Xuanyi Dong et al.",
+   "year": 2023,
+   "month": 5,
+   "venue": "NeurIPS 2023",
+   "arxiv": "2305.10429",
+   "url": "https://arxiv.org/abs/2305.10429",
+   "type": "method",
+   "themes": [
+    "pretraining-data"
+   ],
+   "contribution": "DoReMi: a 280M proxy model sets domain weights that train an 8B model faster and raise average few-shot accuracy by 6.5 points.",
+   "milestone": false
+  },
+  {
+   "key": "gunasekar2023textbooks",
+   "title": "Textbooks Are All You Need",
+   "authors": "Suriya Gunasekar, Yi Zhang, Jyoti Aneja et al.",
+   "year": 2023,
+   "month": 6,
+   "venue": "arXiv preprint",
+   "arxiv": "2306.11644",
+   "url": "https://arxiv.org/abs/2306.11644",
+   "type": "model",
+   "themes": [
+    "pretraining-data"
+   ],
+   "contribution": "phi-1: a 1.3B code model trained for 4 days on 8 A100s on 6B tokens of textbook-quality web data plus 1B synthetic tokens.",
+   "milestone": false
+  },
+  {
+   "key": "penedo2025fineweb2",
+   "title": "FineWeb2: One Pipeline to Scale Them All -- Adapting Pre-Training Data Processing to Every Language",
+   "authors": "Guilherme Penedo, Hynek Kydlíček, Vinko Sabolčec et al.",
+   "year": 2025,
+   "month": 6,
+   "venue": "COLM 2025",
+   "arxiv": "2506.20920",
+   "url": "https://arxiv.org/abs/2506.20920",
+   "type": "dataset",
+   "themes": [
+    "pretraining-data",
+    "tokenization-multilingual"
+   ],
+   "contribution": "FineWeb2: one adaptable pipeline producing a 20 TB, 5B-document corpus in over 1,000 languages.",
+   "milestone": false
+  },
+  {
+   "key": "albalak2024survey",
+   "title": "A Survey on Data Selection for Language Models",
+   "authors": "Alon Albalak, Yanai Elazar, Sang Michael Xie et al.",
+   "year": 2024,
+   "month": 2,
+   "venue": "TMLR 2024",
+   "arxiv": "2402.16827",
+   "url": "https://arxiv.org/abs/2402.16827",
+   "type": "survey",
+   "themes": [
+    "pretraining-data"
+   ],
+   "contribution": "Survey of data selection methods for language models.",
+   "milestone": false
+  },
+  {
+   "key": "sennrich2015neural",
+   "title": "Neural Machine Translation of Rare Words with Subword Units",
+   "authors": "Rico Sennrich, Barry Haddow, Alexandra Birch",
+   "year": 2015,
+   "month": 8,
+   "venue": "ACL 2016",
+   "arxiv": "1508.07909",
+   "url": "https://arxiv.org/abs/1508.07909",
+   "type": "method",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "Byte-pair encoding for subword segmentation, letting a fixed vocabulary handle rare and unseen words.",
+   "milestone": true
+  },
+  {
+   "key": "kudo2018sentencepiece",
+   "title": "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing",
+   "authors": "Taku Kudo, John Richardson",
+   "year": 2018,
+   "month": 8,
+   "venue": "EMNLP 2018 System Demonstrations",
+   "arxiv": "1808.06226",
+   "url": "https://arxiv.org/abs/1808.06226",
+   "type": "system",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "SentencePiece: a language-independent subword tokenizer trained directly on raw text.",
+   "milestone": false
+  },
+  {
+   "key": "pagnoni2024byte",
+   "title": "Byte Latent Transformer: Patches Scale Better Than Tokens",
+   "authors": "Artidoro Pagnoni, Ram Pasunuru, Pedro Rodriguez et al.",
+   "year": 2024,
+   "month": 12,
+   "venue": "arXiv preprint",
+   "arxiv": "2412.09871",
+   "url": "https://arxiv.org/abs/2412.09871",
+   "type": "method",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "Byte Latent Transformer: entropy-based byte patches; matches token-based models in a FLOP-controlled scaling study up to 8B parameters and 4T bytes.",
+   "milestone": false
+  },
+  {
+   "key": "hwang2025dynamic",
+   "title": "Dynamic Chunking for End-to-End Hierarchical Sequence Modeling",
+   "authors": "Sukjun Hwang, Brandon Wang, Albert Gu",
+   "year": 2025,
+   "month": 7,
+   "venue": "arXiv preprint",
+   "arxiv": "2507.07955",
+   "url": "https://arxiv.org/abs/2507.07955",
+   "type": "method",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "H-Net: learned dynamic chunking replaces tokenization; a byte-level H-Net beats a BPE Transformer and matches one twice its size.",
+   "milestone": false
+  },
+  {
+   "key": "petrov2023language",
+   "title": "Language Model Tokenizers Introduce Unfairness Between Languages",
+   "authors": "Aleksandar Petrov, Emanuele La Malfa, Philip H. S. Torr et al.",
+   "year": 2023,
+   "month": 5,
+   "venue": "NeurIPS 2023",
+   "arxiv": "2305.15425",
+   "url": "https://arxiv.org/abs/2305.15425",
+   "type": "method",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "Shows tokenizers encode the same text with up to 15x length differences across languages, raising cost and cutting usable context.",
+   "milestone": false
+  },
+  {
+   "key": "xue2020mt5",
+   "title": "mT5: A massively multilingual pre-trained text-to-text transformer",
+   "authors": "Linting Xue, Noah Constant, Adam Roberts et al.",
+   "year": 2020,
+   "month": 10,
+   "venue": "NAACL 2021",
+   "arxiv": "2010.11934",
+   "url": "https://arxiv.org/abs/2010.11934",
+   "type": "model",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "mT5: a multilingual text-to-text Transformer pretrained on 101 languages.",
+   "milestone": false
+  },
+  {
+   "key": "bigscience2022bloom",
+   "title": "BLOOM: A 176B-Parameter Open-Access Multilingual Language Model",
+   "authors": "BigScience Workshop, Teven Le Scao, Angela Fan et al.",
+   "year": 2022,
+   "month": 11,
+   "venue": "arXiv preprint",
+   "arxiv": "2211.05100",
+   "url": "https://arxiv.org/abs/2211.05100",
+   "type": "model",
+   "themes": [
+    "tokenization-multilingual",
+    "open-model-families"
+   ],
+   "contribution": "BLOOM: a 176B open-access model trained on 46 natural and 13 programming languages by a large open collaboration.",
+   "milestone": false
+  },
+  {
+   "key": "nguyen2023seallms",
+   "title": "SeaLLMs -- Large Language Models for Southeast Asia",
+   "authors": "Xuan-Phi Nguyen, Wenxuan Zhang, Xin Li et al.",
+   "year": 2023,
+   "month": 12,
+   "venue": "ACL 2024 System Demonstrations",
+   "arxiv": "2312.00738",
+   "url": "https://arxiv.org/abs/2312.00738",
+   "type": "model",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "SeaLLMs: Southeast Asian models built on Llama-2 with an extended vocabulary and continued pretraining.",
+   "milestone": false
+  },
+  {
+   "key": "ng2025sealion",
+   "title": "SEA-LION: Southeast Asian Languages in One Network",
+   "authors": "Raymond Ng, Thanh Ngan Nguyen, Yuli Huang et al.",
+   "year": 2025,
+   "month": 4,
+   "venue": "IJCNLP-AACL 2025",
+   "arxiv": "2504.05747",
+   "url": "https://arxiv.org/abs/2504.05747",
+   "type": "model",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "SEA-LION v3 (Llama- and Gemma-based): continued pretraining and post-training for 11 Southeast Asian languages, including Vietnamese.",
+   "milestone": false
+  },
+  {
+   "key": "aulia2026sealion",
+   "title": "SEA-LION-v4.8: A Technical Report",
+   "authors": "Adila Aulia, Ahmed Dabeer, Ahn Jeongmi et al.",
+   "year": 2026,
+   "month": 9,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2609.18310",
+   "url": "https://arxiv.org/abs/2609.18310",
+   "type": "model",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "Nemotron-SEA-LION-v4.8: adapts Nemotron 3 (30B-A3B, 120B-A12B); SEA-HELM rises from 46.06 to 51.57 and from 49.30 to 63.44.",
+   "milestone": false
+  },
+  {
+   "key": "nguyen2026vai",
+   "title": "VAI-1.3: Sovereign Vietnamese LLMs through Frontier-Scale Post-Training",
+   "authors": "Manh Quy Nguyen, Ngoc Dung Nguyen, Dinh Hoan Trinh et al.",
+   "year": 2026,
+   "month": 12,
+   "venue": "arXiv preprint",
+   "arxiv": "2612.05507",
+   "url": "https://arxiv.org/abs/2612.05507",
+   "type": "model",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "VAI-1.3: a sovereign Vietnamese LLM adapted from Nemotron 3 Super 120B-A12B Base through CPT, SFT, RLVR and on-policy distillation over 80B+ Vietnamese token exposures.",
+   "milestone": false
+  },
+  {
+   "key": "nguyen2023phogpt",
+   "title": "PhoGPT: Generative Pre-training for Vietnamese",
+   "authors": "Dat Quoc Nguyen, Linh The Nguyen, Chi Tran et al.",
+   "year": 2023,
+   "month": 11,
+   "venue": "arXiv preprint",
+   "arxiv": "2311.02945",
+   "url": "https://arxiv.org/abs/2311.02945",
+   "type": "model",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "PhoGPT: a 3.7B Vietnamese model pretrained from scratch on 102B tokens with an 8192-token context.",
+   "milestone": false
+  },
+  {
+   "key": "projectapertus2025apertus",
+   "title": "Apertus: Democratizing Open and Compliant LLMs for Global Language Environments",
+   "authors": "Project Apertus, Alejandro Hernández-Cano, Alexander Hägele et al.",
+   "year": 2025,
+   "month": 9,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2509.14233",
+   "url": "https://arxiv.org/abs/2509.14233",
+   "type": "model",
+   "themes": [
+    "tokenization-multilingual",
+    "pretraining-data",
+    "open-model-families"
+   ],
+   "contribution": "Apertus: 8B and 70B models trained on 15T tokens of openly available data in 1,800+ languages, with retroactive robots.txt opt-outs and the Goldfish objective.",
+   "milestone": false
+  },
+  {
+   "key": "singh2024global",
+   "title": "Global MMLU: Understanding and Addressing Cultural and Linguistic Biases in Multilingual Evaluation",
+   "authors": "Shivalika Singh, Angelika Romanou, Clémentine Fourrier et al.",
+   "year": 2024,
+   "month": 12,
+   "venue": "arXiv preprint",
+   "arxiv": "2412.03304",
+   "url": "https://arxiv.org/abs/2412.03304",
+   "type": "benchmark",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "Global-MMLU: finds 28% of MMLU questions culturally sensitive (84.9% of geographic ones about North America or Europe) and offers an improved multilingual MMLU.",
+   "milestone": false
+  },
+  {
+   "key": "susanto2025seahelm",
+   "title": "SEA-HELM: Southeast Asian Holistic Evaluation of Language Models",
+   "authors": "Yosephine Susanto, Adithya Venkatadri Hulagadri, Jann Railey Montalan et al.",
+   "year": 2025,
+   "month": 2,
+   "venue": "arXiv preprint",
+   "arxiv": "2502.14301",
+   "url": "https://arxiv.org/abs/2502.14301",
+   "type": "benchmark",
+   "themes": [
+    "tokenization-multilingual"
+   ],
+   "contribution": "SEA-HELM: holistic evaluation suite for Southeast Asian languages across five pillars, including culture and safety.",
+   "milestone": false
+  },
+  {
+   "key": "touvron2023llama",
+   "title": "LLaMA: Open and Efficient Foundation Language Models",
+   "authors": "Hugo Touvron, Thibaut Lavril, Gautier Izacard et al.",
+   "year": 2023,
+   "month": 2,
+   "venue": "arXiv preprint",
+   "arxiv": "2302.13971",
+   "url": "https://arxiv.org/abs/2302.13971",
+   "type": "model",
+   "themes": [
+    "open-model-families",
+    "scaling-and-training",
+    "architecture-lineage"
+   ],
+   "contribution": "LLaMA: 7-65B models trained only on public data; the 13B model beats GPT-3 on most benchmarks.",
+   "milestone": true
+  },
+  {
+   "key": "grattafiori2024llama",
+   "title": "The Llama 3 Herd of Models",
+   "authors": "Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri et al.",
+   "year": 2024,
+   "month": 7,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2407.21783",
+   "url": "https://arxiv.org/abs/2407.21783",
+   "type": "model",
+   "themes": [
+    "open-model-families",
+    "long-context"
+   ],
+   "contribution": "Llama 3: up to a 405B dense Transformer with a 128K context, comparable to GPT-4 on many tasks.",
+   "milestone": false
+  },
+  {
+   "key": "yang2025qwen3",
+   "title": "Qwen3 Technical Report",
+   "authors": "An Yang, Anfeng Li, Baosong Yang et al.",
+   "year": 2025,
+   "month": 5,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2505.09388",
+   "url": "https://arxiv.org/abs/2505.09388",
+   "type": "model",
+   "themes": [
+    "open-model-families",
+    "mixture-of-experts",
+    "tokenization-multilingual"
+   ],
+   "contribution": "Qwen3: dense and MoE models from 0.6B to 235B with unified thinking and non-thinking modes; languages expanded from 29 to 119; Apache 2.0.",
+   "milestone": false
+  },
+  {
+   "key": "gemmateam2026gemma4",
+   "title": "Gemma 4 Technical Report",
+   "authors": "Gemma Team, Sherif El Abd, Vaibhav Aggarwal et al.",
+   "year": 2026,
+   "month": 7,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2607.02770",
+   "url": "https://arxiv.org/abs/2607.02770",
+   "type": "model",
+   "themes": [
+    "open-model-families"
+   ],
+   "contribution": "Gemma 4: natively multimodal dense and MoE models from 2.3B to 31B, with an encoder-free 12B model and a thinking mode.",
+   "milestone": false
+  },
+  {
+   "key": "teamolmo2025olmo3",
+   "title": "Olmo 3",
+   "authors": "Team Olmo, Allyson Ettinger, Amanda Bertsch et al.",
+   "year": 2025,
+   "month": 12,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2512.13961",
+   "url": "https://arxiv.org/abs/2512.13961",
+   "type": "model",
+   "themes": [
+    "open-model-families",
+    "pretraining-data"
+   ],
+   "contribution": "Olmo 3: fully open 7B and 32B models that release the entire model flow: every stage, checkpoint, data point and dependency.",
+   "milestone": false
+  },
+  {
+   "key": "deepseekai2026deepseekv4",
+   "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+   "authors": "DeepSeek-AI, Anyi Xu, Bangcai Lin et al.",
+   "year": 2026,
+   "month": 4,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2606.19348",
+   "url": "https://arxiv.org/abs/2606.19348",
+   "type": "model",
+   "themes": [
+    "open-model-families",
+    "long-context",
+    "mixture-of-experts",
+    "beyond-attention"
+   ],
+   "contribution": "DeepSeek-V4: Pro (1.6T/49B) and Flash (284B/13B) with 1M context via compressed sparse attention, mHC residuals and Muon; 32T+ tokens; at 1M tokens, 27% of the FLOPs and 10% of the KV cache of V3.2.",
+   "milestone": false
+  },
+  {
+   "key": "kimiteam2026kimik3",
+   "title": "Kimi K3: Open Frontier Intelligence",
+   "authors": "Kimi Team, Tongtong Bai, Yifan Bai et al.",
+   "year": 2026,
+   "month": 7,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2607.24653",
+   "url": "https://arxiv.org/abs/2607.24653",
+   "type": "model",
+   "themes": [
+    "open-model-families",
+    "mixture-of-experts"
+   ],
+   "contribution": "Kimi K3: 2.8T/104B MoE with native vision, 1M context, Kimi Delta Attention, Attention Residuals and Stable LatentMoE (16 of 896 experts); about 2.5x the scaling efficiency of K2.",
+   "milestone": false
+  },
+  {
+   "key": "openai2023gpt4",
+   "title": "GPT-4 Technical Report",
+   "authors": "OpenAI, Josh Achiam, Steven Adler et al.",
+   "year": 2023,
+   "month": 3,
+   "venue": "Technical report (arXiv)",
+   "arxiv": "2303.08774",
+   "url": "https://arxiv.org/abs/2303.08774",
+   "type": "model",
+   "themes": [
+    "open-model-families",
+    "scaling-and-training"
+   ],
+   "contribution": "GPT-4: a multimodal Transformer whose performance was partly predicted from runs with at most 1/1,000th of its compute.",
+   "milestone": false
+  },
+  {
+   "key": "zhao2023survey",
+   "title": "A Survey of Large Language Models",
+   "authors": "Wayne Xin Zhao, Kun Zhou, Junyi Li et al.",
+   "year": 2023,
+   "month": 3,
+   "venue": "arXiv preprint",
+   "arxiv": "2303.18223",
+   "url": "https://arxiv.org/abs/2303.18223",
+   "type": "survey",
+   "themes": [
+    "architecture-lineage",
+    "open-model-families"
+   ],
+   "contribution": "A broad survey of large language models covering pretraining, adaptation, utilization and evaluation.",
+   "milestone": false
+  },
+  {
+   "key": "hendrycks2020measuring",
+   "title": "Measuring Massive Multitask Language Understanding",
+   "authors": "Dan Hendrycks, Collin Burns, Steven Basart et al.",
+   "year": 2020,
+   "month": 9,
+   "venue": "ICLR 2021",
+   "arxiv": "2009.03300",
+   "url": "https://arxiv.org/abs/2009.03300",
+   "type": "benchmark",
+   "themes": [
+    "open-model-families",
+    "scaling-and-training"
+   ],
+   "contribution": "MMLU: a 57-task multiple-choice test of knowledge and problem solving.",
+   "milestone": false
+  },
+  {
+   "key": "wang2024mmlupro",
+   "title": "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+   "authors": "Yubo Wang, Xueguang Ma, Ge Zhang et al.",
+   "year": 2024,
+   "month": 6,
+   "venue": "NeurIPS 2024 Datasets and Benchmarks",
+   "arxiv": "2406.01574",
+   "url": "https://arxiv.org/abs/2406.01574",
+   "type": "benchmark",
+   "themes": [
+    "open-model-families"
+   ],
+   "contribution": "MMLU-Pro: ten-option, reasoning-heavier MMLU; accuracy 16-33% lower and prompt sensitivity down from 4-5% to 2%.",
+   "milestone": false
+  },
+  {
+   "key": "radford2018improving",
+   "title": "Improving Language Understanding by Generative Pre-Training",
+   "authors": "Alec Radford, Karthik Narasimhan, Tim Salimans et al.",
+   "year": 2018,
+   "month": 6,
+   "venue": "Technical report (OpenAI)",
+   "arxiv": null,
+   "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+   "type": "model",
+   "themes": [
+    "architecture-lineage"
+   ],
+   "contribution": "GPT-1: generative pre-training of a Transformer decoder, then discriminative fine-tuning; improved the state of the art on 9 of 12 tasks.",
+   "milestone": false
+  },
+  {
+   "key": "radford2019language",
+   "title": "Language Models are Unsupervised Multitask Learners",
+   "authors": "Alec Radford, Jeffrey Wu, Rewon Child et al.",
+   "year": 2019,
+   "month": 2,
+   "venue": "Technical report (OpenAI)",
+   "arxiv": null,
+   "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+   "type": "model",
+   "themes": [
+    "architecture-lineage",
+    "tokenization-multilingual",
+    "pretraining-data"
+   ],
+   "contribution": "GPT-2: a 1.5B-parameter decoder trained on WebText with byte-level BPE; zero-shot state of the art on 7 of 8 language-modeling datasets while still underfitting.",
+   "milestone": false
+  },
+  {
+   "key": "meta2025llama4",
+   "title": "The Llama 4 herd: The beginning of a new era of natively multimodal AI innovation",
+   "authors": "Meta AI",
+   "year": 2025,
+   "month": 4,
+   "venue": "Blog post (Meta AI)",
+   "arxiv": null,
+   "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+   "type": "model",
+   "themes": [
+    "mixture-of-experts",
+    "open-model-families",
+    "long-context"
+   ],
+   "contribution": "Llama 4 Scout (17B active, 16 experts, 10M context) and Maverick (17B active, 400B total): Meta's first MoE models, natively multimodal, distilled from Behemoth.",
+   "milestone": false
+  },
+  {
+   "key": "qwenteam2026qwen35",
+   "title": "Qwen3.5: Towards Native Multimodal Agents",
+   "authors": "Qwen Team",
+   "year": 2026,
+   "month": 2,
+   "venue": "Blog post (Alibaba Cloud)",
+   "arxiv": null,
+   "url": "https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894",
+   "type": "model",
+   "themes": [
+    "beyond-attention",
+    "mixture-of-experts",
+    "open-model-families"
+   ],
+   "contribution": "Qwen3.5-397B-A17B: native vision-language model fusing Gated DeltaNet linear attention with sparse MoE (397B total, 17B active).",
+   "milestone": false
+  },
+  {
+   "key": "anthropic2026claude",
+   "title": "System Card: Claude Opus 5",
+   "authors": "Anthropic",
+   "year": 2026,
+   "month": 7,
+   "venue": "System card (Anthropic)",
+   "arxiv": null,
+   "url": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude+Opus+5+System+Card.pdf",
+   "type": "model",
+   "themes": [
+    "open-model-families",
+    "pretraining-data"
+   ],
+   "contribution": "Claude Opus 5 system card: training data described as public web data, public and private datasets and synthetic data, cleaned by deduplication and classification.",
+   "milestone": false
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "MMLU",
+   "key": "hendrycks2020measuring",
+   "measures": "Multiple-choice knowledge and problem solving across 57 tasks",
+   "status": "saturated",
+   "note": "Chinchilla reached 67.5% in 2022 [@hoffmann2022training]; frontier models now cluster near the top, and MMLU-Pro took over for comparisons (our reading)."
+  },
+  {
+   "name": "MMLU-Pro",
+   "key": "wang2024mmlupro",
+   "measures": "Harder, reasoning-focused MMLU with ten options per question",
+   "status": "active",
+   "note": "Accuracy is 16-33% lower than on MMLU and prompt sensitivity falls from 4-5% to 2%; a 2026 vendor table already lists scores of 85.7-89.8 [@qwenteam2026qwen35], so it is nearing saturation (our reading)."
+  },
+  {
+   "name": "DCLM (DataComp-LM)",
+   "key": "li2024datacomp",
+   "measures": "Quality of a pretraining dataset at fixed model, training code and compute, over 53 downstream evaluations",
+   "status": "active",
+   "note": "The reference point for filtering pipelines such as Nemotron-CC [@su2024nemotroncc]."
+  },
+  {
+   "name": "RULER",
+   "key": "hsieh2024ruler",
+   "measures": "Effective context length across 13 synthetic tasks, including multi-hop tracing and aggregation",
+   "status": "active",
+   "note": "Only half of 17 models claiming 32K tokens or more hold up at 32K."
+  },
+  {
+   "name": "NoLiMa",
+   "key": "modarressi2025nolima",
+   "measures": "Long-context retrieval when question and needle share no literal words",
+   "status": "active",
+   "note": "At 32K, 11 of 13 models fall below 50% of their short-context scores; GPT-4o drops from 99.3% to 69.7%."
+  },
+  {
+   "name": "Lost in the middle (multi-document QA and key-value retrieval)",
+   "key": "liu2023lost",
+   "measures": "How performance depends on where the relevant information sits in a long input",
+   "status": "active",
+   "note": "Performance is highest at the start or end of the context and degrades in the middle."
+  },
+  {
+   "name": "Needle in a haystack (NIAH)",
+   "key": "geminiteam2024gemini15",
+   "measures": "Literal retrieval of one fact from long distractor text",
+   "status": "saturated",
+   "note": "Gemini 1.5 reports over 99% up to at least 10M tokens; RULER finds near-perfect NIAH scores alongside large drops on harder tasks [@hsieh2024ruler]."
+  },
+  {
+   "name": "Global-MMLU",
+   "key": "singh2024global",
+   "measures": "Multilingual MMLU with questions annotated as culturally sensitive or not",
+   "status": "active",
+   "note": "28% of MMLU questions need culturally sensitive knowledge, and model rankings change on that subset."
+  },
+  {
+   "name": "SEA-HELM",
+   "key": "susanto2025seahelm",
+   "measures": "Holistic evaluation of Filipino, Indonesian, Tamil, Thai and Vietnamese across five pillars",
+   "status": "active",
+   "note": "SEA-LION-v4.8 reports gains on it from 46.06 to 51.57 and from 49.30 to 63.44 [@aulia2026sealion]."
+  },
+  {
+   "name": "GLUE",
+   "key": "devlin2018bert",
+   "measures": "English sentence and sentence-pair understanding",
+   "status": "saturated",
+   "note": "BERT reached 80.5 in 2018; it no longer separates modern LLMs (our reading)."
+  }
+ ],
+ "timeline": [
+  {
+   "date": "2015-08",
+   "label": "Byte-pair encoding for subwords",
+   "key": "sennrich2015neural"
+  },
+  {
+   "date": "2017-06",
+   "label": "Transformer introduced",
+   "key": "vaswani2017attention"
+  },
+  {
+   "date": "2018-06",
+   "label": "GPT-1 generative pre-training",
+   "key": "radford2018improving"
+  },
+  {
+   "date": "2018-10",
+   "label": "BERT bidirectional pretraining",
+   "key": "devlin2018bert"
+  },
+  {
+   "date": "2019-02",
+   "label": "GPT-2 and WebText",
+   "key": "radford2019language"
+  },
+  {
+   "date": "2019-10",
+   "label": "T5 and the C4 corpus",
+   "key": "raffel2019exploring"
+  },
+  {
+   "date": "2020-01",
+   "label": "Kaplan scaling laws",
+   "key": "kaplan2020scaling"
+  },
+  {
+   "date": "2020-05",
+   "label": "GPT-3: 175B few-shot learner",
+   "key": "brown2020language"
+  },
+  {
+   "date": "2021-01",
+   "label": "Switch: trillion-parameter sparse MoE",
+   "key": "fedus2021switch"
+  },
+  {
+   "date": "2021-04",
+   "label": "Rotary position embedding (RoPE)",
+   "key": "su2021roformer"
+  },
+  {
+   "date": "2022-03",
+   "label": "Chinchilla compute-optimal scaling",
+   "key": "hoffmann2022training"
+  },
+  {
+   "date": "2023-02",
+   "label": "LLaMA open-weight models",
+   "key": "touvron2023llama"
+  },
+  {
+   "date": "2023-07",
+   "label": "Lost in the middle",
+   "key": "liu2023lost"
+  },
+  {
+   "date": "2023-12",
+   "label": "Mamba selective state spaces",
+   "key": "gu2023mamba"
+  },
+  {
+   "date": "2024-06",
+   "label": "FineWeb 15T-token corpus",
+   "key": "penedo2024fineweb"
+  },
+  {
+   "date": "2024-12",
+   "label": "DeepSeek-V3: 671B MoE",
+   "key": "deepseekai2024deepseekv3"
+  },
+  {
+   "date": "2025-04",
+   "label": "Llama 4 moves to MoE",
+   "key": "meta2025llama4"
+  },
+  {
+   "date": "2025-10",
+   "label": "Kimi Linear beats full attention",
+   "key": "kimiteam2025kimilinear"
+  },
+  {
+   "date": "2026-02",
+   "label": "Qwen3.5 Gated DeltaNet hybrid",
+   "key": "qwenteam2026qwen35"
+  },
+  {
+   "date": "2026-04",
+   "label": "DeepSeek-V4: 1M-token MoE",
+   "key": "deepseekai2026deepseekv4"
+  }
+ ],
+ "architecture_notes": "Decoder-only LLM as of 2026 (left to right). 1) Tokenizer: subword BPE or SentencePiece vocabulary, byte-level BPE in the GPT-2 line [@sennrich2015neural; @kudo2018sentencepiece; @radford2019language]; tokenizer-free alternatives group raw bytes into learned patches or chunks [@pagnoni2024byte; @hwang2025dynamic]. 2) Token embedding. 3) A stack of N identical pre-norm blocks with residual connections [@vaswani2017attention; @touvron2023llama]; each block is RMSNorm [@zhang2019root] -> token mixer -> residual add -> RMSNorm -> channel mixer -> residual add. Token mixer options: (a) softmax attention with RoPE positions [@su2021roformer] and grouped-query [@ainslie2023gqa] or multi-head latent attention [@deepseekai2024deepseekv2], optionally with a sigmoid output gate [@qiu2025gated]; (b) sparse or compressed attention for long context [@deepseekai2025deepseekv32; @deepseekai2026deepseekv4]; (c) linear-time layers in a hybrid stack that keeps a minority of attention layers: Mamba or Mamba-2 [@gu2023mamba; @dao2024transformers; @nvidia2025nemotronh], Gated DeltaNet [@yang2024gated; @qwenteam2026qwen35] or Kimi Delta Attention [@kimiteam2025kimilinear]. Do not draw a fixed layer ratio; it varies by model. Channel mixer options: a SwiGLU feed-forward layer [@shazeer2020glu] or a mixture-of-experts layer: router -> top-k of many fine-grained routed experts plus always-on shared experts, combined by router weights [@dai2024deepseekmoe; @deepseekai2024deepseekv3]; latent MoE variants in Nemotron 3 and Kimi K3 [@nvidia2025nemotron3; @kimiteam2026kimik3]. Residual stream: plain identity, or hyper-connections (mHC) [@deepseekai2026deepseekv4] and Attention Residuals [@kimiteam2026kimik3]. 4) Final RMSNorm -> LM head (softmax over the vocabulary), with optional multi-token prediction heads [@deepseekai2024deepseekv3; @nvidia2025nemotron3]. Alternative objectives on the same backbone: masked diffusion [@nie2025large]; looped recurrent depth [@geiping2025scaling]. Pretraining pipeline (second lane, left to right): web crawl -> deduplication [@lee2021deduplicating] -> heuristic and model-based quality filtering [@penedo2024fineweb; @li2024datacomp] -> synthetic rephrasing [@su2024nemotroncc] -> domain mixing [@xie2023doremi] -> parallel training with tensor parallelism [@shoeybi2019megatron] and ZeRO sharding [@rajbhandari2019zero], in FP8 or NVFP4 [@micikevicius2022fp8; @nvidia2025pretraining], with AdamW or Muon [@liu2025muon] -> long-context extension by RoPE rescaling (PI, YaRN) and ring attention [@chen2023extending; @peng2023yarn; @liu2023ring] -> base model handed to post-training (out of scope here). Budget rule above the pipeline: Chinchilla-optimal tokens per parameter, then over-training for inference cost [@hoffmann2022training; @sardana2023beyond].",
+ "verify_manually": [
+  "Qwen3.5 layer layout (the ratio of Gated DeltaNet to attention layers): seen only in third-party search summaries; the official Alibaba Cloud post we read states only a hybrid of Gated DeltaNet linear attention and sparse MoE, so no ratio is given here.",
+  "gpt-oss attention design, expert count and active parameters: not in the model-card abstract we read; left out of the MoE table.",
+  "Llama 4 has no arXiv technical report in our searches; its figures come from the Meta AI blog post of 5 April 2025 (https://ai.meta.com/blog/llama-4-multimodal-intelligence/).",
+  "Whether the 10M-token window of Llama 4 Scout holds up on RULER or NoLiMa: no independent result found.",
+  "Other 2026 Claude system cards (Sonnet 5, Fable 5, Mythos 5 and 5.1, Opus 4.8) appeared in search results but were not read; only the Claude Opus 5 card is cited.",
+  "MiniMax-M2 (arXiv 2605.26494), GLM-5 (2602.15763), DeepSeek-V4.1-Flash (2609.19969), Nemotron 3 Super (2604.12374) and Ultra (2606.15007) reports, DiffusionGemma (2608.00146) and Nemotron-Labs-Diffusion (2607.05722) were found and ID-checked but not reviewed in depth; their architectures are not described here.",
+  "No Mistral 3 technical report was found on arXiv in our searches; recent Mistral models are not covered.",
+  "Venues to confirm: RULER (Semantic Scholar lists COLM 2025; we recall COLM 2024, so only COLM is given), RefinedWeb (we recall NeurIPS 2023 Datasets and Benchmarks; Semantic Scholar lists arXiv only), H-Net (Semantic Scholar lists ICLR), SEA-HELM (Semantic Scholar lists ACL), BLT and Global-MMLU (listed as arXiv preprints).",
+  "DeepSeek-V4 (arXiv 2606.19348): the arXiv API gives a v1 date of 2026-04-26 although the ID prefix suggests June 2026; year and month follow the API.",
+  "GPT-1 and GPT-2 months (June 2018, February 2019) come from OpenAI announcement pages as reported in web search results; the PDFs carry no date.",
+  "LLaMA combining pre-normalization, RMSNorm, SwiGLU and RoPE is our reading of the paper body, not stated in its abstract.",
+  "Semantic Scholar returned no references for arXiv 2508.09834 (Speed Always Wins survey), so that citation chain added nothing."
+ ]
+}

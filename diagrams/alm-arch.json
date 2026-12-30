@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Hearing and speaking with an LLM",
+    "locale": "en",
+    "output": "build/alm-arch.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Input"
+        },
+        "backend": {
+          "label": "Audio component"
+        },
+        "messagebus": {
+          "label": "Adapter"
+        },
+        "cloud": {
+          "label": "Language model"
+        },
+        "external": {
+          "label": "Output"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "wave",
+      "type": "frontend",
+      "label": "Audio in",
+      "sublabel": "speech, sound or music",
+      "icon": "bell"
+    },
+    {
+      "id": "prompt",
+      "type": "frontend",
+      "label": "Text prompt",
+      "sublabel": "question or instruction",
+      "icon": "doc"
+    },
+    {
+      "id": "aenc",
+      "type": "backend",
+      "label": "Audio encoder",
+      "sublabel": "Whisper encoder, BEATs"
+    },
+    {
+      "id": "adapt",
+      "type": "messagebus",
+      "label": "Adapter",
+      "sublabel": "downsample and project"
+    },
+    {
+      "id": "clap",
+      "type": "backend",
+      "label": "CLAP embeddings",
+      "sublabel": "shared audio-text space"
+    },
+    {
+      "id": "thinker",
+      "type": "cloud",
+      "label": "LLM (Thinker)",
+      "sublabel": "reasons over audio and text",
+      "icon": "brain",
+      "emphasis": true
+    },
+    {
+      "id": "textout",
+      "type": "external",
+      "label": "Text out",
+      "sublabel": "captions, answers, labels"
+    },
+    {
+      "id": "talker",
+      "type": "backend",
+      "label": "Talker",
+      "sublabel": "predicts codec tokens"
+    },
+    {
+      "id": "codecdec",
+      "type": "backend",
+      "label": "Codec decoder",
+      "sublabel": "SoundStream, EnCodec, Mimi"
+    },
+    {
+      "id": "audioout",
+      "type": "external",
+      "label": "Audio out",
+      "sublabel": "speech, sound or music",
+      "icon": "bell"
+    }
+  ],
+  "connections": [
+    {
+      "id": "a1",
+      "from": "wave",
+      "to": "aenc",
+      "label": "log-mel frames",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a2",
+      "from": "aenc",
+      "to": "adapt",
+      "label": "frame features",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a3",
+      "from": "adapt",
+      "to": "thinker",
+      "label": "audio tokens",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a4",
+      "from": "prompt",
+      "to": "thinker",
+      "label": "text tokens"
+    },
+    {
+      "id": "a5",
+      "from": "thinker",
+      "to": "textout",
+      "label": "answer",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a6",
+      "from": "thinker",
+      "to": "talker",
+      "label": "hidden states"
+    },
+    {
+      "id": "a7",
+      "from": "talker",
+      "to": "codecdec",
+      "label": "codec tokens"
+    },
+    {
+      "id": "a8",
+      "from": "codecdec",
+      "to": "audioout",
+      "label": "waveform"
+    },
+    {
+      "id": "a9",
+      "from": "wave",
+      "to": "clap",
+      "label": "embed",
+      "variant": "dashed"
+    },
+    {
+      "id": "a10",
+      "from": "clap",
+      "to": "textout",
+      "label": "zero-shot labels",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Understanding",
+      "items": [
+        "Continuous encoder features enter the LLM through a small adapter, as in vision-language models."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Generation",
+      "items": [
+        "A Talker predicts discrete codec tokens that a codec decoder turns back into a waveform."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Inside a modern decoder-only LLM",
+    "locale": "en",
+    "output": "build/llm-arch.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Input"
+        },
+        "backend": {
+          "label": "Layer component"
+        },
+        "database": {
+          "label": "Inference state"
+        },
+        "messagebus": {
+          "label": "Routing"
+        },
+        "external": {
+          "label": "Output"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "prompt",
+      "type": "frontend",
+      "label": "Prompt tokens",
+      "sublabel": "token IDs",
+      "icon": "doc"
+    },
+    {
+      "id": "embed",
+      "type": "backend",
+      "label": "Token embedding",
+      "sublabel": "vocabulary to hidden size"
+    },
+    {
+      "id": "attn",
+      "type": "backend",
+      "label": "Self-attention",
+      "sublabel": "GQA or MLA, RoPE positions",
+      "emphasis": true    },
+    {
+      "id": "kv",
+      "type": "database",
+      "label": "KV cache",
+      "sublabel": "keys and values per token",
+      "icon": "cache"
+    },
+    {
+      "id": "router",
+      "type": "messagebus",
+      "label": "MoE router",
+      "sublabel": "top-k of N experts"
+    },
+    {
+      "id": "ffn",
+      "type": "backend",
+      "label": "Expert FFNs",
+      "sublabel": "SwiGLU; one dense FFN without MoE"
+    },
+    {
+      "id": "head",
+      "type": "backend",
+      "label": "LM head",
+      "sublabel": "logits over the vocabulary"
+    },
+    {
+      "id": "decode",
+      "type": "external",
+      "label": "Decoding",
+      "sublabel": "sampling or constrained output"
+    },
+    {
+      "id": "draft",
+      "type": "backend",
+      "label": "Draft model or MTP heads",
+      "sublabel": "speculative decoding"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Repeated for L decoder layers",
+      "wraps": [
+        "attn",
+        "kv",
+        "router",
+        "ffn"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "prompt",
+      "to": "embed",
+      "label": "IDs"
+    },
+    {
+      "id": "e2",
+      "from": "embed",
+      "to": "attn",
+      "label": "hidden states",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "attn",
+      "to": "kv",
+      "label": "append K and V"
+    },
+    {
+      "id": "e4",
+      "from": "kv",
+      "to": "attn",
+      "label": "read past K and V",
+      "variant": "dashed"
+    },
+    {
+      "id": "e5",
+      "from": "attn",
+      "to": "router",
+      "label": "hidden states",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "router",
+      "to": "ffn",
+      "label": "tokens to experts",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e7",
+      "from": "ffn",
+      "to": "head",
+      "label": "after layer L",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "head",
+      "to": "decode",
+      "label": "logits",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e9",
+      "from": "draft",
+      "to": "decode",
+      "label": "propose k tokens",
+      "variant": "dashed"
+    },
+    {
+      "id": "e10",
+      "from": "decode",
+      "to": "prompt",
+      "label": "append next token",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Why serving is memory-bound",
+      "items": [
+        "The KV cache grows with context length and batch size; GQA and MLA shrink it and paged allocation packs it."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "The MoE trade-off",
+      "items": [
+        "More total parameters for the same active compute per token, paid for with expert-parallel serving and load balancing."
+      ]
+    }
+  ]
+}

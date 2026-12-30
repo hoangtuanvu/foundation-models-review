@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "diagram_type": "timeline",
+  "meta": {
+    "title": "Milestones across the five areas, 2017 to 2026",
+    "locale": "en",
+    "output": "build/timeline.html",
+    "evidence": "observed",
+    "timezone": "UTC",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "breaks": "none"
+  },
+  "lanes": [
+    {
+      "id": "llm",
+      "label": "LLM"
+    },
+    {
+      "id": "vlm",
+      "label": "VLM"
+    },
+    {
+      "id": "alm",
+      "label": "ALM"
+    },
+    {
+      "id": "speech",
+      "label": "Speech"
+    },
+    {
+      "id": "domains",
+      "label": "Domains"
+    }
+  ],
+  "events": [
+    {
+      "id": "vaswani2017attention",
+      "at": "2017-06-12T00:00:00Z",
+      "title": "Transformer introduced",
+      "lane": "llm",
+      "emphasis": true
+    },
+    {
+      "id": "shen2017natural",
+      "at": "2017-12-16T00:00:00Z",
+      "title": "Tacotron 2: mel plus vocoder",
+      "lane": "speech"
+    },
+    {
+      "id": "lee2019biobert",
+      "at": "2019-01-25T00:00:00Z",
+      "title": "BioBERT biomedical encoder",
+      "lane": "domains"
+    },
+    {
+      "id": "gulati2020conformer",
+      "at": "2020-05-16T00:00:00Z",
+      "title": "Conformer encoder",
+      "lane": "speech"
+    },
+    {
+      "id": "brown2020language",
+      "at": "2020-05-28T00:00:00Z",
+      "title": "GPT-3: 175B few-shot learner",
+      "lane": "llm"
+    },
+    {
+      "id": "ho2020denoising",
+      "at": "2020-06-19T00:00:00Z",
+      "title": "DDPM: denoising diffusion",
+      "lane": "vlm"
+    },
+    {
+      "id": "baevski2020wav2vec",
+      "at": "2020-06-20T00:00:00Z",
+      "title": "wav2vec 2.0 self-supervision",
+      "lane": "speech"
+    },
+    {
+      "id": "dosovitskiy2020image",
+      "at": "2020-10-22T00:00:00Z",
+      "title": "ViT: images as patch tokens",
+      "lane": "vlm"
+    },
+    {
+      "id": "radford2021learning",
+      "at": "2021-02-26T00:00:00Z",
+      "title": "CLIP contrastive image-text pretraining",
+      "lane": "vlm",
+      "emphasis": true
+    },
+    {
+      "id": "zeghidour2021soundstream",
+      "at": "2021-07-07T00:00:00Z",
+      "title": "SoundStream residual-VQ neural codec",
+      "lane": "alm"
+    },
+    {
+      "id": "rombach2021highresolution",
+      "at": "2021-12-20T00:00:00Z",
+      "title": "Latent diffusion",
+      "lane": "vlm"
+    },
+    {
+      "id": "ouyang2022training",
+      "at": "2022-03-04T00:00:00Z",
+      "title": "InstructGPT: SFT, RM, PPO",
+      "lane": "llm"
+    },
+    {
+      "id": "alayrac2022flamingo",
+      "at": "2022-04-29T00:00:00Z",
+      "title": "Flamingo few-shot interleaved VLM",
+      "lane": "vlm"
+    },
+    {
+      "id": "elizalde2022clap",
+      "at": "2022-06-09T00:00:00Z",
+      "title": "CLAP audio-text contrastive pretraining",
+      "lane": "alm"
+    },
+    {
+      "id": "borsos2022audiolm",
+      "at": "2022-09-07T00:00:00Z",
+      "title": "AudioLM semantic plus acoustic tokens",
+      "lane": "alm"
+    },
+    {
+      "id": "yao2022react",
+      "at": "2022-10-06T00:00:00Z",
+      "title": "ReAct reason-act loop",
+      "lane": "llm"
+    },
+    {
+      "id": "radford2022robust",
+      "at": "2022-12-06T00:00:00Z",
+      "title": "Whisper: 680k-hour weak supervision",
+      "lane": "speech",
+      "emphasis": true
+    },
+    {
+      "id": "peebles2022scalable",
+      "at": "2022-12-19T00:00:00Z",
+      "title": "DiT: diffusion Transformer",
+      "lane": "vlm"
+    },
+    {
+      "id": "singhal2022large",
+      "at": "2022-12-26T00:00:00Z",
+      "title": "Med-PaLM and MultiMedQA",
+      "lane": "domains"
+    },
+    {
+      "id": "wang2023neural",
+      "at": "2023-01-05T00:00:00Z",
+      "title": "VALL-E codec language model TTS",
+      "lane": "speech"
+    },
+    {
+      "id": "touvron2023llama",
+      "at": "2023-02-27T00:00:00Z",
+      "title": "LLaMA open-weight models",
+      "lane": "llm"
+    },
+    {
+      "id": "wu2023bloomberggpt",
+      "at": "2023-03-30T00:00:00Z",
+      "title": "BloombergGPT finance LLM",
+      "lane": "domains"
+    },
+    {
+      "id": "liu2023visual",
+      "at": "2023-04-17T00:00:00Z",
+      "title": "LLaVA visual instruction tuning",
+      "lane": "vlm",
+      "emphasis": true
+    },
+    {
+      "id": "copet2023simple",
+      "at": "2023-06-08T00:00:00Z",
+      "title": "MusicGen single-stage music LM",
+      "lane": "alm"
+    },
+    {
+      "id": "brohan2023rt2",
+      "at": "2023-07-28T00:00:00Z",
+      "title": "RT-2 introduces VLA models",
+      "lane": "vlm"
+    },
+    {
+      "id": "guha2023legalbench",
+      "at": "2023-08-20T00:00:00Z",
+      "title": "LegalBench legal reasoning",
+      "lane": "domains"
+    },
+    {
+      "id": "kwon2023efficient",
+      "at": "2023-09-12T00:00:00Z",
+      "title": "vLLM PagedAttention",
+      "lane": "llm"
+    },
+    {
+      "id": "tang2023salmonn",
+      "at": "2023-10-20T00:00:00Z",
+      "title": "SALMONN speech-sound-music LLM",
+      "lane": "alm"
+    },
+    {
+      "id": "nori2023generalist",
+      "at": "2023-11-28T00:00:00Z",
+      "title": "Medprompt: generalist wins",
+      "lane": "domains"
+    },
+    {
+      "id": "esser2024scaling",
+      "at": "2024-03-05T00:00:00Z",
+      "title": "SD3: rectified flow MMDiT",
+      "lane": "vlm"
+    },
+    {
+      "id": "chu2024qwen2audio",
+      "at": "2024-07-15T00:00:00Z",
+      "title": "Qwen2-Audio open baseline",
+      "lane": "alm"
+    },
+    {
+      "id": "defossez2024moshi",
+      "at": "2024-09-17T00:00:00Z",
+      "title": "Moshi real-time full-duplex dialogue",
+      "lane": "speech"
+    },
+    {
+      "id": "chen2024f5tts",
+      "at": "2024-10-09T00:00:00Z",
+      "title": "F5-TTS open flow-matching TTS",
+      "lane": "speech"
+    },
+    {
+      "id": "black2024pi0",
+      "at": "2024-10-31T00:00:00Z",
+      "title": "pi0 flow-matching action expert",
+      "lane": "vlm"
+    },
+    {
+      "id": "deepseekai2025deepseekr1",
+      "at": "2025-01-22T00:00:00Z",
+      "title": "DeepSeek-R1: reasoning via RL",
+      "lane": "llm",
+      "emphasis": true
+    },
+    {
+      "id": "xu2025qwen25omni",
+      "at": "2025-03-26T00:00:00Z",
+      "title": "Qwen2.5-Omni Thinker-Talker streaming",
+      "lane": "alm"
+    },
+    {
+      "id": "arora2025healthbench",
+      "at": "2025-05-13T00:00:00Z",
+      "title": "HealthBench physician rubrics",
+      "lane": "domains"
+    },
+    {
+      "id": "omnilingual2025omnilingual",
+      "at": "2025-11-12T00:00:00Z",
+      "title": "Omnilingual ASR: 1,600+ languages",
+      "lane": "speech"
+    },
+    {
+      "id": "bai2025qwen3vl",
+      "at": "2025-11-26T00:00:00Z",
+      "title": "Qwen3-VL 256K interleaved context",
+      "lane": "vlm"
+    },
+    {
+      "id": "ray2026tauvoice",
+      "at": "2026-03-14T00:00:00Z",
+      "title": "τ-Voice grounded voice-agent benchmark",
+      "lane": "speech"
+    },
+    {
+      "id": "ghosh2026audio",
+      "at": "2026-04-13T00:00:00Z",
+      "title": "Audio Flamingo Next temporal CoT",
+      "lane": "alm"
+    },
+    {
+      "id": "deepseekai2026deepseekv4",
+      "at": "2026-04-26T00:00:00Z",
+      "title": "DeepSeek-V4: 1M-token MoE",
+      "lane": "llm"
+    },
+    {
+      "id": "chen2026far",
+      "at": "2026-09-28T00:00:00Z",
+      "title": "Encoder-free MLLM scaling laws",
+      "lane": "vlm"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "How to read it",
+      "items": [
+        "Each date is the first arXiv posting of the work.",
+        "A work that two areas share sits in one lane.",
+        "Emphasised events opened a line of work that the others build on."
+      ]
+    }
+  ]
+}

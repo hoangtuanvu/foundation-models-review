@@ -1,0 +1,5 @@
+{
+ "graves2006connectionist": "2026-12-29: the ACM page blocks automated checks (HTTP 403); Crossref's record for DOI 10.1145/1143844.1143891 gives the same title, authors (Graves, Fernández, Gomez, Schmidhuber) and venue (ICML '06, 2006).",
+ "goh2024large": "2026-12-30: the JAMA Network page blocks automated checks (HTTP 403); Crossref's record for DOI 10.1001/jamanetworkopen.2024.40969 gives the same title (without its subtitle), authors (Goh, Gallo, Hom et al.), journal (JAMA Network Open) and date (2024-10-28).",
+ "lukac2025ambient": "2026-12-30: the NEJM AI page blocks automated checks (HTTP 403); Crossref's record for DOI 10.1056/AIoa2501000 gives the same title, authors (Lukac, Turner, Vangala et al.), journal (NEJM AI) and date (2025-11-26)."
+}

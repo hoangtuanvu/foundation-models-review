@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Vision-language model design space",
+    "locale": "en",
+    "output": "build/vlm-arch.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Input"
+        },
+        "backend": {
+          "label": "Vision side"
+        },
+        "messagebus": {
+          "label": "Connector"
+        },
+        "cloud": {
+          "label": "Language model"
+        },
+        "external": {
+          "label": "Output"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "img",
+      "type": "frontend",
+      "label": "Image or video frames",
+      "sublabel": "any resolution",
+      "icon": "eye"
+    },
+    {
+      "id": "tile",
+      "type": "backend",
+      "label": "Dynamic tiling",
+      "sublabel": "AnyRes tiles or native resolution"
+    },
+    {
+      "id": "venc",
+      "type": "backend",
+      "label": "Vision encoder",
+      "sublabel": "ViT: SigLIP, CLIP, InternViT"
+    },
+    {
+      "id": "mlp",
+      "type": "messagebus",
+      "label": "MLP projector",
+      "sublabel": "one token per patch group",
+      "emphasis": true
+    },
+    {
+      "id": "qf",
+      "type": "messagebus",
+      "label": "Q-Former or resampler",
+      "sublabel": "fixed set of query tokens"
+    },
+    {
+      "id": "xattn",
+      "type": "messagebus",
+      "label": "Cross-attention layers",
+      "sublabel": "gated, into a frozen LLM"
+    },
+    {
+      "id": "vq",
+      "type": "backend",
+      "label": "Image tokenizer",
+      "sublabel": "VQ codes for early fusion"
+    },
+    {
+      "id": "txt",
+      "type": "frontend",
+      "label": "Instruction",
+      "sublabel": "question or task",
+      "icon": "doc"
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "LLM decoder",
+      "sublabel": "interleaved image and text",
+      "icon": "brain",
+      "emphasis": true
+    },
+    {
+      "id": "out",
+      "type": "external",
+      "label": "Answer",
+      "sublabel": "text, boxes, GUI or robot actions"
+    }
+  ],
+  "connections": [
+    {
+      "id": "v1",
+      "from": "img",
+      "to": "tile",
+      "label": "crop and resize",
+      "variant": "emphasis"
+    },
+    {
+      "id": "v2",
+      "from": "tile",
+      "to": "venc",
+      "label": "patches",
+      "variant": "emphasis"
+    },
+    {
+      "id": "v3",
+      "from": "venc",
+      "to": "mlp",
+      "label": "patch features",
+      "variant": "emphasis"
+    },
+    {
+      "id": "v4",
+      "from": "mlp",
+      "to": "llm",
+      "label": "visual tokens",
+      "variant": "emphasis"
+    },
+    {
+      "id": "v5",
+      "from": "venc",
+      "to": "qf",
+      "label": "patch features"
+    },
+    {
+      "id": "v6",
+      "from": "qf",
+      "to": "llm",
+      "label": "query tokens"
+    },
+    {
+      "id": "v7",
+      "from": "venc",
+      "to": "xattn",
+      "label": "keys and values"
+    },
+    {
+      "id": "v8",
+      "from": "xattn",
+      "to": "llm",
+      "label": "inside LLM blocks",
+      "variant": "dashed"
+    },
+    {
+      "id": "v9",
+      "from": "img",
+      "to": "vq",
+      "label": "quantize",
+      "variant": "dashed"
+    },
+    {
+      "id": "v10",
+      "from": "vq",
+      "to": "llm",
+      "label": "discrete image tokens",
+      "variant": "dashed"
+    },
+    {
+      "id": "v11",
+      "from": "txt",
+      "to": "llm",
+      "label": "text tokens"
+    },
+    {
+      "id": "v12",
+      "from": "llm",
+      "to": "out",
+      "label": "generate",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "The common recipe",
+      "items": [
+        "A pretrained ViT, dynamic tiling for resolution and an MLP projector into the LLM: the LLaVA line and most open families."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "The alternatives",
+      "items": [
+        "Q-Formers and resamplers cap the visual token count; cross-attention keeps the LLM frozen; VQ tokens let one model read and draw images."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+node_modules/
+site/
+data/papers.json
+data/sections/
+.DS_Store

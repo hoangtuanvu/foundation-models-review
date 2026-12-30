@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "A domain application: adapt, ground, guard and evaluate",
+    "locale": "en",
+    "output": "build/domains-arch.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "cloud": {
+          "label": "Model"
+        },
+        "backend": {
+          "label": "Adaptation"
+        },
+        "database": {
+          "label": "Domain data"
+        },
+        "messagebus": {
+          "label": "Tools"
+        },
+        "security": {
+          "label": "Gate or guardrail"
+        },
+        "frontend": {
+          "label": "Users"
+        },
+        "external": {
+          "label": "Domain experts"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "base",
+      "type": "cloud",
+      "icon": "brain",
+      "label": "Base model",
+      "sublabel": "general or sovereign LLM or VLM",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "adapt",
+      "type": "backend",
+      "icon": "sync",
+      "label": "Domain adaptation",
+      "sublabel": "continued pretraining, tuning",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "eval",
+      "type": "security",
+      "icon": "chart",
+      "label": "Domain evaluation",
+      "sublabel": "must beat the base model",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "experts",
+      "type": "external",
+      "icon": "person",
+      "label": "Domain experts",
+      "sublabel": "write tasks, grade, review",
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "corpus",
+      "type": "database",
+      "icon": "doc",
+      "label": "Domain corpora",
+      "sublabel": "records, case law, filings",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "icon": "search",
+      "label": "Retrieval index",
+      "sublabel": "authoritative, current sources",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "app",
+      "type": "cloud",
+      "icon": "ai",
+      "label": "Domain assistant",
+      "sublabel": "adapted or prompted model",
+      "emphasis": true,
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "tools",
+      "type": "messagebus",
+      "icon": "tool",
+      "label": "Tools and systems",
+      "sublabel": "calculators, records, case files",
+      "row": 1,
+      "col": 3
+    },
+    {
+      "id": "user",
+      "type": "frontend",
+      "icon": "person",
+      "label": "Users",
+      "sublabel": "clinicians, lawyers, analysts, officials",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "guard",
+      "type": "security",
+      "icon": "lock",
+      "label": "Guardrails",
+      "sublabel": "citation checks, privacy, abstention",
+      "row": 2,
+      "col": 2
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Build and release",
+      "wraps": [
+        "base",
+        "adapt",
+        "eval"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "Serving: on premises or sovereign cloud",
+      "wraps": [
+        "index",
+        "app",
+        "tools",
+        "guard"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "d1",
+      "from": "base",
+      "to": "adapt",
+      "label": "weights"
+    },
+    {
+      "id": "d2",
+      "from": "corpus",
+      "to": "adapt",
+      "label": "domain text"
+    },
+    {
+      "id": "d3",
+      "from": "adapt",
+      "to": "eval",
+      "label": "candidate model"
+    },
+    {
+      "id": "d4",
+      "from": "experts",
+      "to": "eval",
+      "label": "rubrics and grades"
+    },
+    {
+      "id": "d5",
+      "from": "eval",
+      "to": "app",
+      "label": "release if it passes",
+      "variant": "security"
+    },
+    {
+      "id": "d6",
+      "from": "corpus",
+      "to": "index",
+      "label": "chunk and embed"
+    },
+    {
+      "id": "d7",
+      "from": "index",
+      "to": "app",
+      "label": "cited passages",
+      "variant": "emphasis"
+    },
+    {
+      "id": "d8",
+      "from": "app",
+      "to": "tools",
+      "label": "tool calls"
+    },
+    {
+      "id": "d9",
+      "from": "user",
+      "to": "guard",
+      "label": "question",
+      "variant": "emphasis"
+    },
+    {
+      "id": "d10",
+      "from": "guard",
+      "to": "app",
+      "label": "allowed request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "d11",
+      "from": "app",
+      "to": "guard",
+      "label": "answer with sources",
+      "variant": "emphasis"
+    },
+    {
+      "id": "d12",
+      "from": "guard",
+      "to": "user",
+      "label": "answer, or abstain",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Adapt, or prompt and ground?",
+      "items": [
+        "Continued pretraining pays off most when the domain text or the language is rare in general corpora; careful prompting of a strong general model has matched specialist models on medical exams."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Grounding is not a guarantee",
+      "items": [
+        "Retrieval with citations lowers the rate of made-up answers but does not remove it, so high-stakes outputs keep a human sign-off."
+      ]
+    }
+  ]
+}

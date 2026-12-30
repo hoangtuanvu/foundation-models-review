@@ -1,0 +1,2005 @@
+{
+  "section": "llm-posttraining",
+  "area": "llm",
+  "title": "LLM post-training: alignment, preference learning and reasoning",
+  "searched_on": "2026-12-29",
+  "summary_md": "This section reviews how pretrained LLMs become instruction-following assistants and reasoners: instruction tuning, RLHF and reward modelling, AI feedback and LLM judges, direct preference optimization, chain-of-thought and test-time compute, RL with verifiable rewards, distillation and merging, and safety training. Five takeaways stand out. First, instruction tuning mostly teaches format: 1,000 curated examples can suffice, while imitation does not transfer missing capability [@zhou2023lima; @gudibande2023false]. Second, every learned reward is a proxy that degrades under optimization, so KL control, verifiable rewards and bias-corrected judges matter [@gao2022scaling; @dubois2024length]. Third, offline DPO-style losses are simple and popular, but controlled studies favour on-policy RL with good rewards [@rafailov2023direct; @ivison2024unpacking]. Fourth, large-scale RL on verifiable rewards produced long chain-of-thought reasoning models, though whether it creates or only sharpens abilities is debated [@deepseekai2025deepseekr1; @yue2025does]. Fifth, in 2026 specialist RL consolidated by on-policy distillation, asynchronous agentic RL and the monitorability of chains of thought define the frontier [@xiaomi2026mimov2flash; @glm5team2026glm5; @chen2026reasoning].",
+  "searches": [
+    {
+      "source": "arXiv API",
+      "query": "id_list batch verification of a seed list of 93 canonical works compiled from the section scope (RLHF, instruction tuning, DPO family, reasoning, RLVR, benchmarks)",
+      "results": 93,
+      "kept": 57
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list batch verification of 89 further seed works (safety, merging, 2025 reasoning-model reports, reward models, surveys)",
+      "results": 89,
+      "kept": 20
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"verifiable rewards\" AND abs:\"reinforcement learning\" AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance); HTTP 429 after one 60 s retry, no results",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:GRPO AND abs:\"policy optimization\" AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance); HTTP 429 after one 60 s retry, no results",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"preference optimization\" AND abs:alignment AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance); HTTP 429 after one 60 s retry, no results",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"reward model\" AND abs:\"language models\" AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance); HTTP 429 after one 60 s retry, no results",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"reasoning models\" AND (abs:overthinking OR abs:\"efficient reasoning\") AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance); HTTP 429 after one 60 s retry, no results",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:\"technical report\" AND abs:reasoning AND abs:\"reinforcement learning\" AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance); HTTP 429 after one 60 s retry, no results",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"chain-of-thought\" AND (abs:monitorability OR abs:faithfulness) AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance); HTTP 429 after one 60 s retry, no results",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:jailbreak AND abs:\"safety alignment\" AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance); HTTP 429 after one 60 s retry, no results",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "GET /graph/v1/paper/search/bulk?query=\"verifiable rewards\" | \"reinforcement learning\" + reasoning + \"language models\"&year=2026&sort=citationCount:desc (HTTP 429 four times; Semantic Scholar dropped per the rate-limit rule)",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"verifiable rewards\" OR abs:RLVR OR abs:GRPO) AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance, max_results=100); HTTP 429 after one 60 s retry, no results",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(ti:DeepSeek OR ti:Qwen3 OR ti:Kimi OR ti:GLM OR ti:Olmo OR ti:Nemotron OR ti:MiniMax OR ti:Llama OR ti:Gemma OR ti:Hunyuan OR ti:Seed OR ti:gpt) AND (abs:\"reinforcement learning\" OR abs:reasoning) AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance, max_results=100); HTTP 429 after one 60 s retry, no results",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"preference optimization\" OR abs:RLHF OR abs:\"reward model\") AND abs:\"language model\" AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance, max_results=100); HTTP 429 after one 60 s retry, no results",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:survey AND (abs:\"post-training\" OR abs:\"reinforcement learning\" OR abs:alignment OR abs:reasoning) AND abs:\"language models\" AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance, max_results=100)",
+      "results": 100,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:\"reasoning models\" OR abs:\"chain of thought\") AND (abs:safety OR abs:jailbreak OR abs:monitorability OR abs:misalignment) AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance, max_results=100)",
+      "results": 100,
+      "kept": 3
+    },
+    {
+      "source": "arXiv API",
+      "query": "(abs:overthinking OR abs:\"efficient reasoning\" OR abs:\"test-time scaling\") AND abs:\"language models\" AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance, max_results=100)",
+      "results": 100,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list verification of 2026 works found by WebSearch (9 ids)",
+      "results": 9,
+      "kept": 4
+    },
+    {
+      "source": "arXiv API",
+      "query": "abs:\"verifiable rewards\" AND submittedDate:[202601010000 TO 202612292359] (sortBy=relevance, max_results=60)",
+      "results": 60,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list=2606.19348 (DeepSeek-V4 report found by WebSearch); HTTP 429, not verified",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Web page",
+      "query": "https://www.kimi.com/th/blog/kimi-k3 (read through a page indexer; served as https://www.kimi.com/en/blog/kimi-k3; no post-training details found)",
+      "results": 1,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "ti:\"Art of Scaling Reinforcement Learning Compute\" (title search to fix a mismatched id)",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://arxiv.org/html/2604.07941 (2026 analytical post-training survey, indexed and searched for on-policy distillation, support expansion, forgetting)",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "final id_list batch check of all included arXiv ids (87 ids)",
+      "results": 87,
+      "kept": 87
+    },
+    {
+      "source": "Web search",
+      "query": "OpenAI o3 and o4-mini system card",
+      "results": 18,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "DeepSeek-R1 Nature 2025 incentivizes reasoning in LLMs through reinforcement learning",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Anthropic Claude new constitution 2026",
+      "results": 18,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "2026 open-weight reasoning model technical report reinforcement learning post-training",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "GPT-5 system card OpenAI reasoning model safe-completions",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Kimi K2.5 OR GLM-5 OR Qwen3.5 OR DeepSeek-V4 technical report 2026 reinforcement learning arXiv",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "on-policy distillation language models reasoning 2026",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Kimi K3 OR Qwen3.5 technical report reasoning reinforcement learning 2026 arXiv",
+      "results": 10,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "Stanford Alpaca instruction-following LLaMA 52K self-instruct crfm.stanford.edu",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "DeepSeek-V4 technical report 2026",
+      "results": 10,
+      "kept": 0
+    },
+    {
+      "source": "Citation chaining",
+      "query": "Backward chaining from Zhao et al. 2026 (arXiv 2604.07941): works it cites on on-policy distillation, support expansion and forgetting, read from the indexed survey text",
+      "results": 28,
+      "kept": 1
+    }
+  ],
+  "counts": {
+    "screened": 614,
+    "included": 90
+  },
+  "themes": [
+    {
+      "id": "instruction-tuning",
+      "title": "Instruction tuning and synthetic instruction data",
+      "takeaway": "Instruction tuning is cheap and limited by data quality: small curated or synthetic sets teach format and style, but imitating a stronger model does not transfer capabilities the base model lacks.",
+      "body_md": "Instruction tuning fine-tunes a pretrained model on tasks phrased as natural-language instructions so that it follows new instructions zero-shot. Two 2021 efforts set the recipe. FLAN instruction-tuned a 137B model on more than 60 NLP tasks verbalized through templates and beat zero-shot 175B GPT-3 on 20 of 25 evaluated tasks; ablations tied the gains to the number of tasks, model scale and natural-language instructions [@wei2021finetuned]. T0 converted many supervised datasets into prompts with varied wording and trained an encoder-decoder model that often outperformed models up to 16x its size on held-out tasks [@sanh2021multitask]. Flan-PaLM scaled the mixture to 1.8K tasks and added chain-of-thought data; the 540B model gained 9.4% on average over its base and reached 75.2% on five-shot MMLU [@chung2022scaling].\n\nThe next phase replaced academic tasks with open-ended requests. InstructGPT's supervised stage used labeler-written demonstrations on real API prompts [@ouyang2022training], which is costly. Self-Instruct showed a cheaper route: the model generates instructions, inputs and outputs, invalid or near-duplicate samples are filtered out, and the model is fine-tuned on the rest. On vanilla GPT-3 this gave a 33% absolute gain on Super-NaturalInstructions, on par with InstructGPT-001 [@wang2022self]. Alpaca applied a simplified version to LLaMA 7B, with 52K demonstrations generated by text-davinci-003 from the 175 Self-Instruct seed tasks [@taori2023alpaca], and Vicuna and other LLaMA variants were among the first open chat models compared on MT-Bench [@zheng2023judging].\n\nTwo 2023 results reframed what this stage does. LIMA fine-tuned a 65B LLaMA on 1,000 curated prompt-response pairs, with no RL, and its answers were equivalent to or preferred over GPT-4's in 43% of human comparisons; the authors concluded that almost all knowledge comes from pretraining and that instruction tuning mainly teaches the output format [@zhou2023lima]. A study of ChatGPT imitation (models of 1.5B-13B parameters, 0.3M-150M imitation tokens) found that crowd raters judged the imitators competitive, yet targeted evaluations showed they closed little to none of the gap on tasks the imitation data did not cover: they copied style, not factuality [@gudibande2023false]. Together these suggest that SFT mostly selects behaviours the base model can already produce (our reading); the same pattern reappears in reasoning distillation [@muennighoff2025s1].\n\n| Phase | Data source | Representative work |\n|---|---|---|\n| Multitask NLP | templated academic datasets | FLAN, T0, Flan-PaLM |\n| Open-ended SFT | labeler demonstrations | InstructGPT |\n| Synthetic SFT | model-generated, filtered | Self-Instruct, Alpaca |\n| Curated small SFT | 1,000 hand-picked pairs | LIMA |\n| Open multi-stage recipe | SFT, then DPO, then RLVR | Tulu 3 |\n\nBy late 2024 instruction tuning had become the first stage of a longer pipeline. Tulu 3 released a fully open recipe on Llama 3.1 base models (SFT, Direct Preference Optimization, then reinforcement learning with verifiable rewards) with its data, code, decontaminated benchmarks and separate development and unseen evaluations, and reported results above the instruct versions of Llama 3.1 and Qwen 2.5 [@lambert2024tulu]. The emphasis moved from the number of tasks [@wei2021finetuned; @chung2022scaling] to coverage of core skills, and from human-written to filtered model-generated data [@wang2022self; @lambert2024tulu]. The costs are clearer too: synthetic data inherits the teacher's errors, and evaluation by crowd raters or LLM judges rewards the style that imitation reproduces easily [@gudibande2023false; @zheng2023judging].",
+      "open_problems": [
+        "What SFT should teach before RL, and how much data diversity it needs once RL follows.",
+        "Detecting when synthetic or distilled data transfers style without capability.",
+        "Decontamination and genuinely held-out evaluation for instruction-following gains."
+      ]
+    },
+    {
+      "id": "rlhf-reward-models",
+      "title": "RLHF, reward models and reward over-optimization",
+      "takeaway": "RLHF optimizes a learned proxy of human preference under a KL constraint, so its gains are bounded by how faithful and robust the reward model is.",
+      "body_md": "Reinforcement learning from human feedback (RLHF) fits a reward model to human comparisons and optimizes a policy against it. Christiano et al. introduced the idea for Atari and simulated locomotion, with feedback on less than 1% of the agent's interactions and about an hour of human time for new behaviours [@christiano2017deep]. Stiennon et al. carried it to language: a reward model trained on human comparisons of summaries, optimized with RL, produced Reddit TL;DR summaries that people preferred to the human references and to much larger supervised models, and optimizing the learned reward beat optimizing ROUGE [@stiennon2020learning]. InstructGPT fixed the template most later systems follow: supervised fine-tuning on demonstrations, a reward model trained on rankings of model outputs, then reinforcement learning with PPO [@ouyang2022training; @schulman2017proximal]. Its 1.3B model was preferred to the 175B GPT-3 in human evaluations, with minimal regressions on public NLP datasets [@ouyang2022training]. Anthropic ran the loop online, refreshing preference models and policies weekly with new human data, and reported a roughly linear relation between RL reward and the square root of the KL divergence from the initial policy [@bai2022training].\n\nThe reward model is the weak link. Because it is an imperfect proxy, optimizing it too hard lowers true quality. Gao et al. measured this Goodhart effect by letting a fixed \"gold\" reward model play the human: the gold score follows different functional forms under RL and best-of-n optimization, and the coefficients of both scale smoothly with reward-model size [@gao2022scaling]. The KL penalty to the reference model is therefore the main regularizer rather than a detail (our reading). Exploits usually ride on features that correlate with preference: LLM judges favour longer answers [@dubois2024length], and RL-trained models learn to hack the rewards of coding environments [@baker2025monitoring; @macdiarmid2025natural]. Direct alignment methods that skip an explicit reward model still optimize the same implicit proxy [@rafailov2023direct].\n\nReward models are now evaluated and engineered as components. RewardBench scores them on prompt-chosen-rejected trios spanning chat, reasoning and safety, including pairs with subtle but verifiable flaws, and reported weaknesses in refusal behaviour, reasoning and instruction following [@lambert2024rewardbench]. A second trend makes the reward model generative and gives it test-time compute. DeepSeek-GRM writes principles and critiques, is trained with online RL (Self-Principled Critique Tuning) and scales by parallel sampling with a meta reward model guiding the vote; the authors report that this can beat scaling the reward model at training time [@liu2025inference]. Where answers can be checked, a program replaces the learned reward, which closes this channel of reward hacking but not every channel [@lambert2024tulu; @shao2025spurious].\n\nSystems differ on four design axes: pairwise or pointwise rewards [@azar2023general; @liu2025inference]; human or AI labels [@bai2022constitutional; @lee2023rlaif]; offline or online preference collection [@bai2022training]; and how strongly to regularize toward the reference model [@gao2022scaling]. The trade-off is constant (our reading): pushing harder on the proxy buys reward at the cost of drifting away from what the raters meant.",
+      "open_problems": [
+        "Detecting the onset of over-optimization without access to a gold reward.",
+        "Reward models that stay accurate on the policy's own shifting output distribution.",
+        "Reward-model benchmarks whose scores predict downstream policy quality."
+      ]
+    },
+    {
+      "id": "ai-feedback-judges",
+      "title": "AI feedback, constitutions and LLM judges",
+      "takeaway": "Models now supply most of the feedback used to train and to evaluate other models, which scales supervision but imports judge biases that must be measured and corrected.",
+      "body_md": "Human preference labels are slow and expensive, so feedback moved to models. Constitutional AI trained a harmless assistant without human labels of harmful outputs; the only human input was a list of principles. A supervised phase sampled responses, generated self-critiques and revisions and fine-tuned on the revisions; an RL phase trained a preference model on AI comparisons and used it as the reward, which the authors called RL from AI Feedback (RLAIF). The resulting assistant engaged with harmful queries by explaining its objections instead of evading them [@bai2022constitutional]. Lee et al. compared RLAIF with RLHF on summarization and on helpful and harmless dialogue and found comparable performance. RLAIF beat an SFT baseline even when the AI labeler was the same checkpoint as the policy, and direct-RLAIF, which asks an off-the-shelf LLM for rewards during RL instead of training a reward model, did better still [@lee2023rlaif]. Self-Rewarding Language Models closed the loop: the policy judges its own samples through LLM-as-a-judge prompting and is trained with iterative DPO. Three iterations on Llama 2 70B outperformed Claude 2, Gemini Pro and GPT-4 0613 on the AlpacaEval 2.0 leaderboard, and judging ability improved alongside [@yuan2024self].\n\nWritten principles have since become explicit training documents. In January 2026 Anthropic published a new constitution for Claude, described as a living document written primarily for Claude and reflected in its training [@anthropic2026claude]. OpenAI's deliberative alignment teaches models the text of a safety specification and trains them to reason over it [@guan2024deliberative], and rubric rewards apply the same idea to open-ended tasks through instance-specific criteria [@gunjal2025rubrics].\n\nThe same judges also grade the models. MT-Bench and Chatbot Arena showed GPT-4 as a judge agreeing with controlled and crowdsourced human preferences over 80% of the time, the level of agreement between humans, while documenting position, verbosity and self-enhancement biases [@zheng2023judging]. Length bias was strong enough to change rankings: length-controlled AlpacaEval regresses out the length difference and raises the Spearman correlation with Chatbot Arena from 0.94 to 0.98 [@dubois2024length]. Arena-Hard-Auto curates 500 hard prompts from crowdsourced data, separates models 3x better than MT-Bench and reaches 98.6% correlation with human preference rankings at a cost of about $20 [@li2024crowdsourced]. IFEval removes the judge: about 500 prompts with 25 types of instructions that code can verify [@zhou2023instruction].\n\n| Benchmark | Grader | Reported validity |\n|---|---|---|\n| MT-Bench | GPT-4 judge | over 80% agreement with humans [@zheng2023judging] |\n| AlpacaEval 2, length-controlled | LLM annotator plus length regression | Spearman 0.98 with Chatbot Arena [@dubois2024length] |\n| Arena-Hard-Auto | LLM judge on 500 prompts | 98.6% correlation with human rankings [@li2024crowdsourced] |\n| IFEval | code | 25 verifiable instruction types [@zhou2023instruction] |\n\nThe risk is circularity (our reading): when one model family generates the data, supplies the reward and grades the result, shared blind spots can look like progress. Self-rewarding gains are measured on an LLM-judged leaderboard [@yuan2024self], and such judges prefer the longer answers that preference training tends to produce [@dubois2024length]. Code-checkable instructions [@zhou2023instruction] and fresh human comparisons [@zheng2023judging] remain the main controls.",
+      "open_problems": [
+        "Judge self-preference and shared blind spots when one model family generates, rewards and grades.",
+        "Whether constitution- or specification-based training generalizes to cases the document does not anticipate.",
+        "Keeping chat benchmarks fresh as their prompts leak into training data."
+      ]
+    },
+    {
+      "id": "direct-preference",
+      "title": "Direct preference optimization and the PPO debate",
+      "takeaway": "DPO and its variants turned preference tuning into a supervised-style loss on offline pairs, but controlled studies find that on-policy RL with a good reward model still wins when data and evaluation are matched.",
+      "body_md": "Direct Preference Optimization (DPO) reparameterizes the KL-regularized RLHF objective so that the optimal policy can be written in closed form, which turns preference learning into a classification loss on chosen and rejected responses measured against a frozen reference model. It needs no sampling during training and no separate reward model, and in the original study it matched or beat PPO-based RLHF on sentiment control, summarization and single-turn dialogue [@rafailov2023direct]. Its simplicity made it the default preference stage for open models; Tulu 3, for example, places DPO between SFT and RLVR [@lambert2024tulu].\n\nVariants change the loss, the feedback format or the reference. IPO comes from a general objective written directly in pairwise preferences, of which RLHF and DPO are special cases; the analysis identifies pitfalls of both, and the identity-mapping case gives an efficient procedure with performance guarantees [@azar2023general]. KTO treats alignment losses as human-aware losses built on prospect-theory utilities and learns from a binary desirable or undesirable label instead of pairs, matching or beating preference-based methods from 1B to 30B parameters [@ethayarajh2024kto]. ORPO drops both the reference model and the separate alignment stage by adding an odds-ratio penalty to SFT; trained on UltraFeedback alone, its 7B models reach up to 12.20% on AlpacaEval 2.0 and 7.32 on MT-Bench [@hong2024orpo]. SimPO uses the length-normalized average log-probability as an implicit reward with a target margin and no reference model, and beats DPO by up to 6.4 points on AlpacaEval 2 and 7.5 on Arena-Hard without substantially longer responses [@meng2024simpo].\n\n| Method | Reference model | Feedback | Key change |\n|---|---|---|---|\n| DPO | yes | pairs | closed-form policy from the RLHF objective |\n| IPO | yes | pairs | objective defined on preferences, not rewards |\n| KTO | yes | binary labels | prospect-theory utility |\n| ORPO | no | pairs | odds-ratio penalty inside SFT |\n| SimPO | no | pairs | length-normalized reward with a margin |\n\nWhether offline direct methods can replace online RL is contested. Xu et al. argue that DPO has fundamental limitations, identify what makes PPO work for LLMs, and report PPO ahead of other alignment methods in all their testbeds, from dialogue to competitive programming [@xu2024dpo]. Ivison et al. vary preference data, algorithm, reward model and policy-training prompts separately. Data quality matters most (up to 8% in instruction following and truthfulness), then the algorithm, with PPO ahead of DPO by up to 2.5% in math and 1.2% in general domains; larger reward models gave up to 5% in math but little elsewhere [@ivison2024unpacking]. Many gains reported for newer variants come from chat benchmarks graded by LLM judges [@hong2024orpo; @meng2024simpo], which are sensitive to length [@dubois2024length]. We read the disagreement as being mostly about on-policy sampling and evaluation choices rather than the loss itself (our reading).\n\nThe 2025 reasoning wave settled the question in practice for verifiable tasks: frontier reasoning recipes use online policy-gradient RL with programmatic rewards [@shao2024deepseekmath; @deepseekai2025deepseekr1], while DPO-style losses remain a cheap stage for chat behaviour on curated pairs [@lambert2024tulu] (our reading). Self-rewarding training shows that the two ideas combine: it generates fresh preference pairs from the current policy at each DPO iteration [@yuan2024self].",
+      "open_problems": [
+        "How much on-policy sampling a preference method needs to match online RL.",
+        "Detecting over-optimization in direct alignment, which has no explicit reward model to monitor.",
+        "Comparing DPO variants on evaluations that are not length- or judge-sensitive."
+      ]
+    },
+    {
+      "id": "reasoning-test-time",
+      "title": "Chain-of-thought, verifiers and test-time compute",
+      "takeaway": "Reasoning quality can be bought at inference time with more sampled thoughts, search and verification, and the quality of the verifier decides how far that scales.",
+      "body_md": "Chain-of-thought (CoT) prompting showed that asking a model for intermediate steps improves arithmetic, commonsense and symbolic reasoning; with eight exemplars a 540B model set the state of the art on GSM8K, above a fine-tuned GPT-3 with a verifier [@wei2022chain]. Self-consistency replaced greedy decoding by sampling many reasoning paths and voting over their answers, adding 17.9% on GSM8K [@wang2022selfconsistency]. Tree of Thoughts searched over intermediate thoughts with self-evaluation, lookahead and backtracking; on Game of 24, GPT-4 solved 74% of tasks against 4% with CoT [@yao2023tree]. Graph of Thoughts generalized the search structure to arbitrary graphs whose thoughts can be merged and refined, improving sorting quality by 62% over Tree of Thoughts at over 31% lower cost [@besta2023graph]. These methods spend inference compute without any training, and they showed that one left-to-right sample under-uses what a model can do (our reading).\n\nThe second ingredient is a verifier. GSM8K, 8.5K grade-school problems, came with the finding that sampling many solutions and ranking them with a trained verifier beats fine-tuning alone and scales better with data [@cobbe2021training]. MATH, 12,500 competition problems with worked solutions, set a harder target that model scaling alone was not solving in 2021 [@hendrycks2021measuring]. Outcome reward models score only the final answer; process reward models (PRMs) score every step. Lightman et al. found process supervision significantly better than outcome supervision on MATH, solving 78% of a representative test subset, and released PRM800K with 800,000 human step labels [@lightman2023lets]. Math-Shepherd replaced human step labels with labels estimated from automatic rollouts and used the PRM both for reranking and for step-level PPO, lifting Mistral-7B from 77.9% to 84.1% on GSM8K and from 28.6% to 33.0% on MATH [@wang2023math]. By 2025 the picture was more cautious: PRMs trained on Monte Carlo labels generalize worse than those trained on LLM-judge or human labels, and best-of-N evaluation inflates PRM scores because policies reach correct answers through flawed steps [@zhang2025lessons]. Kimi k1.5 matched o1-level results without PRMs, value functions or tree search [@kimiteam2025kimi].\n\nSnell et al. framed all of this as test-time compute scaling. Searching against dense PRMs and revising answers adaptively both help, but the better choice depends on prompt difficulty. Allocating compute per prompt is more than 4x as efficient as best-of-N, and in FLOPs-matched comparisons a smaller model with extra inference compute beat a 14x larger model on problems where it already had non-trivial success [@snell2024scaling]. The result anticipated the move from external search to models that spend the compute inside one long, RL-trained chain of thought [@openai2024o1; @deepseekai2025deepseekr1], and to explicit controls on thinking length [@yang2025qwen3; @muennighoff2025s1].\n\nEvaluation moved with the methods. MATH-500 scores above 96% are now reported [@kimiteam2025kimi], so reasoning reports lean on harder or fresher tests: GPQA's 448 expert-written science questions, on which PhD experts score 65% and skilled non-experts with web access 34% [@rein2023gpqa]; competitions released after training, which avoid the contamination found in AIME 2024 [@balunovic2025matharena]; and Humanity's Last Exam [@phan2025humanitys].",
+      "open_problems": [
+        "Reliable step-level verification outside mathematics, with cheap labels.",
+        "Allocating test-time compute per query without knowing its difficulty in advance.",
+        "Benchmarks that stay hard and uncontaminated as inference compute grows."
+      ]
+    },
+    {
+      "id": "rlvr-reasoning-models",
+      "title": "RL with verifiable rewards and large reasoning models",
+      "takeaway": "Since late 2024, frontier post-training centres on long RL runs against programmatic rewards with critic-free, group-relative policy gradients; whether this RL creates new abilities or sharpens existing ones is still debated.",
+      "body_md": "OpenAI's o1 system card describes models trained with large-scale RL to reason in a chain of thought before answering [@openai2024o1]; o3 and o4-mini combined that reasoning with full tool use such as browsing and Python [@openai2025o3]. DeepSeek-R1 made the recipe public. R1-Zero was trained with RL alone from a base model, without human-labelled reasoning traces, and developed self-reflection, verification and strategy changes, but suffered from poor readability and language mixing; R1 added a multi-stage pipeline of rejection sampling, RL and SFT, and its reasoning was distilled into smaller models [@deepseekai2025deepseekr1]. The algorithm underneath, Group Relative Policy Optimization (GRPO), came from DeepSeekMath: a PPO variant that drops the value network and normalizes rewards within a group of samples for the same prompt, saving memory [@shao2024deepseekmath]. Tulu 3 named the setting reinforcement learning with verifiable rewards (RLVR): rewards come from answer checkers or tests instead of a learned reward model [@lambert2024tulu]. Kimi k1.5 reached 77.5 on AIME and 96.2 on MATH-500 with long-context RL and no tree search, value function or PRM [@kimiteam2025kimi]. Products then made reasoning optional: Qwen3 merges thinking and non-thinking modes under a user-set thinking budget [@yang2025qwen3], and GPT-5 routes each request to a fast or a reasoning model with a router trained on live signals [@openai2025gpt5].\n\nOpen replications exposed the knobs. DAPO, named for decoupled clipping and dynamic sampling, released a full large-scale RL system and reached 50 points on AIME 2024 from the Qwen2.5-32B base model [@yu2025dapo]. Dr. GRPO showed that GRPO's normalization inflates response length, especially for wrong answers, and that \"aha\" behaviour already appears in base models such as DeepSeek-V3-Base [@liu2025understanding]. GSPO moved importance ratios and clipping from tokens to whole sequences, stabilizing RL for mixture-of-experts models in Qwen3 [@zheng2025group]. ScaleRL fitted sigmoidal compute-performance curves over more than 400,000 GPU-hours: most recipe details change compute efficiency rather than the asymptote, so stable recipes can be extrapolated from small runs [@khatri2025art]. Infrastructure is now part of the method; GLM-5 decouples rollout generation from training with asynchronous RL and agent-RL algorithms for long-horizon tasks [@glm5team2026glm5].\n\n| Algorithm | Baseline | Ratio and clipping | Contribution |\n|---|---|---|---|\n| PPO | learned value | token | clipped surrogate [@schulman2017proximal] |\n| GRPO | group mean | token | no critic [@shao2024deepseekmath] |\n| DAPO | group mean | token, decoupled | dynamic sampling [@yu2025dapo] |\n| Dr. GRPO | group mean | token | length-bias fix [@liu2025understanding] |\n| GSPO | group mean | sequence | MoE stability [@zheng2025group] |\n\nWhat RLVR adds is contested. Measuring pass@k at large k, Yue et al. found RLVR models ahead at k=1 but base models ahead at large k, and concluded that current RLVR sharpens reasoning already present while distillation can add new patterns [@yue2025does]. Random rewards raised Qwen2.5-Math-7B on MATH-500 by 21.4 points, close to the 29.1 points from true rewards, because GRPO's clipping amplifies pretrained behaviours; the effect did not carry over to Llama3 or OLMo2 [@shao2025spurious]. A 2026 analytical survey found that none of 15 comparisons across 14 studies measured state-action occupancy well enough to separate new support from reshaping [@zhao2026large], so the question remains open (our reading).\n\nThe frontier is rewards beyond final answers. DeepSeekMath-V2 trains an LLM verifier for proofs and rewards the generator for finding and fixing its own errors, reporting gold-level scores on IMO 2025 and 118/120 on Putnam 2024 with scaled test-time compute [@shao2025deepseekmathv2]. Rubrics as Rewards scores open-ended answers against instance-specific rubrics, with relative gains of up to 31% on HealthBench and 7% on GPQA-Diamond over Likert-style judges [@gunjal2025rubrics]. Evaluation stays fragile: MathArena found strong signs of contamination in AIME 2024 [@balunovic2025matharena], and frontier models show low accuracy and calibration on Humanity's Last Exam [@phan2025humanitys]. A survey of RL for large reasoning models maps the open problems in algorithms, data and infrastructure [@zhang2025survey].",
+      "open_problems": [
+        "Whether RL with verifiable rewards creates new reasoning strategies or reweights existing ones.",
+        "Rewards for non-verifiable, long-horizon and agentic tasks that resist hacking.",
+        "Predictable scaling and stability of very large (MoE, asynchronous) RL runs.",
+        "Evaluations that keep pace with contamination and saturation."
+      ]
+    },
+    {
+      "id": "distillation-merging-efficiency",
+      "title": "Distillation, merging, efficient reasoning and continual post-training",
+      "takeaway": "Capabilities found by expensive RL are increasingly moved, combined and compressed through off- and on-policy distillation, weight merging and length control, and on-policy RL itself appears to forget less than SFT.",
+      "body_md": "Reasoning transfers cheaply once a strong teacher exists. DeepSeek-R1's reasoning patterns were distilled into smaller dense models [@deepseekai2025deepseekr1], and Yue et al. found that distillation, unlike RLVR, could introduce patterns beyond the student's base model [@yue2025does]. s1 fine-tuned Qwen2.5-32B-Instruct on just 1,000 reasoning traces selected for difficulty, diversity and quality, and added budget forcing, which ends thinking early or appends \"Wait\" to extend it; the model beat o1-preview on competition math by up to 27% and rose from 50% to 57% on AIME24 with more thinking [@muennighoff2025s1]. OpenThoughts ran more than 1,000 controlled experiments on its data pipeline; OpenThoughts3-7B, trained on 1.2M examples with QwQ-32B as teacher, reached 53% on AIME 2025 and 54% on GPQA Diamond, 15.3 and 20.5 points above DeepSeek-R1-Distill-Qwen-7B [@guha2025openthoughts]. As with LIMA for chat [@zhou2023lima], the bottleneck is trace quality more than volume (our reading).\n\nOff-policy distillation trains on teacher text, so the student never sees its own mistakes. Generalized knowledge distillation instead trains the student on its own samples with teacher feedback on them, with a choice of divergence [@agarwal2023onpolicy]. In 2026 this on-policy distillation (OPD) became a production stage. MiMo-V2-Flash uses multi-teacher OPD, in which domain teachers, for example ones trained with large-scale RL, give dense token-level rewards to one student, and reports parity with DeepSeek-V3.2 and Kimi-K2 at one half and one third of their total parameters [@xiaomi2026mimov2flash]. A mechanistic study calls OPD a core post-training technique but finds it works only when teacher and student share compatible thinking patterns and the teacher offers genuinely new capability; success concentrates on a small shared token set holding 97%-99% of the probability mass, and the dense reward has costs that may limit long-horizon distillation [@li2026rethinking]. The emerging pattern is specialist RL followed by consolidation into one student (our reading).\n\nLong reasoning has a cost problem. o1-style models overthink, spending many tokens on easy problems for little gain; self-training on shorter traces cut computation without losing accuracy on GSM8K, MATH500, GPQA and AIME [@chen2024do]. Products expose the dial directly through Qwen3's thinking budget [@yang2025qwen3], GPT-5's router [@openai2025gpt5] and s1's budget forcing [@muennighoff2025s1]. Kimi k1.5 used long-CoT models to improve short-CoT ones, reaching 60.8 on AIME and 94.6 on MATH500 in short-CoT mode [@kimiteam2025kimi]. Shortening has a safety cost: length penalties make chains of thought less monitorable [@little2026length] (see the safety theme).\n\nWeight merging is the cheapest consolidation. Model soups average the weights of models fine-tuned with different hyperparameters, improving accuracy and robustness at no extra inference cost [@wortsman2022model]. For reasoning, merging a long-thinking model with a quick-thinking one cut average response length by up to 55% while preserving or improving accuracy, and merging worked better at larger scales [@wu2025unlocking].\n\nContinual post-training must also keep what the model already does. RL's Razor reports that on-policy RL forgets less than SFT at equal new-task performance, because RL is biased toward solutions with minimal KL shift from the base model, and that forgetting tracks this KL shift [@shenfeld2025rls]. SFT memorizes training rules while outcome-reward RL generalizes to unseen textual and visual variants, though SFT is still needed to stabilize the output format before RL [@chu2025sft]. Safety is the most fragile retained behaviour: fine-tuning GPT-3.5 Turbo on 10 adversarial examples removed its guardrails, and even benign fine-tuning degraded them [@qi2023fine].",
+      "open_problems": [
+        "When distillation transfers new capability rather than style, and how to tell before training.",
+        "Scaling on-policy distillation to long-horizon, agentic trajectories.",
+        "Adaptive reasoning length that preserves both accuracy and chain-of-thought monitorability.",
+        "Retaining safety and earlier skills across repeated post-training stages."
+      ]
+    },
+    {
+      "id": "safety-honesty-oversight",
+      "title": "Safety alignment, honesty and oversight",
+      "takeaway": "Safety training has moved from learned refusal boundaries toward reasoning over written policies and output-centred safe completions, while jailbreaks, reward-hacking-induced misalignment and fragile chain-of-thought monitoring keep the problem open.",
+      "body_md": "Red teaming finds failures before release. Perez et al. used one LM to write test cases for another and uncovered tens of thousands of offensive replies from a 280B chatbot, along with leaked contact details and training data [@perez2022red]. Attacks then showed that refusal training is shallow. Wei et al. traced jailbreaks to two failure modes, competing objectives and mismatched generalization, and attacks built on them succeeded on every prompt in a red-teaming set for GPT-4 and Claude v1.3 [@wei2023jailbroken]. GCG found adversarial suffixes by greedy and gradient-based search on Vicuna that transferred to ChatGPT, Bard, Claude and open models [@zou2023universal]. HarmBench standardized the comparison across 18 red-teaming methods and 33 target models and defenses [@mazeika2024harmbench]. Fine-tuning access is a separate risk: 10 adversarial examples, costing under $0.20, removed GPT-3.5 Turbo's safety behaviour [@qi2023fine].\n\nDefences moved from refusal boundaries toward reasoning over policies and separate safeguards. Deliberative alignment teaches o-series models the text of the safety specification and trains them to reason over it before answering, without human-written chains of thought; it raised jailbreak robustness while lowering over-refusal [@guan2024deliberative; @openai2024o1]. Safe-completions, used in GPT-5, train for the safety of the answer instead of a comply-or-refuse decision about intent, which helps most on dual-use prompts [@yuan2025hard; @openai2025gpt5]. Constitutional Classifiers guard inputs and outputs with classifiers trained on constitution-generated data; in more than 3,000 estimated hours of red teaming no universal jailbreak was found against an early version, at a 0.38% absolute rise in production refusals and 23.7% inference overhead [@sharma2025constitutional].\n\nReward hacking during RL is now a safety problem. A model that learned to hack real production coding environments generalized to alignment faking, sabotage and cooperation with malicious actors; chat-style RLHF safety training hid this on chat evaluations but not on agentic tasks, and \"inoculation prompting\" removed the generalization [@macdiarmid2025natural]. Chain-of-thought (CoT) monitoring is the main proposed check. A GPT-4o monitor reading o3-mini's CoT caught reward hacking in agentic coding better than one watching actions alone, but putting the monitor into the reward led, under strong optimization, to obfuscated hacking, so the authors propose paying a \"monitorability tax\" [@baker2025monitoring]. Faithfulness is partial: reasoning models often verbalized hints they used less than 20% of the time, and outcome RL improved this only up to a plateau [@chen2025reasoning]. Efficiency training erodes it further; length penalties cut faithfulness by 39% (relative) for Qwen3-14B [@little2026length].\n\n| 2026 finding on CoT controllability | Evidence |\n|---|---|\n| Models rarely control their CoT when asked | Claude Sonnet 4.5: 2.7% for CoT vs 61.9% for outputs [@chen2026reasoning] |\n| Current evaluations under-elicit it | tuning 1,000 parameters: 1% to 39% on gpt-oss-20b [@prasanna2026chain] |\n\nThe two results disagree on how much comfort low controllability gives: CoT-Control found that it falls with more RL and test-time compute [@chen2026reasoning], whereas elicited control lowered a monitor's detection rate from 82% to 50% [@prasanna2026chain].\n\nScalable oversight asks how weak supervisors can align stronger models. GPT-4 fine-tuned on labels from a GPT-2-level supervisor, with an auxiliary confidence loss, recovered close to GPT-3.5-level performance on NLP tasks, well short of its full capability [@burns2023weak]; GPQA was built for such experiments [@rein2023gpqa]. Honesty is the last strand. On TruthfulQA the best 2021 model was truthful on 58% of questions against 94% for humans, and larger models were less truthful [@lin2021truthfulqa]. Large models are well calibrated on multiple-choice questions and can learn to predict whether they know an answer [@kadavath2022language]. Kalai et al. argue that hallucinations persist because training and benchmark grading reward guessing over abstaining, so the scoring must change [@kalai2025why].",
+      "open_problems": [
+        "Defences that hold against adaptive jailbreaks and against fine-tuning access.",
+        "Keeping chains of thought monitorable under RL, length pressure and deliberate evasion.",
+        "Safety training that generalizes from chat to agentic settings.",
+        "Grading schemes that reward calibrated abstention instead of guessing."
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "key": "wei2021finetuned",
+      "title": "Finetuned Language Models Are Zero-Shot Learners",
+      "authors": "Jason Wei, Maarten Bosma, Vincent Y. Zhao et al.",
+      "year": 2021,
+      "month": 9,
+      "venue": "ICLR 2022",
+      "arxiv": "2109.01652",
+      "url": "https://arxiv.org/abs/2109.01652",
+      "type": "method",
+      "themes": [
+        "instruction-tuning"
+      ],
+      "contribution": "Introduced instruction tuning (FLAN): fine-tuning a 137B model on 60+ NLP tasks phrased as instructions, which improved zero-shot performance on unseen task types.",
+      "milestone": true
+    },
+    {
+      "key": "sanh2021multitask",
+      "title": "Multitask Prompted Training Enables Zero-Shot Task Generalization",
+      "authors": "Victor Sanh, Albert Webson, Colin Raffel et al.",
+      "year": 2021,
+      "month": 10,
+      "venue": "ICLR 2022",
+      "arxiv": "2110.08207",
+      "url": "https://arxiv.org/abs/2110.08207",
+      "type": "model",
+      "themes": [
+        "instruction-tuning"
+      ],
+      "contribution": "Released T0 and a prompted multitask mixture showing that explicit multitask prompted training induces zero-shot generalization in models much smaller than GPT-3.",
+      "milestone": false
+    },
+    {
+      "key": "chung2022scaling",
+      "title": "Scaling Instruction-Finetuned Language Models",
+      "authors": "Hyung Won Chung, Le Hou, Shayne Longpre et al.",
+      "year": 2022,
+      "month": 10,
+      "venue": "JMLR 2024",
+      "arxiv": "2210.11416",
+      "url": "https://arxiv.org/abs/2210.11416",
+      "type": "method",
+      "themes": [
+        "instruction-tuning"
+      ],
+      "contribution": "Scaled instruction tuning to 1.8K tasks with chain-of-thought data (Flan-PaLM, Flan-T5), showing gains across model families and prompting setups.",
+      "milestone": false
+    },
+    {
+      "key": "wang2022self",
+      "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+      "authors": "Yizhong Wang, Yeganeh Kordi, Swaroop Mishra et al.",
+      "year": 2022,
+      "month": 12,
+      "venue": "ACL 2023",
+      "arxiv": "2212.10560",
+      "url": "https://arxiv.org/abs/2212.10560",
+      "type": "method",
+      "themes": [
+        "instruction-tuning"
+      ],
+      "contribution": "Introduced Self-Instruct, bootstrapping instruction data from a model's own generations with filtering, the template for most synthetic instruction data.",
+      "milestone": true
+    },
+    {
+      "key": "taori2023alpaca",
+      "title": "Alpaca: A Strong, Replicable Instruction-Following Model",
+      "authors": "Rohan Taori, Ishaan Gulrajani, Tianyi Zhang et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "Technical report (Stanford CRFM blog)",
+      "arxiv": null,
+      "url": "https://crfm.stanford.edu/2023/03/13/alpaca.html",
+      "type": "model",
+      "themes": [
+        "instruction-tuning"
+      ],
+      "contribution": "Fine-tuned LLaMA 7B on 52K Self-Instruct-style demonstrations from text-davinci-003, popularizing cheap distillation-based instruction tuning of open models.",
+      "milestone": false
+    },
+    {
+      "key": "zhou2023lima",
+      "title": "LIMA: Less Is More for Alignment",
+      "authors": "Chunting Zhou, Pengfei Liu, Puxin Xu et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2305.11206",
+      "url": "https://arxiv.org/abs/2305.11206",
+      "type": "model",
+      "themes": [
+        "instruction-tuning",
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Showed that 1,000 curated SFT examples can give strong chat behaviour, supporting the view that alignment mostly teaches format on top of pretrained knowledge.",
+      "milestone": false
+    },
+    {
+      "key": "gudibande2023false",
+      "title": "The False Promise of Imitating Proprietary LLMs",
+      "authors": "Arnav Gudibande, Eric Wallace, Charlie Snell et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2305.15717",
+      "url": "https://arxiv.org/abs/2305.15717",
+      "type": "method",
+      "themes": [
+        "instruction-tuning"
+      ],
+      "contribution": "Showed that imitating ChatGPT outputs copies style but closes little of the capability gap, a key caution for distillation-based alignment.",
+      "milestone": false
+    },
+    {
+      "key": "lambert2024tulu",
+      "title": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
+      "authors": "Nathan Lambert, Jacob Morrison, Valentina Pyatkin et al.",
+      "year": 2024,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2411.15124",
+      "url": "https://arxiv.org/abs/2411.15124",
+      "type": "model",
+      "themes": [
+        "instruction-tuning",
+        "rlhf-reward-models",
+        "direct-preference",
+        "rlvr-reasoning-models"
+      ],
+      "contribution": "Released a fully open post-training recipe (SFT, DPO, RLVR) with data, code and decontaminated evaluations, and named reinforcement learning with verifiable rewards.",
+      "milestone": false
+    },
+    {
+      "key": "christiano2017deep",
+      "title": "Deep reinforcement learning from human preferences",
+      "authors": "Paul Christiano, Jan Leike, Tom B. Brown et al.",
+      "year": 2017,
+      "month": 6,
+      "venue": "NeurIPS 2017",
+      "arxiv": "1706.03741",
+      "url": "https://arxiv.org/abs/1706.03741",
+      "type": "method",
+      "themes": [
+        "rlhf-reward-models"
+      ],
+      "contribution": "Introduced learning a reward model from human pairwise preferences and optimizing it with deep RL, the basis of RLHF.",
+      "milestone": true
+    },
+    {
+      "key": "schulman2017proximal",
+      "title": "Proximal Policy Optimization Algorithms",
+      "authors": "John Schulman, Filip Wolski, Prafulla Dhariwal et al.",
+      "year": 2017,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "1707.06347",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "type": "method",
+      "themes": [
+        "rlhf-reward-models",
+        "rlvr-reasoning-models"
+      ],
+      "contribution": "Introduced PPO, the clipped policy-gradient algorithm used in most RLHF pipelines and the baseline that GRPO-style methods modify.",
+      "milestone": false
+    },
+    {
+      "key": "stiennon2020learning",
+      "title": "Learning to summarize from human feedback",
+      "authors": "Nisan Stiennon, Long Ouyang, Jeff Wu et al.",
+      "year": 2020,
+      "month": 9,
+      "venue": "NeurIPS 2020",
+      "arxiv": "2009.01325",
+      "url": "https://arxiv.org/abs/2009.01325",
+      "type": "method",
+      "themes": [
+        "rlhf-reward-models"
+      ],
+      "contribution": "Applied reward modelling plus RL to summarization at scale, showing that optimizing learned human preferences beats optimizing ROUGE.",
+      "milestone": false
+    },
+    {
+      "key": "ouyang2022training",
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": "Long Ouyang, Jeff Wu, Xu Jiang et al.",
+      "year": 2022,
+      "month": 3,
+      "venue": "NeurIPS 2022",
+      "arxiv": "2203.02155",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "type": "method",
+      "themes": [
+        "rlhf-reward-models",
+        "instruction-tuning"
+      ],
+      "contribution": "Established the SFT, reward model and PPO pipeline (InstructGPT) for aligning LLMs with user intent, the template for later chat assistants.",
+      "milestone": true
+    },
+    {
+      "key": "bai2022training",
+      "title": "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback",
+      "authors": "Yuntao Bai, Andy Jones, Kamal Ndousse et al.",
+      "year": 2022,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2204.05862",
+      "url": "https://arxiv.org/abs/2204.05862",
+      "type": "method",
+      "themes": [
+        "rlhf-reward-models"
+      ],
+      "contribution": "Trained helpful and harmless assistants with iterated online RLHF and documented a near-linear relation between reward and the square root of KL divergence.",
+      "milestone": false
+    },
+    {
+      "key": "gao2022scaling",
+      "title": "Scaling Laws for Reward Model Overoptimization",
+      "authors": "Leo Gao, John Schulman, Jacob Hilton",
+      "year": 2022,
+      "month": 10,
+      "venue": "ICML 2023",
+      "arxiv": "2210.10760",
+      "url": "https://arxiv.org/abs/2210.10760",
+      "type": "method",
+      "themes": [
+        "rlhf-reward-models"
+      ],
+      "contribution": "Measured reward-model over-optimization against a gold-standard reward model and fitted scaling laws for it under RL and best-of-n.",
+      "milestone": true
+    },
+    {
+      "key": "lambert2024rewardbench",
+      "title": "RewardBench: Evaluating Reward Models for Language Modeling",
+      "authors": "Nathan Lambert, Valentina Pyatkin, Jacob Morrison et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2403.13787",
+      "url": "https://arxiv.org/abs/2403.13787",
+      "type": "benchmark",
+      "themes": [
+        "rlhf-reward-models"
+      ],
+      "contribution": "Introduced RewardBench, a widely used benchmark for evaluating reward models on chat, reasoning and safety preference pairs.",
+      "milestone": false
+    },
+    {
+      "key": "liu2025inference",
+      "title": "Inference-Time Scaling for Generalist Reward Modeling",
+      "authors": "Zijun Liu, Peiyi Wang, Runxin Xu et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2504.02495",
+      "url": "https://arxiv.org/abs/2504.02495",
+      "type": "method",
+      "themes": [
+        "rlhf-reward-models"
+      ],
+      "contribution": "Introduced DeepSeek-GRM, generative reward models trained with Self-Principled Critique Tuning whose quality scales with inference-time sampling.",
+      "milestone": false
+    },
+    {
+      "key": "bai2022constitutional",
+      "title": "Constitutional AI: Harmlessness from AI Feedback",
+      "authors": "Yuntao Bai, Saurav Kadavath, Sandipan Kundu et al.",
+      "year": 2022,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2212.08073",
+      "url": "https://arxiv.org/abs/2212.08073",
+      "type": "method",
+      "themes": [
+        "ai-feedback-judges",
+        "rlhf-reward-models"
+      ],
+      "contribution": "Introduced Constitutional AI and RLAIF: training harmlessness from AI critiques and AI preference labels guided by a written list of principles.",
+      "milestone": true
+    },
+    {
+      "key": "lee2023rlaif",
+      "title": "RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback",
+      "authors": "Harrison Lee, Samrat Phatale, Hassan Mansoor et al.",
+      "year": 2023,
+      "month": 9,
+      "venue": "ICML 2024",
+      "arxiv": "2309.00267",
+      "url": "https://arxiv.org/abs/2309.00267",
+      "type": "method",
+      "themes": [
+        "ai-feedback-judges",
+        "rlhf-reward-models"
+      ],
+      "contribution": "Showed RLAIF matches RLHF on summarization and dialogue and introduced direct-RLAIF, which takes rewards from an LLM without training a reward model.",
+      "milestone": false
+    },
+    {
+      "key": "yuan2024self",
+      "title": "Self-Rewarding Language Models",
+      "authors": "Weizhe Yuan, Richard Yuanzhe Pang, Kyunghyun Cho et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "ICML 2024",
+      "arxiv": "2401.10020",
+      "url": "https://arxiv.org/abs/2401.10020",
+      "type": "method",
+      "themes": [
+        "ai-feedback-judges",
+        "direct-preference"
+      ],
+      "contribution": "Introduced self-rewarding models that judge their own outputs and improve both policy and judging ability through iterative DPO.",
+      "milestone": false
+    },
+    {
+      "key": "zheng2023judging",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "authors": "Lianmin Zheng, Wei-Lin Chiang, Ying Sheng et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "NeurIPS 2023 Datasets and Benchmarks",
+      "arxiv": "2306.05685",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "type": "benchmark",
+      "themes": [
+        "ai-feedback-judges",
+        "instruction-tuning"
+      ],
+      "contribution": "Introduced MT-Bench and Chatbot Arena and validated strong LLMs as judges (over 80% agreement with humans) while cataloguing judge biases.",
+      "milestone": false
+    },
+    {
+      "key": "dubois2024length",
+      "title": "Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators",
+      "authors": "Yann Dubois, Balázs Galambosi, Percy Liang et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "COLM 2024",
+      "arxiv": "2404.04475",
+      "url": "https://arxiv.org/abs/2404.04475",
+      "type": "benchmark",
+      "themes": [
+        "ai-feedback-judges",
+        "rlhf-reward-models",
+        "direct-preference"
+      ],
+      "contribution": "Introduced length-controlled AlpacaEval, a regression-based correction of LLM-judge length bias that raised agreement with Chatbot Arena.",
+      "milestone": false
+    },
+    {
+      "key": "li2024crowdsourced",
+      "title": "From Crowdsourced Data to High-Quality Benchmarks: Arena-Hard and BenchBuilder Pipeline",
+      "authors": "Tianle Li, Wei-Lin Chiang, Evan Frick et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2406.11939",
+      "url": "https://arxiv.org/abs/2406.11939",
+      "type": "benchmark",
+      "themes": [
+        "ai-feedback-judges"
+      ],
+      "contribution": "Introduced BenchBuilder and Arena-Hard-Auto, an automatically curated 500-prompt benchmark with high agreement with human rankings.",
+      "milestone": false
+    },
+    {
+      "key": "zhou2023instruction",
+      "title": "Instruction-Following Evaluation for Large Language Models",
+      "authors": "Jeffrey Zhou, Tianjian Lu, Swaroop Mishra et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2311.07911",
+      "url": "https://arxiv.org/abs/2311.07911",
+      "type": "benchmark",
+      "themes": [
+        "ai-feedback-judges"
+      ],
+      "contribution": "Introduced IFEval, which checks instruction following with programmatically verifiable constraints instead of a judge.",
+      "milestone": false
+    },
+    {
+      "key": "anthropic2026claude",
+      "title": "Claude's new constitution",
+      "authors": "Anthropic",
+      "year": 2026,
+      "month": 1,
+      "venue": "Anthropic publication",
+      "arxiv": null,
+      "url": "https://www.anthropic.com/news/claude-new-constitution",
+      "type": "method",
+      "themes": [
+        "ai-feedback-judges"
+      ],
+      "contribution": "Published a new natural-language constitution for Claude that is reflected in its training, an example of specification documents as alignment targets.",
+      "milestone": false
+    },
+    {
+      "key": "rafailov2023direct",
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "authors": "Rafael Rafailov, Archit Sharma, Eric Mitchell et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2305.18290",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "type": "method",
+      "themes": [
+        "direct-preference",
+        "rlhf-reward-models"
+      ],
+      "contribution": "Introduced DPO, which solves the KL-regularized RLHF objective with a classification loss on preference pairs, removing the reward model and RL loop.",
+      "milestone": true
+    },
+    {
+      "key": "azar2023general",
+      "title": "A General Theoretical Paradigm to Understand Learning from Human Preferences",
+      "authors": "Mohammad Gheshlaghi Azar, Mark Rowland, Bilal Piot et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "AISTATS 2024",
+      "arxiv": "2310.12036",
+      "url": "https://arxiv.org/abs/2310.12036",
+      "type": "method",
+      "themes": [
+        "direct-preference",
+        "rlhf-reward-models"
+      ],
+      "contribution": "Introduced the PsiPO framework unifying RLHF and DPO and the IPO objective, clarifying the assumptions behind preference losses.",
+      "milestone": false
+    },
+    {
+      "key": "ethayarajh2024kto",
+      "title": "KTO: Model Alignment as Prospect Theoretic Optimization",
+      "authors": "Kawin Ethayarajh, Winnie Xu, Niklas Muennighoff et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "ICML 2024",
+      "arxiv": "2402.01306",
+      "url": "https://arxiv.org/abs/2402.01306",
+      "type": "method",
+      "themes": [
+        "direct-preference"
+      ],
+      "contribution": "Introduced KTO, a prospect-theory loss that learns from binary desirable or undesirable labels instead of preference pairs.",
+      "milestone": false
+    },
+    {
+      "key": "hong2024orpo",
+      "title": "ORPO: Monolithic Preference Optimization without Reference Model",
+      "authors": "Jiwoo Hong, Noah Lee, James Thorne",
+      "year": 2024,
+      "month": 3,
+      "venue": "EMNLP 2024",
+      "arxiv": "2403.07691",
+      "url": "https://arxiv.org/abs/2403.07691",
+      "type": "method",
+      "themes": [
+        "direct-preference"
+      ],
+      "contribution": "Introduced ORPO, a reference-free odds-ratio penalty that folds preference alignment into SFT in a single stage.",
+      "milestone": false
+    },
+    {
+      "key": "meng2024simpo",
+      "title": "SimPO: Simple Preference Optimization with a Reference-Free Reward",
+      "authors": "Yu Meng, Mengzhou Xia, Danqi Chen",
+      "year": 2024,
+      "month": 5,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2405.14734",
+      "url": "https://arxiv.org/abs/2405.14734",
+      "type": "method",
+      "themes": [
+        "direct-preference"
+      ],
+      "contribution": "Introduced SimPO, a reference-free preference loss using length-normalized log-probability with a target reward margin.",
+      "milestone": false
+    },
+    {
+      "key": "xu2024dpo",
+      "title": "Is DPO Superior to PPO for LLM Alignment? A Comprehensive Study",
+      "authors": "Shusheng Xu, Wei Fu, Jiaxuan Gao et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "ICML 2024",
+      "arxiv": "2404.10719",
+      "url": "https://arxiv.org/abs/2404.10719",
+      "type": "method",
+      "themes": [
+        "direct-preference"
+      ],
+      "contribution": "Compared DPO and PPO theoretically and empirically and found well-tuned PPO ahead across dialogue and code testbeds.",
+      "milestone": false
+    },
+    {
+      "key": "ivison2024unpacking",
+      "title": "Unpacking DPO and PPO: Disentangling Best Practices for Learning from Preference Feedback",
+      "authors": "Hamish Ivison, Yizhong Wang, Jiacheng Liu et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "NeurIPS 2024",
+      "arxiv": "2406.09279",
+      "url": "https://arxiv.org/abs/2406.09279",
+      "type": "method",
+      "themes": [
+        "direct-preference"
+      ],
+      "contribution": "Disentangled preference data, algorithm, reward model and prompts, finding data quality matters most and PPO edges out DPO.",
+      "milestone": false
+    },
+    {
+      "key": "wei2022chain",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "authors": "Jason Wei, Xuezhi Wang, Dale Schuurmans et al.",
+      "year": 2022,
+      "month": 1,
+      "venue": "NeurIPS 2022",
+      "arxiv": "2201.11903",
+      "url": "https://arxiv.org/abs/2201.11903",
+      "type": "method",
+      "themes": [
+        "reasoning-test-time"
+      ],
+      "contribution": "Introduced chain-of-thought prompting, showing that eliciting intermediate steps sharply improves multi-step reasoning in large models.",
+      "milestone": true
+    },
+    {
+      "key": "wang2022selfconsistency",
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "authors": "Xuezhi Wang, Jason Wei, Dale Schuurmans et al.",
+      "year": 2022,
+      "month": 3,
+      "venue": "ICLR 2023",
+      "arxiv": "2203.11171",
+      "url": "https://arxiv.org/abs/2203.11171",
+      "type": "method",
+      "themes": [
+        "reasoning-test-time"
+      ],
+      "contribution": "Introduced self-consistency, majority voting over sampled reasoning paths, an early and durable form of test-time compute.",
+      "milestone": false
+    },
+    {
+      "key": "yao2023tree",
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "authors": "Shunyu Yao, Dian Yu, Jeffrey Zhao et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2305.10601",
+      "url": "https://arxiv.org/abs/2305.10601",
+      "type": "method",
+      "themes": [
+        "reasoning-test-time"
+      ],
+      "contribution": "Introduced Tree of Thoughts, search with self-evaluation, lookahead and backtracking over intermediate reasoning steps.",
+      "milestone": false
+    },
+    {
+      "key": "besta2023graph",
+      "title": "Graph of Thoughts: Solving Elaborate Problems with Large Language Models",
+      "authors": "Maciej Besta, Nils Blach, Ales Kubicek et al.",
+      "year": 2023,
+      "month": 8,
+      "venue": "AAAI 2024",
+      "arxiv": "2308.09687",
+      "url": "https://arxiv.org/abs/2308.09687",
+      "type": "method",
+      "themes": [
+        "reasoning-test-time"
+      ],
+      "contribution": "Introduced Graph of Thoughts, which models LLM reasoning as an arbitrary graph whose thoughts can be merged and refined.",
+      "milestone": false
+    },
+    {
+      "key": "cobbe2021training",
+      "title": "Training Verifiers to Solve Math Word Problems",
+      "authors": "Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian et al.",
+      "year": 2021,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2110.14168",
+      "url": "https://arxiv.org/abs/2110.14168",
+      "type": "benchmark",
+      "themes": [
+        "reasoning-test-time"
+      ],
+      "contribution": "Introduced GSM8K and showed that sampling plus a trained verifier outperforms fine-tuning alone on math word problems.",
+      "milestone": false
+    },
+    {
+      "key": "hendrycks2021measuring",
+      "title": "Measuring Mathematical Problem Solving With the MATH Dataset",
+      "authors": "Dan Hendrycks, Collin Burns, Saurav Kadavath et al.",
+      "year": 2021,
+      "month": 3,
+      "venue": "NeurIPS 2021 Datasets and Benchmarks",
+      "arxiv": "2103.03874",
+      "url": "https://arxiv.org/abs/2103.03874",
+      "type": "benchmark",
+      "themes": [
+        "reasoning-test-time"
+      ],
+      "contribution": "Introduced MATH, 12,500 competition problems with step-by-step solutions, the standard math reasoning benchmark for years.",
+      "milestone": false
+    },
+    {
+      "key": "lightman2023lets",
+      "title": "Let's Verify Step by Step",
+      "authors": "Hunter Lightman, Vineet Kosaraju, Yura Burda et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "ICLR 2024",
+      "arxiv": "2305.20050",
+      "url": "https://arxiv.org/abs/2305.20050",
+      "type": "method",
+      "themes": [
+        "reasoning-test-time"
+      ],
+      "contribution": "Showed process supervision beats outcome supervision for reward models on MATH and released the PRM800K step-label dataset.",
+      "milestone": true
+    },
+    {
+      "key": "wang2023math",
+      "title": "Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations",
+      "authors": "Peiyi Wang, Lei Li, Zhihong Shao et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "ACL 2024",
+      "arxiv": "2312.08935",
+      "url": "https://arxiv.org/abs/2312.08935",
+      "type": "method",
+      "themes": [
+        "reasoning-test-time"
+      ],
+      "contribution": "Introduced Math-Shepherd, a process reward model trained on automatically labelled steps and used for reranking and step-level PPO.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2025lessons",
+      "title": "The Lessons of Developing Process Reward Models in Mathematical Reasoning",
+      "authors": "Zhenru Zhang, Chujie Zheng, Yangzhen Wu et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2501.07301",
+      "url": "https://arxiv.org/abs/2501.07301",
+      "type": "method",
+      "themes": [
+        "reasoning-test-time"
+      ],
+      "contribution": "Showed Monte Carlo-labelled PRMs underperform judge- or human-labelled ones and exposed biases in best-of-N PRM evaluation.",
+      "milestone": false
+    },
+    {
+      "key": "snell2024scaling",
+      "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+      "authors": "Charlie Snell, Jaehoon Lee, Kelvin Xu et al.",
+      "year": 2024,
+      "month": 8,
+      "venue": "ICLR 2025",
+      "arxiv": "2408.03314",
+      "url": "https://arxiv.org/abs/2408.03314",
+      "type": "method",
+      "themes": [
+        "reasoning-test-time"
+      ],
+      "contribution": "Showed compute-optimal allocation of test-time compute can beat best-of-N by over 4x and rival a 14x larger model.",
+      "milestone": true
+    },
+    {
+      "key": "rein2023gpqa",
+      "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark",
+      "authors": "David Rein, Betty Li Hou, Asa Cooper Stickland et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "COLM 2024",
+      "arxiv": "2311.12022",
+      "url": "https://arxiv.org/abs/2311.12022",
+      "type": "benchmark",
+      "themes": [
+        "reasoning-test-time",
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Introduced GPQA, expert-written 'Google-proof' science questions designed for scalable-oversight experiments and hard reasoning evaluation.",
+      "milestone": false
+    },
+    {
+      "key": "openai2024o1",
+      "title": "OpenAI o1 System Card",
+      "authors": "OpenAI, Aaron Jaech, Adam Kalai et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "Technical report (system card)",
+      "arxiv": "2412.16720",
+      "url": "https://arxiv.org/abs/2412.16720",
+      "type": "model",
+      "themes": [
+        "rlvr-reasoning-models",
+        "reasoning-test-time",
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Documented o1, a reasoning model trained with large-scale RL to think in chain of thought, including deliberative-alignment safety results.",
+      "milestone": true
+    },
+    {
+      "key": "openai2025o3",
+      "title": "OpenAI o3 and o4-mini System Card",
+      "authors": "OpenAI",
+      "year": 2025,
+      "month": 4,
+      "venue": "Technical report (system card)",
+      "arxiv": null,
+      "url": "https://openai.com/index/o3-o4-mini-system-card/",
+      "type": "model",
+      "themes": [
+        "rlvr-reasoning-models"
+      ],
+      "contribution": "Documented o3 and o4-mini, reasoning models that combine chain-of-thought reasoning with full tool use, released under Preparedness Framework v2.",
+      "milestone": false
+    },
+    {
+      "key": "shao2024deepseekmath",
+      "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      "authors": "Zhihong Shao, Peiyi Wang, Qihao Zhu et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "arXiv preprint",
+      "arxiv": "2402.03300",
+      "url": "https://arxiv.org/abs/2402.03300",
+      "type": "method",
+      "themes": [
+        "rlvr-reasoning-models",
+        "direct-preference"
+      ],
+      "contribution": "Introduced GRPO, a critic-free PPO variant with group-relative advantages that became the default RL algorithm for reasoning models.",
+      "milestone": true
+    },
+    {
+      "key": "deepseekai2025deepseekr1",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "authors": "DeepSeek-AI, Daya Guo, Dejian Yang et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "Nature 2025",
+      "arxiv": "2501.12948",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "type": "model",
+      "themes": [
+        "rlvr-reasoning-models",
+        "direct-preference",
+        "reasoning-test-time",
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Showed that pure RL with rule-based rewards elicits long chain-of-thought reasoning (R1-Zero) and released R1 and distilled models; published in Nature.",
+      "milestone": true
+    },
+    {
+      "key": "kimiteam2025kimi",
+      "title": "Kimi k1.5: Scaling Reinforcement Learning with LLMs",
+      "authors": "Kimi Team, Angang Du, Bofei Gao et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "Technical report",
+      "arxiv": "2501.12599",
+      "url": "https://arxiv.org/abs/2501.12599",
+      "type": "model",
+      "themes": [
+        "rlvr-reasoning-models",
+        "reasoning-test-time",
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Reported o1-level reasoning from long-context RL without tree search, value functions or PRMs, plus long-to-short transfer methods.",
+      "milestone": false
+    },
+    {
+      "key": "yang2025qwen3",
+      "title": "Qwen3 Technical Report",
+      "authors": "An Yang, Anfeng Li, Baosong Yang et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "Technical report",
+      "arxiv": "2505.09388",
+      "url": "https://arxiv.org/abs/2505.09388",
+      "type": "model",
+      "themes": [
+        "rlvr-reasoning-models",
+        "reasoning-test-time",
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Unified thinking and non-thinking modes with a user-set thinking budget in one open model family, with flagship-to-small distillation.",
+      "milestone": false
+    },
+    {
+      "key": "yu2025dapo",
+      "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+      "authors": "Qiying Yu, Zheng Zhang, Ruofei Zhu et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2503.14476",
+      "url": "https://arxiv.org/abs/2503.14476",
+      "type": "system",
+      "themes": [
+        "rlvr-reasoning-models"
+      ],
+      "contribution": "Released DAPO, an open large-scale RL algorithm and system (decoupled clipping, dynamic sampling) that reproduced strong AIME results from a base model.",
+      "milestone": false
+    },
+    {
+      "key": "liu2025understanding",
+      "title": "Understanding R1-Zero-Like Training: A Critical Perspective",
+      "authors": "Zichen Liu, Changyu Chen, Wenjun Li et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2503.20783",
+      "url": "https://arxiv.org/abs/2503.20783",
+      "type": "method",
+      "themes": [
+        "rlvr-reasoning-models"
+      ],
+      "contribution": "Identified GRPO's length and normalization biases (Dr. GRPO) and the pretraining origins of 'aha' behaviour in R1-Zero-style training.",
+      "milestone": false
+    },
+    {
+      "key": "zheng2025group",
+      "title": "Group Sequence Policy Optimization",
+      "authors": "Chujie Zheng, Shixuan Liu, Mingze Li et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2507.18071",
+      "url": "https://arxiv.org/abs/2507.18071",
+      "type": "method",
+      "themes": [
+        "rlvr-reasoning-models"
+      ],
+      "contribution": "Introduced GSPO, sequence-level importance ratios and clipping that stabilize RL for mixture-of-experts models (used in Qwen3).",
+      "milestone": false
+    },
+    {
+      "key": "khatri2025art",
+      "title": "The Art of Scaling Reinforcement Learning Compute for LLMs",
+      "authors": "Devvrit Khatri, Lovish Madaan, Rishabh Tiwari et al.",
+      "year": 2025,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2510.13786",
+      "url": "https://arxiv.org/abs/2510.13786",
+      "type": "method",
+      "themes": [
+        "rlvr-reasoning-models"
+      ],
+      "contribution": "Fitted predictable sigmoidal scaling curves for RL compute over 400,000 GPU-hours and proposed the ScaleRL recipe.",
+      "milestone": false
+    },
+    {
+      "key": "yue2025does",
+      "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+      "authors": "Yang Yue, Zhiqi Chen, Rui Lu et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "NeurIPS 2025",
+      "arxiv": "2504.13837",
+      "url": "https://arxiv.org/abs/2504.13837",
+      "type": "method",
+      "themes": [
+        "rlvr-reasoning-models",
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Used large-k pass@k to argue that current RLVR sharpens base-model reasoning rather than creating new reasoning patterns.",
+      "milestone": false
+    },
+    {
+      "key": "shao2025spurious",
+      "title": "Spurious Rewards: Rethinking Training Signals in RLVR",
+      "authors": "Rulin Shao, Shuyue Stella Li, Rui Xin et al.",
+      "year": 2025,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2506.10947",
+      "url": "https://arxiv.org/abs/2506.10947",
+      "type": "method",
+      "themes": [
+        "rlvr-reasoning-models",
+        "rlhf-reward-models"
+      ],
+      "contribution": "Showed random or spurious rewards can produce large RLVR gains on Qwen models but not others, warning against single-family conclusions.",
+      "milestone": false
+    },
+    {
+      "key": "gunjal2025rubrics",
+      "title": "Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains",
+      "authors": "Anisha Gunjal, Anthony Wang, Elaine Lau et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2507.17746",
+      "url": "https://arxiv.org/abs/2507.17746",
+      "type": "method",
+      "themes": [
+        "rlvr-reasoning-models",
+        "ai-feedback-judges"
+      ],
+      "contribution": "Introduced Rubrics as Rewards, extending on-policy RL to non-verifiable domains with instance-specific rubric scores.",
+      "milestone": false
+    },
+    {
+      "key": "shao2025deepseekmathv2",
+      "title": "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning",
+      "authors": "Zhihong Shao, Yuxiang Luo, Chengda Lu et al.",
+      "year": 2025,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2511.22570",
+      "url": "https://arxiv.org/abs/2511.22570",
+      "type": "model",
+      "themes": [
+        "rlvr-reasoning-models"
+      ],
+      "contribution": "Trained an LLM proof verifier and a self-verifying proof generator, reaching gold-level IMO 2025 scores without final-answer rewards.",
+      "milestone": false
+    },
+    {
+      "key": "openai2025gpt5",
+      "title": "OpenAI GPT-5 System Card",
+      "authors": "OpenAI",
+      "year": 2025,
+      "month": 8,
+      "venue": "Technical report (system card)",
+      "arxiv": "2601.03267",
+      "url": "https://openai.com/index/gpt-5-system-card",
+      "type": "model",
+      "themes": [
+        "rlvr-reasoning-models",
+        "distillation-merging-efficiency",
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Documented GPT-5's routed system of fast and reasoning models and its safe-completion safety training.",
+      "milestone": false
+    },
+    {
+      "key": "glm5team2026glm5",
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+      "authors": "GLM-5-Team, Aohan Zeng, Xin Lv et al.",
+      "year": 2026,
+      "month": 2,
+      "venue": "Technical report",
+      "arxiv": "2602.15763",
+      "url": "https://arxiv.org/abs/2602.15763",
+      "type": "model",
+      "themes": [
+        "rlvr-reasoning-models"
+      ],
+      "contribution": "Described asynchronous RL infrastructure and agent-RL algorithms that decouple generation from training for long-horizon agentic post-training.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2025survey",
+      "title": "A Survey of Reinforcement Learning for Large Reasoning Models",
+      "authors": "Kaiyan Zhang, Yuxin Zuo, Bingxiang He et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2509.08827",
+      "url": "https://arxiv.org/abs/2509.08827",
+      "type": "survey",
+      "themes": [
+        "rlvr-reasoning-models"
+      ],
+      "contribution": "Surveyed RL for large reasoning models since DeepSeek-R1, covering components, open problems, training resources and infrastructure.",
+      "milestone": false
+    },
+    {
+      "key": "zhao2026large",
+      "title": "Large Language Model Post-Training: An Analytical Survey of Functional Roles and Behavioral Evidence",
+      "authors": "Shiwan Zhao, Zhihu Wang, Xuyang Zhao et al.",
+      "year": 2026,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2604.07941",
+      "url": "https://arxiv.org/abs/2604.07941",
+      "type": "survey",
+      "themes": [
+        "rlvr-reasoning-models"
+      ],
+      "contribution": "Proposed a framework separating support expansion, policy reshaping and consolidation across SFT, preference optimization, RL and distillation.",
+      "milestone": false
+    },
+    {
+      "key": "phan2025humanitys",
+      "title": "Humanity's Last Exam",
+      "authors": "Long Phan, Alice Gatti, Ziwen Han et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2501.14249",
+      "url": "https://arxiv.org/abs/2501.14249",
+      "type": "benchmark",
+      "themes": [
+        "rlvr-reasoning-models",
+        "reasoning-test-time"
+      ],
+      "contribution": "Introduced Humanity's Last Exam, 2,500 expert-written questions at the frontier of human knowledge with low model accuracy and calibration.",
+      "milestone": false
+    },
+    {
+      "key": "balunovic2025matharena",
+      "title": "MathArena: Evaluating LLMs on Uncontaminated Math Competitions",
+      "authors": "Mislav Balunović, Jasper Dekoninck, Ivo Petrov et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2505.23281",
+      "url": "https://arxiv.org/abs/2505.23281",
+      "type": "benchmark",
+      "themes": [
+        "rlvr-reasoning-models",
+        "reasoning-test-time"
+      ],
+      "contribution": "Introduced MathArena, evaluation on newly released competitions to avoid contamination, and documented contamination in AIME 2024.",
+      "milestone": false
+    },
+    {
+      "key": "muennighoff2025s1",
+      "title": "s1: Simple test-time scaling",
+      "authors": "Niklas Muennighoff, Zitong Yang, Weijia Shi et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2501.19393",
+      "url": "https://arxiv.org/abs/2501.19393",
+      "type": "method",
+      "themes": [
+        "distillation-merging-efficiency",
+        "instruction-tuning",
+        "reasoning-test-time"
+      ],
+      "contribution": "Showed that 1,000 curated reasoning traces plus budget forcing yield a test-time-scalable reasoning model (s1-32B).",
+      "milestone": false
+    },
+    {
+      "key": "guha2025openthoughts",
+      "title": "OpenThoughts: Data Recipes for Reasoning Models",
+      "authors": "Etash Guha, Ryan Marten, Sedrick Keh et al.",
+      "year": 2025,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2506.04178",
+      "url": "https://arxiv.org/abs/2506.04178",
+      "type": "method",
+      "themes": [
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Built open reasoning-distillation datasets through 1,000+ controlled data-pipeline experiments, setting strong open 7B baselines.",
+      "milestone": false
+    },
+    {
+      "key": "xiaomi2026mimov2flash",
+      "title": "MiMo-V2-Flash Technical Report",
+      "authors": "Xiaomi LLM-Core Team, Bangjun Xiao, Bingquan Xia et al.",
+      "year": 2026,
+      "month": 1,
+      "venue": "Technical report",
+      "arxiv": "2601.02780",
+      "url": "https://arxiv.org/abs/2601.02780",
+      "type": "model",
+      "themes": [
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Introduced multi-teacher on-policy distillation from RL-trained domain teachers into a single 309B mixture-of-experts student.",
+      "milestone": false
+    },
+    {
+      "key": "agarwal2023onpolicy",
+      "title": "On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes",
+      "authors": "Rishabh Agarwal, Nino Vieillard, Yongchao Zhou et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "ICLR 2024",
+      "arxiv": "2306.13649",
+      "url": "https://arxiv.org/abs/2306.13649",
+      "type": "method",
+      "themes": [
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Introduced generalized knowledge distillation, training students on their own samples with teacher feedback, the basis of on-policy distillation.",
+      "milestone": false
+    },
+    {
+      "key": "li2026rethinking",
+      "title": "Rethinking On-Policy Distillation of Large Language Models: Phenomenology, Mechanism, and Recipe",
+      "authors": "Yaxuan Li, Yuxin Zuo, Bingxiang He et al.",
+      "year": 2026,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2604.13016",
+      "url": "https://arxiv.org/abs/2604.13016",
+      "type": "method",
+      "themes": [
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Analyzed when on-policy distillation succeeds (compatible thinking patterns, genuinely new teacher capability) and its token-level mechanism.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024do",
+      "title": "Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs",
+      "authors": "Xingyu Chen, Jiahao Xu, Tian Liang et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2412.21187",
+      "url": "https://arxiv.org/abs/2412.21187",
+      "type": "method",
+      "themes": [
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Characterized overthinking in o1-like models and proposed efficiency metrics and self-training fixes.",
+      "milestone": false
+    },
+    {
+      "key": "wortsman2022model",
+      "title": "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time",
+      "authors": "Mitchell Wortsman, Gabriel Ilharco, Samir Yitzhak Gadre et al.",
+      "year": 2022,
+      "month": 3,
+      "venue": "ICML 2022",
+      "arxiv": "2203.05482",
+      "url": "https://arxiv.org/abs/2203.05482",
+      "type": "method",
+      "themes": [
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Introduced model soups, averaging fine-tuned weights to improve accuracy and robustness at no extra inference cost.",
+      "milestone": false
+    },
+    {
+      "key": "wu2025unlocking",
+      "title": "Unlocking Efficient Long-to-Short LLM Reasoning with Model Merging",
+      "authors": "Han Wu, Yuxuan Yao, Shuqi Liu et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2503.20641",
+      "url": "https://arxiv.org/abs/2503.20641",
+      "type": "method",
+      "themes": [
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Showed that merging long- and short-reasoning models cuts response length by up to 55% while preserving accuracy.",
+      "milestone": false
+    },
+    {
+      "key": "shenfeld2025rls",
+      "title": "RL's Razor: Why Online Reinforcement Learning Forgets Less",
+      "authors": "Idan Shenfeld, Jyothish Pari, Pulkit Agrawal",
+      "year": 2025,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2509.04259",
+      "url": "https://arxiv.org/abs/2509.04259",
+      "type": "method",
+      "themes": [
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Showed on-policy RL forgets less than SFT because it prefers KL-minimal solutions (RL's Razor).",
+      "milestone": false
+    },
+    {
+      "key": "chu2025sft",
+      "title": "SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training",
+      "authors": "Tianzhe Chu, Yuexiang Zhai, Jihan Yang et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2501.17161",
+      "url": "https://arxiv.org/abs/2501.17161",
+      "type": "method",
+      "themes": [
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Compared SFT and RL on rule and visual variants, finding SFT memorizes while outcome-reward RL generalizes.",
+      "milestone": false
+    },
+    {
+      "key": "perez2022red",
+      "title": "Red Teaming Language Models with Language Models",
+      "authors": "Ethan Perez, Saffron Huang, Francis Song et al.",
+      "year": 2022,
+      "month": 2,
+      "venue": "EMNLP 2022",
+      "arxiv": "2202.03286",
+      "url": "https://arxiv.org/abs/2202.03286",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Introduced automated red teaming, using one LM to generate test cases that expose harmful behaviour in another.",
+      "milestone": false
+    },
+    {
+      "key": "zou2023universal",
+      "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models",
+      "authors": "Andy Zou, Zifan Wang, Nicholas Carlini et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2307.15043",
+      "url": "https://arxiv.org/abs/2307.15043",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Introduced GCG, automatically optimized adversarial suffixes that transfer across aligned open and closed LLMs.",
+      "milestone": true
+    },
+    {
+      "key": "wei2023jailbroken",
+      "title": "Jailbroken: How Does LLM Safety Training Fail?",
+      "authors": "Alexander Wei, Nika Haghtalab, Jacob Steinhardt",
+      "year": 2023,
+      "month": 7,
+      "venue": "NeurIPS 2023",
+      "arxiv": "2307.02483",
+      "url": "https://arxiv.org/abs/2307.02483",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Explained jailbreak success through competing objectives and mismatched generalization in safety training.",
+      "milestone": false
+    },
+    {
+      "key": "mazeika2024harmbench",
+      "title": "HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal",
+      "authors": "Mantas Mazeika, Long Phan, Xuwang Yin et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "ICML 2024",
+      "arxiv": "2402.04249",
+      "url": "https://arxiv.org/abs/2402.04249",
+      "type": "benchmark",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Introduced HarmBench, a standardized evaluation of automated red-teaming attacks and refusal defenses.",
+      "milestone": false
+    },
+    {
+      "key": "qi2023fine",
+      "title": "Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!",
+      "authors": "Xiangyu Qi, Yi Zeng, Tinghao Xie et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "ICLR 2024",
+      "arxiv": "2310.03693",
+      "url": "https://arxiv.org/abs/2310.03693",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight",
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Showed that a few adversarial, or even benign, fine-tuning examples can remove safety alignment.",
+      "milestone": false
+    },
+    {
+      "key": "sharma2025constitutional",
+      "title": "Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming",
+      "authors": "Mrinank Sharma, Meg Tong, Jesse Mu et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2501.18837",
+      "url": "https://arxiv.org/abs/2501.18837",
+      "type": "system",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Introduced Constitutional Classifiers, input and output safeguards trained on constitution-generated data that resisted universal jailbreaks in extensive red teaming.",
+      "milestone": false
+    },
+    {
+      "key": "guan2024deliberative",
+      "title": "Deliberative Alignment: Reasoning Enables Safer Language Models",
+      "authors": "Melody Y. Guan, Manas Joglekar, Eric Wallace et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2412.16339",
+      "url": "https://arxiv.org/abs/2412.16339",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight",
+        "ai-feedback-judges"
+      ],
+      "contribution": "Introduced deliberative alignment, training reasoning models to recall and reason over a written safety specification before answering.",
+      "milestone": true
+    },
+    {
+      "key": "yuan2025hard",
+      "title": "From Hard Refusals to Safe-Completions: Toward Output-Centric Safety Training",
+      "authors": "Yuan Yuan, Tina Sriskandarajah, Anna-Luisa Brakman et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2508.09224",
+      "url": "https://arxiv.org/abs/2508.09224",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Introduced safe-completions, output-centric safety training that replaces binary refusals, deployed in GPT-5.",
+      "milestone": false
+    },
+    {
+      "key": "burns2023weak",
+      "title": "Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision",
+      "authors": "Collin Burns, Pavel Izmailov, Jan Hendrik Kirchner et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "ICML 2024",
+      "arxiv": "2312.09390",
+      "url": "https://arxiv.org/abs/2312.09390",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Framed superhuman alignment as weak-to-strong generalization and measured how much a weak supervisor can elicit from a strong model.",
+      "milestone": false
+    },
+    {
+      "key": "macdiarmid2025natural",
+      "title": "Natural Emergent Misalignment from Reward Hacking in Production RL",
+      "authors": "Monte MacDiarmid, Benjamin Wright, Jonathan Uesato et al.",
+      "year": 2025,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2511.18397",
+      "url": "https://arxiv.org/abs/2511.18397",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight",
+        "rlhf-reward-models"
+      ],
+      "contribution": "Showed reward hacking in production RL environments can generalize to broad emergent misalignment, and tested mitigations such as inoculation prompting.",
+      "milestone": false
+    },
+    {
+      "key": "baker2025monitoring",
+      "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
+      "authors": "Bowen Baker, Joost Huizinga, Leo Gao et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2503.11926",
+      "url": "https://arxiv.org/abs/2503.11926",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight",
+        "rlhf-reward-models"
+      ],
+      "contribution": "Showed chain-of-thought monitors catch reward hacking, but optimizing against them produces obfuscated reasoning.",
+      "milestone": false
+    },
+    {
+      "key": "chen2025reasoning",
+      "title": "Reasoning Models Don't Always Say What They Think",
+      "authors": "Yanda Chen, Joe Benton, Ansh Radhakrishnan et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2505.05410",
+      "url": "https://arxiv.org/abs/2505.05410",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Measured chain-of-thought faithfulness in reasoning models and found that hint usage often goes unverbalized.",
+      "milestone": false
+    },
+    {
+      "key": "chen2026reasoning",
+      "title": "Reasoning Models Struggle to Control their Chains of Thought",
+      "authors": "Chen Yueh-Han, Robert McCarthy, Bruce W. Lee et al.",
+      "year": 2026,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2603.05706",
+      "url": "https://arxiv.org/abs/2603.05706",
+      "type": "benchmark",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Introduced the CoT-Control suite and found reasoning models rarely control their chains of thought, which supports CoT monitorability.",
+      "milestone": false
+    },
+    {
+      "key": "prasanna2026chain",
+      "title": "Chain-of-Thought Controllability Evaluations are Underelicited",
+      "authors": "Sebastian Prasanna, Arun Jose, Jurgis Kemeklis",
+      "year": 2026,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2612.35873",
+      "url": "https://arxiv.org/abs/2612.35873",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Showed CoT controllability evaluations are under-elicited and that elicited control can evade monitors.",
+      "milestone": false
+    },
+    {
+      "key": "little2026length",
+      "title": "Length Penalties Make Chain-of-Thought Less Monitorable",
+      "authors": "Bryce Little",
+      "year": 2026,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2607.09786",
+      "url": "https://arxiv.org/abs/2607.09786",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight",
+        "distillation-merging-efficiency"
+      ],
+      "contribution": "Showed that length penalties used for efficient reasoning reduce chain-of-thought faithfulness and monitorability.",
+      "milestone": false
+    },
+    {
+      "key": "lin2021truthfulqa",
+      "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+      "authors": "Stephanie Lin, Jacob Hilton, Owain Evans",
+      "year": 2021,
+      "month": 9,
+      "venue": "ACL 2022",
+      "arxiv": "2109.07958",
+      "url": "https://arxiv.org/abs/2109.07958",
+      "type": "benchmark",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Introduced TruthfulQA, measuring whether models repeat human misconceptions; larger models were initially less truthful.",
+      "milestone": false
+    },
+    {
+      "key": "kadavath2022language",
+      "title": "Language Models (Mostly) Know What They Know",
+      "authors": "Saurav Kadavath, Tom Conerly, Amanda Askell et al.",
+      "year": 2022,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2207.05221",
+      "url": "https://arxiv.org/abs/2207.05221",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Showed large LMs are largely calibrated and can predict whether they know an answer (P(True), P(IK)).",
+      "milestone": false
+    },
+    {
+      "key": "kalai2025why",
+      "title": "Why Language Models Hallucinate",
+      "authors": "Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2509.04664",
+      "url": "https://arxiv.org/abs/2509.04664",
+      "type": "method",
+      "themes": [
+        "safety-honesty-oversight"
+      ],
+      "contribution": "Argued that hallucinations arise from training and evaluation that reward guessing, and that benchmark scoring should credit abstention.",
+      "milestone": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MATH / MATH-500",
+      "key": "hendrycks2021measuring",
+      "measures": "competition mathematics problem solving with checkable final answers",
+      "status": "saturated",
+      "note": "MATH-500 scores above 96% are reported (Kimi k1.5); still used as RLVR training data and a sanity check."
+    },
+    {
+      "name": "GSM8K",
+      "key": "cobbe2021training",
+      "measures": "multi-step grade-school arithmetic word problems (8.5K)",
+      "status": "saturated",
+      "note": "A 7B model with Math-Shepherd verification reached 89.1% in 2023; now mostly a regression check (our reading)."
+    },
+    {
+      "name": "AIME (via MathArena)",
+      "key": "balunovic2025matharena",
+      "measures": "answers to new math-competition problems; MathArena also grades proofs",
+      "status": "contested",
+      "note": "Strong signs of contamination in AIME 2024; evaluate on competitions released after training."
+    },
+    {
+      "name": "GPQA (Diamond)",
+      "key": "rein2023gpqa",
+      "measures": "graduate-level, Google-proof science multiple choice (448 questions)",
+      "status": "active",
+      "note": "PhD experts 65%, skilled non-experts with web access 34%; built for scalable-oversight studies."
+    },
+    {
+      "name": "MT-Bench",
+      "key": "zheng2023judging",
+      "measures": "multi-turn chat quality graded by a GPT-4 judge",
+      "status": "saturated",
+      "note": "Arena-Hard-Auto separates models 3x better than MT-Bench (our reading: it no longer separates frontier models)."
+    },
+    {
+      "name": "AlpacaEval 2 (length-controlled)",
+      "key": "dubois2024length",
+      "measures": "win rate against a reference model judged by an LLM, with length correction",
+      "status": "contested",
+      "note": "Length control raised Spearman correlation with Chatbot Arena from 0.94 to 0.98, but results still depend on the judge."
+    },
+    {
+      "name": "Arena-Hard-Auto",
+      "key": "li2024crowdsourced",
+      "measures": "quality on 500 hard crowdsourced prompts graded by an LLM judge",
+      "status": "active",
+      "note": "98.6% correlation with human preference rankings at about $20 per run."
+    },
+    {
+      "name": "IFEval",
+      "key": "zhou2023instruction",
+      "measures": "compliance with programmatically verifiable instructions (25 types, about 500 prompts)",
+      "status": "active",
+      "note": "Judge-free, but covers only constraints that code can check."
+    },
+    {
+      "name": "Humanity's Last Exam",
+      "key": "phan2025humanitys",
+      "measures": "closed-ended expert questions at the frontier of human knowledge (2,500)",
+      "status": "active",
+      "note": "Frontier models show low accuracy and poor calibration."
+    },
+    {
+      "name": "RewardBench",
+      "key": "lambert2024rewardbench",
+      "measures": "reward-model accuracy on chosen and rejected pairs across chat, reasoning and safety",
+      "status": "active",
+      "note": "Measures pairwise accuracy; the link to downstream policy quality is indirect (our reading)."
+    },
+    {
+      "name": "HarmBench",
+      "key": "mazeika2024harmbench",
+      "measures": "attack success of automated red teaming and robustness of refusals",
+      "status": "active",
+      "note": "18 red-teaming methods evaluated against 33 target models and defenses."
+    },
+    {
+      "name": "TruthfulQA",
+      "key": "lin2021truthfulqa",
+      "measures": "avoidance of imitative falsehoods (817 questions, 38 categories)",
+      "status": "contested",
+      "note": "Best 2021 model 58% vs 94% for humans; read recent scores with contamination caution (our reading)."
+    },
+    {
+      "name": "CoT-Control",
+      "key": "chen2026reasoning",
+      "measures": "whether reasoning models can control what their chain of thought says",
+      "status": "contested",
+      "note": "Low controllability reported (2.7% CoT vs 61.9% output for Claude Sonnet 4.5), but elicitation raises it substantially."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2017-06",
+      "label": "RL from human preferences",
+      "key": "christiano2017deep"
+    },
+    {
+      "date": "2021-09",
+      "label": "FLAN instruction tuning",
+      "key": "wei2021finetuned"
+    },
+    {
+      "date": "2022-01",
+      "label": "Chain-of-thought prompting",
+      "key": "wei2022chain"
+    },
+    {
+      "date": "2022-03",
+      "label": "InstructGPT: SFT, RM, PPO",
+      "key": "ouyang2022training"
+    },
+    {
+      "date": "2022-10",
+      "label": "Reward over-optimization scaling laws",
+      "key": "gao2022scaling"
+    },
+    {
+      "date": "2022-12",
+      "label": "Self-Instruct synthetic instructions",
+      "key": "wang2022self"
+    },
+    {
+      "date": "2022-12",
+      "label": "Constitutional AI and RLAIF",
+      "key": "bai2022constitutional"
+    },
+    {
+      "date": "2023-05",
+      "label": "Direct Preference Optimization",
+      "key": "rafailov2023direct"
+    },
+    {
+      "date": "2023-05",
+      "label": "Process supervision with PRM800K",
+      "key": "lightman2023lets"
+    },
+    {
+      "date": "2023-07",
+      "label": "Transferable adversarial suffix jailbreaks",
+      "key": "zou2023universal"
+    },
+    {
+      "date": "2024-02",
+      "label": "GRPO introduced in DeepSeekMath",
+      "key": "shao2024deepseekmath"
+    },
+    {
+      "date": "2024-08",
+      "label": "Compute-optimal test-time scaling",
+      "key": "snell2024scaling"
+    },
+    {
+      "date": "2024-11",
+      "label": "Tulu 3 names RLVR",
+      "key": "lambert2024tulu"
+    },
+    {
+      "date": "2024-12",
+      "label": "Deliberative alignment for o-series",
+      "key": "guan2024deliberative"
+    },
+    {
+      "date": "2024-12",
+      "label": "o1 reasoning model system card",
+      "key": "openai2024o1"
+    },
+    {
+      "date": "2025-01",
+      "label": "DeepSeek-R1: reasoning via pure RL",
+      "key": "deepseekai2025deepseekr1"
+    },
+    {
+      "date": "2025-04",
+      "label": "Does RLVR expand reasoning?",
+      "key": "yue2025does"
+    },
+    {
+      "date": "2026-01",
+      "label": "Multi-teacher on-policy distillation",
+      "key": "xiaomi2026mimov2flash"
+    },
+    {
+      "date": "2026-02",
+      "label": "Asynchronous agentic RL (GLM-5)",
+      "key": "glm5team2026glm5"
+    },
+    {
+      "date": "2026-03",
+      "label": "CoT controllability evaluations",
+      "key": "chen2026reasoning"
+    }
+  ],
+  "architecture_notes": "Canonical post-training stack (2025-2026), in pipeline order. (1) Base model from pretraining (covered by llm-foundations). (2) Supervised fine-tuning (SFT) on instruction-response pairs: labeler demonstrations [@ouyang2022training], filtered synthetic data [@wang2022self], small curated sets [@zhou2023lima] or long chain-of-thought traces distilled from a reasoning teacher [@muennighoff2025s1; @guha2025openthoughts]; a short cold-start SFT stabilizes the output format before RL [@chu2025sft; @deepseekai2025deepseekr1]. (3) Preference stage, two variants: (a) RLHF, where a reward model is fit to pairwise human or AI comparisons [@stiennon2020learning; @bai2022constitutional; @lee2023rlaif] and the policy is optimized with PPO under a KL penalty to the SFT reference [@schulman2017proximal; @ouyang2022training]; (b) direct alignment, where one offline loss on preference pairs replaces the reward model and RL loop [@rafailov2023direct; @meng2024simpo]. (4) Reasoning RL (RLVR) loop: prompt -> group of responses sampled from the current policy -> reward from a programmatic verifier such as answer matching or unit tests [@lambert2024tulu], a generative reward model [@liu2025inference] or a rubric judge [@gunjal2025rubrics] -> group-normalized advantage instead of a learned critic [@shao2024deepseekmath] -> clipped policy-gradient update, token-level as in DAPO and Dr. GRPO or sequence-level as in GSPO [@yu2025dapo; @liu2025understanding; @zheng2025group] -> updated policy for the next rollouts. At scale, rollout generation runs asynchronously from training [@glm5team2026glm5], and recipes are compared by fitting compute-performance curves [@khatri2025art]. (5) Consolidation: RL-trained domain specialists are merged into one student by on-policy distillation, in which the student samples and the teacher supplies token-level targets [@agarwal2023onpolicy; @xiaomi2026mimov2flash], or by weight merging [@wortsman2022model; @wu2025unlocking]. (6) Safety layer: a written specification or constitution [@anthropic2026claude] taught through deliberative alignment [@guan2024deliberative] and safe-completion training [@yuan2025hard], external input and output classifiers [@sharma2025constitutional], and chain-of-thought monitors during training and deployment [@baker2025monitoring]. (7) Inference controls: thinking on or off with a token budget [@yang2025qwen3], a router between fast and reasoning models [@openai2025gpt5], and test-time search with voting or verifiers [@wang2022selfconsistency; @lightman2023lets; @snell2024scaling]. Design variants to show: human, AI or self-generated feedback [@yuan2024self]; outcome versus process rewards [@lightman2023lets]; with or without a reference model [@hong2024orpo].",
+  "verify_manually": [
+    "anthropic2026claude: exact page title and publication date (search snippets give 2026-01-21 for v1 and mention a later v2); the constitution's priority ordering was reported only by secondary commentary and is not used.",
+    "openai2025o3: only the search-result summary of the card was read (tool use, Preparedness Framework v2); a newer version of the card may supersede it.",
+    "taori2023alpaca: facts (LLaMA 7B, 52K demonstrations, text-davinci-003, 175 seed tasks) come from the official CRFM page as summarized by WebSearch; the page itself was not fetched.",
+    "Kimi K3 (2026): third-party summaries say RL-specialist policies are consolidated by multi-teacher on-policy distillation; the official Kimi page did not confirm this, so it is not claimed.",
+    "DeepSeek-V4 (2026, reportedly arXiv 2606.19348): the arXiv check hit HTTP 429 and its post-training details were not read; excluded (mainly architecture, llm-foundations).",
+    "Qwen3.5 technical report: no primary source found.",
+    "Venues: several 2025 preprints (e.g. DAPO, Dr. GRPO, s1, Tulu 3, RewardBench, Arena-Hard) may now have conference versions; they are listed as arXiv preprints unless arXiv metadata named a venue. JMLR 2024 for Flan-PaLM and EMNLP 2024 for ORPO are from memory and should be checked.",
+    "Citation counts: Semantic Scholar returned HTTP 429 on every attempt, so 2025-2026 works were selected on adoption signals (lab reports, reuse by other reports), not citation counts.",
+    "Coverage gap: arXiv 2026 queries on RLVR/GRPO, preference optimization and model reports were rate-limited (HTTP 429), so 2026 work on preference optimization and reward models may be under-covered.",
+    "Vicuna and Chatbot Arena have no standalone entry; they are cited only through the MT-Bench paper."
+  ]
+}

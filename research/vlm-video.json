@@ -1,0 +1,2042 @@
+{
+  "section": "vlm-video",
+  "area": "vlm",
+  "title": "Vision-language models: video, embodied and agentic",
+  "searched_on": "2026-12-29",
+  "summary_md": "This section covers vision-language models that handle time and act in the world: video-LLMs, long and streaming video, video-text data, video evaluation, efficient handling of many visual tokens, physical-world video models, vision-language-action (VLA) models and GUI agents. Five takeaways stand out. (1) Open video-LLMs converged on per-frame encoders, token reduction and explicit timestamps; recent gains come from data, long context and RL post-training [@zhang2024llavavideo; @bai2025qwen3vl; @feng2025videor1]. (2) Video benchmarks keep being solved through single-frame or language shortcuts, which pushed evaluation toward counterfactual, grouped and streaming protocols [@lei2022revealing; @fu2026videommev2]. (3) Visual tokens are highly redundant, but aggressive pruning can silently break localization [@chen2024image; @endo2024feather]. (4) VLAs moved from action tokens to VLM backbones with continuous action experts and learning from deployment, and world models are converging with them [@brohan2023rt2; @black2024pi0; @physicalintelligence2025pi06; @nvidia2026cosmos]. (5) GUI agents became native end-to-end models, yet long-horizon computer use remains far from reliable [@qin2025uitars; @yuan2026osworld].",
+  "searches": [
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:\"Video-ChatGPT\"&sortBy=relevance&max_results=5",
+      "results": 1,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:survey AND ti:video AND (ti:\"large language model\" OR ti:LLM OR ti:LLMs OR ti:multimodal)&sortBy=relevance&max_results=50",
+      "results": 8,
+      "kept": 3
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:survey AND (ti:\"vision-language-action\" OR ti:VLA OR ti:\"embodied\")&sortBy=relevance&max_results=50",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:survey AND ti:GUI AND ti:agents&sortBy=relevance&max_results=30",
+      "results": 9,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:survey AND ti:\"world models\"&sortBy=relevance&max_results=30",
+      "results": 23,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:survey AND ti:token AND (ti:compression OR ti:pruning OR ti:reduction)&sortBy=relevance&max_results=30",
+      "results": 2,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=abs:\"video large language model\"&sortBy=relevance&max_results=50",
+      "results": 50,
+      "kept": 2
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "paper/search/bulk?query=\"video\" + (\"large language model\" | \"large language models\" | LLM | LLMs | MLLM | MLLMs)&sort=citationCount:desc&year=2025-2026",
+      "results": 40,
+      "kept": 8
+    },
+    {
+      "source": "Semantic Scholar",
+      "query": "paper/search/bulk?query=\"vision-language-action\" | VLA&sort=citationCount:desc&year=2025-2026",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=abs:\"video large language models\"&sortBy=submittedDate&sortOrder=descending&max_results=50",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:\"long video\" AND (ti:LLM OR ti:language OR ti:multimodal OR ti:LMM)&sortBy=relevance&max_results=50",
+      "results": 50,
+      "kept": 3
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:streaming AND ti:video AND (ti:LLM OR ti:\"language model\" OR ti:understanding OR ti:VLM)&sortBy=relevance&max_results=50",
+      "results": 50,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:video AND ti:reasoning AND (ti:reinforcement OR ti:R1 OR ti:RL)&sortBy=relevance&max_results=50",
+      "results": 50,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:video AND (ti:caption OR ti:captions OR ti:captioning) AND (ti:dataset OR ti:data OR ti:scale)&sortBy=relevance&max_results=50",
+      "results": 19,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:benchmark AND ti:video AND (ti:LLM OR ti:LLMs OR ti:MLLMs OR ti:multimodal OR ti:\"language models\")&sortBy=relevance&max_results=50",
+      "results": 50,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:hallucination AND ti:video&sortBy=relevance&max_results=30",
+      "results": 30,
+      "kept": 1
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:\"temporal grounding\" AND (ti:LLM OR ti:\"language model\" OR ti:\"large language\" OR ti:MLLM)&sortBy=relevance&max_results=30",
+      "results": 30,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:token AND (ti:pruning OR ti:merging OR ti:compression OR ti:reduction OR ti:dropping) AND (ti:vision-language OR ti:multimodal OR ti:LVLM OR ti:LVLMs OR ti:MLLMs OR ti:video)&sortBy=relevance&max_results=50",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=(ti:\"world foundation model\" OR ti:\"world model\" OR ti:\"world models\") AND (ti:physical OR ti:video OR ti:embodied)&sortBy=relevance&max_results=40",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:physical AND (ti:reasoning OR ti:commonsense OR ti:understanding) AND (ti:benchmark OR ti:VLM OR ti:VLMs OR ti:video)&sortBy=relevance&max_results=40",
+      "results": 40,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:\"vision-language-action\"&sortBy=submittedDate&sortOrder=descending&max_results=50",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:GUI AND (ti:agent OR ti:agents)&sortBy=submittedDate&sortOrder=descending&max_results=50",
+      "results": 50,
+      "kept": 0
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:\"computer use\" OR ti:\"computer-use\" OR ti:OSWorld&sortBy=relevance&max_results=30",
+      "results": 30,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "search_query=ti:GR00T OR ti:\"Gemini Robotics\" OR ti:\"V-JEPA\" OR (ti:Cosmos AND ti:physical)&sortBy=submittedDate&sortOrder=descending&max_results=30",
+      "results": 30,
+      "kept": 2
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list=2305.06355,2306.05424,2306.02858,2311.10122,2311.17043,2410.02713,2406.07476,2501.13106,2403.15377,2501.12386,2412.10360,2502.13923,2409.12191,2511.21631,2408.03326,2404.16994,2311.08046,2503.21776,2504.06958,2403.05530,2204.14198,2504.15271,2412.04468,2312.07533,2311.17005,2406.16852,2408.10188,2307.16449,2404.05726,2406.11816,2406.08085,2410.17434,2409.14485,2501.00574,2503.04130,2510.09608,2504.16030,2501.03218,2501.05510,2411.03628,2505.18079,2507.07966,1906.03327,2104.00650,2307.06942,2402.19479,2406.04325,2110.07058,2405.21075,2308.09126,2407.15754,2406.04264,2305.13786,2403.00476,2105.08276,2406.16338,2409.16597,2410.02763,2410.23266,2412.14171,2501.13826,2406.08035,2411.04998,2206.03428,1705.02101,2107.09609,2312.02051,2311.18445,2406.14515,2403.06764,2210.09461,2403.15388,2410.04417,2412.04467,2410.17247,2411.15024,2501.03895,2405.17430,2503.02175,2507.20198,2412.13180",
+      "results": 81,
+      "kept": 48
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list=2501.03575,2503.15558,2404.08471,2506.09985,2402.15391,2310.06114,2501.16411,2506.09849,2509.20328,2511.00062,2212.06817,2307.15818,2310.08864,2405.12213,2406.09246,2410.24164,2504.16054,2501.09747,2503.14734,2503.20020,2510.03342,2204.01691,2303.03378,2502.19645,2303.04137,2304.13705,2306.03310,2405.05941,2403.12945,2506.01844,2405.14093,2502.09560,2502.21257,2312.08914,2401.10935,2501.12326,2509.02544,2408.00203,2504.07981,2401.13649,2404.07972,2405.14573,2404.05719,2412.04454,2410.23218,2410.05243,2310.11441,2401.01614,2401.13919,2411.04890,2508.09123,2503.21620,2306.06070,2307.13854,2604.12944,2609.10355,2611.18372,2604.23001,2609.02309,2508.10922",
+      "results": 60,
+      "kept": 32
+    },
+    {
+      "source": "arXiv API",
+      "query": "id_list=2305.06355,2306.05424,2311.10122,2410.02713,2501.13106,2403.15377,2412.10360,2502.13923,2511.21631,2503.21776,2507.07966,2307.16449,2406.16852,2408.10188,2501.00574,2406.11816,2501.03218,2510.09608,2505.18079,2403.05530,1906.03327,2104.00650,2110.07058,2307.06942,2402.19479,2504.13180,2504.16030,2405.21075,2311.17005,2308.09126,2407.15754,2406.04264,2305.13786,2403.00476,2410.02763,2406.16338,2206.03428,1705.02101,2312.02051,2501.05510,2604.05015,2604.12944,2210.09461,2403.06764,2410.04417,2412.04467,2412.13180,2311.17043,2412.04468,2503.04130,2609.10355,2501.03575,2503.15558,2506.09985,2603.14482,2402.15391,2509.20328,2501.16411,2412.14171,2212.06817,2307.15818,2310.08864,2406.09246,2410.24164,2501.09747,2504.16054,2503.14734,2503.20020,2511.14759,2303.04137,2306.03310,2611.18372,2310.11441,2401.13649,2312.08914,2401.10935,2408.00203,2412.04454,2501.12326,2509.02544,2508.09123,2504.07981,2404.07972,2606.29537,2411.04890,2312.17432,2606.02800 (final title check of all included arXiv IDs)",
+      "results": 87,
+      "kept": 87
+    },
+    {
+      "source": "Web search",
+      "query": "Cosmos-Reason2 NVIDIA physical AI reasoning vision language model 2026",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "NVIDIA Isaac GR00T N1.6 OR \"GR00T N2\" humanoid robot foundation model 2026",
+      "results": 18,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "Physical Intelligence π0.6 Recap \"learns from experience\" VLA paper",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Gemini Robotics 2026 DeepMind vision-language-action model announcement",
+      "results": 19,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "Genie 3 DeepMind world model real-time interactive environments",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "OSWorld-Verified leaderboard 2026 computer-use agent state of the art score",
+      "results": 19,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "V-JEPA 2026 Meta new video world model release",
+      "results": 17,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "Video-MME leaderboard 2026 state of the art video understanding model",
+      "results": 19,
+      "kept": 0
+    },
+    {
+      "source": "Web search",
+      "query": "\"Video-MME-v2\" benchmark video understanding paper 2026",
+      "results": 10,
+      "kept": 2
+    },
+    {
+      "source": "Web search",
+      "query": "\"OSWorld 2.0\" benchmark computer-use agents xlang 2026 paper",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web search",
+      "query": "\"Gemini Robotics 2\" whole-body intelligence robots DeepMind blog July 2026 ER 2 On-Device 2",
+      "results": 10,
+      "kept": 1
+    },
+    {
+      "source": "Web page",
+      "query": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Web page",
+      "query": "https://huggingface.co/nvidia/Cosmos-Reason2-2B",
+      "results": 0,
+      "kept": 0
+    },
+    {
+      "source": "Web page",
+      "query": "https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/",
+      "results": 0,
+      "kept": 0
+    }
+  ],
+  "counts": {
+    "screened": 991,
+    "included": 90
+  },
+  "themes": [
+    {
+      "id": "video-llm-architectures",
+      "title": "Video-LLMs: from frame adapters to native video LMMs",
+      "takeaway": "Open video-LLMs converged on per-frame encoders, token reduction and explicit timestamps, and recent gains come mostly from data, long context and RL post-training rather than bespoke temporal modules.",
+      "body_md": "The first open video-LLMs (2023) connected a pretrained visual encoder to an instruction-tuned LLM through a small learned interface and treated a video as a short stack of frames. VideoChat linked video foundation models and an LLM with a learnable neural interface and a video-centric instruction set [@li2023videochat]; Video-ChatGPT merged a video-adapted visual encoder with an LLM, released 100,000 video-instruction pairs and proposed a quantitative evaluation framework for video dialogue [@maaz2023videochatgpt]. An early survey classified such systems by the role the LLM plays (summarizer, manager, text decoder, regressor or hidden layer) rather than by how they model time [@tang2023video].\n\nTwo design questions dominated 2024. The first was how images and videos should share a representation. Video-LLaVA aligned image and video features before projection so one LLM learns from both, and reported gains over Video-ChatGPT of 5.8 to 18.6 points on MSRVTT, MSVD, TGIF and ActivityNet [@lin2023videollava]. VideoLLaMA 3 pushed this further with a \"vision-centric\" recipe: it invests in large, high-quality image-text data, adds video in later training stages and drops video tokens by inter-frame similarity [@zhang2025videollama]. The second question was the encoder. InternVideo2 scaled a dedicated video encoder to 6B parameters by combining masked video modelling, cross-modal contrastive learning and next-token prediction [@wang2024internvideo2], yet most open video-LLMs kept per-frame image encoders. (our reading) Image encoders plus token reduction won in practice because image-text data is cheaper and more diverse than video-text data.\n\nApollo turned folklore into measurements. It found \"Scaling Consistency\" (design decisions validated on smaller models and datasets transfer to larger ones) and showed that fps-based frame sampling during training is preferable to uniform sampling; Apollo-3B reached 55.1 on LongVideoBench and Apollo-7B 70.9 on MLVU [@zohar2024apollo]. Data drove the late-2024 jump more than architecture: LLaVA-Video was trained on the synthetic LLaVA-Video-178K set of detailed captions and open-ended and multiple-choice QA [@zhang2024llavavideo].\n\nFrontier open models then made time explicit. Qwen2.5-VL added dynamic-resolution processing and absolute time encoding, so videos \"up to hours\" can be processed with second-level event localization, and positioned the model as an agent that can operate computers and phones [@bai2025qwen25vl]. Qwen3-VL replaced T-RoPE with explicit textual timestamps, added interleaved-MRoPE and DeepStack multi-level ViT features, and supports a native 256K-token interleaved context in dense and mixture-of-experts variants [@bai2025qwen3vl]. (our reading) The trend runs from implicit frame order toward time as a token the LLM can read and emit, which also serves temporal grounding (see the evaluation theme).\n\nSince 2025 the frontier has moved to reasoning post-training. Video-R1 adapted rule-based RL with a temporal variant of GRPO (T-GRPO) and mixed image and video reasoning data; its 7B model reached 37.1% on VSI-Bench, above GPT-4o [@feng2025videor1]. LongVILA-R1 scaled RL to long videos with 104K reasoning-annotated QA pairs and a sequence-parallel RL system that supports up to 8,192 frames, reaching 65.1% and 71.1% on Video-MME without and with subtitles [@chen2025scaling]. Video-MME-v2 adds a caution: \"thinking\" helps mainly when textual cues such as subtitles are present and sometimes hurts in purely visual settings [@fu2026videommev2]. (our reading) Whether RL teaches temporal perception or exploits language priors is the central open question of this line.",
+      "open_problems": [
+        "Whether RL post-training improves temporal perception or mainly exploits subtitle and language priors.",
+        "No settled answer on dedicated video encoders versus per-frame image encoders plus token reduction.",
+        "Strong open models depend on undisclosed data mixtures and captions distilled from proprietary teachers, which limits reproducibility."
+      ]
+    },
+    {
+      "id": "long-streaming-video",
+      "title": "Long and streaming video: context, memory and agents",
+      "takeaway": "Hour-long and live video forced three competing strategies (extend the context, compress into memory, or search agentically), and none yet handles unbounded streams with low latency and reliable recall.",
+      "body_md": "Long video breaks the frame-stack recipe because visual tokens grow with duration. Three strategies compete.\n\n**Extend the context.** Gemini 1.5 showed that a frontier model can reason over \"hours of video and audio\" with near-perfect retrieval (>99%) up to at least 10M tokens [@geminiteam2024gemini]. In the open, LongVA demonstrated \"long context transfer\": extending the language backbone's context lets a model process 2000 frames or over 200K visual tokens without long-video training, measured with a visual needle-in-a-haystack probe (V-NIAH) [@zhang2024long]. LongVILA co-designed training and systems; its multi-modal sequence parallelism trains at 2M-token context on 256 GPUs, extends VILA from 8 to 2048 frames and reaches 99.8% on a 6,000-frame needle test [@chen2024longvila].\n\n**Compress into memory.** MovieChat keeps a dense short-term and a sparse long-term token memory inspired by the Atkinson-Shiffrin model [@song2023moviechat]. VideoChat-Flash's hierarchical clip-to-video compression reaches roughly 1/50 compression \"with almost no performance loss\" and 99.1% on a needle test over 10,000 frames [@li2024videochatflash]. LLaMA-VID shrinks each frame to two tokens [@li2023llamavid]. (our reading) Needle-in-a-haystack scores are close to saturated and test retrieval of one inserted frame, not reasoning across many events, so they should not be read as long-video understanding.\n\n**Search agentically.** Deep Video Discovery gives an LLM search tools over a multi-granular clip database and lets it plan adaptively, reaching 74.2% on LVBench (76.0% with transcripts) [@zhang2025deep]. This turns long video into retrieval plus reasoning and inherits agent costs: latency, tool errors and many model calls.\n\n**Streaming** is a distinct regime: the model must answer while frames are still arriving and sometimes decide when to speak. VideoLLM-online's LIVE framework trains language modelling on continuous streams and converts offline temporal annotations into streaming dialogue, supporting a 5-minute clip at over 10 FPS on one A100 [@chen2024videollmonline]. Dispider separates perception, decision and reaction so that a lightweight module keeps watching while an asynchronous module answers [@qian2025dispider]. StreamingVLM aligns training with inference: it keeps a compact KV cache of attention sinks, a short window of recent vision tokens and a longer window of text, fine-tunes on short overlapped chunks, and runs at up to 8 FPS on one H100 on videos averaging over two hours [@xu2025streamingvlm]. Speech gives streams free supervision: LiveCC interleaves ASR words with frames by timestamp and learns real-time commentary [@chen2025livecc]. OVO-Bench formalizes evaluation with backward tracing, real-time understanding and forward active responding, and finds a significant gap between video-LLMs and humans [@li2025ovobench].\n\n(our reading) The strategies trade off differently. Context extension preserves detail but pays quadratic attention and large KV caches; compression is cheap but lossy in ways most benchmarks barely detect; agents are flexible but slow and hard to evaluate. Our screening of 2026 arXiv submissions found many new memory designs for streaming video, which suggests the problem is still open.",
+      "open_problems": [
+        "Constant memory and latency on unbounded streams without forgetting early events.",
+        "Deciding when to respond proactively in streaming settings, and evaluating that decision.",
+        "Needle-in-a-haystack saturation hides failures of multi-event reasoning over long videos."
+      ]
+    },
+    {
+      "id": "video-language-data",
+      "title": "Video-language data: from narrations to synthetic and human-verified captions",
+      "takeaway": "Video-language supervision moved from noisy narrations and alt-text to dense model-generated captions, and the open question is now provenance: how much model skill is distilled from proprietary teachers.",
+      "body_md": "Video-text pretraining began with free, weak supervision. HowTo100M harvested 136 million clips from 1.22M narrated instructional videos covering over 23k tasks, using automatic transcripts as captions [@miech2019howto100m]. WebVid-2M added over two million web videos with weak scraped captions, trained with a joint image-video encoder that treats images as frozen snapshots of video [@bain2021frozen]. Ego4D contributed 3,670 hours of consented egocentric video from 931 camera wearers in 74 locations and 9 countries, with benchmark tasks on episodic memory, hand-object interaction and forecasting [@grauman2021ego4d]; it later seeded long-form video QA [@mangalam2023egoschema].\n\nNarrations and alt-text are often misaligned with what is on screen, so the second generation produced captions with models. InternVid used LLM-assisted multi-scale captioning to describe 234M clips from over 7 million videos with 4.1B words [@wang2023internvid]. Panda-70M ran multiple cross-modality teacher models and a learned caption selector to obtain 70M video-caption pairs from 3.8M high-resolution videos [@chen2024panda70m]. Instruction data followed the same path. Video-ChatGPT assembled 100,000 video-instruction pairs through a manual and semi-automated pipeline [@maaz2023videochatgpt]. InternVideo2 segmented videos semantically and generated video-audio-speech captions to tighten video-text alignment [@wang2024internvideo2]. LLaVA-Video, citing the difficulty of curating high-quality raw data from the web, built LLaVA-Video-178K, a synthetic set of detailed captions, open-ended QA and multiple-choice QA [@zhang2024llavavideo].\n\nTwo 2025 responses to the distillation problem stand out. LiveCC returns to speech but treats it as a stream: it interleaves ASR words and frames by timestamp, builds Live-CC-5M for pretraining and Live-WhisperX-526K for fine-tuning, and reports that its 7B model surpasses 72B models on real-time commentary quality [@chen2025livecc]. PerceptionLM argues that distilling labels from black-box models obscures scientific progress; it trains without proprietary distillation and releases 2.8M human-labeled fine-grained video QA pairs and spatio-temporally grounded captions, plus PLM-VideoBench [@cho2025perceptionlm].\n\nRobot and embodied data form a parallel track with the same scale-versus-quality tension. Open X-Embodiment pooled data from 22 robots and 21 institutions, covering 527 skills and 160,266 tasks [@openxembodiment2023open]. A 2026 survey reports that VLA training data grew from about 10,000 hours of teleoperated data for pi0 to 20,000 hours including egocentric human video for GR00T N1.7 [@kadam2026visionlanguageaction].\n\n(our reading) Three tensions remain. Synthetic captions scale but inherit teacher biases and hallucinations; ASR is cheap and time-aligned but covers only what people say; human annotation is accurate but small. Data also bounds evaluation: when training captions describe single frames, models learn static appearance, the bias that evaluation papers keep finding [@lei2022revealing].",
+      "open_problems": [
+        "Provenance and licensing of web video and of captions distilled from proprietary models.",
+        "Captions that describe motion, causality, order and duration rather than static appearance.",
+        "Scalable, verifiable annotation for hour-long and egocentric video."
+      ]
+    },
+    {
+      "id": "video-evaluation",
+      "title": "Evaluating video understanding: benchmarks, temporal reasoning and hallucination",
+      "takeaway": "Video benchmarks keep being solved through single-frame or language shortcuts, so evaluation has moved from per-question accuracy to counterfactual, grouped and streaming protocols that force models to use time.",
+      "body_md": "Evaluation keeps running into one failure mode: many \"video\" questions can be answered from one frame or from language priors. Lei et al. showed that a single-frame model with frame ensembling could beat multi-frame models on popular video-language tasks, revealing strong static appearance bias in the datasets [@lei2022revealing]. Most later benchmarks respond to that finding.\n\n**Broad suites.** MVBench converts static tasks into 20 temporal tasks \"that cannot be effectively solved with a single frame\", with answers generated from ground-truth annotations to avoid LLM-judge bias [@li2023mvbench]. Perception Test probes memory, abstraction, physics and semantics on 11.6k videos and found humans at 91.4% against 46.2% for the best model at release [@patraucean2023perception]. Video-MME became the de facto leaderboard: 900 videos (254 hours) from 11 seconds to 1 hour, 2,700 expert-annotated questions, and optional subtitles and audio [@fu2024videomme].\n\n**Length.** EgoSchema uses three-minute egocentric clips and \"temporal certificate sets\" to measure intrinsic temporal length; at release, models scored under 33% (random 20%) against about 76% for humans [@mangalam2023egoschema]. LongVideoBench poses 6,678 referring-reasoning questions on videos up to an hour [@wu2024longvideobench], and MLVU found severe degradation on longer videos across 23 MLLMs [@zhou2024mlvu].\n\n**Time itself.** TempCompass builds conflicting videos with the same static content but different speed, direction or order, and found \"notably poor temporal perception\" [@liu2024tempcompass]. On Vinoground's 1000 counterfactual short video-caption pairs, GPT-4o scored about 50% against a human baseline of about 90% [@zhang2024vinoground]. Temporal grounding, localizing a moment from a sentence, is usually measured on Charades-STA, introduced with TALL [@gao2017tall]; TimeChat bound timestamps to frame features and reported +27.5 R@1 (IoU=0.5) on Charades-STA over earlier video-LLMs [@ren2023timechat]. Streaming adds \"when\" to \"what\": OVO-Bench tests backward tracing, real-time answers and forward active responses on 644 videos [@li2025ovobench].\n\n**Hallucination.** VideoHallucer pairs basic and hallucinated questions for adversarial binary QA; most of the eleven models it tested hallucinate significantly, and scaling helps little with extrinsic factual hallucinations [@wang2024videohallucer]. A 2026 survey sorts video hallucinations into \"dynamic distortion\" and \"content fabrication\" and traces both to weak temporal representation and insufficient visual grounding [@huang2026distorted].\n\n**Saturation.** By 2026 the problem was explicit. Video-MME-v2 states that existing benchmarks are \"increasingly saturated\"; it adds a three-level hierarchy (information aggregation, temporal dynamics, multimodal reasoning) and a group-based non-linear score that gives credit only when related answers are consistent, and reports a substantial gap between Gemini-3-Pro and human experts [@fu2026videommev2].\n\n| Shortcut | Countermeasure | Example |\n|---|---|---|\n| One frame suffices | Tasks built to need multiple frames | MVBench |\n| Static content cues | Counterfactual or conflicting video pairs | TempCompass, Vinoground |\n| Lucky guesses | Grouped, consistency-based scoring | Video-MME-v2 |\n| Offline hindsight | Timestamped streaming queries | OVO-Bench |\n\n(our reading) Scores across papers remain hard to compare because frame budgets, subtitle use and prompts differ, so a reported gain often reflects the protocol as much as the model.",
+      "open_problems": [
+        "Benchmarks that cannot be solved from a single frame, subtitles or language priors.",
+        "Standardized frame budgets, subtitle use and prompts so that scores are comparable across papers.",
+        "Measuring and reducing temporal hallucination (events, order, duration), not only object hallucination."
+      ]
+    },
+    {
+      "id": "efficient-visual-tokens",
+      "title": "Efficient inference with many visual tokens",
+      "takeaway": "Visual tokens are highly redundant, so merging and pruning cut LLM compute several-fold, but early text-guided pruning can silently break localization, and coarse benchmarks overstate how safe aggressive compression is.",
+      "body_md": "(our reading) Token count grows linearly with frames, so a minute of video at a few frames per second already carries far more visual than text tokens, and most inference cost is spent before the model writes a word. Three families of fixes have emerged.\n\n**Merge or select before the LLM.** ToMe merges similar tokens inside a ViT without retraining; it doubles ViT-L throughput on images and reaches 2.2x on video with a 0.2-0.3% accuracy drop, and it merges object parts across frames [@bolya2022token]. VisionZip selects a small set of informative tokens from CLIP or SigLIP outputs, improves prefilling time 8x and lets LLaVA-NeXT 13B run faster than the 7B model while scoring better [@yang2024visionzip]. LLaMA-VID compresses each frame to a query-dependent context token and a content token so hour-long video fits in context [@li2023llamavid].\n\n**Prune inside the LLM.** FastV observed that attention over visual tokens is \"of extreme inefficiency\" in deep layers and pruned them after layer 2, reporting a 45% FLOPs reduction for LLaVA-1.5-13B without sacrificing performance on image and video tasks [@chen2024image]. SparseVLM uses relevant text tokens to rate visual tokens, adapts the pruning ratio per layer and recycles pruned tokens; on LLaVA it reports 54% fewer FLOPs and 37% lower CUDA latency at 97% of the original accuracy [@zhang2024sparsevlm].\n\n**Design for compression.** NVILA's \"scale-then-compress\" first raises spatial and temporal resolution and then compresses tokens, cutting training cost 1.9-5.1x and prefilling latency 1.6-2.2x while matching leading VLMs [@liu2024nvila]. STORM places a Mamba-based temporal encoder between the image encoder and the LLM so that later temporal and spatial pooling keeps inter-frame dynamics, reducing computation up to 8x and decoding latency 2.4-2.9x [@jiang2025storm]. VideoChat-Flash's hierarchical compression reaches about 1/50 for long videos [@li2024videochatflash].\n\n**The caveat is evaluation.** Feather the Throttle found that early in-LLM pruning removes most tokens near the top of the image, which breaks localization, yet \"strong performance persists\" on many vision-centric benchmarks; its fix, FEATHER, improves localization more than 5x at similar savings [@endo2024feather]. (our reading) Training-free pruning results should be checked on grounding, OCR and temporal-order tasks, not only on multiple-choice QA, which tolerates aggressive compression.\n\nBy 2026 this is one of the most crowded subfields. A survey organizes inference-efficiency methods for video LLMs by pipeline stage (frame sampling, modality encoding, connector-level token reduction, prefilling and decoding) and separates controlled comparisons under shared host models from heterogeneous cross-paper evidence [@steunou2026why]. Streaming adds its own lever: StreamingVLM keeps latency flat on hours-long streams with a compact KV cache of attention sinks and short visual windows [@xu2025streamingvlm].\n\n| Where it acts | Example | Reported effect |\n|---|---|---|\n| Inside the vision encoder | ToMe | 2.2x ViT-L throughput on video, 0.2-0.3% drop |\n| Between encoder and LLM | VisionZip | 8x faster prefilling |\n| Inside the LLM | FastV | 45% fewer FLOPs on LLaVA-1.5-13B |\n| Architecture | NVILA | 1.6-2.2x lower prefilling latency |",
+      "open_problems": [
+        "Pruning that preserves localization, OCR and temporal order, not only multiple-choice accuracy.",
+        "Standardized accuracy-cost reporting under shared host models, frame budgets and hardware.",
+        "Query-agnostic compression for multi-turn and streaming use, where the question is not known in advance."
+      ]
+    },
+    {
+      "id": "physical-world-models",
+      "title": "Physical-world video models and physical reasoning",
+      "takeaway": "Video foundation models split into generators that simulate the world and latent predictors that support planning, are converging with VLMs and VLAs, and VLMs post-trained for physics still trail humans on physical and spatial reasoning.",
+      "body_md": "A second family of video models aims to predict the world rather than describe it, as a substrate for physical AI.\n\n**Generative world models.** Genie learned an action-controllable world model from unlabeled internet video with a spatiotemporal tokenizer, an autoregressive dynamics model and a latent action model at 11B parameters [@bruce2024genie]. Genie 3 generates navigable worlds in real time at 720p that stay consistent for a few minutes, with visual memory reaching back about a minute and text-promptable world events [@googledeepmind2025genie]. NVIDIA's Cosmos platform packages a video curation pipeline, video tokenizers and pre-trained world foundation models that developers post-train into customized world models, released with open weights [@nvidia2025cosmos]. Wiedemer et al. argue that generative video models are on an LLM-like path: Veo 3 zero-shot segments objects, detects edges, edits images, infers physical properties and affordances, and solves simple mazes [@wiedemer2025video].\n\n**Latent predictive models.** V-JEPA 2 predicts in representation space instead of pixels. Pre-trained on over 1 million hours of internet video, it reaches 77.3 top-1 on Something-Something v2 and 39.7 recall@5 on Epic-Kitchens-100 anticipation; aligned with an LLM it reports 84.0 on PerceptionTest and 76.9 on TempCompass at 8B; and an action-conditioned variant trained on under 62 hours of robot video plans pick-and-place zero-shot on Franka arms [@assran2025vjepa]. V-JEPA 2.1 adds a dense predictive loss and deep self-supervision and reports a 20-point gain in real-robot grasping success over V-JEPA 2-AC [@murlabadia2026vjepa]. (our reading) The JEPA line bets that planning needs predictable abstractions rather than pixels; the generative line bets that pixel prediction at scale yields both simulation and understanding. Evidence for either is still task-specific.\n\n**Convergence.** Cosmos 3 (2026) folds vision-language understanding, video generation, world simulation and world-action modelling into one omnimodal mixture-of-transformers model that processes and generates language, image, video, audio and action sequences [@nvidia2026cosmos].\n\n**Physical reasoning VLMs.** Cosmos-Reason1 defines ontologies for physical common sense (space, time, physics) and embodied reasoning and trains 7B and 56B models with physical-AI supervised fine-tuning followed by RL [@nvidia2025cosmosreason1]. Cosmos-Reason2, released in December 2025 in 2B and 8B sizes, is post-trained from Qwen3-VL, adds timestamp precision and 2D/3D point and box outputs, and supports up to 256K tokens of context [@nvidia2025cosmosreason2]. Gemini Robotics-ER plays a similar role on Gemini 2.0, adding pointing, trajectory and grasp prediction and 3D boxes [@geminiroboticsteam2025gemini].\n\n**Benchmarks show the gap.** PhysBench tested 75 VLMs on 10,002 video-image-text items and found them strong at common sense but weak at physical understanding, which the authors attribute to missing physical knowledge and priors in training data [@chow2025physbench]. VSI-Bench's 5,000+ spatial questions show competitive but subhuman visual-spatial intelligence; chain-of-thought, self-consistency and tree-of-thoughts did not help, while generating explicit cognitive maps improved spatial-distance answers [@yang2024thinking].\n\n(our reading) Two links remain weak: generated video is still judged mainly by visual quality rather than physical correctness, and reasoning VLMs are scored on multiple-choice proxies rather than on whether their plans succeed on robots.",
+      "open_problems": [
+        "Measuring the physical correctness of generated video, not only its visual quality.",
+        "Showing that world-model predictions and reasoning traces improve real robot success, not only proxy benchmarks.",
+        "Choosing between pixel-space generation and latent prediction as the basis for planning."
+      ]
+    },
+    {
+      "id": "vision-language-action",
+      "title": "Vision-language-action models",
+      "takeaway": "VLAs went from discretized action tokens on co-fine-tuned VLMs to VLM backbones with continuous action experts, and 2025-2026 progress comes from data mixtures, hierarchical reasoning and learning from deployment, while evaluation lags.",
+      "body_md": "Vision-language-action (VLA) models reuse web-pretrained VLMs as robot policies. RT-1 established that a high-capacity transformer trained on large, diverse real-robot data scales with data, model size and diversity [@brohan2022rt1]. RT-2 named the category: it co-fine-tuned VLMs on robot trajectories and web vision-language tasks with actions written as text tokens, and over 6k evaluation trials showed generalization to novel objects and commands and simple reasoning, such as choosing a rock as an improvised hammer [@brohan2023rt2]. Open X-Embodiment pooled data from 22 robots and showed positive transfer across platforms with RT-X [@openxembodiment2023open]. OpenVLA opened the recipe: a 7B model on Llama 2 with fused DINOv2 and SigLIP features, trained on 970k demonstrations, beat the 55B RT-2-X by 16.5 points across 29 tasks and could be fine-tuned with LoRA on consumer GPUs [@kim2024openvla].\n\n**The action head is the main design fork.** Discrete tokens are simple but struggle with high-frequency dexterous control. FAST compresses action chunks with a discrete cosine transform so autoregressive VLAs can learn such tasks, matching diffusion VLAs while training up to 5x faster [@pertsch2025fast]. Continuous heads descend from Diffusion Policy, which models actions as a conditional denoising process and improved on prior methods by 46.9% on average across 12 tasks [@chi2023diffusion]. pi0 attaches a flow-matching action expert to a pre-trained VLM and trains across single-arm, dual-arm and mobile platforms on tasks such as laundry folding and box assembly [@black2024pi0]. GR00T N1 uses a dual-system design, a VLM \"System 2\" and a diffusion-transformer \"System 1\" trained end-to-end, with real-robot, human-video and synthetic data for humanoids [@nvidia2025gr00t].\n\n**Generalization and reasoning.** pi0.5 co-trains on heterogeneous data (multiple robots, web data, high-level subtask prediction) and performs long-horizon tasks such as cleaning kitchens in entirely new homes [@physicalintelligence2025pi05]. Gemini Robotics builds a VLA on Gemini 2.0 together with an embodied-reasoning model (Gemini Robotics-ER), and adapts to new short-horizon tasks from as few as 100 demonstrations and to new embodiments [@geminiroboticsteam2025gemini]. Gemini Robotics 2 (July 2026) extends the family (a VLA, an embodied-reasoning model and an on-device VLA) to whole-body humanoid control [@googledeepmind2026gemini]. Cosmos 3 goes further toward one model, unifying world simulation and world-action modelling with VLM functions [@nvidia2026cosmos].\n\n**Learning from deployment.** pi*0.6's RECAP method conditions the policy on advantages so it can learn from demonstrations, on-policy rollouts and teleoperated corrections; on some of the hardest tasks it more than doubles throughput and roughly halves the failure rate [@physicalintelligence2025pi06].\n\n**Evaluation is the weak point.** LIBERO's four suites of 130 tasks became the standard simulation test [@liu2023libero]. A 2026 survey of 89 works reports evidence that some VLAs with near-perfect benchmark scores fail after small scene changes; it also finds model sizes splitting into a 3-7B group and a sub-1B group that runs on consumer GPUs, and generalist VLAs emerging that handle both manipulation and navigation [@kadam2026visionlanguageaction].\n\n(our reading) The live debate is less discrete versus continuous than how much reasoning to place in the slow VLM versus the fast action expert, and how to evaluate policies outside saturated simulators.",
+      "open_problems": [
+        "Evaluation beyond saturated simulators that captures robustness to small scene changes and real-world variation.",
+        "Splitting reasoning between a slow VLM and a fast action expert without losing web knowledge.",
+        "Safe, sample-efficient learning from real deployment and human corrections."
+      ]
+    },
+    {
+      "id": "gui-agents",
+      "title": "GUI and screen agents",
+      "takeaway": "Screen agents moved from prompting general LMMs with marked screenshots to native end-to-end VLMs trained on grounding and action traces with RL, and long-horizon reliability, not click accuracy, is now the bottleneck.",
+      "body_md": "GUI agents apply VLMs to screens: observe a screenshot, ground an instruction to an element, act with mouse and keyboard, and repeat. (Text-only web agents belong to the agents section.)\n\n**Prompted pipelines.** Set-of-Mark overlays numbered regions from segmentation models on an image so that GPT-4V can refer to them, which lifted zero-shot visual grounding [@yang2023setofmark]. OmniParser parses screenshots into interactable regions with a detection model and an icon-caption model; it improved GPT-4V on ScreenSpot and let screenshot-only agents beat baselines that also used HTML on Mind2Web and AITW [@lu2024omniparser].\n\n**Grounding-centric VLMs.** CogAgent, an 18B VLM with low- and high-resolution encoders that accept 1120x1120 input, outperformed HTML-based LLM agents on Mind2Web and AITW using screenshots only [@hong2023cogagent]. SeeClick identified GUI grounding as the key bottleneck, pre-trained on automatically curated grounding data and released ScreenSpot; it found that grounding gains track downstream agent success [@cheng2024seeclick]. Aguvis standardized cross-platform actions with a pure-vision, two-stage recipe (grounding, then planning and reasoning) and described itself as the first fully autonomous vision-only GUI agent without closed-source models [@xu2024aguvis].\n\n**Native agents and RL.** UI-TARS trains one model end-to-end on screenshots with enhanced perception, a unified action space, \"System-2\" reasoning and iterative training on reflective online traces; it reported 24.6 on OSWorld (50 steps) against 22.0 for Claude, and 46.6 on AndroidWorld against 34.5 for GPT-4o [@qin2025uitars]. UI-TARS-2 adds a data flywheel and stabilized multi-turn RL in a hybrid GUI, file-system and terminal sandbox, reaching 47.5 on OSWorld and 73.3 on AndroidWorld [@wang2025uitars2]. OpenCUA opened the stack with the AgentNet dataset (3 operating systems, 200+ applications and websites) and reflective chain-of-thought, reporting 45.0% on OSWorld-Verified for its 72B model [@wang2025opencua]. General VLMs now ship agent skills too: Qwen2.5-VL is positioned to operate computers and mobile devices [@bai2025qwen25vl].\n\n**Benchmarks track the frontier.** VisualWebArena exposed the limits of text-only agents on visually grounded web tasks, and gaps in multimodal ones [@koh2024visualwebarena]. OSWorld runs 369 tasks in real operating systems with execution-based checks; at release humans solved over 72.36% and the best model 12.24% [@xie2024osworld]. ScreenSpot-Pro targets high-resolution professional software across 23 applications, where the best grounding model scored 18.9% and a cascaded visual search reached 48.1% [@li2025screenspotpro]. OSWorld 2.0 (June 2026) shifts to 108 long-horizon workflows that take people a median of about 1.6 hours; the best agent completed only 20.6%, failing on constraint tracking, information that arrives mid-task and skipped verification rather than on basic GUI control [@yuan2026osworld].\n\n(our reading) The arc mirrors VLAs: modular prompting gave way to native models trained with RL, and the hard problems moved from perception (grounding) to long-horizon state tracking, recovery and safety. A survey lays out the common components (perception, planning, action, memory) and open challenges [@wang2024gui].",
+      "open_problems": [
+        "Long-horizon workflows: tracking constraints and hidden state over hundreds of actions.",
+        "Safety, permissions and verification for agents that act on real accounts and files.",
+        "Reproducible online evaluation as applications and websites change."
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "key": "li2023videochat",
+      "title": "VideoChat: Chat-Centric Video Understanding",
+      "authors": "KunChang Li, Yinan He, Yi Wang et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2305.06355",
+      "url": "https://arxiv.org/abs/2305.06355",
+      "type": "model",
+      "themes": [
+        "video-llm-architectures"
+      ],
+      "contribution": "Early chat-centric video understanding system that connects video foundation models to an LLM through a learnable interface and a video-centric instruction set.",
+      "milestone": false
+    },
+    {
+      "key": "maaz2023videochatgpt",
+      "title": "Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models",
+      "authors": "Muhammad Maaz, Hanoona Rasheed, Salman Khan et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "ACL 2024",
+      "arxiv": "2306.05424",
+      "url": "https://arxiv.org/abs/2306.05424",
+      "type": "model",
+      "themes": [
+        "video-llm-architectures"
+      ],
+      "contribution": "Paired a video-adapted visual encoder with an LLM and released 100,000 video-instruction pairs plus a quantitative evaluation framework for video dialogue.",
+      "milestone": true
+    },
+    {
+      "key": "lin2023videollava",
+      "title": "Video-LLaVA: Learning United Visual Representation by Alignment Before Projection",
+      "authors": "Bin Lin, Yang Ye, Bin Zhu et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "EMNLP 2024",
+      "arxiv": "2311.10122",
+      "url": "https://arxiv.org/abs/2311.10122",
+      "type": "model",
+      "themes": [
+        "video-llm-architectures"
+      ],
+      "contribution": "Aligned image and video features before projection so one LLM learns jointly from both, a template many later video-LLMs followed.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2024llavavideo",
+      "title": "LLaVA-Video: Video Instruction Tuning With Synthetic Data",
+      "authors": "Yuanhan Zhang, Jinming Wu, Wei Li et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2410.02713",
+      "url": "https://arxiv.org/abs/2410.02713",
+      "type": "model",
+      "themes": [
+        "video-llm-architectures",
+        "video-language-data"
+      ],
+      "contribution": "Showed that a synthetic video instruction set (LLaVA-Video-178K) of detailed captions and QA can train a strong open video LMM.",
+      "milestone": true
+    },
+    {
+      "key": "zhang2025videollama",
+      "title": "VideoLLaMA 3: Frontier Multimodal Foundation Models for Image and Video Understanding",
+      "authors": "Boqiang Zhang, Kehan Li, Zesen Cheng et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2501.13106",
+      "url": "https://arxiv.org/abs/2501.13106",
+      "type": "model",
+      "themes": [
+        "video-llm-architectures"
+      ],
+      "contribution": "Vision-centric recipe that builds video understanding on large high-quality image-text data and reduces video tokens by inter-frame similarity.",
+      "milestone": false
+    },
+    {
+      "key": "wang2024internvideo2",
+      "title": "InternVideo2: Scaling Foundation Models for Multimodal Video Understanding",
+      "authors": "Yi Wang, Kunchang Li, Xinhao Li et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "ECCV 2024",
+      "arxiv": "2403.15377",
+      "url": "https://arxiv.org/abs/2403.15377",
+      "type": "model",
+      "themes": [
+        "video-llm-architectures"
+      ],
+      "contribution": "Scaled a dedicated video encoder to 6B parameters by unifying masked video modelling, cross-modal contrastive learning and next-token prediction.",
+      "milestone": false
+    },
+    {
+      "key": "zohar2024apollo",
+      "title": "Apollo: An Exploration of Video Understanding in Large Multimodal Models",
+      "authors": "Orr Zohar, Xiaohan Wang, Yann Dubois et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2412.10360",
+      "url": "https://arxiv.org/abs/2412.10360",
+      "type": "method",
+      "themes": [
+        "video-llm-architectures"
+      ],
+      "contribution": "Systematic study of video-LMM design that found Scaling Consistency and showed fps-based sampling beats uniform frame sampling.",
+      "milestone": false
+    },
+    {
+      "key": "bai2025qwen25vl",
+      "title": "Qwen2.5-VL Technical Report",
+      "authors": "Shuai Bai, Keqin Chen, Xuejing Liu et al.",
+      "year": 2025,
+      "month": 2,
+      "venue": "Technical report",
+      "arxiv": "2502.13923",
+      "url": "https://arxiv.org/abs/2502.13923",
+      "type": "model",
+      "themes": [
+        "video-llm-architectures",
+        "gui-agents"
+      ],
+      "contribution": "Frontier open VLM with dynamic resolution and absolute time encoding for hour-long video with second-level localization and agentic computer use.",
+      "milestone": true
+    },
+    {
+      "key": "bai2025qwen3vl",
+      "title": "Qwen3-VL Technical Report",
+      "authors": "Shuai Bai, Yuxuan Cai, Ruizhe Chen et al.",
+      "year": 2025,
+      "month": 11,
+      "venue": "Technical report",
+      "arxiv": "2511.21631",
+      "url": "https://arxiv.org/abs/2511.21631",
+      "type": "model",
+      "themes": [
+        "video-llm-architectures",
+        "long-streaming-video"
+      ],
+      "contribution": "Added interleaved-MRoPE, DeepStack and explicit textual timestamps with a native 256K-token interleaved context for long video.",
+      "milestone": false
+    },
+    {
+      "key": "feng2025videor1",
+      "title": "Video-R1: Reinforcing Video Reasoning in MLLMs",
+      "authors": "Kaituo Feng, Kaixiong Gong, Bohao Li et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2503.21776",
+      "url": "https://arxiv.org/abs/2503.21776",
+      "type": "method",
+      "themes": [
+        "video-llm-architectures"
+      ],
+      "contribution": "First systematic R1-style RL recipe for video reasoning, introducing temporal GRPO (T-GRPO) and mixed image-video reasoning data.",
+      "milestone": false
+    },
+    {
+      "key": "chen2025scaling",
+      "title": "Scaling RL to Long Videos",
+      "authors": "Yukang Chen, Wei Huang, Baifeng Shi et al.",
+      "year": 2025,
+      "month": 7,
+      "venue": "arXiv preprint",
+      "arxiv": "2507.07966",
+      "url": "https://arxiv.org/abs/2507.07966",
+      "type": "system",
+      "themes": [
+        "video-llm-architectures",
+        "long-streaming-video"
+      ],
+      "contribution": "Full-stack RL for long-video reasoning (LongVILA-R1) with a 104K-sample dataset and sequence-parallel rollouts up to 8,192 frames.",
+      "milestone": false
+    },
+    {
+      "key": "tang2023video",
+      "title": "Video Understanding with Large Language Models: A Survey",
+      "authors": "Yolo Y. Tang, Jing Bi, Siting Xu et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2312.17432",
+      "url": "https://arxiv.org/abs/2312.17432",
+      "type": "survey",
+      "themes": [
+        "video-llm-architectures",
+        "video-evaluation"
+      ],
+      "contribution": "Early survey that organized video-LLMs by the role of the LLM and catalogued tasks, datasets and benchmarks.",
+      "milestone": false
+    },
+    {
+      "key": "song2023moviechat",
+      "title": "MovieChat: From Dense Token to Sparse Memory for Long Video Understanding",
+      "authors": "Enxin Song, Wenhao Chai, Guanhong Wang et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "CVPR 2024",
+      "arxiv": "2307.16449",
+      "url": "https://arxiv.org/abs/2307.16449",
+      "type": "model",
+      "themes": [
+        "long-streaming-video"
+      ],
+      "contribution": "Memory mechanism with dense short-term and sparse long-term token memories for long video, with the MovieChat-1K benchmark.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2024long",
+      "title": "Long Context Transfer from Language to Vision",
+      "authors": "Peiyuan Zhang, Kaichen Zhang, Bo Li et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2406.16852",
+      "url": "https://arxiv.org/abs/2406.16852",
+      "type": "method",
+      "themes": [
+        "long-streaming-video"
+      ],
+      "contribution": "Showed long context transfer: extending the LLM context lets an LMM process 2000 frames without long-video training, and introduced V-NIAH.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024longvila",
+      "title": "LongVILA: Scaling Long-Context Visual Language Models for Long Videos",
+      "authors": "Yukang Chen, Fuzhao Xue, Dacheng Li et al.",
+      "year": 2024,
+      "month": 8,
+      "venue": "ICLR 2025",
+      "arxiv": "2408.10188",
+      "url": "https://arxiv.org/abs/2408.10188",
+      "type": "system",
+      "themes": [
+        "long-streaming-video"
+      ],
+      "contribution": "Co-designed long-context training and multi-modal sequence parallelism to extend a VLM from 8 to 2048 frames with 2M-token training.",
+      "milestone": false
+    },
+    {
+      "key": "li2024videochatflash",
+      "title": "VideoChat-Flash: Hierarchical Compression for Long-Context Video Modeling",
+      "authors": "Xinhao Li, Yi Wang, Jiashuo Yu et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2501.00574",
+      "url": "https://arxiv.org/abs/2501.00574",
+      "type": "model",
+      "themes": [
+        "long-streaming-video",
+        "efficient-visual-tokens"
+      ],
+      "contribution": "Hierarchical clip-to-video token compression (about 1/50) with short-to-long training and a multi-hop needle benchmark.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024videollmonline",
+      "title": "VideoLLM-online: Online Video Large Language Model for Streaming Video",
+      "authors": "Joya Chen, Zhaoyang Lv, Shiwei Wu et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "CVPR 2024",
+      "arxiv": "2406.11816",
+      "url": "https://arxiv.org/abs/2406.11816",
+      "type": "method",
+      "themes": [
+        "long-streaming-video"
+      ],
+      "contribution": "LIVE framework for streaming dialogue: language modelling on continuous video, streaming data conversion and fast inference.",
+      "milestone": false
+    },
+    {
+      "key": "qian2025dispider",
+      "title": "Dispider: Enabling Video LLMs with Active Real-Time Interaction via Disentangled Perception, Decision, and Reaction",
+      "authors": "Rui Qian, Shuangrui Ding, Xiaoyi Dong et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "CVPR 2025",
+      "arxiv": "2501.03218",
+      "url": "https://arxiv.org/abs/2501.03218",
+      "type": "system",
+      "themes": [
+        "long-streaming-video"
+      ],
+      "contribution": "Disentangles perception, decision and reaction so a streaming video-LLM can respond proactively while it keeps watching.",
+      "milestone": false
+    },
+    {
+      "key": "xu2025streamingvlm",
+      "title": "StreamingVLM: Real-Time Understanding for Infinite Video Streams",
+      "authors": "Ruyi Xu, Guangxuan Xiao, Yukang Chen et al.",
+      "year": 2025,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2510.09608",
+      "url": "https://arxiv.org/abs/2510.09608",
+      "type": "model",
+      "themes": [
+        "long-streaming-video",
+        "efficient-visual-tokens"
+      ],
+      "contribution": "Aligns training with streaming inference via a compact KV cache (attention sinks plus recent windows) for real-time understanding of hours-long streams.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2025deep",
+      "title": "Deep Video Discovery: Agentic Search with Tool Use for Long-form Video Understanding",
+      "authors": "Xiaoyi Zhang, Zhaoyang Jia, Zongyu Guo et al.",
+      "year": 2025,
+      "month": 5,
+      "venue": "arXiv preprint",
+      "arxiv": "2505.18079",
+      "url": "https://arxiv.org/abs/2505.18079",
+      "type": "system",
+      "themes": [
+        "long-streaming-video"
+      ],
+      "contribution": "Agentic long-video QA in which an LLM plans and calls search tools over a multi-granular clip database.",
+      "milestone": false
+    },
+    {
+      "key": "geminiteam2024gemini",
+      "title": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+      "authors": "Gemini Team, Petko Georgiev, Ving Ian Lei et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "Technical report",
+      "arxiv": "2403.05530",
+      "url": "https://arxiv.org/abs/2403.05530",
+      "type": "model",
+      "themes": [
+        "long-streaming-video"
+      ],
+      "contribution": "Showed a frontier multimodal model can recall and reason over millions of tokens, including hours of video, with near-perfect retrieval.",
+      "milestone": true
+    },
+    {
+      "key": "miech2019howto100m",
+      "title": "HowTo100M: Learning a Text-Video Embedding by Watching Hundred Million Narrated Video Clips",
+      "authors": "Antoine Miech, Dimitri Zhukov, Jean-Baptiste Alayrac et al.",
+      "year": 2019,
+      "month": 6,
+      "venue": "ICCV 2019",
+      "arxiv": "1906.03327",
+      "url": "https://arxiv.org/abs/1906.03327",
+      "type": "dataset",
+      "themes": [
+        "video-language-data"
+      ],
+      "contribution": "136M clips from narrated instructional videos with ASR transcripts as free supervision, the first web-scale video-text corpus.",
+      "milestone": true
+    },
+    {
+      "key": "bain2021frozen",
+      "title": "Frozen in Time: A Joint Video and Image Encoder for End-to-End Retrieval",
+      "authors": "Max Bain, Arsha Nagrani, Gül Varol et al.",
+      "year": 2021,
+      "month": 4,
+      "venue": "ICCV 2021",
+      "arxiv": "2104.00650",
+      "url": "https://arxiv.org/abs/2104.00650",
+      "type": "dataset",
+      "themes": [
+        "video-language-data"
+      ],
+      "contribution": "Joint image-video encoder with curriculum training and the WebVid-2M dataset of weakly captioned web videos.",
+      "milestone": false
+    },
+    {
+      "key": "grauman2021ego4d",
+      "title": "Ego4D: Around the World in 3,000 Hours of Egocentric Video",
+      "authors": "Kristen Grauman, Andrew Westbury, Eugene Byrne et al.",
+      "year": 2021,
+      "month": 10,
+      "venue": "CVPR 2022",
+      "arxiv": "2110.07058",
+      "url": "https://arxiv.org/abs/2110.07058",
+      "type": "dataset",
+      "themes": [
+        "video-language-data",
+        "video-evaluation"
+      ],
+      "contribution": "3,670 hours of consented egocentric video with benchmarks for episodic memory, hand-object interaction and forecasting.",
+      "milestone": false
+    },
+    {
+      "key": "wang2023internvid",
+      "title": "InternVid: A Large-scale Video-Text Dataset for Multimodal Understanding and Generation",
+      "authors": "Yi Wang, Yinan He, Yizhuo Li et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "ICLR 2024",
+      "arxiv": "2307.06942",
+      "url": "https://arxiv.org/abs/2307.06942",
+      "type": "dataset",
+      "themes": [
+        "video-language-data"
+      ],
+      "contribution": "LLM-assisted multi-scale captioning of 234M clips (4.1B words) and the ViCLIP video-text model.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024panda70m",
+      "title": "Panda-70M: Captioning 70M Videos with Multiple Cross-Modality Teachers",
+      "authors": "Tsai-Shien Chen, Aliaksandr Siarohin, Willi Menapace et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "CVPR 2024",
+      "arxiv": "2402.19479",
+      "url": "https://arxiv.org/abs/2402.19479",
+      "type": "dataset",
+      "themes": [
+        "video-language-data"
+      ],
+      "contribution": "70M video-caption pairs produced by multiple cross-modality teacher captioners and a learned caption selector.",
+      "milestone": false
+    },
+    {
+      "key": "cho2025perceptionlm",
+      "title": "PerceptionLM: Open-Access Data and Models for Detailed Visual Understanding",
+      "authors": "Jang Hyun Cho, Andrea Madotto, Effrosyni Mavroudi et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2504.13180",
+      "url": "https://arxiv.org/abs/2504.13180",
+      "type": "dataset",
+      "themes": [
+        "video-language-data",
+        "video-evaluation"
+      ],
+      "contribution": "Fully open perception LM trained without proprietary distillation, releasing 2.8M human-labeled video QA and grounded captions plus PLM-VideoBench.",
+      "milestone": false
+    },
+    {
+      "key": "chen2025livecc",
+      "title": "LiveCC: Learning Video LLM with Streaming Speech Transcription at Scale",
+      "authors": "Joya Chen, Ziyun Zeng, Yiqi Lin et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "CVPR 2025",
+      "arxiv": "2504.16030",
+      "url": "https://arxiv.org/abs/2504.16030",
+      "type": "method",
+      "themes": [
+        "video-language-data",
+        "long-streaming-video"
+      ],
+      "contribution": "Streaming pretraining that interleaves ASR words and frames by timestamp, with Live-CC-5M data and real-time commentary evaluation.",
+      "milestone": false
+    },
+    {
+      "key": "fu2024videomme",
+      "title": "Video-MME: The First-Ever Comprehensive Evaluation Benchmark of Multi-modal LLMs in Video Analysis",
+      "authors": "Chaoyou Fu, Yuhan Dai, Yongdong Luo et al.",
+      "year": 2024,
+      "month": 5,
+      "venue": "CVPR 2025",
+      "arxiv": "2405.21075",
+      "url": "https://arxiv.org/abs/2405.21075",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation"
+      ],
+      "contribution": "Expert-annotated benchmark of 900 videos (11 s to 1 h) with subtitles and audio that became the default video-LLM leaderboard.",
+      "milestone": true
+    },
+    {
+      "key": "li2023mvbench",
+      "title": "MVBench: A Comprehensive Multi-modal Video Understanding Benchmark",
+      "authors": "Kunchang Li, Yali Wang, Yinan He et al.",
+      "year": 2023,
+      "month": 11,
+      "venue": "CVPR 2024",
+      "arxiv": "2311.17005",
+      "url": "https://arxiv.org/abs/2311.17005",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation"
+      ],
+      "contribution": "Twenty temporal tasks built by converting static tasks into dynamic ones, released with the VideoChat2 baseline.",
+      "milestone": false
+    },
+    {
+      "key": "mangalam2023egoschema",
+      "title": "EgoSchema: A Diagnostic Benchmark for Very Long-form Video Language Understanding",
+      "authors": "Karttikeya Mangalam, Raiymbek Akshulakov, Jitendra Malik",
+      "year": 2023,
+      "month": 8,
+      "venue": "NeurIPS 2023 (Datasets and Benchmarks)",
+      "arxiv": "2308.09126",
+      "url": "https://arxiv.org/abs/2308.09126",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation",
+        "video-language-data"
+      ],
+      "contribution": "Long-form egocentric QA on three-minute clips with temporal certificate sets to measure intrinsic temporal difficulty.",
+      "milestone": false
+    },
+    {
+      "key": "wu2024longvideobench",
+      "title": "LongVideoBench: A Benchmark for Long-context Interleaved Video-Language Understanding",
+      "authors": "Haoning Wu, Dongxu Li, Bei Chen et al.",
+      "year": 2024,
+      "month": 7,
+      "venue": "NeurIPS 2024 (Datasets and Benchmarks)",
+      "arxiv": "2407.15754",
+      "url": "https://arxiv.org/abs/2407.15754",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation",
+        "long-streaming-video"
+      ],
+      "contribution": "Hour-long interleaved video-subtitle benchmark with referring-reasoning questions that rewards using more frames.",
+      "milestone": false
+    },
+    {
+      "key": "zhou2024mlvu",
+      "title": "MLVU: Benchmarking Multi-task Long Video Understanding",
+      "authors": "Junjie Zhou, Yan Shu, Bo Zhao et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "CVPR 2025",
+      "arxiv": "2406.04264",
+      "url": "https://arxiv.org/abs/2406.04264",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation",
+        "long-streaming-video"
+      ],
+      "contribution": "Multi-genre, multi-task long-video benchmark showing sharp degradation as video length grows.",
+      "milestone": false
+    },
+    {
+      "key": "patraucean2023perception",
+      "title": "Perception Test: A Diagnostic Benchmark for Multimodal Video Models",
+      "authors": "Viorica Pătrăucean, Lucas Smaira, Ankush Gupta et al.",
+      "year": 2023,
+      "month": 5,
+      "venue": "NeurIPS 2023 (Datasets and Benchmarks)",
+      "arxiv": "2305.13786",
+      "url": "https://arxiv.org/abs/2305.13786",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation"
+      ],
+      "contribution": "Skill-based diagnostic video benchmark across memory, abstraction, physics and semantics with dense multimodal annotations.",
+      "milestone": false
+    },
+    {
+      "key": "liu2024tempcompass",
+      "title": "TempCompass: Do Video LLMs Really Understand Videos?",
+      "authors": "Yuanxin Liu, Shicheng Li, Yi Liu et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "Findings of ACL 2024",
+      "arxiv": "2403.00476",
+      "url": "https://arxiv.org/abs/2403.00476",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation"
+      ],
+      "contribution": "Temporal-perception benchmark using conflicting videos that differ only in speed, direction or order to defeat single-frame shortcuts.",
+      "milestone": false
+    },
+    {
+      "key": "zhang2024vinoground",
+      "title": "Vinoground: Scrutinizing LMMs over Dense Temporal Reasoning with Short Videos",
+      "authors": "Jianrui Zhang, Mu Cai, Yong Jae Lee",
+      "year": 2024,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2410.02763",
+      "url": "https://arxiv.org/abs/2410.02763",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation"
+      ],
+      "contribution": "Temporal counterfactual benchmark of 1000 short video-caption pairs on which GPT-4o scored about 50% against about 90% for humans.",
+      "milestone": false
+    },
+    {
+      "key": "wang2024videohallucer",
+      "title": "VideoHallucer: Evaluating Intrinsic and Extrinsic Hallucinations in Large Video-Language Models",
+      "authors": "Yuxuan Wang, Yueqian Wang, Dongyan Zhao et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2406.16338",
+      "url": "https://arxiv.org/abs/2406.16338",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation"
+      ],
+      "contribution": "First broad video hallucination benchmark, using adversarial paired questions over intrinsic and extrinsic hallucination types.",
+      "milestone": false
+    },
+    {
+      "key": "lei2022revealing",
+      "title": "Revealing Single Frame Bias for Video-and-Language Learning",
+      "authors": "Jie Lei, Tamara L. Berg, Mohit Bansal",
+      "year": 2022,
+      "month": 6,
+      "venue": "ACL 2023",
+      "arxiv": "2206.03428",
+      "url": "https://arxiv.org/abs/2206.03428",
+      "type": "method",
+      "themes": [
+        "video-evaluation",
+        "video-language-data"
+      ],
+      "contribution": "Showed a single-frame model can beat multi-frame models on popular video-language tasks, exposing static appearance bias.",
+      "milestone": false
+    },
+    {
+      "key": "gao2017tall",
+      "title": "TALL: Temporal Activity Localization via Language Query",
+      "authors": "Jiyang Gao, Chen Sun, Zhenheng Yang et al.",
+      "year": 2017,
+      "month": 5,
+      "venue": "ICCV 2017",
+      "arxiv": "1705.02101",
+      "url": "https://arxiv.org/abs/1705.02101",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation"
+      ],
+      "contribution": "Introduced language-queried temporal activity localization and the Charades-STA dataset used for temporal grounding.",
+      "milestone": false
+    },
+    {
+      "key": "ren2023timechat",
+      "title": "TimeChat: A Time-sensitive Multimodal Large Language Model for Long Video Understanding",
+      "authors": "Shuhuai Ren, Linli Yao, Shicheng Li et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "CVPR 2024",
+      "arxiv": "2312.02051",
+      "url": "https://arxiv.org/abs/2312.02051",
+      "type": "model",
+      "themes": [
+        "video-evaluation",
+        "video-llm-architectures"
+      ],
+      "contribution": "Timestamp-aware frame encoding and a sliding video Q-Former for zero-shot temporal grounding and dense captioning.",
+      "milestone": false
+    },
+    {
+      "key": "li2025ovobench",
+      "title": "OVO-Bench: How Far is Your Video-LLMs from Real-World Online Video Understanding?",
+      "authors": "Yifei Li, Junbo Niu, Ziyang Miao et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "CVPR 2025",
+      "arxiv": "2501.05510",
+      "url": "https://arxiv.org/abs/2501.05510",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation",
+        "long-streaming-video"
+      ],
+      "contribution": "Online video benchmark testing temporal awareness via backward tracing, real-time answers and forward active responding.",
+      "milestone": false
+    },
+    {
+      "key": "fu2026videommev2",
+      "title": "Video-MME-v2: Towards the Next Stage in Benchmarks for Comprehensive Video Understanding",
+      "authors": "Chaoyou Fu, Haozhi Yuan, Yuhao Dong et al.",
+      "year": 2026,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2604.05015",
+      "url": "https://arxiv.org/abs/2604.05015",
+      "type": "benchmark",
+      "themes": [
+        "video-evaluation",
+        "video-llm-architectures"
+      ],
+      "contribution": "2026 successor to Video-MME with a three-level hierarchy and group-based non-linear scoring against saturation and guessing.",
+      "milestone": false
+    },
+    {
+      "key": "huang2026distorted",
+      "title": "Distorted or Fabricated? A Survey on Hallucination in Video LLMs",
+      "authors": "Yiyang Huang, Yitian Zhang, Yizhou Wang et al.",
+      "year": 2026,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2604.12944",
+      "url": "https://arxiv.org/abs/2604.12944",
+      "type": "survey",
+      "themes": [
+        "video-evaluation"
+      ],
+      "contribution": "2026 survey that classifies video hallucinations into dynamic distortion and content fabrication and reviews benchmarks and mitigations.",
+      "milestone": false
+    },
+    {
+      "key": "bolya2022token",
+      "title": "Token Merging: Your ViT But Faster",
+      "authors": "Daniel Bolya, Cheng-Yang Fu, Xiaoliang Dai et al.",
+      "year": 2022,
+      "month": 10,
+      "venue": "ICLR 2023",
+      "arxiv": "2210.09461",
+      "url": "https://arxiv.org/abs/2210.09461",
+      "type": "method",
+      "themes": [
+        "efficient-visual-tokens"
+      ],
+      "contribution": "Training-free token merging inside ViTs that doubles throughput with small accuracy loss and merges object parts across frames.",
+      "milestone": false
+    },
+    {
+      "key": "chen2024image",
+      "title": "An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models",
+      "authors": "Liang Chen, Haozhe Zhao, Tianyu Liu et al.",
+      "year": 2024,
+      "month": 3,
+      "venue": "ECCV 2024",
+      "arxiv": "2403.06764",
+      "url": "https://arxiv.org/abs/2403.06764",
+      "type": "method",
+      "themes": [
+        "efficient-visual-tokens"
+      ],
+      "contribution": "FastV: found deep-layer attention over visual tokens is inefficient and prunes them after layer 2 as a plug-and-play speedup.",
+      "milestone": true
+    },
+    {
+      "key": "zhang2024sparsevlm",
+      "title": "SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference",
+      "authors": "Yuan Zhang, Chun-Kai Fan, Junpeng Ma et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "ICML 2025",
+      "arxiv": "2410.04417",
+      "url": "https://arxiv.org/abs/2410.04417",
+      "type": "method",
+      "themes": [
+        "efficient-visual-tokens"
+      ],
+      "contribution": "Text-guided, training-free visual token sparsification with per-layer adaptive ratios and token recycling.",
+      "milestone": false
+    },
+    {
+      "key": "yang2024visionzip",
+      "title": "VisionZip: Longer is Better but Not Necessary in Vision Language Models",
+      "authors": "Senqiao Yang, Yukang Chen, Zhuotao Tian et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "CVPR 2025",
+      "arxiv": "2412.04467",
+      "url": "https://arxiv.org/abs/2412.04467",
+      "type": "method",
+      "themes": [
+        "efficient-visual-tokens"
+      ],
+      "contribution": "Selects a small set of informative encoder tokens before the LLM, cutting prefilling time while preserving accuracy.",
+      "milestone": false
+    },
+    {
+      "key": "endo2024feather",
+      "title": "Feather the Throttle: Revisiting Visual Token Pruning for Vision-Language Model Acceleration",
+      "authors": "Mark Endo, Xiaohan Wang, Serena Yeung-Levy",
+      "year": 2024,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2412.13180",
+      "url": "https://arxiv.org/abs/2412.13180",
+      "type": "method",
+      "themes": [
+        "efficient-visual-tokens",
+        "video-evaluation"
+      ],
+      "contribution": "Showed early in-LLM pruning drops tokens at the top of the image and breaks localization unnoticed by many benchmarks, and proposed FEATHER.",
+      "milestone": false
+    },
+    {
+      "key": "li2023llamavid",
+      "title": "LLaMA-VID: An Image is Worth 2 Tokens in Large Language Models",
+      "authors": "Yanwei Li, Chengyao Wang, Jiaya Jia",
+      "year": 2023,
+      "month": 11,
+      "venue": "ECCV 2024",
+      "arxiv": "2311.17043",
+      "url": "https://arxiv.org/abs/2311.17043",
+      "type": "model",
+      "themes": [
+        "efficient-visual-tokens",
+        "long-streaming-video"
+      ],
+      "contribution": "Represents each frame with a query-dependent context token and a content token so hour-long video fits in an LLM.",
+      "milestone": false
+    },
+    {
+      "key": "liu2024nvila",
+      "title": "NVILA: Efficient Frontier Visual Language Models",
+      "authors": "Zhijian Liu, Ligeng Zhu, Baifeng Shi et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "CVPR 2025",
+      "arxiv": "2412.04468",
+      "url": "https://arxiv.org/abs/2412.04468",
+      "type": "model",
+      "themes": [
+        "efficient-visual-tokens"
+      ],
+      "contribution": "Scale-then-compress VLM design that raises spatial and temporal resolution and then compresses tokens, cutting training and latency costs.",
+      "milestone": false
+    },
+    {
+      "key": "jiang2025storm",
+      "title": "STORM: Token-Efficient Long Video Understanding for Multimodal LLMs",
+      "authors": "Jindong Jiang, Xiuyu Li, Zhijian Liu et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2503.04130",
+      "url": "https://arxiv.org/abs/2503.04130",
+      "type": "method",
+      "themes": [
+        "efficient-visual-tokens",
+        "long-streaming-video"
+      ],
+      "contribution": "Inserts a Mamba temporal encoder before the LLM so aggressive temporal and spatial pooling preserves inter-frame dynamics.",
+      "milestone": false
+    },
+    {
+      "key": "steunou2026why",
+      "title": "Why Is Video Still So Expensive? A Survey of Inference-Efficiency Mechanisms in Video and Audiovisual LLMs",
+      "authors": "Killian Steunou, Yannis Tevissen, Mounîm A. El Yacoubi",
+      "year": 2026,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2609.10355",
+      "url": "https://arxiv.org/abs/2609.10355",
+      "type": "survey",
+      "themes": [
+        "efficient-visual-tokens"
+      ],
+      "contribution": "2026 survey of inference-efficiency mechanisms for video and audiovisual LLMs organized by pipeline stage.",
+      "milestone": false
+    },
+    {
+      "key": "nvidia2025cosmos",
+      "title": "Cosmos World Foundation Model Platform for Physical AI",
+      "authors": "NVIDIA, Niket Agarwal, Arslan Ali et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "Technical report",
+      "arxiv": "2501.03575",
+      "url": "https://arxiv.org/abs/2501.03575",
+      "type": "system",
+      "themes": [
+        "physical-world-models"
+      ],
+      "contribution": "Open world foundation model platform with video curation, tokenizers and pre-trained world models for post-training into physical-AI simulators.",
+      "milestone": true
+    },
+    {
+      "key": "nvidia2025cosmosreason1",
+      "title": "Cosmos-Reason1: From Physical Common Sense To Embodied Reasoning",
+      "authors": "NVIDIA, Alisson Azzolini, Junjie Bai et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "Technical report",
+      "arxiv": "2503.15558",
+      "url": "https://arxiv.org/abs/2503.15558",
+      "type": "model",
+      "themes": [
+        "physical-world-models",
+        "vision-language-action"
+      ],
+      "contribution": "Physical common-sense and embodied-reasoning ontologies with SFT plus RL training of reasoning VLMs for physical AI.",
+      "milestone": false
+    },
+    {
+      "key": "nvidia2026cosmos",
+      "title": "Cosmos 3: Omnimodal World Models for Physical AI",
+      "authors": "NVIDIA, Aditi, Niket Agarwal et al.",
+      "year": 2026,
+      "month": 6,
+      "venue": "Technical report",
+      "arxiv": "2606.02800",
+      "url": "https://arxiv.org/abs/2606.02800",
+      "type": "model",
+      "themes": [
+        "physical-world-models",
+        "vision-language-action"
+      ],
+      "contribution": "Omnimodal mixture-of-transformers world model that processes and generates language, image, video, audio and actions in one framework.",
+      "milestone": false
+    },
+    {
+      "key": "assran2025vjepa",
+      "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+      "authors": "Mido Assran, Adrien Bardes, David Fan et al.",
+      "year": 2025,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2506.09985",
+      "url": "https://arxiv.org/abs/2506.09985",
+      "type": "model",
+      "themes": [
+        "physical-world-models",
+        "vision-language-action"
+      ],
+      "contribution": "Self-supervised latent-prediction video model trained on over 1M hours that supports understanding, anticipation and zero-shot robot planning.",
+      "milestone": true
+    },
+    {
+      "key": "murlabadia2026vjepa",
+      "title": "V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning",
+      "authors": "Lorenzo Mur-Labadia, Matthew Muckley, Amir Bar et al.",
+      "year": 2026,
+      "month": 3,
+      "venue": "arXiv preprint",
+      "arxiv": "2603.14482",
+      "url": "https://arxiv.org/abs/2603.14482",
+      "type": "model",
+      "themes": [
+        "physical-world-models"
+      ],
+      "contribution": "Adds a dense predictive loss and deep self-supervision to V-JEPA for dense features and better real-robot grasping.",
+      "milestone": false
+    },
+    {
+      "key": "bruce2024genie",
+      "title": "Genie: Generative Interactive Environments",
+      "authors": "Jake Bruce, Michael Dennis, Ashley Edwards et al.",
+      "year": 2024,
+      "month": 2,
+      "venue": "ICML 2024",
+      "arxiv": "2402.15391",
+      "url": "https://arxiv.org/abs/2402.15391",
+      "type": "model",
+      "themes": [
+        "physical-world-models"
+      ],
+      "contribution": "11B generative interactive environment learned from unlabelled internet video with a latent action model.",
+      "milestone": false
+    },
+    {
+      "key": "wiedemer2025video",
+      "title": "Video models are zero-shot learners and reasoners",
+      "authors": "Thaddäus Wiedemer, Yuxuan Li, Paul Vicol et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "arXiv preprint",
+      "arxiv": "2509.20328",
+      "url": "https://arxiv.org/abs/2509.20328",
+      "type": "method",
+      "themes": [
+        "physical-world-models"
+      ],
+      "contribution": "Showed a generative video model (Veo 3) solves many perception, physics and reasoning tasks zero-shot.",
+      "milestone": false
+    },
+    {
+      "key": "chow2025physbench",
+      "title": "PhysBench: Benchmarking and Enhancing Vision-Language Models for Physical World Understanding",
+      "authors": "Wei Chow, Jiageng Mao, Boyi Li et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "ICLR 2025",
+      "arxiv": "2501.16411",
+      "url": "https://arxiv.org/abs/2501.16411",
+      "type": "benchmark",
+      "themes": [
+        "physical-world-models",
+        "video-evaluation"
+      ],
+      "contribution": "10,002-item video-image-text benchmark showing VLMs are weak at physical world understanding.",
+      "milestone": false
+    },
+    {
+      "key": "yang2024thinking",
+      "title": "Thinking in Space: How Multimodal Large Language Models See, Remember, and Recall Spaces",
+      "authors": "Jihan Yang, Shusheng Yang, Anjali W. Gupta et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "CVPR 2025",
+      "arxiv": "2412.14171",
+      "url": "https://arxiv.org/abs/2412.14171",
+      "type": "benchmark",
+      "themes": [
+        "physical-world-models",
+        "video-evaluation"
+      ],
+      "contribution": "VSI-Bench for visual-spatial intelligence from video, showing explicit cognitive maps help where chain-of-thought does not.",
+      "milestone": false
+    },
+    {
+      "key": "brohan2022rt1",
+      "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+      "authors": "Anthony Brohan, Noah Brown, Justice Carbajal et al.",
+      "year": 2022,
+      "month": 12,
+      "venue": "RSS 2023",
+      "arxiv": "2212.06817",
+      "url": "https://arxiv.org/abs/2212.06817",
+      "type": "model",
+      "themes": [
+        "vision-language-action"
+      ],
+      "contribution": "Robotics Transformer showing a high-capacity model trained on large real-robot data scales with data, model size and diversity.",
+      "milestone": false
+    },
+    {
+      "key": "brohan2023rt2",
+      "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+      "authors": "Anthony Brohan, Noah Brown, Justice Carbajal et al.",
+      "year": 2023,
+      "month": 7,
+      "venue": "CoRL 2023",
+      "arxiv": "2307.15818",
+      "url": "https://arxiv.org/abs/2307.15818",
+      "type": "model",
+      "themes": [
+        "vision-language-action"
+      ],
+      "contribution": "Co-fine-tuned web VLMs on robot data with actions as text tokens, defining vision-language-action models.",
+      "milestone": true
+    },
+    {
+      "key": "openxembodiment2023open",
+      "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+      "authors": "Open X-Embodiment Collaboration, Abby O'Neill, Abdul Rehman et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "ICRA 2024",
+      "arxiv": "2310.08864",
+      "url": "https://arxiv.org/abs/2310.08864",
+      "type": "dataset",
+      "themes": [
+        "vision-language-action",
+        "video-language-data"
+      ],
+      "contribution": "Pooled datasets from 22 robots and 21 institutions in a standard format and showed positive cross-embodiment transfer (RT-X).",
+      "milestone": false
+    },
+    {
+      "key": "kim2024openvla",
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "authors": "Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti et al.",
+      "year": 2024,
+      "month": 6,
+      "venue": "CoRL 2024",
+      "arxiv": "2406.09246",
+      "url": "https://arxiv.org/abs/2406.09246",
+      "type": "model",
+      "themes": [
+        "vision-language-action"
+      ],
+      "contribution": "Open 7B VLA on 970k demonstrations that outperformed the 55B RT-2-X and supports LoRA fine-tuning on consumer GPUs.",
+      "milestone": true
+    },
+    {
+      "key": "black2024pi0",
+      "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+      "authors": "Kevin Black, Noah Brown, Danny Driess et al.",
+      "year": 2024,
+      "month": 10,
+      "venue": "RSS 2025",
+      "arxiv": "2410.24164",
+      "url": "https://arxiv.org/abs/2410.24164",
+      "type": "model",
+      "themes": [
+        "vision-language-action"
+      ],
+      "contribution": "VLA with a flow-matching action expert on a pre-trained VLM, trained across many dexterous robot platforms.",
+      "milestone": true
+    },
+    {
+      "key": "pertsch2025fast",
+      "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+      "authors": "Karl Pertsch, Kyle Stachowicz, Brian Ichter et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2501.09747",
+      "url": "https://arxiv.org/abs/2501.09747",
+      "type": "method",
+      "themes": [
+        "vision-language-action"
+      ],
+      "contribution": "DCT-based compression tokenizer for robot actions that lets autoregressive VLAs learn high-frequency dexterous skills.",
+      "milestone": false
+    },
+    {
+      "key": "physicalintelligence2025pi05",
+      "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+      "authors": "Physical Intelligence, Kevin Black, Noah Brown et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2504.16054",
+      "url": "https://arxiv.org/abs/2504.16054",
+      "type": "model",
+      "themes": [
+        "vision-language-action"
+      ],
+      "contribution": "Co-trains a VLA on heterogeneous robot, web and subtask data for long-horizon manipulation in unseen homes.",
+      "milestone": false
+    },
+    {
+      "key": "nvidia2025gr00t",
+      "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+      "authors": "NVIDIA, Johan Bjorck, Fernando Castañeda et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "Technical report",
+      "arxiv": "2503.14734",
+      "url": "https://arxiv.org/abs/2503.14734",
+      "type": "model",
+      "themes": [
+        "vision-language-action"
+      ],
+      "contribution": "Open humanoid VLA with a dual-system design: a VLM (System 2) and a diffusion-transformer action module (System 1).",
+      "milestone": false
+    },
+    {
+      "key": "geminiroboticsteam2025gemini",
+      "title": "Gemini Robotics: Bringing AI into the Physical World",
+      "authors": "Gemini Robotics Team, Saminda Abeyruwan, Joshua Ainslie et al.",
+      "year": 2025,
+      "month": 3,
+      "venue": "Technical report",
+      "arxiv": "2503.20020",
+      "url": "https://arxiv.org/abs/2503.20020",
+      "type": "model",
+      "themes": [
+        "vision-language-action",
+        "physical-world-models"
+      ],
+      "contribution": "Gemini 2.0-based VLA plus an embodied-reasoning model for pointing, trajectories, grasps and 3D boxes.",
+      "milestone": false
+    },
+    {
+      "key": "physicalintelligence2025pi06",
+      "title": "π*0.6: a VLA That Learns From Experience",
+      "authors": "Physical Intelligence, Ali Amin, Raichelle Aniceto et al.",
+      "year": 2025,
+      "month": 11,
+      "venue": "RSS 2026",
+      "arxiv": "2511.14759",
+      "url": "https://arxiv.org/abs/2511.14759",
+      "type": "method",
+      "themes": [
+        "vision-language-action"
+      ],
+      "contribution": "RECAP: advantage-conditioned RL that improves a VLA from demonstrations, on-policy rollouts and human corrections.",
+      "milestone": false
+    },
+    {
+      "key": "chi2023diffusion",
+      "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+      "authors": "Cheng Chi, Zhenjia Xu, Siyuan Feng et al.",
+      "year": 2023,
+      "month": 3,
+      "venue": "RSS 2023",
+      "arxiv": "2303.04137",
+      "url": "https://arxiv.org/abs/2303.04137",
+      "type": "method",
+      "themes": [
+        "vision-language-action"
+      ],
+      "contribution": "Models visuomotor policies as conditional denoising diffusion, the root of continuous action heads in later VLAs.",
+      "milestone": false
+    },
+    {
+      "key": "liu2023libero",
+      "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+      "authors": "Bo Liu, Yifeng Zhu, Chongkai Gao et al.",
+      "year": 2023,
+      "month": 6,
+      "venue": "NeurIPS 2023 (Datasets and Benchmarks)",
+      "arxiv": "2306.03310",
+      "url": "https://arxiv.org/abs/2306.03310",
+      "type": "benchmark",
+      "themes": [
+        "vision-language-action"
+      ],
+      "contribution": "Procedurally generated lifelong manipulation benchmark (130 tasks in four suites) that became a standard VLA simulation test.",
+      "milestone": false
+    },
+    {
+      "key": "kadam2026visionlanguageaction",
+      "title": "Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment",
+      "authors": "Suvarna Kadam, Soran Parsa",
+      "year": 2026,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2611.18372",
+      "url": "https://arxiv.org/abs/2611.18372",
+      "type": "survey",
+      "themes": [
+        "vision-language-action",
+        "video-language-data"
+      ],
+      "contribution": "2026 life-cycle survey of 89 VLA works comparing 22 models on design, training data, size and deployment.",
+      "milestone": false
+    },
+    {
+      "key": "yang2023setofmark",
+      "title": "Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V",
+      "authors": "Jianwei Yang, Hao Zhang, Feng Li et al.",
+      "year": 2023,
+      "month": 10,
+      "venue": "arXiv preprint",
+      "arxiv": "2310.11441",
+      "url": "https://arxiv.org/abs/2310.11441",
+      "type": "method",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "Visual prompting that overlays numbered segmentation marks so a general LMM can ground answers to image regions.",
+      "milestone": false
+    },
+    {
+      "key": "koh2024visualwebarena",
+      "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+      "authors": "Jing Yu Koh, Robert Lo, Lawrence Jang et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "ACL 2024",
+      "arxiv": "2401.13649",
+      "url": "https://arxiv.org/abs/2401.13649",
+      "type": "benchmark",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "Benchmark of realistic visually grounded web tasks for multimodal agents.",
+      "milestone": false
+    },
+    {
+      "key": "hong2023cogagent",
+      "title": "CogAgent: A Visual Language Model for GUI Agents",
+      "authors": "Wenyi Hong, Weihan Wang, Qingsong Lv et al.",
+      "year": 2023,
+      "month": 12,
+      "venue": "CVPR 2024",
+      "arxiv": "2312.08914",
+      "url": "https://arxiv.org/abs/2312.08914",
+      "type": "model",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "18B GUI-specialized VLM with a high-resolution branch that navigates PC and Android GUIs from screenshots alone.",
+      "milestone": true
+    },
+    {
+      "key": "cheng2024seeclick",
+      "title": "SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents",
+      "authors": "Kanzhi Cheng, Qiushi Sun, Yougang Chu et al.",
+      "year": 2024,
+      "month": 1,
+      "venue": "ACL 2024",
+      "arxiv": "2401.10935",
+      "url": "https://arxiv.org/abs/2401.10935",
+      "type": "model",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "Screenshot-only GUI agent with grounding pre-training and ScreenSpot, the first realistic cross-platform GUI grounding benchmark.",
+      "milestone": false
+    },
+    {
+      "key": "lu2024omniparser",
+      "title": "OmniParser for Pure Vision Based GUI Agent",
+      "authors": "Yadong Lu, Jianwei Yang, Yelong Shen et al.",
+      "year": 2024,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2408.00203",
+      "url": "https://arxiv.org/abs/2408.00203",
+      "type": "system",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "Screen parser (interactable-region detector plus icon captioner) that turns screenshots into structured elements for any LMM.",
+      "milestone": false
+    },
+    {
+      "key": "xu2024aguvis",
+      "title": "Aguvis: Unified Pure Vision Agents for Autonomous GUI Interaction",
+      "authors": "Yiheng Xu, Zekun Wang, Junli Wang et al.",
+      "year": 2024,
+      "month": 12,
+      "venue": "arXiv preprint",
+      "arxiv": "2412.04454",
+      "url": "https://arxiv.org/abs/2412.04454",
+      "type": "model",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "Pure-vision GUI agent with unified cross-platform actions and a two-stage grounding-then-reasoning recipe.",
+      "milestone": false
+    },
+    {
+      "key": "qin2025uitars",
+      "title": "UI-TARS: Pioneering Automated GUI Interaction with Native Agents",
+      "authors": "Yujia Qin, Yining Ye, Junjie Fang et al.",
+      "year": 2025,
+      "month": 1,
+      "venue": "arXiv preprint",
+      "arxiv": "2501.12326",
+      "url": "https://arxiv.org/abs/2501.12326",
+      "type": "model",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "Native end-to-end GUI agent trained on perception, unified actions, reasoning and reflective online traces.",
+      "milestone": true
+    },
+    {
+      "key": "wang2025uitars2",
+      "title": "UI-TARS-2 Technical Report: Advancing GUI Agent with Multi-Turn Reinforcement Learning",
+      "authors": "Haoming Wang, Haoyang Zou, Huatong Song et al.",
+      "year": 2025,
+      "month": 9,
+      "venue": "Technical report",
+      "arxiv": "2509.02544",
+      "url": "https://arxiv.org/abs/2509.02544",
+      "type": "model",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "Multi-turn RL with a data flywheel and a hybrid GUI, file-system and terminal sandbox for GUI agents.",
+      "milestone": false
+    },
+    {
+      "key": "wang2025opencua",
+      "title": "OpenCUA: Open Foundations for Computer-Use Agents",
+      "authors": "Xinyuan Wang, Bowen Wang, Dunjie Lu et al.",
+      "year": 2025,
+      "month": 8,
+      "venue": "arXiv preprint",
+      "arxiv": "2508.09123",
+      "url": "https://arxiv.org/abs/2508.09123",
+      "type": "system",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "Open computer-use framework with annotation tools, the AgentNet dataset and reflective chain-of-thought training.",
+      "milestone": false
+    },
+    {
+      "key": "li2025screenspotpro",
+      "title": "ScreenSpot-Pro: GUI Grounding for Professional High-Resolution Computer Use",
+      "authors": "Kaixin Li, Ziyang Meng, Hongzhan Lin et al.",
+      "year": 2025,
+      "month": 4,
+      "venue": "arXiv preprint",
+      "arxiv": "2504.07981",
+      "url": "https://arxiv.org/abs/2504.07981",
+      "type": "benchmark",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "High-resolution professional-software GUI grounding benchmark across 23 applications.",
+      "milestone": false
+    },
+    {
+      "key": "xie2024osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "authors": "Tianbao Xie, Danyang Zhang, Jixuan Chen et al.",
+      "year": 2024,
+      "month": 4,
+      "venue": "NeurIPS 2024 (Datasets and Benchmarks)",
+      "arxiv": "2404.07972",
+      "url": "https://arxiv.org/abs/2404.07972",
+      "type": "benchmark",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "Real operating-system environment and 369 execution-checked computer tasks for multimodal agents.",
+      "milestone": true
+    },
+    {
+      "key": "yuan2026osworld",
+      "title": "OSWorld 2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks",
+      "authors": "Mengqi Yuan, Zilong Zhou, Xinzhuang Xiong et al.",
+      "year": 2026,
+      "month": 6,
+      "venue": "arXiv preprint",
+      "arxiv": "2606.29537",
+      "url": "https://arxiv.org/abs/2606.29537",
+      "type": "benchmark",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "108 long-horizon real-world computer workflows exposing failures in constraint tracking and verification.",
+      "milestone": false
+    },
+    {
+      "key": "wang2024gui",
+      "title": "GUI Agents with Foundation Models: A Comprehensive Survey",
+      "authors": "Shuai Wang, Weiwen Liu, Jingxuan Chen et al.",
+      "year": 2024,
+      "month": 11,
+      "venue": "arXiv preprint",
+      "arxiv": "2411.04890",
+      "url": "https://arxiv.org/abs/2411.04890",
+      "type": "survey",
+      "themes": [
+        "gui-agents"
+      ],
+      "contribution": "Survey of (M)LLM-based GUI agents covering datasets, a unified framework and open challenges.",
+      "milestone": false
+    },
+    {
+      "key": "nvidia2025cosmosreason2",
+      "title": "Cosmos-Reason2-2B",
+      "authors": "NVIDIA",
+      "year": 2025,
+      "month": 12,
+      "venue": "Model card",
+      "arxiv": null,
+      "url": "https://huggingface.co/nvidia/Cosmos-Reason2-2B",
+      "type": "model",
+      "themes": [
+        "physical-world-models",
+        "vision-language-action"
+      ],
+      "contribution": "Open reasoning VLM for physical AI post-trained from Qwen3-VL, adding timestamps, 2D/3D localization and long context.",
+      "milestone": false
+    },
+    {
+      "key": "googledeepmind2025genie",
+      "title": "Genie 3: A new frontier for world models",
+      "authors": "Google DeepMind",
+      "year": 2025,
+      "month": 8,
+      "venue": "Blog post (Google DeepMind)",
+      "arxiv": null,
+      "url": "https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/",
+      "type": "model",
+      "themes": [
+        "physical-world-models"
+      ],
+      "contribution": "Real-time interactive world model generating navigable 720p worlds with minutes-scale consistency and promptable events.",
+      "milestone": false
+    },
+    {
+      "key": "googledeepmind2026gemini",
+      "title": "Gemini Robotics 2 brings whole body intelligence to robots",
+      "authors": "Google DeepMind",
+      "year": 2026,
+      "month": 7,
+      "venue": "Blog post (Google DeepMind)",
+      "arxiv": null,
+      "url": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/",
+      "type": "model",
+      "themes": [
+        "vision-language-action"
+      ],
+      "contribution": "2026 family of a VLA, an embodied-reasoning model and an on-device VLA that extends control to whole-body humanoids.",
+      "milestone": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Video-MME",
+      "key": "fu2024videomme",
+      "measures": "Multiple-choice QA on 900 videos from 11 s to 1 h, with optional subtitles and audio",
+      "status": "saturated",
+      "note": "(our reading) The default leaderboard; its 2026 successor describes existing video benchmarks as increasingly saturated."
+    },
+    {
+      "name": "Video-MME-v2",
+      "key": "fu2026videommev2",
+      "measures": "Robustness and faithfulness across aggregation, temporal dynamics and reasoning, with group-based non-linear scoring",
+      "status": "active",
+      "note": "Released April 2026; reports a substantial gap between Gemini-3-Pro and human experts."
+    },
+    {
+      "name": "MVBench",
+      "key": "li2023mvbench",
+      "measures": "20 temporal tasks converted from static tasks, multiple choice from ground-truth annotations",
+      "status": "active",
+      "note": "Widely reported short-video temporal suite; introduced with the VideoChat2 baseline."
+    },
+    {
+      "name": "EgoSchema",
+      "key": "mangalam2023egoschema",
+      "measures": "Very long-form egocentric QA on three-minute clips from Ego4D",
+      "status": "active",
+      "note": "At release models scored under 33% (random 20%) against about 76% for humans."
+    },
+    {
+      "name": "LongVideoBench",
+      "key": "wu2024longvideobench",
+      "measures": "Referring reasoning over interleaved video and subtitles up to an hour (6,678 questions)",
+      "status": "active",
+      "note": "Scores improve only when models can use more frames."
+    },
+    {
+      "name": "MLVU",
+      "key": "zhou2024mlvu",
+      "measures": "Multi-task, multi-genre long-video understanding across a wide range of durations",
+      "status": "active",
+      "note": "All 23 MLLMs tested at release degraded sharply on longer videos."
+    },
+    {
+      "name": "Perception Test",
+      "key": "patraucean2023perception",
+      "measures": "Memory, abstraction, physics and semantics skills on 11.6k videos with dense multimodal labels",
+      "status": "active",
+      "note": "Human 91.4% against 46.2% for the best model at release."
+    },
+    {
+      "name": "Charades-STA",
+      "key": "gao2017tall",
+      "measures": "Temporal grounding: localizing a moment from a sentence query (R@1 at IoU thresholds)",
+      "status": "active",
+      "note": "Standard grounding test for timestamp-aware video-LLMs such as TimeChat."
+    },
+    {
+      "name": "VideoHallucer",
+      "key": "wang2024videohallucer",
+      "measures": "Intrinsic and extrinsic video hallucination via paired basic and hallucinated questions",
+      "status": "active",
+      "note": "Most models tested hallucinate significantly; scaling helps little with extrinsic factual errors."
+    },
+    {
+      "name": "OVO-Bench",
+      "key": "li2025ovobench",
+      "measures": "Online temporal awareness: backward tracing, real-time answers and forward active responding (644 videos)",
+      "status": "active",
+      "note": "Shows a significant gap between video-LLMs and humans in streaming settings."
+    },
+    {
+      "name": "PhysBench",
+      "key": "chow2025physbench",
+      "measures": "Physical object properties, relations, scene understanding and dynamics (10,002 items)",
+      "status": "active",
+      "note": "75 VLMs tested were strong at common sense but weak at physical understanding."
+    },
+    {
+      "name": "LIBERO",
+      "key": "liu2023libero",
+      "measures": "Simulated lifelong robot manipulation across four suites (130 tasks)",
+      "status": "contested",
+      "note": "(our reading) Standard VLA test, but a 2026 survey reports near-perfect-scoring VLAs failing after small scene changes."
+    },
+    {
+      "name": "ScreenSpot-Pro",
+      "key": "li2025screenspotpro",
+      "measures": "GUI grounding in high-resolution professional software across 23 applications",
+      "status": "active",
+      "note": "Best grounding model scored 18.9% at release; cascaded visual search reached 48.1%."
+    },
+    {
+      "name": "OSWorld",
+      "key": "xie2024osworld",
+      "measures": "369 open-ended computer tasks in real operating systems with execution-based checks",
+      "status": "contested",
+      "note": "Human 72.36% against 12.24% for the best model at release; 2025 open agents report 45-48% on OSWorld or OSWorld-Verified."
+    },
+    {
+      "name": "OSWorld 2.0",
+      "key": "yuan2026osworld",
+      "measures": "108 long-horizon real-world computer workflows (median about 1.6 human hours)",
+      "status": "active",
+      "note": "Best agent completed 20.6% of tasks at release (June 2026)."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2019-06",
+      "label": "HowTo100M narrated video corpus",
+      "key": "miech2019howto100m"
+    },
+    {
+      "date": "2022-12",
+      "label": "RT-1 robotics transformer",
+      "key": "brohan2022rt1"
+    },
+    {
+      "date": "2023-06",
+      "label": "Video-ChatGPT video instruction tuning",
+      "key": "maaz2023videochatgpt"
+    },
+    {
+      "date": "2023-07",
+      "label": "RT-2 introduces VLA models",
+      "key": "brohan2023rt2"
+    },
+    {
+      "date": "2023-12",
+      "label": "CogAgent screenshot-only GUI model",
+      "key": "hong2023cogagent"
+    },
+    {
+      "date": "2024-03",
+      "label": "Gemini 1.5 hour-scale video context",
+      "key": "geminiteam2024gemini"
+    },
+    {
+      "date": "2024-03",
+      "label": "FastV prunes visual tokens",
+      "key": "chen2024image"
+    },
+    {
+      "date": "2024-04",
+      "label": "OSWorld real-computer agent benchmark",
+      "key": "xie2024osworld"
+    },
+    {
+      "date": "2024-05",
+      "label": "Video-MME benchmark released",
+      "key": "fu2024videomme"
+    },
+    {
+      "date": "2024-06",
+      "label": "OpenVLA open 7B VLA",
+      "key": "kim2024openvla"
+    },
+    {
+      "date": "2024-10",
+      "label": "LLaVA-Video synthetic instruction data",
+      "key": "zhang2024llavavideo"
+    },
+    {
+      "date": "2024-10",
+      "label": "pi0 flow-matching action expert",
+      "key": "black2024pi0"
+    },
+    {
+      "date": "2025-01",
+      "label": "Cosmos world foundation models",
+      "key": "nvidia2025cosmos"
+    },
+    {
+      "date": "2025-01",
+      "label": "UI-TARS native GUI agent",
+      "key": "qin2025uitars"
+    },
+    {
+      "date": "2025-02",
+      "label": "Qwen2.5-VL absolute time encoding",
+      "key": "bai2025qwen25vl"
+    },
+    {
+      "date": "2025-03",
+      "label": "Video-R1 RL video reasoning",
+      "key": "feng2025videor1"
+    },
+    {
+      "date": "2025-06",
+      "label": "V-JEPA 2 latent world model",
+      "key": "assran2025vjepa"
+    },
+    {
+      "date": "2026-04",
+      "label": "Video-MME-v2 grouped scoring",
+      "key": "fu2026videommev2"
+    },
+    {
+      "date": "2026-06",
+      "label": "Cosmos 3 omnimodal world model",
+      "key": "nvidia2026cosmos"
+    },
+    {
+      "date": "2026-06",
+      "label": "OSWorld 2.0 long-horizon tasks",
+      "key": "yuan2026osworld"
+    }
+  ],
+  "architecture_notes": "Canonical offline video-LLM (left to right). (1) Frame sampler: uniform or fps-based sampling; fps-based sampling during training works better [@zohar2024apollo]. (2) Vision encoder applied per frame: an image ViT at native or dynamic resolution [@bai2025qwen25vl] or a dedicated video encoder [@wang2024internvideo2]; images and videos can share one aligned representation [@lin2023videollava]. (3) Token reducer and connector: merging or selection of redundant tokens [@bolya2022token; @yang2024visionzip], similarity-based dropping between frames [@zhang2025videollama], a query-dependent context token per frame [@li2023llamavid], or a temporal encoder followed by pooling [@jiang2025storm]; then a projector into the LLM embedding space [@lin2023videollava]. (4) Time encoding: absolute time encoding [@bai2025qwen25vl], explicit textual timestamps [@bai2025qwen3vl] or timestamp-aware frame features [@ren2023timechat]. (5) LLM decoder, optionally pruning visual tokens after early layers [@chen2024image]; long inputs use context extension [@zhang2024long] and sequence parallelism [@chen2024longvila]. Outputs: text, timestamps, points and boxes [@bai2025qwen25vl]. Post-training adds RL on video reasoning [@feng2025videor1; @chen2025scaling].\n\nStreaming variant: frames arrive continuously; the model keeps a bounded KV cache (attention sinks, a short recent-vision window, a longer text window) [@xu2025streamingvlm], a memory of compressed past tokens [@song2023moviechat], and a lightweight decision module that chooses when to respond while a separate module answers [@qian2025dispider]. Agentic long-video variant: an LLM planner calls search tools over a multi-granular clip database [@zhang2025deep].\n\nVision-language-action (VLA) model: camera images and a language instruction feed a VLM backbone (\"System 2\") [@nvidia2025gr00t]; an action head emits a short sequence of actions to the robot controller [@pertsch2025fast]. Head variants: discrete action tokens in the LLM vocabulary [@brohan2023rt2; @kim2024openvla], compressed with a DCT tokenizer [@pertsch2025fast]; or a continuous action expert trained with flow matching [@black2024pi0] or a diffusion transformer (\"System 1\") [@nvidia2025gr00t], descending from diffusion policies [@chi2023diffusion]. Hierarchy: an embodied-reasoning model or high-level subtask prediction plans for the low-level policy [@geminiroboticsteam2025gemini; @physicalintelligence2025pi05]; advantage-conditioned RL improves the policy from deployment [@physicalintelligence2025pi06].\n\nGUI agent loop: screenshot (optionally parsed into elements [@lu2024omniparser] or overlaid with numbered marks [@yang2023setofmark]) goes to a VLM with a high-resolution branch [@hong2023cogagent]; the model reasons and emits a grounded action (click at x,y, type, scroll) in a unified cross-platform action space [@qin2025uitars]; the operating system or browser executes it in a sandbox and returns the next screenshot [@xie2024osworld]. Training: grounding pre-training [@cheng2024seeclick], then multi-turn RL in hybrid GUI and terminal sandboxes [@wang2025uitars2].\n\nWorld models: a video tokenizer feeds a generative dynamics model conditioned on text or actions that predicts future frames [@nvidia2025cosmos; @bruce2024genie]; or a JEPA encoder and predictor learn in latent space, and an action-conditioned predictor plans toward goal images [@assran2025vjepa]. A reasoning VLM can act as planner or critic [@nvidia2025cosmosreason1], and omnimodal models merge understanding, generation and action in one mixture-of-transformers backbone [@nvidia2026cosmos].",
+  "verify_manually": [
+    "Cosmos-Reason2 [@nvidia2025cosmosreason2]: the release month (December 2025), the 2B and 8B sizes, the Qwen3-VL base and the 256K-token context come from web-search extracts of the Hugging Face model card and NVIDIA pages; the card itself was not opened (the page fetch tool was unavailable). Check https://huggingface.co/nvidia/Cosmos-Reason2-2B.",
+    "Genie 3 [@googledeepmind2025genie]: real-time 720p generation, consistency for a few minutes, about one minute of visual memory and promptable world events come from web-search extracts of the Google DeepMind blog post, which was not opened.",
+    "Gemini Robotics 2 [@googledeepmind2026gemini]: the title was read from the post's URL in search results, and the July 2026 date and the model family (VLA, embodied-reasoning model, on-device VLA, whole-body humanoid control) from search extracts; the post was not opened and no technical report was found.",
+    "pi*0.6 [@physicalintelligence2025pi06]: the 'RSS 2026' venue comes from one search result pointing at roboticsproceedings.org; the proceedings page was not opened.",
+    "GR00T N1.7's training-data figure (20,000 hours including egocentric human video) is taken from the 2026 VLA survey's abstract [@kadam2026visionlanguageaction], not from an NVIDIA primary source. No GR00T N1.5, N1.6 or N1.7 technical report was verified, so only GR00T N1 (arXiv 2503.14734) is listed as a work.",
+    "Conference venues on arXiv works (for example ECCV, CVPR, NeurIPS, ICLR, CoRL, RSS) were assigned from prior knowledge, not checked against proceedings pages; the site's ingest step re-checks them against arXiv journal_ref and Semantic Scholar.",
+    "Works labelled 'arXiv preprint' (mostly 2025-2026) may have appeared at a venue since.",
+    "Semantic Scholar returned HTTP 429 after one bulk query, so citation counts informed only the 2025-2026 video-LLM selection and no Semantic Scholar citation chaining was done; recall for 2026 works rests on arXiv search and 11 web searches.",
+    "No current leaderboard scores (Video-MME, OSWorld-Verified) are reported: leaderboard and aggregator pages seen in search were not used as sources, so state-of-the-art statements stop at the numbers in the cited abstracts.",
+    "FastV [@chen2024image]: the arXiv abstract as extracted shows '45' with the percent sign lost; the text reports a 45% FLOPs reduction for LLaVA-1.5-13B. Confirm against the paper."
+  ]
+}
