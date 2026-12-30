@@ -106,4 +106,7 @@ summary { cursor: pointer; }
 .foot { border-top: 1px solid var(--rule); padding: 24px 0 40px; color: var(--muted); font-size: .9rem; }
 .foot p { max-width: 90ch; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+figure.diagram .live { display: block; width: 100%; height: auto; border: 0; border-radius: calc(var(--radius) - 4px); }
+figure.diagram .still { display: none; }
+@media (max-width: 760px), (pointer: coarse), print { figure.diagram .live { display: none; } figure.diagram .still { display: block; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .areas a:hover { transform: none; } }
